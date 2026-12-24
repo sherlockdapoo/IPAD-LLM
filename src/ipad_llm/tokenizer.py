@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from collections.abc import Iterable
+from pathlib import Path
 
 from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
 
@@ -19,6 +19,8 @@ class ByteBPETokenizer:
     """Small, strict wrapper around Hugging Face Tokenizers' byte-level BPE."""
 
     def __init__(self, tokenizer: Tokenizer, revision: str = DEFAULT_TOKENIZER_REVISION) -> None:
+        if not revision:
+            raise ValueError("Tokenizer revision must not be empty")
         self._tokenizer = tokenizer
         self.revision = revision
         self._validate()
@@ -27,6 +29,14 @@ class ByteBPETokenizer:
         size = self._tokenizer.get_vocab_size(with_added_tokens=True)
         if size != DEFAULT_VOCAB_SIZE:
             raise ValueError(f"Expected tokenizer vocabulary size 8192, got {size}")
+        serialized = json.loads(self._tokenizer.to_str())
+        model_config = serialized.get("model", {})
+        if model_config.get("type") != "BPE" or model_config.get("byte_fallback") is not True:
+            raise ValueError("Tokenizer must use byte-fallback BPE")
+        if serialized.get("pre_tokenizer", {}).get("type") != "ByteLevel":
+            raise ValueError("Tokenizer must use the ByteLevel pre-tokenizer")
+        if serialized.get("decoder", {}).get("type") != "ByteLevel":
+            raise ValueError("Tokenizer must use the ByteLevel decoder")
         missing = [token for token in SPECIAL_TOKENS if self._tokenizer.token_to_id(token) is None]
         if missing:
             raise ValueError(f"Tokenizer is missing special tokens: {missing}")
@@ -133,6 +143,10 @@ class ByteBPETokenizer:
             )
         if metadata.get("format_version") != 1:
             raise ValueError("Unsupported tokenizer configuration format")
+        if metadata.get("byte_fallback") is not True:
+            raise ValueError("Tokenizer metadata does not enable byte fallback")
+        if metadata.get("pre_tokenizer") != "ByteLevel":
+            raise ValueError("Tokenizer metadata declares an incompatible pre-tokenizer")
         if metadata.get("vocab_size") != DEFAULT_VOCAB_SIZE:
             raise ValueError("Tokenizer metadata declares an incompatible vocabulary size")
         if tuple(metadata.get("special_tokens", ())) != SPECIAL_TOKENS:
