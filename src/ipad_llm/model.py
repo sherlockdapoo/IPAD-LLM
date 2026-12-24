@@ -42,7 +42,10 @@ class RotaryEmbedding(nn.Module):
             raise ValueError("RoPE input must have shape [batch, heads, time, dimension]")
         if position_ids.shape != (values.shape[0], values.shape[2]):
             raise ValueError("position_ids must have shape [batch, time]")
-        angles = position_ids.to(self.inverse_frequency.dtype).unsqueeze(-1)
+        angles = position_ids.to(
+            device=values.device,
+            dtype=self.inverse_frequency.dtype,
+        ).unsqueeze(-1)
         angles = angles * self.inverse_frequency.view(1, 1, -1)
         cosine = angles.cos().unsqueeze(1).to(values.dtype)
         sine = angles.sin().unsqueeze(1).to(values.dtype)
