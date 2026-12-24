@@ -6,7 +6,7 @@ Copyright 2026 Sherlock
 
 The baseline architecture is implemented in `src/ipad_llm/model.py` and configured in `src/ipad_llm/config.py`. The model is an untrained implementation; no dataset integration or training is included in Phase 2. Changes require a decision record and matching tests.
 
-## Baseline proposal
+## Implemented baseline
 
 | Component | Target |
 |---|---:|
@@ -25,7 +25,7 @@ The baseline architecture is implemented in `src/ipad_llm/model.py` and configur
 | Objective | Next-token prediction |
 | Optimiser | AdamW |
 | Initial correctness precision | FP32 |
-| Initial dropout | Disabled, configurable later |
+| Initial dropout | Disabled by default, configurable |
 
 Projection biases are excluded. Mixed precision is deferred until numerical behaviour and target hardware are validated.
 
@@ -43,7 +43,7 @@ For V=8192, d=256, L=4, and f=704:
 - Final RMSNorm: 256 parameters.
 - **Analytical total: 5,310,720 trainable parameters.**
 
-The model implementation must independently count trainable parameters and assert this total. It must also test that input and output embeddings reference the same parameter object. Any architecture change must update the formula and assertion together.
+The implementation independently counts trainable parameters at construction and asserts this total. CI tests verify the analytical count and that input and output embeddings reference the same parameter object. Any architecture change must update the formula and assertion together.
 
 ## Required correctness properties
 
@@ -51,7 +51,7 @@ The implementation tests causal masking, padding-key masking, loss masking, safe
 
 ## Tokenizer contract
 
-The planned tokenizer is byte-level BPE with exactly 8,192 entries in total, including:
+The implemented tokenizer is byte-level BPE with exactly 8,192 entries in total, including:
 
 - `[UNK]`
 - `[PAD]`
@@ -63,7 +63,7 @@ The planned tokenizer is byte-level BPE with exactly 8,192 entries in total, inc
 
 Byte-level fallback represents arbitrary UTF-8 text without frequent unknown-token substitution. Retain the complete byte alphabet and assert the final vocabulary size, counting all seven special tokens. Keep `[UNK]` explicitly defined for exceptional unknown cases.
 
-Train only on approved training text. Version the vocabulary, special-token mapping, tokenizer configuration, and revision with each checkpoint. Incompatible tokenizer revisions must fail explicitly.
+Tokenizer training accepts an explicit iterator of text; Phase 2 tests use synthetic text only. Version the vocabulary, special-token mapping, tokenizer configuration, and revision with each saved inference bundle. Incompatible tokenizer revisions must fail explicitly.
 
 ## Deferred decisions
 
