@@ -49,7 +49,7 @@ class ModelArchitectureTests(unittest.TestCase):
         torch.testing.assert_close(logits_a[:, :3], logits_b[:, :3], rtol=0, atol=0)
 
     def test_all_padding_loss_is_finite_zero(self) -> None:
-        token_ids = torch.zeros((2, 8), dtype=torch.long)
+        token_ids = torch.full((2, 8), DEFAULT_CONFIG.pad_token_id, dtype=torch.long)
         logits = self.model(token_ids, attention_mask=torch.zeros_like(token_ids, dtype=torch.bool))
         loss = self.model.compute_loss(logits, token_ids)
         self.assertTrue(torch.isfinite(loss))
