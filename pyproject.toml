@@ -11,13 +11,28 @@ requires-python = ">=3.11,<3.14"
 license = "Apache-2.0"
 authors = [{ name = "Sherlock" }]
 classifiers = [
-  "Development Status :: 1 - Planning",
+  "Development Status :: 2 - Pre-Alpha",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
+
+[project.optional-dependencies]
+model = [
+  "torch==2.7.1+cpu",
+  "tokenizers==0.21.2",
+  "numpy==2.2.6",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [tool.setuptools]
 package-dir = {"" = "src"}
