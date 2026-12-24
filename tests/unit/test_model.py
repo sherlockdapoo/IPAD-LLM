@@ -25,6 +25,19 @@ class ModelArchitectureTests(unittest.TestCase):
             self.model.output_projection.weight,
         )
 
+    def test_approved_default_architecture_and_bias_free_projections(self) -> None:
+        self.assertEqual(DEFAULT_CONFIG.vocab_size, 8192)
+        self.assertEqual(DEFAULT_CONFIG.num_layers, 4)
+        self.assertEqual(DEFAULT_CONFIG.hidden_size, 256)
+        self.assertEqual(DEFAULT_CONFIG.num_attention_heads, 4)
+        self.assertEqual(DEFAULT_CONFIG.head_dimension, 64)
+        self.assertEqual(DEFAULT_CONFIG.intermediate_size, 704)
+        self.assertEqual(DEFAULT_CONFIG.max_context_length, 512)
+        self.assertEqual(DEFAULT_CONFIG.dropout, 0.0)
+        for module in self.model.modules():
+            if isinstance(module, torch.nn.Linear):
+                self.assertIsNone(module.bias)
+
     def test_logits_have_expected_shape(self) -> None:
         token_ids = torch.randint(0, DEFAULT_CONFIG.vocab_size, (2, 17))
         logits = self.model(token_ids)
