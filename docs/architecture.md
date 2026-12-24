@@ -4,7 +4,7 @@ Copyright 2026 Sherlock
 
 ## Status
 
-This is a proposed baseline specification, not an implemented model. Changes require a decision record and matching tests.
+The baseline architecture is implemented in `src/ipad_llm/model.py` and configured in `src/ipad_llm/config.py`. The model is an untrained implementation; no dataset integration or training is included in Phase 2. Changes require a decision record and matching tests.
 
 ## Baseline proposal
 
@@ -47,7 +47,7 @@ The model implementation must independently count trainable parameters and asser
 
 ## Required correctness properties
 
-The implementation phase must test causal masking, padding-key masking, loss masking, safe all-padding batches, correct RoPE positions, explicit overlength handling, tied embeddings after save/load, seeded initialisation, and shape/dtype/device/gradient contracts.
+The implementation tests causal masking, padding-key masking, loss masking, safe all-padding batches, RoPE positions, explicit overlength handling, tied embeddings, seeded initialisation, parameter count, and shape/dtype/device/gradient contracts.
 
 ## Tokenizer contract
 
