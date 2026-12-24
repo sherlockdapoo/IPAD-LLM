@@ -61,6 +61,15 @@ class ModelArchitectureTests(unittest.TestCase):
             logits_b = self.model(second, attention_mask=mask)
         torch.testing.assert_close(logits_a[:, :3], logits_b[:, :3], rtol=0, atol=0)
 
+    def test_left_padding_does_not_change_valid_token_logits(self) -> None:
+        unpadded = torch.tensor([[10, 11, 12]])
+        left_padded = torch.tensor([[1, 1, 10, 11, 12]])
+        mask = torch.tensor([[0, 0, 1, 1, 1]], dtype=torch.bool)
+        with torch.no_grad():
+            logits_a = self.model(unpadded)
+            logits_b = self.model(left_padded, attention_mask=mask)
+        torch.testing.assert_close(logits_a, logits_b[:, 2:], rtol=0, atol=0)
+
     def test_all_padding_loss_is_finite_zero(self) -> None:
         token_ids = torch.full((2, 8), DEFAULT_CONFIG.pad_token_id, dtype=torch.long)
         logits = self.model(token_ids, attention_mask=torch.zeros_like(token_ids, dtype=torch.bool))
