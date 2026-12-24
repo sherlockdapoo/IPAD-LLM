@@ -78,7 +78,7 @@ class CausalSelfAttention(nn.Module):
     ) -> torch.Tensor:
         batch, time, _ = values.shape
         query = self.rope.apply_rope(self._split_heads(self.query(values)), position_ids)
-        key = self.rope.apply(self._split_heads(self.key(values)), position_ids)
+        key = self.rope.apply_rope(self._split_heads(self.key(values)), position_ids)
         value = self._split_heads(self.value(values))
 
         causal = torch.ones((time, time), dtype=torch.bool, device=values.device).tril()
