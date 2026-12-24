@@ -22,6 +22,8 @@ def save_model(
         raise ValueError("Model and tokenizer vocabulary sizes do not match")
     if model.config.tokenizer_revision != tokenizer.revision:
         raise ValueError("Model and tokenizer revisions do not match")
+    if model.config.pad_token_id != tokenizer.token_id("[PAD]"):
+        raise ValueError("Model and tokenizer PAD token IDs do not match")
     destination = Path(directory)
     destination.mkdir(parents=True, exist_ok=True)
     config_path = destination / "config.json"
@@ -50,6 +52,8 @@ def load_model(
     )
     if config.vocab_size != tokenizer.vocab_size:
         raise ValueError("Model and tokenizer vocabulary sizes do not match")
+    if config.pad_token_id != tokenizer.token_id("[PAD]"):
+        raise ValueError("Model and tokenizer PAD token IDs do not match")
     model = IPADLanguageModel(config)
     state = torch.load(
         source / "model.pt",
