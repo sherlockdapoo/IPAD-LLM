@@ -1,6 +1,6 @@
-# Optional runtime dependencies for the model and tokenizer.
-# Kept separate from the lightweight project lock to avoid platform-specific
-# PyTorch wheel resolution in the core package environment.
-torch==2.7.1
+# CPU-only runtime dependencies for the model and tokenizer.
+# Keep the core project environment lightweight and avoid CUDA downloads in CI.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.1+cpu
 tokenizers==0.21.2
 numpy==2.2.6
