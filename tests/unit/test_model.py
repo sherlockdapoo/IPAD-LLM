@@ -87,8 +87,8 @@ class ModelArchitectureTests(unittest.TestCase):
         values = torch.randn(1, 1, 3, 64)
         positions_a = torch.tensor([[0, 1, 2]])
         positions_b = torch.tensor([[4, 5, 6]])
-        rotated_a = rope.apply(values, positions_a)
-        rotated_b = rope.apply(values, positions_b)
+        rotated_a = rope.apply_rope(values, positions_a)
+        rotated_b = rope.apply_rope(values, positions_b)
         self.assertEqual(rotated_a.shape, values.shape)
         self.assertFalse(torch.equal(rotated_a, rotated_b))
 
