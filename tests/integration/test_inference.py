@@ -34,6 +34,10 @@ class InferenceIntegrationTests(unittest.TestCase):
             )
             self.assertLessEqual(len(generated), 8)
             self.assertEqual(loaded_model.device.type, "cpu")
+            self.assertIs(
+                loaded_model.token_embedding.weight,
+                loaded_model.output_projection.weight,
+            )
 
     def test_generation_rejects_prompt_longer_than_context(self) -> None:
         config = ModelConfig(
@@ -47,6 +51,17 @@ class InferenceIntegrationTests(unittest.TestCase):
 
     def test_model_and_tokenizer_vocabulary_mismatch_fails(self) -> None:
         config = ModelConfig(vocab_size=8191, tokenizer_revision=self.tokenizer.revision)
+        model = IPADLanguageModel(config)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                save_model(model, self.tokenizer, directory)
+
+    def test_model_and_tokenizer_pad_id_mismatch_fails(self) -> None:
+        config = ModelConfig(
+            vocab_size=8192,
+            pad_token_id=2,
+            tokenizer_revision=self.tokenizer.revision,
+        )
         model = IPADLanguageModel(config)
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):
