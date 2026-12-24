@@ -1,6 +1,5 @@
 import tempfile
 import unittest
-from pathlib import Path
 
 from ipad_llm.tokenizer import (
     DEFAULT_TOKENIZER_REVISION,
