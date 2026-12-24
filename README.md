@@ -20,12 +20,12 @@ Phase 2 adds the initial decoder-only Transformer, byte-level BPE tokenizer, and
 ## Initial decisions
 
 - Python 3.11, 3.12, and 3.13 are intended supported versions, subject to CI.
-- PyTorch is planned for later model implementation, not a Phase 1 dependency.
-- Initial model direction: decoder-only Transformer.
-- Tokenizer target: byte-level BPE with 8,192 total entries, including seven special tokens.
+- Model runtime: CPU-only PyTorch 2.7.1 and Hugging Face Tokenizers 0.21.2, pinned in `requirements-model.txt` separately from the lightweight core `uv.lock`.
+- Model architecture: decoder-only Transformer with 4 blocks, width 256, 4 attention heads, SwiGLU width 704, and 512-token context.
+- Tokenizer: byte-level BPE with exactly 8,192 total entries, including seven special tokens.
 - Software licence: Apache-2.0. This does not license datasets, external model weights, or third-party assets.
 
-These are design targets, not claims that the model or tokenizer already exists.
+The architecture and tokenizer are implemented and tested. The model has not been trained and does not yet have learned language capability.
 
 ## Development
 
