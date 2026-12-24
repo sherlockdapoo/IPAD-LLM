@@ -34,6 +34,9 @@ class ByteBPETokenizerTests(unittest.TestCase):
         for token in SPECIAL_TOKENS:
             self.assertIsNotNone(self.tokenizer.token_id(token))
 
+    def test_complete_byte_alphabet_is_preserved(self) -> None:
+        self.assertEqual(self.tokenizer.byte_alphabet_size, 256)
+
     def test_byte_level_encoding_round_trips_unicode(self) -> None:
         text = "Hello, 世界 — café 🌍"
         ids = self.tokenizer.encode(text)
