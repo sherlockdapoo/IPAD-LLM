@@ -2,7 +2,7 @@ import tempfile
 import unittest
 
 from ipad_llm.config import ModelConfig
-from ipad_llm.inference import load_model, save_model
+from ipad_llm.inference import generate_text, load_model, save_model
 from ipad_llm.model import IPADLanguageModel
 from ipad_llm.tokenizer import ByteBPETokenizer
 
@@ -40,6 +40,13 @@ class InferenceIntegrationTests(unittest.TestCase):
                 loaded_model.token_embedding.weight,
                 loaded_model.output_projection.weight,
             )
+            generated_text = generate_text(
+                loaded_model,
+                loaded_tokenizer,
+                "hello",
+                max_new_tokens=2,
+            )
+            self.assertIsInstance(generated_text, str)
 
     def test_generation_rejects_prompt_longer_than_context(self) -> None:
         config = ModelConfig(
