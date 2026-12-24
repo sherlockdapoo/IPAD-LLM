@@ -25,11 +25,9 @@ IPAD LLM is a fresh project. Historical projects are reference material only; th
 
 For the proposed architecture with tied embeddings and no projection biases:
 
-[
-P = Vd + L(4d^2 + 3df + 2d) + d
-]
+`P = V*d + L*(4*d**2 + 3*d*f + 2*d) + d`
 
-Using (V=8192), (d=256), (L=4), and (f=704), the analytical total is 5,310,720 trainable parameters. The future model implementation must assert the actual count and verify tied embeddings.
+Using V=8192, d=256, L=4, and f=704, the analytical total is 5,310,720 trainable parameters. The future model implementation must assert the actual count and verify tied embeddings.
 
 ## Consequences
 
