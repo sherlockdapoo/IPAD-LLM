@@ -1,8 +1,6 @@
 import tempfile
 import unittest
 
-import torch
-
 from ipad_llm.config import ModelConfig
 from ipad_llm.inference import load_model, save_model
 from ipad_llm.model import IPADLanguageModel
