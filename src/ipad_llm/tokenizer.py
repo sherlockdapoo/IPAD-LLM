@@ -30,10 +30,24 @@ class ByteBPETokenizer:
         missing = [token for token in SPECIAL_TOKENS if self._tokenizer.token_to_id(token) is None]
         if missing:
             raise ValueError(f"Tokenizer is missing special tokens: {missing}")
+        missing_bytes = [
+            symbol
+            for symbol in pre_tokenizers.ByteLevel.alphabet()
+            if self._tokenizer.token_to_id(symbol) is None
+        ]
+        if missing_bytes:
+            raise ValueError("Tokenizer does not preserve the complete 256-byte alphabet")
 
     @property
     def vocab_size(self) -> int:
         return self._tokenizer.get_vocab_size(with_added_tokens=True)
+
+    @property
+    def byte_alphabet_size(self) -> int:
+        return sum(
+            self._tokenizer.token_to_id(symbol) is not None
+            for symbol in pre_tokenizers.ByteLevel.alphabet()
+        )
 
     def token_id(self, token: str) -> int | None:
         return self._tokenizer.token_to_id(token)
