@@ -40,6 +40,8 @@ class ModelConfig:
             raise ValueError("pad_token_id must be within the vocabulary")
         if not self.tokenizer_revision:
             raise ValueError("tokenizer_revision must not be empty")
+        if self.architecture_version != "decoder-transformer-v1":
+            raise ValueError(f"Unsupported architecture version: {self.architecture_version!r}")
         if self.hidden_size // self.num_attention_heads % 2:
             raise ValueError("RoPE requires an even attention head dimension")
 
