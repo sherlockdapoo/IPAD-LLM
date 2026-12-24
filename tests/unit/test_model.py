@@ -84,6 +84,10 @@ class ModelArchitectureTests(unittest.TestCase):
         self.assertIsNotNone(self.model.token_embedding.weight.grad)
         self.assertTrue(torch.isfinite(self.model.token_embedding.weight.grad).all())
 
+    def test_unknown_architecture_version_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            type(DEFAULT_CONFIG)(architecture_version="unknown-v99")
+
     def test_context_limit_is_enforced(self) -> None:
         token_ids = torch.ones((1, DEFAULT_CONFIG.max_context_length + 1), dtype=torch.long)
         with self.assertRaises(ValueError):
