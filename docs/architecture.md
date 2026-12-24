@@ -31,16 +31,14 @@ Projection biases are excluded. Mixed precision is deferred until numerical beha
 
 ## Analytical parameter count
 
-Let vocabulary size be (V), hidden width (d), block count (L), and SwiGLU intermediate width (f). With tied embeddings, four attention projections, three SwiGLU projections, two RMSNorm scale vectors per block, and one final RMSNorm scale vector:
+Let vocabulary size be V, hidden width d, block count L, and SwiGLU intermediate width f. With tied embeddings, four attention projections, three SwiGLU projections, two RMSNorm scale vectors per block, and one final RMSNorm scale vector:
 
-[
-P = Vd + L(4d^2 + 3df + 2d) + d
-]
+`P = V*d + L*(4*d**2 + 3*d*f + 2*d) + d`
 
-For (V=8192), (d=256), (L=4), and (f=704):
+For V=8192, d=256, L=4, and f=704:
 
 - Tied token embedding: 2,097,152 parameters.
-- Per block: (4(256^2) + 3(256)(704) + 2(256) = 803,328).
+- Per block: 4*(256**2) + 3*256*704 + 2*256 = 803,328.
 - Four blocks: 3,213,312 parameters.
 - Final RMSNorm: 256 parameters.
 - **Analytical total: 5,310,720 trainable parameters.**
