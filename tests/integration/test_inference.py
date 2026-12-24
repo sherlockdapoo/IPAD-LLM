@@ -14,6 +14,10 @@ class InferenceIntegrationTests(unittest.TestCase):
         corpus = [
             f"{left}{right} {right}{left} {left}{right}" for left in alphabet for right in alphabet
         ]
+        corpus.extend(
+            f"{alphabet[index:]} {alphabet[:index]} {alphabet[index:]}"
+            for index in range(len(alphabet))
+        )
         cls.tokenizer = ByteBPETokenizer.train_from_iterator(corpus)
 
     def test_saved_model_loads_and_generates_on_cpu(self) -> None:
