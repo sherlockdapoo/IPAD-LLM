@@ -3,3 +3,4 @@
 # PyTorch wheel resolution in the core package environment.
 torch==2.7.1
 tokenizers==0.21.2
+numpy==2.2.6
