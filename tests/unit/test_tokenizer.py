@@ -15,14 +15,11 @@ class ByteBPETokenizerTests(unittest.TestCase):
         # the fixed-size vocabulary without downloading any external data.
         alphabet = "".join(chr(value) for value in range(32, 127))
         corpus = [
-            f"{alphabet[index:]} {alphabet[:index]} "
-            f"{alphabet[index:]}"
+            f"{alphabet[index:]} {alphabet[:index]} {alphabet[index:]}"
             for index in range(len(alphabet))
         ]
         corpus.extend(
-            f"{left}{right} {right}{left} {left}{right}"
-            for left in alphabet
-            for right in alphabet
+            f"{left}{right} {right}{left} {left}{right}" for left in alphabet for right in alphabet
         )
         cls.tokenizer = ByteBPETokenizer.train_from_iterator(corpus)
 
