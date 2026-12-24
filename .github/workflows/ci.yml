@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -30,18 +30,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install uv
         run: python -m pip install --disable-pip-version-check uv==0.6.14
-      - name: Generate model dependency lock for review
-        run: uv lock
-      - name: Commit generated lockfile on Phase 2 push
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/phase-2/')
-        run: |
-          if ! git diff --quiet -- uv.lock; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add uv.lock
-            git commit -m "Lock Phase 2 model dependencies"
-            git push
-          fi
+      - name: Verify lockfile
+        run: uv lock --check
       - name: Build package
         run: uv build
       - name: Install lint tool
