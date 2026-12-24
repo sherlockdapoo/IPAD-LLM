@@ -143,13 +143,9 @@ class IPADLanguageModel(nn.Module):
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(seed)
             self.token_embedding = nn.Embedding(config.vocab_size, config.hidden_size)
-            self.blocks = nn.ModuleList(
-                TransformerBlock(config) for _ in range(config.num_layers)
-            )
+            self.blocks = nn.ModuleList(TransformerBlock(config) for _ in range(config.num_layers))
             self.final_norm = RMSNorm(config.hidden_size)
-            self.output_projection = nn.Linear(
-                config.hidden_size, config.vocab_size, bias=False
-            )
+            self.output_projection = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
             self.apply(self._initialise)
             self.output_projection.weight = self.token_embedding.weight
 
@@ -189,8 +185,7 @@ class IPADLanguageModel(nn.Module):
             raise ValueError("input sequence must not be empty")
         if time > self.config.max_context_length:
             raise ValueError(
-                f"Sequence length {time} exceeds context limit "
-                f"{self.config.max_context_length}"
+                f"Sequence length {time} exceeds context limit {self.config.max_context_length}"
             )
         if input_ids.numel() and (
             input_ids.min().item() < 0 or input_ids.max().item() >= self.config.vocab_size
