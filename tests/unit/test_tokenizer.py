@@ -1,5 +1,7 @@
+import json
 import tempfile
 import unittest
+from pathlib import Path
 
 from ipad_llm.tokenizer import (
     DEFAULT_TOKENIZER_REVISION,
@@ -55,6 +57,16 @@ class ByteBPETokenizerTests(unittest.TestCase):
             self.assertEqual(loaded.revision, DEFAULT_TOKENIZER_REVISION)
             text = "Tokenizer compatibility ✓"
             self.assertEqual(loaded.decode(loaded.encode(text)), text)
+
+    def test_byte_fallback_mismatch_fails_explicitly(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            self.tokenizer.save(directory)
+            tokenizer_path = Path(directory) / "tokenizer.json"
+            payload = json.loads(tokenizer_path.read_text(encoding="utf-8"))
+            payload["model"]["byte_fallback"] = False
+            tokenizer_path.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                ByteBPETokenizer.from_pretrained(directory)
 
     def test_incompatible_revision_fails_explicitly(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
