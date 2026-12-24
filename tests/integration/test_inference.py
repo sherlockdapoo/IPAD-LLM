@@ -12,9 +12,7 @@ class InferenceIntegrationTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         alphabet = "".join(chr(value) for value in range(32, 127))
         corpus = [
-            f"{left}{right} {right}{left} {left}{right}"
-            for left in alphabet
-            for right in alphabet
+            f"{left}{right} {right}{left} {left}{right}" for left in alphabet for right in alphabet
         ]
         cls.tokenizer = ByteBPETokenizer.train_from_iterator(corpus)
 
