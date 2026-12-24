@@ -84,9 +84,7 @@ class ByteBPETokenizer:
     ) -> ByteBPETokenizer:
         if vocab_size != DEFAULT_VOCAB_SIZE:
             raise ValueError("IPAD LLM requires exactly 8192 vocabulary entries")
-        tokenizer = Tokenizer(
-            models.BPE(unk_token="[UNK]", byte_fallback=True)
-        )
+        tokenizer = Tokenizer(models.BPE(unk_token="[UNK]", byte_fallback=True))
         tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
         tokenizer.decoder = decoders.ByteLevel()
         trainer = trainers.BpeTrainer(
