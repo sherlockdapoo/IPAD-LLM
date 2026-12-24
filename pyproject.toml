@@ -19,21 +19,6 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
-[project.optional-dependencies]
-model = [
-  "torch==2.7.1+cpu",
-  "tokenizers==0.21.2",
-  "numpy==2.2.6",
-]
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
-
-[tool.uv.sources]
-torch = { index = "pytorch-cpu" }
-
 [tool.setuptools]
 package-dir = {"" = "src"}
 packages = ["ipad_llm"]
