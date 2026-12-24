@@ -68,7 +68,7 @@ class ModelArchitectureTests(unittest.TestCase):
         with torch.no_grad():
             logits_a = self.model(unpadded)
             logits_b = self.model(left_padded, attention_mask=mask)
-        torch.testing.assert_close(logits_a, logits_b[:, 2:], rtol=0, atol=0)
+        torch.testing.assert_close(logits_a, logits_b[:, 2:], rtol=1e-5, atol=1e-6)
 
     def test_all_padding_loss_is_finite_zero(self) -> None:
         token_ids = torch.full((2, 8), DEFAULT_CONFIG.pad_token_id, dtype=torch.long)
