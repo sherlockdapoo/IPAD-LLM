@@ -37,7 +37,7 @@ class RotaryEmbedding(nn.Module):
         )
         self.register_buffer("inverse_frequency", inverse_frequency, persistent=False)
 
-    def apply(self, values: torch.Tensor, position_ids: torch.Tensor) -> torch.Tensor:
+    def apply_rope(self, values: torch.Tensor, position_ids: torch.Tensor) -> torch.Tensor:
         if values.ndim != 4:
             raise ValueError("RoPE input must have shape [batch, heads, time, dimension]")
         if position_ids.shape != (values.shape[0], values.shape[2]):
@@ -77,7 +77,7 @@ class CausalSelfAttention(nn.Module):
         position_ids: torch.Tensor,
     ) -> torch.Tensor:
         batch, time, _ = values.shape
-        query = self.rope.apply(self._split_heads(self.query(values)), position_ids)
+        query = self.rope.apply_rope(self._split_heads(self.query(values)), position_ids)
         key = self.rope.apply(self._split_heads(self.key(values)), position_ids)
         value = self._split_heads(self.value(values))
 
