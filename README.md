@@ -33,7 +33,7 @@ These are design targets, not claims that the model or tokenizer already exists.
 python -m venv .venv
 python -m pip install --upgrade pip uv
 uv sync --locked
-python -m pip install -r requirements-model.txt
+uv pip install --python .venv -r requirements-model.txt
 uv run python -m unittest discover -s tests/unit -v
 uv run python -m unittest discover -s tests/integration -v
 python scripts/check_environment.py
