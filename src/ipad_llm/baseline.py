@@ -75,9 +75,7 @@ def _write_manifest(
     for relative in REQUIRED_FILES:
         path = directory / relative
         if not path.is_file() or path.is_symlink():
-            raise BaselineIntegrityError(
-                f"Required bundle file is missing or unsafe: {relative}"
-            )
+            raise BaselineIntegrityError(f"Required bundle file is missing or unsafe: {relative}")
         files[relative] = {
             "sha256": _sha256(path),
             "size_bytes": path.stat().st_size,
@@ -105,9 +103,7 @@ def _read_and_verify(directory: Path) -> dict[str, Any]:
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        raise BaselineIntegrityError(
-            "Baseline manifest is unreadable or corrupt"
-        ) from error
+        raise BaselineIntegrityError("Baseline manifest is unreadable or corrupt") from error
     if (
         manifest.get("format_version") != FORMAT_VERSION
         or manifest.get("bundle_type") != "ipad-llm-phase-2-baseline"
@@ -115,9 +111,7 @@ def _read_and_verify(directory: Path) -> dict[str, Any]:
         raise BaselineIntegrityError("Unsupported or unexpected baseline bundle format")
     recorded = manifest.get("files")
     if not isinstance(recorded, dict) or set(recorded) != set(REQUIRED_FILES):
-        raise BaselineIntegrityError(
-            "Baseline manifest has an incomplete or unexpected file list"
-        )
+        raise BaselineIntegrityError("Baseline manifest has an incomplete or unexpected file list")
     actual = {
         path.relative_to(directory).as_posix()
         for path in directory.rglob("*")
@@ -169,16 +163,12 @@ def create_baseline_bundle(
     try:
         if destination.exists() or destination.is_symlink():
             raise FileExistsError(f"Baseline already exists and is immutable: {destination}")
-        temporary = Path(
-            tempfile.mkdtemp(prefix=f".{destination.name}.tmp-", dir=parent)
-        )
+        temporary = Path(tempfile.mkdtemp(prefix=f".{destination.name}.tmp-", dir=parent))
         save_model(model, tokenizer, temporary)
         _write_manifest(temporary, initialisation_seed, model_version, tokenizer)
         manifest = _read_and_verify(temporary)
         if manifest["tokenizer_fingerprint"] != tokenizer_fingerprint(tokenizer):
-            raise BaselineIntegrityError(
-                "Tokenizer fingerprint changed while creating bundle"
-            )
+            raise BaselineIntegrityError("Tokenizer fingerprint changed while creating bundle")
         if destination.exists() or destination.is_symlink():
             raise FileExistsError(f"Baseline appeared during creation: {destination}")
         os.rename(temporary, destination)

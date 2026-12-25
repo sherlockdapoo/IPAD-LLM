@@ -21,9 +21,7 @@ class BaselineBundleTests(unittest.TestCase):
     def setUpClass(cls):
         alphabet = "".join(chr(value) for value in range(32, 127))
         corpus = [
-            f"{left}{right} {right}{left} {left}{right}"
-            for left in alphabet
-            for right in alphabet
+            f"{left}{right} {right}{left} {left}{right}" for left in alphabet for right in alphabet
         ]
         corpus.extend(
             f"{alphabet[index:]} {alphabet[:index]} {alphabet[index:]}"
