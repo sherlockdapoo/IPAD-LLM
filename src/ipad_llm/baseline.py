@@ -131,6 +131,8 @@ def _validate_provenance(value: Any, bundle_type: str) -> None:
     seed = value["initialisation_seed"]
     if seed is not None and (type(seed) is not int or seed < 0):
         raise BaselineIntegrityError("Initialisation seed must be a non-negative integer or null")
+    if value["seed_verified"] and seed is None:
+        raise BaselineIntegrityError("A verified seed must have a recorded seed value")
     for key in ("provenance_verified", "seed_verified", "historical_authenticity_established"):
         if type(value[key]) is not bool:
             raise BaselineIntegrityError(f"Provenance {key} must be boolean")
@@ -157,7 +159,7 @@ def _validate_manifest(value: Any) -> dict[str, Any]:
     if type(value["format_version"]) is not int or value["format_version"] != FORMAT_VERSION:
         raise BaselineIntegrityError("Unsupported manifest format version")
     kind = value["bundle_type"]
-    if kind not in {"ipad-llm-model-bundle", "ipad-llm-phase-2-baseline"}:
+    if not isinstance(kind, str) or kind not in {"ipad-llm-model-bundle", "ipad-llm-phase-2-baseline"}:
         raise BaselineIntegrityError("Unsupported bundle type")
     if not isinstance(value["model_version"], str) or not value["model_version"].strip():
         raise BaselineIntegrityError("Invalid model_version")
@@ -289,6 +291,8 @@ def _promote(staging: Path, destination: Path) -> None:
         libc = ctypes.CDLL(None, use_errno=True)
         renameat2 = getattr(libc, "renameat2", None)
         if renameat2 is not None:
+            renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+            renameat2.restype = ctypes.c_int
             result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
             if result == 0:
                 return
