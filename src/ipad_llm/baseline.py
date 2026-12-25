@@ -287,24 +287,33 @@ def _release_lock(lock: Path, token: str) -> None:
 
 
 def _promote(staging: Path, destination: Path) -> None:
+    """Atomically publish without replacing any existing destination."""
     if sys.platform.startswith("linux"):
         libc = ctypes.CDLL(None, use_errno=True)
         renameat2 = getattr(libc, "renameat2", None)
-        if renameat2 is not None:
-            renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
-            renameat2.restype = ctypes.c_int
-            result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
-            if result == 0:
-                return
-            code = ctypes.get_errno()
-            if code == errno.EEXIST:
-                raise FileExistsError(code, os.strerror(code), str(destination))
-            if code not in {errno.ENOSYS, errno.EINVAL}:
-                raise OSError(code, os.strerror(code), str(destination))
-    if destination.exists() or destination.is_symlink():
-        raise FileExistsError(f"Destination already exists: {destination}")
-    os.rename(staging, destination)
-
+        if renameat2 is None:
+            raise BaselineIntegrityError("Atomic no-replace directory promotion is unavailable")
+        renameat2.argtypes = [
+            ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint
+        ]
+        renameat2.restype = ctypes.c_int
+        result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
+        if result == 0:
+            return
+        code = ctypes.get_errno()
+        if code == errno.EEXIST:
+            raise FileExistsError(code, os.strerror(code), str(destination))
+        if code in {errno.ENOSYS, errno.EINVAL}:
+            raise BaselineIntegrityError("Filesystem does not support atomic no-replace promotion")
+        raise OSError(code, os.strerror(code), str(destination))
+    if os.name == "nt":
+        if destination.exists() or destination.is_symlink():
+            raise FileExistsError(f"Destination already exists: {destination}")
+        os.rename(staging, destination)
+        return
+    raise BaselineIntegrityError(
+        "Safe atomic no-replace directory promotion is not implemented on this platform"
+    )
 
 def _create(
     model: IPADLanguageModel, tokenizer: ByteBPETokenizer, directory: str | Path, *,
