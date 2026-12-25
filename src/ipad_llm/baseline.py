@@ -369,7 +369,7 @@ def _promote(staging: Path, destination: Path) -> None:
             ctypes.c_char_p,
             ctypes.c_int,
             ctypes.c_char_p,
-            ctypes.c_uint
+            ctypes.c_uint,
         ]
         renameat2.restype = ctypes.c_int
         result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
@@ -389,6 +389,7 @@ def _promote(staging: Path, destination: Path) -> None:
     raise BaselineIntegrityError(
         "Safe atomic no-replace directory promotion is not implemented on this platform"
     )
+
 
 def _create(
     model: IPADLanguageModel,
