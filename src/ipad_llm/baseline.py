@@ -129,12 +129,12 @@ def _validate_provenance(value: Any, bundle_type: str) -> None:
         if not isinstance(value[key], str) or not value[key].strip():
             raise BaselineIntegrityError(f"Provenance {key} must be a non-empty string")
     seed = value["initialisation_seed"]
-    if seed is not None and (type(seed) is not int or seed < 0):
+    if seed is not None and ((isinstance(seed, bool) or not isinstance(seed, int)) or seed < 0):
         raise BaselineIntegrityError("Initialisation seed must be a non-negative integer or null")
     if value["seed_verified"] and seed is None:
         raise BaselineIntegrityError("A verified seed must have a recorded seed value")
     for key in ("provenance_verified", "seed_verified", "historical_authenticity_established"):
-        if type(value[key]) is not bool:
+        if not isinstance(value[key], bool):
             raise BaselineIntegrityError(f"Provenance {key} must be boolean")
     if bundle_type == "ipad-llm-phase-2-baseline":
         if value["artifact_origin"] != "historical-recovered":
@@ -156,7 +156,7 @@ def _json_object(path: Path, label: str) -> dict[str, Any]:
 def _validate_manifest(value: Any) -> dict[str, Any]:
     if not isinstance(value, dict) or set(value) != _MANIFEST_KEYS:
         raise BaselineIntegrityError("Manifest must be an object with exactly the required fields")
-    if type(value["format_version"]) is not int or value["format_version"] != FORMAT_VERSION:
+    if (isinstance(value["format_version"], bool) or not isinstance(value["format_version"], int)) or value["format_version"] != FORMAT_VERSION:
         raise BaselineIntegrityError("Unsupported manifest format version")
     kind = value["bundle_type"]
     if not isinstance(kind, str) or kind not in {"ipad-llm-model-bundle", "ipad-llm-phase-2-baseline"}:
@@ -164,7 +164,7 @@ def _validate_manifest(value: Any) -> dict[str, Any]:
     if not isinstance(value["model_version"], str) or not value["model_version"].strip():
         raise BaselineIntegrityError("Invalid model_version")
     deps = value["dependency_versions"]
-    if not isinstance(deps, dict) or not deps or any(
+    if not isinstance(deps, dict) or set(deps) != {"python", "torch", "tokenizers", "ipad-llm"} or any(
         not isinstance(k, str) or not k or not isinstance(v, str) or not v for k, v in deps.items()
     ):
         raise BaselineIntegrityError("Invalid dependency_versions")
@@ -178,22 +178,22 @@ def _validate_manifest(value: Any) -> dict[str, Any]:
         raise BaselineIntegrityError("Architecture config must be an object")
     if not isinstance(arch["fingerprint"], str) or not _HEX.fullmatch(arch["fingerprint"]):
         raise BaselineIntegrityError("Invalid architecture fingerprint")
-    if type(arch["official_phase2"]) is not bool:
+    if not isinstance(arch["official_phase2"], bool):
         raise BaselineIntegrityError("official_phase2 must be boolean")
     if (kind == "ipad-llm-phase-2-baseline") != arch["official_phase2"]:
         raise BaselineIntegrityError("Bundle type and architecture identity disagree")
     tok = value["tokenizer_metadata"]
     if not isinstance(tok, dict) or set(tok) != _TOKENIZER_KEYS:
         raise BaselineIntegrityError("Tokenizer metadata is incomplete")
-    if type(tok["format_version"]) is not int or tok["format_version"] != 1:
+    if (isinstance(tok["format_version"], bool) or not isinstance(tok["format_version"], int)) or tok["format_version"] != 1:
         raise BaselineIntegrityError("Unsupported tokenizer metadata format")
     if not isinstance(tok["revision"], str) or not tok["revision"]:
         raise BaselineIntegrityError("Invalid tokenizer revision")
-    if type(tok["vocab_size"]) is not int or tok["vocab_size"] <= 0:
+    if (isinstance(tok["vocab_size"], bool) or not isinstance(tok["vocab_size"], int)) or tok["vocab_size"] <= 0:
         raise BaselineIntegrityError("Invalid tokenizer vocabulary size")
     if tok["special_tokens"] != list(SPECIAL_TOKENS):
         raise BaselineIntegrityError("Tokenizer special tokens mismatch")
-    if tok["byte_fallback"] is not True or type(tok["byte_fallback"]) is not bool:
+    if tok["byte_fallback"] is not True or not isinstance(tok["byte_fallback"], bool):
         raise BaselineIntegrityError("Tokenizer byte fallback must be true")
     if tok["pre_tokenizer"] != "ByteLevel":
         raise BaselineIntegrityError("Tokenizer pre-tokenizer mismatch")
@@ -208,7 +208,7 @@ def _validate_manifest(value: Any) -> dict[str, Any]:
             raise BaselineIntegrityError(f"Malformed file record: {name}")
         if not isinstance(record["sha256"], str) or not _HEX.fullmatch(record["sha256"]):
             raise BaselineIntegrityError(f"Invalid file hash: {name}")
-        if type(record["size_bytes"]) is not int or record["size_bytes"] < 0:
+        if (isinstance(record["size_bytes"], bool) or not isinstance(record["size_bytes"], int)) or record["size_bytes"] < 0:
             raise BaselineIntegrityError(f"Invalid file size: {name}")
     return value
 
