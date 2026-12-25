@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -49,6 +50,16 @@ class BaselineBundleTests(unittest.TestCase):
             initialisation_seed=42,
             model_version="phase-2",
         )
+
+    def test_bundle_uses_atomic_directory_promotion(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary) / "baseline"
+            real_rename = os.rename
+            with patch("ipad_llm.baseline.os.rename", wraps=real_rename) as rename:
+                path = self.create(destination)
+            rename.assert_called_once()
+            self.assertTrue((path / "baseline-manifest.json").is_file())
+            self.assertEqual(list(Path(temporary).glob(".baseline.tmp-*")), [])
 
     def test_fingerprint_is_stable(self):
         first = tokenizer_fingerprint(self.tokenizer)
