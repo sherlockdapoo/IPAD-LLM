@@ -1,24 +1,38 @@
-# Phase 2 baseline bundle and recovery
+# Model bundle integrity and Phase 2 baseline recovery
 
-## Recovery status
+## Separate identity classes
 
-The Phase 2 source tree contains the architecture and tokenizer implementation, but no persisted initial model state or exact tokenizer files from the original Phase 2 run. Reinitialising with seed 42 is deterministic under a matching runtime; it does not prove recovery of the original tensor bytes or tokenizer vocabulary.
+- `create_model_bundle` always creates a generic `ipad-llm-model-bundle`. Use it for miniature tests, newly initialised models and imported artifacts. It cannot claim official Phase 2 identity.
+- `create_phase2_baseline_bundle` is restricted to the complete approved Phase 2 architecture, FP32 parameters, tied input/output embeddings, no projection biases, and independently verified historical provenance.
+- Restore APIs enforce the corresponding bundle type. A generic bundle cannot be restored as an official baseline.
 
-Do not create a bundle from a newly trained tokenizer and label it as the historical baseline. The bundle API accepts a caller-supplied model/tokenizer pair and records the supplied seed. Provenance must be established before calling it the original baseline.
+The official architecture is: decoder-only Transformer; vocabulary 8,192; four layers; hidden width 256; four heads of width 64; SwiGLU width 704; context 512; pre-RMSNorm; RoPE; tied embeddings; FP32; no projection biases; architecture version `decoder-transformer-v1`; zero dropout for the FP32 baseline artifact.
 
-## Creating and restoring
+## Provenance
 
-Call create_baseline_bundle(model, tokenizer, path, initialisation_seed=..., model_version=...) to create a new immutable bundle. The destination must not already exist. Artifacts are written into a sibling temporary directory, hashed and verified, then promoted with a same-filesystem directory rename. An exclusive sibling lock serialises creators. A stale lock after a hard process termination fails closed and requires deliberate operator inspection.
+The manifest records artifact origin and source, nullable initialisation seed, provenance-verification status, independent historical-authenticity status, model version, architecture fingerprint, dependency versions, tokenizer metadata and per-file SHA-256/size.
 
-Call restore_baseline_bundle(path) to verify the manifest, exact file set, byte sizes, SHA-256 hashes, tokenizer revision and token-to-ID fingerprint before loading state. Corrupt, missing, unexpected or incompatible files are rejected.
+Checksums establish consistency with a manifest, not historical authenticity. Newly initialised weights are explicitly marked as new and cannot receive official identity. The original Phase 2 weights and exact tokenizer artifacts remain missing from this repository. No historical baseline has been recovered or recreated.
 
-The fingerprint is SHA-256 over canonical UTF-8 JSON containing every vocabulary token and integer ID, sorted deterministically. It detects remapping even when vocabulary size and revision strings are unchanged.
+## Manifest and restore validation
 
-The manifest records seed, model version, Python/PyTorch/tokenizers/package versions, tokenizer revision and fingerprint, and hashes/sizes for config, weights and both tokenizer files.
+Version 2 validates the JSON root type, exact required keys, field types, format and bundle versions, provenance fields, architecture identity, tokenizer metadata, SHA-256 syntax, non-negative integer file sizes, exact file records, exact file/directory inventory, config compatibility and exact tokenizer token-to-ID fingerprint. Boolean values are not accepted as integers. Malformed structures raise `BaselineIntegrityError`.
 
-## Operational limits
+Restore verifies every artifact and metadata field before loading state. Missing, unexpected, corrupt, malformed, incompatible or symbolic-link artifacts fail closed.
 
-- A manifest proves files have not changed since it was generated; it does not independently prove historical provenance or that the supplied seed generated the supplied weights.
-- Keep the first baseline in immutable, backed-up storage. The API prevents overwriting the target path but cannot prevent an administrator or external process from deleting files.
-- The original Phase 2 tokenizer and weights remain unrecoverable unless their exact artifacts are supplied from an external retained copy.
-- No training, dataset acquisition or architecture changes are part of baseline recovery.
+## Atomic publication and concurrency
+
+Writers acquire an exclusive sibling lock with `O_CREAT | O_EXCL`. Concurrent creators fail closed; they cannot take over an existing lock. Staging uses a sibling directory on the same filesystem, and the staged bundle is fully verified before promotion. On Linux, `renameat2(RENAME_NOREPLACE)` is used when available to atomically reject any existing destination. Other platforms use an existence check plus same-filesystem rename while holding the cooperative creator lock; unrelated processes that ignore that lock are not covered by the fallback's full race guarantee.
+
+Failed writes remove only their own staging directory and release only the lock token they own. Existing destination data is never intentionally overwritten.
+
+### Stale-lock recovery
+
+1. Stop starting writes to the affected destination.
+2. Inspect and preserve the lock JSON (PID, hostname, creation time and token).
+3. Confirm the recorded process is no longer active on the recorded host. If the host is unavailable, obtain operator confirmation.
+4. Manually remove the stale lock only after that check.
+5. Retry creation and restore-verify the resulting bundle.
+6. Keep an independent backup.
+
+Locks are never automatically stolen or removed based on age: PID reuse, clock skew and remote hosts make that unsafe. Malformed lock files also fail closed and require manual inspection.
