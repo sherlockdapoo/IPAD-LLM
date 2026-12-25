@@ -309,7 +309,7 @@ def _promote(staging: Path, destination: Path) -> None:
 def _create(
     model: IPADLanguageModel, tokenizer: ByteBPETokenizer, directory: str | Path, *,
     initialisation_seed: int | None, model_version: str, artifact_origin: str,
-    artifact_source: str, provenance_verified: bool,
+    artifact_source: str, provenance_verified: bool, seed_verified: bool,
     historical_authenticity_established: bool, official: bool,
 ) -> Path:
     destination = Path(directory).absolute()
@@ -328,7 +328,7 @@ def _create(
     provenance = {
         "artifact_origin": artifact_origin, "artifact_source": artifact_source,
         "initialisation_seed": initialisation_seed,
-        "provenance_verified": provenance_verified,
+        "provenance_verified": provenance_verified, "seed_verified": seed_verified,
         "historical_authenticity_established": historical_authenticity_established,
     }
     _validate_provenance(provenance, kind)
@@ -377,7 +377,7 @@ def _create(
 def create_model_bundle(
     model: IPADLanguageModel, tokenizer: ByteBPETokenizer, directory: str | Path, *,
     initialisation_seed: int | None, model_version: str, artifact_origin: str,
-    artifact_source: str, provenance_verified: bool = False,
+    artifact_source: str, provenance_verified: bool = False, seed_verified: bool = False,
     historical_authenticity_established: bool = False,
 ) -> Path:
     """Create a generic bundle; it can never claim official Phase 2 identity."""
@@ -385,6 +385,7 @@ def create_model_bundle(
         model, tokenizer, directory, initialisation_seed=initialisation_seed,
         model_version=model_version, artifact_origin=artifact_origin,
         artifact_source=artifact_source, provenance_verified=provenance_verified,
+        seed_verified=seed_verified,
         historical_authenticity_established=historical_authenticity_established, official=False,
     )
 
@@ -399,6 +400,7 @@ def create_phase2_baseline_bundle(
         model, tokenizer, directory, initialisation_seed=initialisation_seed,
         model_version=model_version, artifact_origin="historical-recovered",
         artifact_source=artifact_source, provenance_verified=provenance_verified,
+        seed_verified=seed_verified,
         historical_authenticity_established=historical_authenticity_established, official=True,
     )
 
