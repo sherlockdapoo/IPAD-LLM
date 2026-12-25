@@ -26,8 +26,7 @@ class BaselineBundleTests(unittest.TestCase):
     def setUpClass(cls):
         alphabet = "".join(chr(value) for value in range(32, 127))
         corpus = [
-            f"{left}{right} {right}{left} {left}{right}"
-            for left in alphabet for right in alphabet
+            f"{left}{right} {right}{left} {left}{right}" for left in alphabet for right in alphabet
         ]
         corpus.extend(
             f"{alphabet[index:]} {alphabet[:index]} {alphabet[index:]}"
@@ -37,16 +36,23 @@ class BaselineBundleTests(unittest.TestCase):
 
     def make_model(self):
         config = ModelConfig(
-            vocab_size=8192, num_layers=1, hidden_size=8,
-            num_attention_heads=2, intermediate_size=16,
-            max_context_length=16, tokenizer_revision=self.tokenizer.revision,
+            vocab_size=8192,
+            num_layers=1,
+            hidden_size=8,
+            num_attention_heads=2,
+            intermediate_size=16,
+            max_context_length=16,
+            tokenizer_revision=self.tokenizer.revision,
         )
         return IPADLanguageModel(config, seed=42)
 
     def create(self, path):
         return create_model_bundle(
-            self.make_model(), self.tokenizer, path,
-            initialisation_seed=42, model_version="test-model",
+            self.make_model(),
+            self.tokenizer,
+            path,
+            initialisation_seed=42,
+            model_version="test-model",
             artifact_origin="newly-initialised",
             artifact_source="synthetic-test-fixture",
         )
@@ -67,8 +73,11 @@ class BaselineBundleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaises(BaselineIntegrityError):
                 create_phase2_baseline_bundle(
-                    self.make_model(), self.tokenizer, Path(temporary) / "baseline",
-                    initialisation_seed=42, model_version="phase-2",
+                    self.make_model(),
+                    self.tokenizer,
+                    Path(temporary) / "baseline",
+                    initialisation_seed=42,
+                    model_version="phase-2",
                     artifact_source="synthetic-test-fixture",
                     provenance_verified=True,
                     seed_verified=True,
@@ -82,8 +91,10 @@ class BaselineBundleTests(unittest.TestCase):
                     IPADLanguageModel(
                         ModelConfig(tokenizer_revision=self.tokenizer.revision), seed=42
                     ),
-                    self.tokenizer, Path(temporary) / "baseline",
-                    initialisation_seed=42, model_version="phase-2",
+                    self.tokenizer,
+                    Path(temporary) / "baseline",
+                    initialisation_seed=42,
+                    model_version="phase-2",
                     artifact_source="synthetic-test-fixture",
                     provenance_verified=False,
                     seed_verified=False,
@@ -99,7 +110,9 @@ class BaselineBundleTests(unittest.TestCase):
         swapped[first], swapped[second] = swapped[second], swapped[first]
         canonical = json.dumps(
             sorted(swapped.items(), key=lambda pair: (pair[0], pair[1])),
-            ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
         ).encode("utf-8")
         self.assertNotEqual(original, hashlib.sha256(canonical).hexdigest())
 
@@ -145,10 +158,15 @@ class BaselineBundleTests(unittest.TestCase):
 
     def test_invalid_manifest_field_types_are_rejected(self):
         mutations = [
-            ("format_version", True), ("bundle_type", []), ("model_version", None),
-            ("dependency_versions", []), ("provenance", []),
-            ("architecture_identity", None), ("tokenizer_metadata", []),
-            ("tokenizer_fingerprint", 123), ("files", []),
+            ("format_version", True),
+            ("bundle_type", []),
+            ("model_version", None),
+            ("dependency_versions", []),
+            ("provenance", []),
+            ("architecture_identity", None),
+            ("tokenizer_metadata", []),
+            ("tokenizer_fingerprint", 123),
+            ("files", []),
         ]
         for key, replacement in mutations:
             with self.subTest(key=key), tempfile.TemporaryDirectory() as temporary:
@@ -161,7 +179,9 @@ class BaselineBundleTests(unittest.TestCase):
 
     def test_invalid_provenance_types_are_rejected(self):
         for key, replacement in (
-            ("initialisation_seed", True), ("provenance_verified", 1), ("seed_verified", "yes"),
+            ("initialisation_seed", True),
+            ("provenance_verified", 1),
+            ("seed_verified", "yes"),
             ("historical_authenticity_established", "yes"),
         ):
             with self.subTest(key=key), tempfile.TemporaryDirectory() as temporary:
@@ -176,7 +196,8 @@ class BaselineBundleTests(unittest.TestCase):
         records = [
             {"sha256": "bad", "size_bytes": 1},
             {"sha256": "a" * 64, "size_bytes": True},
-            {"sha256": 123, "size_bytes": 1}, [],
+            {"sha256": 123, "size_bytes": 1},
+            [],
         ]
         for record in records:
             with self.subTest(record=record), tempfile.TemporaryDirectory() as temporary:
@@ -223,6 +244,7 @@ class BaselineBundleTests(unittest.TestCase):
     def test_destination_conflict_during_promotion_is_preserved(self):
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "race"
+
             def conflict(_source, target):
                 target.mkdir()
                 (target / "owner-file").write_text("external owner", encoding="utf-8")
@@ -253,6 +275,7 @@ class BaselineBundleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "shared"
             barrier = threading.Barrier(2)
+
             def attempt():
                 barrier.wait()
                 try:
@@ -260,6 +283,7 @@ class BaselineBundleTests(unittest.TestCase):
                     return "created"
                 except (BaselineIntegrityError, FileExistsError):
                     return "rejected"
+
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results = list(pool.map(lambda _: attempt(), range(2)))
             self.assertEqual(results.count("created"), 1)
@@ -270,9 +294,17 @@ class BaselineBundleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "locked"
             lock = Path(temporary) / ".locked.bundle.lock"
-            lock.write_text(json.dumps({
-                "token": "stale", "pid": 99999999, "host": "unknown", "created_unix": 1,
-            }), encoding="utf-8")
+            lock.write_text(
+                json.dumps(
+                    {
+                        "token": "stale",
+                        "pid": 99999999,
+                        "host": "unknown",
+                        "created_unix": 1,
+                    }
+                ),
+                encoding="utf-8",
+            )
             before = lock.read_bytes()
             with self.assertRaises(BaselineIntegrityError):
                 self.create(destination)
