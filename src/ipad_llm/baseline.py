@@ -154,8 +154,7 @@ def _architecture(model: IPADLanguageModel) -> dict[str, Any]:
     if any(p.dtype != torch.float32 for p in model.parameters()):
         raise BaselineIntegrityError("Only FP32 model artifacts are supported")
     if any(
-        buffer.is_floating_point() and buffer.dtype != torch.float32
-        for buffer in model.buffers()
+        buffer.is_floating_point() and buffer.dtype != torch.float32 for buffer in model.buffers()
     ):
         raise BaselineIntegrityError("Floating-point model buffers must use FP32")
     if any(isinstance(m, nn.Linear) and m.bias is not None for m in model.modules()):
