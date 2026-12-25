@@ -43,7 +43,7 @@ _MANIFEST_KEYS = {
 }
 _PROVENANCE_KEYS = {
     "artifact_origin", "artifact_source", "initialisation_seed",
-    "provenance_verified", "historical_authenticity_established",
+    "provenance_verified", "seed_verified", "historical_authenticity_established",
 }
 _ARCH_KEYS = {"architecture_version", "config", "fingerprint", "official_phase2"}
 _TOKENIZER_KEYS = {
@@ -131,7 +131,7 @@ def _validate_provenance(value: Any, bundle_type: str) -> None:
     seed = value["initialisation_seed"]
     if seed is not None and (type(seed) is not int or seed < 0):
         raise BaselineIntegrityError("Initialisation seed must be a non-negative integer or null")
-    for key in ("provenance_verified", "historical_authenticity_established"):
+    for key in ("provenance_verified", "seed_verified", "historical_authenticity_established"):
         if type(value[key]) is not bool:
             raise BaselineIntegrityError(f"Provenance {key} must be boolean")
     if bundle_type == "ipad-llm-phase-2-baseline":
@@ -388,7 +388,7 @@ def create_model_bundle(
 def create_phase2_baseline_bundle(
     model: IPADLanguageModel, tokenizer: ByteBPETokenizer, directory: str | Path, *,
     initialisation_seed: int | None, model_version: str, artifact_source: str,
-    provenance_verified: bool, historical_authenticity_established: bool,
+    provenance_verified: bool, seed_verified: bool, historical_authenticity_established: bool,
 ) -> Path:
     """Create official identity only for exact architecture + authenticated historical artifacts."""
     return _create(
