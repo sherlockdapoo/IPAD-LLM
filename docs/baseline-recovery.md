@@ -12,7 +12,7 @@ The official architecture is: decoder-only Transformer; vocabulary 8,192; four l
 
 The manifest records artifact origin and source, nullable initialisation seed, explicit seed-verification status, provenance-verification status, independent historical-authenticity status, model version, architecture fingerprint, dependency versions, tokenizer metadata and per-file SHA-256/size.
 
-Checksums establish consistency with a manifest, not historical authenticity. Newly initialised weights are explicitly marked as new and cannot receive official identity. The original Phase 2 weights and exact tokenizer artifacts remain missing from this repository. No historical baseline has been recovered or recreated.
+Checksums establish consistency with a manifest, not historical authenticity. The provenance flags are recorded attestations supplied by the caller; this API cannot independently authenticate an external historical source by itself. Official identity must only be requested after a separate provenance review. Newly initialised weights are explicitly marked as new and cannot receive official identity. The original Phase 2 weights and exact tokenizer artifacts remain missing from this repository. No historical baseline has been recovered or recreated.
 
 ## Manifest and restore validation
 
@@ -22,7 +22,7 @@ Restore verifies every artifact and metadata field before loading state. Missing
 
 ## Atomic publication and concurrency
 
-Writers acquire an exclusive sibling lock with `O_CREAT | O_EXCL`. Concurrent creators fail closed; they cannot take over an existing lock. Staging uses a sibling directory on the same filesystem, and the staged bundle is fully verified before promotion. On Linux, `renameat2(RENAME_NOREPLACE)` is used when available to atomically reject any existing destination. Other platforms use an existence check plus same-filesystem rename while holding the cooperative creator lock; unrelated processes that ignore that lock are not covered by the fallback's full race guarantee.
+Writers acquire an exclusive sibling lock with `O_CREAT | O_EXCL`. Concurrent creators fail closed; they cannot take over an existing lock. Staging uses a sibling directory on the same filesystem, and the staged bundle is fully verified before promotion. On Linux, `renameat2(RENAME_NOREPLACE)` atomically rejects any existing destination. On Windows, the native same-volume rename is used, which fails if the destination exists. Other platforms fail closed until a safe atomic no-replace primitive is implemented; they do not fall back to a racy check-then-rename.
 
 Failed writes remove only their own staging directory and release only the lock token they own. Existing destination data is never intentionally overwritten.
 
