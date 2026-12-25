@@ -249,6 +249,7 @@ class BaselineBundleTests(unittest.TestCase):
                 target.mkdir()
                 (target / "owner-file").write_text("external owner", encoding="utf-8")
                 raise FileExistsError("destination created by another writer")
+
             with patch("ipad_llm.baseline._promote", side_effect=conflict):
                 with self.assertRaises(FileExistsError):
                     self.create(destination)
