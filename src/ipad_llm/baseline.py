@@ -24,7 +24,14 @@ from torch import nn
 
 from ipad_llm.config import ModelConfig
 from ipad_llm.inference import load_model, save_model
-from ipad_llm.model import IPADLanguageModel
+from ipad_llm.model import (
+    CausalSelfAttention,
+    IPADLanguageModel,
+    RMSNorm,
+    RotaryEmbedding,
+    SwiGLU,
+    TransformerBlock,
+)
 from ipad_llm.tokenizer import SPECIAL_TOKENS, ByteBPETokenizer
 
 MANIFEST_NAME = "baseline-manifest.json"
@@ -116,12 +123,41 @@ def _dependencies() -> dict[str, str]:
 
 def _architecture(model: IPADLanguageModel) -> dict[str, Any]:
     config = model.config.to_dict()
+    if not isinstance(model.token_embedding, nn.Embedding):
+        raise BaselineIntegrityError("Unsupported input embedding implementation")
+    if not isinstance(model.output_projection, nn.Linear):
+        raise BaselineIntegrityError("Unsupported output projection implementation")
     if model.output_projection.weight is not model.token_embedding.weight:
         raise BaselineIntegrityError("Input/output embeddings are not tied")
+    if not isinstance(model.final_norm, RMSNorm):
+        raise BaselineIntegrityError("The final normalisation must be RMSNorm")
     if len(model.blocks) != model.config.num_layers:
         raise BaselineIntegrityError("Transformer block count does not match configuration")
+    for block in model.blocks:
+        if not isinstance(block, TransformerBlock):
+            raise BaselineIntegrityError("Unsupported Transformer block implementation")
+        if not isinstance(block.attention_norm, RMSNorm) or not isinstance(
+            block.feed_forward_norm, RMSNorm
+        ):
+            raise BaselineIntegrityError("Transformer blocks must use pre-RMSNorm")
+        if not isinstance(block.attention, CausalSelfAttention):
+            raise BaselineIntegrityError("Transformer blocks must use causal self-attention")
+        if not isinstance(block.attention.rope, RotaryEmbedding):
+            raise BaselineIntegrityError("Attention must use rotary position embeddings")
+        if (
+            block.attention.heads != model.config.num_attention_heads
+            or block.attention.head_dimension != model.config.head_dimension
+        ):
+            raise BaselineIntegrityError("Attention head dimensions do not match configuration")
+        if not isinstance(block.feed_forward, SwiGLU):
+            raise BaselineIntegrityError("Transformer blocks must use SwiGLU feed-forward layers")
     if any(p.dtype != torch.float32 for p in model.parameters()):
         raise BaselineIntegrityError("Only FP32 model artifacts are supported")
+    if any(
+        buffer.is_floating_point() and buffer.dtype != torch.float32
+        for buffer in model.buffers()
+    ):
+        raise BaselineIntegrityError("Floating-point model buffers must use FP32")
     if any(isinstance(m, nn.Linear) and m.bias is not None for m in model.modules()):
         raise BaselineIntegrityError("Projection biases are not permitted")
     descriptor = {
@@ -132,6 +168,10 @@ def _architecture(model: IPADLanguageModel) -> dict[str, Any]:
         "parameter_dtype": "float32",
         "projection_biases": False,
         "tied_embeddings": True,
+        "head_dimension": model.config.head_dimension,
+        "normalization": "pre-rmsnorm",
+        "position_encoding": "rope",
+        "feed_forward": "swiglu",
     }
     official = config == PHASE2_CONFIG
     if official and descriptor["parameter_count"] != 5_310_720:
