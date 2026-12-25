@@ -10,7 +10,7 @@ The official architecture is: decoder-only Transformer; vocabulary 8,192; four l
 
 ## Provenance
 
-The manifest records artifact origin and source, nullable initialisation seed, provenance-verification status, independent historical-authenticity status, model version, architecture fingerprint, dependency versions, tokenizer metadata and per-file SHA-256/size.
+The manifest records artifact origin and source, nullable initialisation seed, explicit seed-verification status, provenance-verification status, independent historical-authenticity status, model version, architecture fingerprint, dependency versions, tokenizer metadata and per-file SHA-256/size.
 
 Checksums establish consistency with a manifest, not historical authenticity. Newly initialised weights are explicitly marked as new and cannot receive official identity. The original Phase 2 weights and exact tokenizer artifacts remain missing from this repository. No historical baseline has been recovered or recreated.
 
