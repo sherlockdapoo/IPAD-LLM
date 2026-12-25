@@ -1,4 +1,5 @@
 """Provenance-aware, integrity-checked model bundles."""
+
 from __future__ import annotations
 
 import ctypes
@@ -35,25 +36,45 @@ REQUIRED_FILES = (
     "tokenizer/tokenizer_config.json",
 )
 PHASE2_CONFIG = {
-    "vocab_size": 8192, "num_layers": 4, "hidden_size": 256,
-    "num_attention_heads": 4, "intermediate_size": 704,
-    "max_context_length": 512, "dropout": 0.0, "pad_token_id": 1,
-    "tokenizer_revision": "byte-bpe-v1", "architecture_version": "decoder-transformer-v1",
+    "vocab_size": 8192,
+    "num_layers": 4,
+    "hidden_size": 256,
+    "num_attention_heads": 4,
+    "intermediate_size": 704,
+    "max_context_length": 512,
+    "dropout": 0.0,
+    "pad_token_id": 1,
+    "tokenizer_revision": "byte-bpe-v1",
+    "architecture_version": "decoder-transformer-v1",
 }
 _HEX = re.compile(r"^[0-9a-f]{64}$")
 _MANIFEST_KEYS = {
-    "format_version", "bundle_type", "model_version", "dependency_versions",
-    "provenance", "architecture_identity", "tokenizer_metadata",
-    "tokenizer_fingerprint", "files",
+    "format_version",
+    "bundle_type",
+    "model_version",
+    "dependency_versions",
+    "provenance",
+    "architecture_identity",
+    "tokenizer_metadata",
+    "tokenizer_fingerprint",
+    "files",
 }
 _PROVENANCE_KEYS = {
-    "artifact_origin", "artifact_source", "initialisation_seed",
-    "provenance_verified", "seed_verified", "historical_authenticity_established",
+    "artifact_origin",
+    "artifact_source",
+    "initialisation_seed",
+    "provenance_verified",
+    "seed_verified",
+    "historical_authenticity_established",
 }
 _ARCH_KEYS = {"architecture_version", "config", "fingerprint", "official_phase2"}
 _TOKENIZER_KEYS = {
-    "format_version", "revision", "vocab_size", "special_tokens",
-    "byte_fallback", "pre_tokenizer",
+    "format_version",
+    "revision",
+    "vocab_size",
+    "special_tokens",
+    "byte_fallback",
+    "pre_tokenizer",
 }
 
 
@@ -87,7 +108,8 @@ def _dependencies() -> dict[str, str]:
     version = sys.version_info
     return {
         "python": f"{version.major}.{version.minor}.{version.micro}",
-        "torch": str(torch.__version__), "tokenizers": str(tokenizers.__version__),
+        "torch": str(torch.__version__),
+        "tokenizers": str(tokenizers.__version__),
         "ipad-llm": package,
     }
 
@@ -107,23 +129,29 @@ def _architecture(model: IPADLanguageModel) -> dict[str, Any]:
         "config": config,
         "implementation": "decoder-only-pre-rmsnorm-rope-causal-mha-swiglu",
         "parameter_count": sum(p.numel() for p in model.parameters() if p.requires_grad),
-        "parameter_dtype": "float32", "projection_biases": False, "tied_embeddings": True,
+        "parameter_dtype": "float32",
+        "projection_biases": False,
+        "tied_embeddings": True,
     }
     official = config == PHASE2_CONFIG
     if official and descriptor["parameter_count"] != 5_310_720:
         raise BaselineIntegrityError("Phase 2 parameter count differs from approved architecture")
     return {
         "architecture_version": model.config.architecture_version,
-        "config": config, "fingerprint": _canonical_hash(descriptor),
+        "config": config,
+        "fingerprint": _canonical_hash(descriptor),
         "official_phase2": official,
     }
 
 
 def _tokenizer_metadata(tokenizer: ByteBPETokenizer) -> dict[str, Any]:
     return {
-        "format_version": 1, "revision": tokenizer.revision,
-        "vocab_size": tokenizer.vocab_size, "special_tokens": list(SPECIAL_TOKENS),
-        "byte_fallback": True, "pre_tokenizer": "ByteLevel",
+        "format_version": 1,
+        "revision": tokenizer.revision,
+        "vocab_size": tokenizer.vocab_size,
+        "special_tokens": list(SPECIAL_TOKENS),
+        "byte_fallback": True,
+        "pre_tokenizer": "ByteLevel",
     }
 
 
@@ -297,7 +325,9 @@ def _verify(directory: Path, expected_type: str | None = None) -> dict[str, Any]
 def _acquire_lock(lock: Path) -> str:
     token = uuid.uuid4().hex
     metadata = {
-        "token": token, "pid": os.getpid(), "host": socket.gethostname(),
+        "token": token,
+        "pid": os.getpid(),
+        "host": socket.gethostname(),
         "created_unix": time.time(),
     }
     try:
@@ -335,7 +365,11 @@ def _promote(staging: Path, destination: Path) -> None:
         if renameat2 is None:
             raise BaselineIntegrityError("Atomic no-replace directory promotion is unavailable")
         renameat2.argtypes = [
-            ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_uint
         ]
         renameat2.restype = ctypes.c_int
         result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
@@ -357,10 +391,18 @@ def _promote(staging: Path, destination: Path) -> None:
     )
 
 def _create(
-    model: IPADLanguageModel, tokenizer: ByteBPETokenizer, directory: str | Path, *,
-    initialisation_seed: int | None, model_version: str, artifact_origin: str,
-    artifact_source: str, provenance_verified: bool, seed_verified: bool,
-    historical_authenticity_established: bool, official: bool,
+    model: IPADLanguageModel,
+    tokenizer: ByteBPETokenizer,
+    directory: str | Path,
+    *,
+    initialisation_seed: int | None,
+    model_version: str,
+    artifact_origin: str,
+    artifact_source: str,
+    provenance_verified: bool,
+    seed_verified: bool,
+    historical_authenticity_established: bool,
+    official: bool,
 ) -> Path:
     destination = Path(directory).absolute()
     if not isinstance(model_version, str) or not model_version.strip():
@@ -376,9 +418,11 @@ def _create(
         raise BaselineIntegrityError("Only the full approved Phase 2 architecture can be official")
     kind = "ipad-llm-phase-2-baseline" if official else "ipad-llm-model-bundle"
     provenance = {
-        "artifact_origin": artifact_origin, "artifact_source": artifact_source,
+        "artifact_origin": artifact_origin,
+        "artifact_source": artifact_source,
         "initialisation_seed": initialisation_seed,
-        "provenance_verified": provenance_verified, "seed_verified": seed_verified,
+        "provenance_verified": provenance_verified,
+        "seed_verified": seed_verified,
         "historical_authenticity_established": historical_authenticity_established,
     }
     _validate_provenance(provenance, kind)
@@ -399,11 +443,15 @@ def _create(
                 raise BaselineIntegrityError(f"Required artifact missing or unsafe: {name}")
             files[name] = {"sha256": _sha256(path), "size_bytes": path.stat().st_size}
         manifest = {
-            "format_version": FORMAT_VERSION, "bundle_type": kind,
-            "model_version": model_version, "dependency_versions": _dependencies(),
-            "provenance": provenance, "architecture_identity": architecture,
+            "format_version": FORMAT_VERSION,
+            "bundle_type": kind,
+            "model_version": model_version,
+            "dependency_versions": _dependencies(),
+            "provenance": provenance,
+            "architecture_identity": architecture,
             "tokenizer_metadata": _tokenizer_metadata(tokenizer),
-            "tokenizer_fingerprint": tokenizer_fingerprint(tokenizer), "files": files,
+            "tokenizer_fingerprint": tokenizer_fingerprint(tokenizer),
+            "files": files,
         }
         (staging / MANIFEST_NAME).write_text(
             json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -425,33 +473,59 @@ def _create(
 
 
 def create_model_bundle(
-    model: IPADLanguageModel, tokenizer: ByteBPETokenizer, directory: str | Path, *,
-    initialisation_seed: int | None, model_version: str, artifact_origin: str,
-    artifact_source: str, provenance_verified: bool = False, seed_verified: bool = False,
+    model: IPADLanguageModel,
+    tokenizer: ByteBPETokenizer,
+    directory: str | Path,
+    *,
+    initialisation_seed: int | None,
+    model_version: str,
+    artifact_origin: str,
+    artifact_source: str,
+    provenance_verified: bool = False,
+    seed_verified: bool = False,
     historical_authenticity_established: bool = False,
 ) -> Path:
     """Create a generic bundle; it can never claim official Phase 2 identity."""
     return _create(
-        model, tokenizer, directory, initialisation_seed=initialisation_seed,
-        model_version=model_version, artifact_origin=artifact_origin,
-        artifact_source=artifact_source, provenance_verified=provenance_verified,
+        model,
+        tokenizer,
+        directory,
+        initialisation_seed=initialisation_seed,
+        model_version=model_version,
+        artifact_origin=artifact_origin,
+        artifact_source=artifact_source,
+        provenance_verified=provenance_verified,
         seed_verified=seed_verified,
-        historical_authenticity_established=historical_authenticity_established, official=False,
+        historical_authenticity_established=historical_authenticity_established,
+        official=False,
     )
 
 
 def create_phase2_baseline_bundle(
-    model: IPADLanguageModel, tokenizer: ByteBPETokenizer, directory: str | Path, *,
-    initialisation_seed: int | None, model_version: str, artifact_source: str,
-    provenance_verified: bool, seed_verified: bool, historical_authenticity_established: bool,
+    model: IPADLanguageModel,
+    tokenizer: ByteBPETokenizer,
+    directory: str | Path,
+    *,
+    initialisation_seed: int | None,
+    model_version: str,
+    artifact_source: str,
+    provenance_verified: bool,
+    seed_verified: bool,
+    historical_authenticity_established: bool,
 ) -> Path:
     """Create official identity only for exact architecture + authenticated historical artifacts."""
     return _create(
-        model, tokenizer, directory, initialisation_seed=initialisation_seed,
-        model_version=model_version, artifact_origin="historical-recovered",
-        artifact_source=artifact_source, provenance_verified=provenance_verified,
+        model,
+        tokenizer,
+        directory,
+        initialisation_seed=initialisation_seed,
+        model_version=model_version,
+        artifact_origin="historical-recovered",
+        artifact_source=artifact_source,
+        provenance_verified=provenance_verified,
         seed_verified=seed_verified,
-        historical_authenticity_established=historical_authenticity_established, official=True,
+        historical_authenticity_established=historical_authenticity_established,
+        official=True,
     )
 
 
