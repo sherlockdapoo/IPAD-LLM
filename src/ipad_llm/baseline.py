@@ -28,7 +28,12 @@ from ipad_llm.tokenizer import SPECIAL_TOKENS, ByteBPETokenizer
 
 MANIFEST_NAME = "baseline-manifest.json"
 FORMAT_VERSION = 2
-REQUIRED_FILES = ("config.json", "model.pt", "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json")
+REQUIRED_FILES = (
+    "config.json",
+    "model.pt",
+    "tokenizer/tokenizer.json",
+    "tokenizer/tokenizer_config.json",
+)
 PHASE2_CONFIG = {
     "vocab_size": 8192, "num_layers": 4, "hidden_size": 256,
     "num_attention_heads": 4, "intermediate_size": 704,
@@ -138,9 +143,13 @@ def _validate_provenance(value: Any, bundle_type: str) -> None:
             raise BaselineIntegrityError(f"Provenance {key} must be boolean")
     if bundle_type == "ipad-llm-phase-2-baseline":
         if value["artifact_origin"] != "historical-recovered":
-            raise BaselineIntegrityError("Official identity requires recovered historical artifacts")
+            raise BaselineIntegrityError(
+                "Official identity requires recovered historical artifacts"
+            )
         if not value["provenance_verified"] or not value["historical_authenticity_established"]:
-            raise BaselineIntegrityError("Official identity requires independently verified historical provenance")
+            raise BaselineIntegrityError(
+                "Official identity requires independently verified historical provenance"
+            )
 
 
 def _json_object(path: Path, label: str) -> dict[str, Any]:
@@ -156,16 +165,28 @@ def _json_object(path: Path, label: str) -> dict[str, Any]:
 def _validate_manifest(value: Any) -> dict[str, Any]:
     if not isinstance(value, dict) or set(value) != _MANIFEST_KEYS:
         raise BaselineIntegrityError("Manifest must be an object with exactly the required fields")
-    if (isinstance(value["format_version"], bool) or not isinstance(value["format_version"], int)) or value["format_version"] != FORMAT_VERSION:
+    if (
+        isinstance(value["format_version"], bool)
+        or not isinstance(value["format_version"], int)
+        or value["format_version"] != FORMAT_VERSION
+    ):
         raise BaselineIntegrityError("Unsupported manifest format version")
     kind = value["bundle_type"]
-    if not isinstance(kind, str) or kind not in {"ipad-llm-model-bundle", "ipad-llm-phase-2-baseline"}:
+    if not isinstance(kind, str) or kind not in {
+        "ipad-llm-model-bundle",
+        "ipad-llm-phase-2-baseline",
+    }:
         raise BaselineIntegrityError("Unsupported bundle type")
     if not isinstance(value["model_version"], str) or not value["model_version"].strip():
         raise BaselineIntegrityError("Invalid model_version")
     deps = value["dependency_versions"]
-    if not isinstance(deps, dict) or set(deps) != {"python", "torch", "tokenizers", "ipad-llm"} or any(
-        not isinstance(k, str) or not k or not isinstance(v, str) or not v for k, v in deps.items()
+    if (
+        not isinstance(deps, dict)
+        or set(deps) != {"python", "torch", "tokenizers", "ipad-llm"}
+        or any(
+            not isinstance(k, str) or not k or not isinstance(v, str) or not v
+            for k, v in deps.items()
+        )
     ):
         raise BaselineIntegrityError("Invalid dependency_versions")
     _validate_provenance(value["provenance"], kind)
@@ -185,11 +206,19 @@ def _validate_manifest(value: Any) -> dict[str, Any]:
     tok = value["tokenizer_metadata"]
     if not isinstance(tok, dict) or set(tok) != _TOKENIZER_KEYS:
         raise BaselineIntegrityError("Tokenizer metadata is incomplete")
-    if (isinstance(tok["format_version"], bool) or not isinstance(tok["format_version"], int)) or tok["format_version"] != 1:
+    if (
+        isinstance(tok["format_version"], bool)
+        or not isinstance(tok["format_version"], int)
+        or tok["format_version"] != 1
+    ):
         raise BaselineIntegrityError("Unsupported tokenizer metadata format")
     if not isinstance(tok["revision"], str) or not tok["revision"]:
         raise BaselineIntegrityError("Invalid tokenizer revision")
-    if (isinstance(tok["vocab_size"], bool) or not isinstance(tok["vocab_size"], int)) or tok["vocab_size"] <= 0:
+    if (
+        isinstance(tok["vocab_size"], bool)
+        or not isinstance(tok["vocab_size"], int)
+        or tok["vocab_size"] <= 0
+    ):
         raise BaselineIntegrityError("Invalid tokenizer vocabulary size")
     if tok["special_tokens"] != list(SPECIAL_TOKENS):
         raise BaselineIntegrityError("Tokenizer special tokens mismatch")
@@ -208,7 +237,11 @@ def _validate_manifest(value: Any) -> dict[str, Any]:
             raise BaselineIntegrityError(f"Malformed file record: {name}")
         if not isinstance(record["sha256"], str) or not _HEX.fullmatch(record["sha256"]):
             raise BaselineIntegrityError(f"Invalid file hash: {name}")
-        if (isinstance(record["size_bytes"], bool) or not isinstance(record["size_bytes"], int)) or record["size_bytes"] < 0:
+        if (
+            isinstance(record["size_bytes"], bool)
+            or not isinstance(record["size_bytes"], int)
+            or record["size_bytes"] < 0
+        ):
             raise BaselineIntegrityError(f"Invalid file size: {name}")
     return value
 
@@ -245,11 +278,18 @@ def _verify(directory: Path, expected_type: str | None = None) -> dict[str, Any]
     if config != arch["config"] or parsed.architecture_version != arch["architecture_version"]:
         raise BaselineIntegrityError("Architecture identity does not match model config")
     if arch["official_phase2"] and config != PHASE2_CONFIG:
-        raise BaselineIntegrityError("Official Phase 2 architecture differs from approved specification")
-    tokenizer_config = _json_object(directory / "tokenizer" / "tokenizer_config.json", "Tokenizer config")
+        raise BaselineIntegrityError(
+            "Official Phase 2 architecture differs from approved specification"
+        )
+    tokenizer_config = _json_object(
+        directory / "tokenizer" / "tokenizer_config.json", "Tokenizer config"
+    )
     if tokenizer_config != manifest["tokenizer_metadata"]:
         raise BaselineIntegrityError("Tokenizer metadata differs from manifest")
-    if tokenizer_config["revision"] != parsed.tokenizer_revision or tokenizer_config["vocab_size"] != parsed.vocab_size:
+    if (
+        tokenizer_config["revision"] != parsed.tokenizer_revision
+        or tokenizer_config["vocab_size"] != parsed.vocab_size
+    ):
         raise BaselineIntegrityError("Tokenizer metadata is incompatible with model config")
     return manifest
 
@@ -268,7 +308,8 @@ def _acquire_lock(lock: Path) -> str:
         except BaselineIntegrityError:
             owner = {"warning": "lock metadata is malformed"}
         raise BaselineIntegrityError(
-            f"Creation lock exists at {lock}; inspect owner/process before manual stale-lock recovery: {owner}"
+            f"Creation lock exists at {lock}; inspect owner/process before manual "
+            f"stale-lock recovery: {owner}"
         ) from error
     with os.fdopen(fd, "w", encoding="utf-8") as stream:
         json.dump(metadata, stream)
