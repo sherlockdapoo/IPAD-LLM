@@ -10,6 +10,7 @@ from unittest.mock import patch
 from ipad_llm.baseline import (
     MANIFEST_NAME,
     BaselineIntegrityError,
+    _promote,
     create_model_bundle,
     create_phase2_baseline_bundle,
     restore_model_bundle,
@@ -76,7 +77,8 @@ class BaselineBundleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaises(BaselineIntegrityError):
                 create_phase2_baseline_bundle(
-                    self.make_model(), self.tokenizer, Path(temporary) / "baseline",
+                    IPADLanguageModel(ModelConfig(tokenizer_revision=self.tokenizer.revision), seed=42),
+                    self.tokenizer, Path(temporary) / "baseline",
                     initialisation_seed=42, model_version="phase-2",
                     artifact_source="synthetic-test-fixture",
                     provenance_verified=False, seed_verified=False, historical_authenticity_established=False,
@@ -222,6 +224,20 @@ class BaselineBundleTests(unittest.TestCase):
                     self.create(destination)
             self.assertEqual((destination / "owner-file").read_text(encoding="utf-8"), "external owner")
             self.assertEqual(list(Path(temporary).glob(".race.staging-*")), [])
+
+    def test_atomic_promotion_rejects_existing_destination_without_replacing_it(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            staging = root / "staging"
+            destination = root / "destination"
+            staging.mkdir()
+            (staging / "staged").write_text("staged", encoding="utf-8")
+            destination.mkdir()
+            (destination / "owner-file").write_text("original", encoding="utf-8")
+            with self.assertRaises(FileExistsError):
+                _promote(staging, destination)
+            self.assertTrue((staging / "staged").is_file())
+            self.assertEqual((destination / "owner-file").read_text(encoding="utf-8"), "original")
 
     def test_concurrent_creators_cannot_overwrite(self):
         with tempfile.TemporaryDirectory() as temporary:
