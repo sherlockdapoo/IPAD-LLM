@@ -70,18 +70,24 @@ class BaselineBundleTests(unittest.TestCase):
                     self.make_model(), self.tokenizer, Path(temporary) / "baseline",
                     initialisation_seed=42, model_version="phase-2",
                     artifact_source="synthetic-test-fixture",
-                    provenance_verified=True, seed_verified=True, historical_authenticity_established=True,
+                    provenance_verified=True,
+                    seed_verified=True,
+                    historical_authenticity_established=True,
                 )
 
     def test_official_identity_requires_verified_historical_provenance(self):
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaises(BaselineIntegrityError):
                 create_phase2_baseline_bundle(
-                    IPADLanguageModel(ModelConfig(tokenizer_revision=self.tokenizer.revision), seed=42),
+                    IPADLanguageModel(
+                        ModelConfig(tokenizer_revision=self.tokenizer.revision), seed=42
+                    ),
                     self.tokenizer, Path(temporary) / "baseline",
                     initialisation_seed=42, model_version="phase-2",
                     artifact_source="synthetic-test-fixture",
-                    provenance_verified=False, seed_verified=False, historical_authenticity_established=False,
+                    provenance_verified=False,
+                    seed_verified=False,
+                    historical_authenticity_established=False,
                 )
 
     def test_tokenizer_fingerprint_is_stable_and_mapping_sensitive(self):
@@ -104,7 +110,9 @@ class BaselineBundleTests(unittest.TestCase):
             expected = self.make_model()
             for key, value in expected.state_dict().items():
                 self.assertTrue((restored.state_dict()[key] == value).all().item())
-            self.assertEqual(tokenizer_fingerprint(tokenizer), tokenizer_fingerprint(self.tokenizer))
+            self.assertEqual(
+                tokenizer_fingerprint(tokenizer), tokenizer_fingerprint(self.tokenizer)
+            )
             self.assertEqual(manifest["provenance"]["initialisation_seed"], 42)
 
     def test_corrupt_and_missing_files_are_rejected(self):
@@ -222,7 +230,9 @@ class BaselineBundleTests(unittest.TestCase):
             with patch("ipad_llm.baseline._promote", side_effect=conflict):
                 with self.assertRaises(FileExistsError):
                     self.create(destination)
-            self.assertEqual((destination / "owner-file").read_text(encoding="utf-8"), "external owner")
+            self.assertEqual(
+                (destination / "owner-file").read_text(encoding="utf-8"), "external owner"
+            )
             self.assertEqual(list(Path(temporary).glob(".race.staging-*")), [])
 
     def test_atomic_promotion_rejects_existing_destination_without_replacing_it(self):
