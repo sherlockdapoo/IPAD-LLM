@@ -69,7 +69,7 @@ class BaselineBundleTests(unittest.TestCase):
                     self.make_model(), self.tokenizer, Path(temporary) / "baseline",
                     initialisation_seed=42, model_version="phase-2",
                     artifact_source="synthetic-test-fixture",
-                    provenance_verified=True, historical_authenticity_established=True,
+                    provenance_verified=True, seed_verified=True, historical_authenticity_established=True,
                 )
 
     def test_official_identity_requires_verified_historical_provenance(self):
@@ -79,7 +79,7 @@ class BaselineBundleTests(unittest.TestCase):
                     self.make_model(), self.tokenizer, Path(temporary) / "baseline",
                     initialisation_seed=42, model_version="phase-2",
                     artifact_source="synthetic-test-fixture",
-                    provenance_verified=False, historical_authenticity_established=False,
+                    provenance_verified=False, seed_verified=False, historical_authenticity_established=False,
                 )
 
     def test_tokenizer_fingerprint_is_stable_and_mapping_sensitive(self):
@@ -151,7 +151,7 @@ class BaselineBundleTests(unittest.TestCase):
 
     def test_invalid_provenance_types_are_rejected(self):
         for key, replacement in (
-            ("initialisation_seed", True), ("provenance_verified", 1),
+            ("initialisation_seed", True), ("provenance_verified", 1), ("seed_verified", "yes"),
             ("historical_authenticity_established", "yes"),
         ):
             with self.subTest(key=key), tempfile.TemporaryDirectory() as temporary:
