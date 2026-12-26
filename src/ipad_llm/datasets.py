@@ -74,9 +74,8 @@ class SourceSpec:
         if any(not value.strip() for value in required):
             raise DatasetError("Source metadata contains an empty required field")
         source_parts = self.source_id.split("/")
-        if (
-            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,255}", self.source_id)
-            or any(part in {"", ".", ".."} for part in source_parts)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,255}", self.source_id) or any(
+            part in {"", ".", ".."} for part in source_parts
         ):
             raise DatasetError("Source identifier must be a safe publisher/dataset path")
         if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", self.revision):

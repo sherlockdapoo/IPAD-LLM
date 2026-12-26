@@ -116,9 +116,7 @@ class DatasetProcessor:
             raise DatasetError("Another processor owns this dataset version lock") from error
         os.close(descriptor)
         try:
-            staging = Path(
-                tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent)
-            )
+            staging = Path(tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent))
         except Exception:
             lock_path.unlink(missing_ok=True)
             raise
