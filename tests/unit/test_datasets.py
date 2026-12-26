@@ -173,7 +173,8 @@ class DatasetPrimitiveTests(unittest.TestCase):
                             {"role": "assistant", "content": "Answer"},
                         ],
                     }
-                ) + "\n",
+                )
+                + "\n",
                 encoding="utf-8",
             )
             rows = list(MessagesJSONLAdapter().iter_records(path))
@@ -470,12 +471,8 @@ if __name__ == "__main__":
 class CurriculumSamplingTests(unittest.TestCase):
     def test_curriculum_sampling_is_reproducible_and_obeys_token_budget(self):
         records = [
-            {"category": "general", "token_count": 5, "id": str(index)}
-            for index in range(10)
-        ] + [
-            {"category": "math", "token_count": 5, "id": f"m{index}"}
-            for index in range(10)
-        ]
+            {"category": "general", "token_count": 5, "id": str(index)} for index in range(10)
+        ] + [{"category": "math", "token_count": 5, "id": f"m{index}"} for index in range(10)]
         first = sample_records(records, weights={"general": 1, "math": 1}, token_budget=30, seed=9)
         second = sample_records(records, weights={"general": 1, "math": 1}, token_budget=30, seed=9)
         self.assertEqual(first, second)

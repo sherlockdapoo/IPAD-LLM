@@ -76,7 +76,8 @@ class CurriculumPlan:
 
 def normalise_sampling_weights(weights: Mapping[str, float]) -> dict[str, float]:
     if not weights or any(
-        not isinstance(key, str) or not key.strip()
+        not isinstance(key, str)
+        or not key.strip()
         or not isinstance(value, int | float)
         or isinstance(value, bool)
         or not math.isfinite(value)

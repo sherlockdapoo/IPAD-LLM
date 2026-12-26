@@ -108,12 +108,16 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                 ):
                     with self.assertRaises(OSError):
                         processor.process_jsonl(
-                            source("fixture/transaction"), source_file,
-                            root / "processed", version="failed",
+                            source("fixture/transaction"),
+                            source_file,
+                            root / "processed",
+                            version="failed",
                         )
                 retry = processor.process_jsonl(
-                    source("fixture/transaction"), source_file,
-                    root / "processed", version="retry",
+                    source("fixture/transaction"),
+                    source_file,
+                    root / "processed",
+                    version="retry",
                 )
                 manifest = json.loads((retry / "dataset-manifest.json").read_text())
                 self.assertEqual(manifest["statistics"]["accepted_records"], 1)
@@ -150,7 +154,6 @@ if __name__ == "__main__":
     unittest.main()
 
 
-
 class RealTokenizerIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -172,9 +175,7 @@ class RealTokenizerIntegrationTests(unittest.TestCase):
         self.assertEqual(self.tokenizer.vocab_size, 8192)
         self.assertEqual(len(SPECIAL_TOKENS), 7)
         self.assertEqual(self.tokenizer.byte_alphabet_size, 256)
-        self.assertTrue(
-            all(self.tokenizer.token_id(token) is not None for token in SPECIAL_TOKENS)
-        )
+        self.assertTrue(all(self.tokenizer.token_id(token) is not None for token in SPECIAL_TOKENS))
 
     def test_unicode_byte_fallback_ids_and_repeatability(self):
         text = "Hello, café — 東京 — 🧪 — naïve."
