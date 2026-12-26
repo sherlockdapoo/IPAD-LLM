@@ -190,4 +190,6 @@ class RealTokenizerIntegrationTests(unittest.TestCase):
                 loaded.encode("stable unicode ✓"), self.tokenizer.encode("stable unicode ✓")
             )
             with self.assertRaises(ValueError):
-                ByteBPETokenizer.from_pretrained(temporary, expected_revision="incompatible-revision")
+                ByteBPETokenizer.from_pretrained(
+                    temporary, expected_revision="incompatible-revision"
+                )

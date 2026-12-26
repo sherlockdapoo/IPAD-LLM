@@ -5,7 +5,12 @@ from pathlib import Path
 
 from ipad_llm.adapters import DatasetAdapterRegistry, MessagesJSONLAdapter, TextJSONLAdapter
 from ipad_llm.analytics import read_analytics
-from ipad_llm.curriculum import CurriculumPlan, CurriculumStage, normalise_sampling_weights, sample_records
+from ipad_llm.curriculum import (
+    CurriculumPlan,
+    CurriculumStage,
+    normalise_sampling_weights,
+    sample_records,
+)
 from ipad_llm.datasets import (
     CorpusRecord,
     DatasetError,
@@ -333,7 +338,7 @@ class DatasetPipelineTests(unittest.TestCase):
             )
             manifest = json.loads((version / "dataset-manifest.json").read_text())
             self.assertEqual(manifest["statistics"]["duplicate_records"], 1)
-            self.assertIn("exact_duplicate", (version / "rejected.jsonl").read_text())
+            self.assertIn("conflicting_split_duplicate", (version / "rejected.jsonl").read_text())
 
     def test_existing_version_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary:
