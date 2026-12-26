@@ -1,4 +1,5 @@
 """Verified corpus analytics derived from completed dataset manifests."""
+
 from __future__ import annotations
 
 import hashlib

@@ -1,4 +1,5 @@
 """Research catalogue: candidates are not approved for ingestion."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -219,8 +220,7 @@ def candidate_to_source(candidate: ResearchCandidate) -> SourceSpec:
         license_id=candidate.observed_license or "unknown",
         license_url=f"https://huggingface.co/datasets/{candidate.source_id}",
         provenance=(
-            "Hugging Face dataset card and repository metadata; "
-            "see docs/dataset-research.md"
+            "Hugging Face dataset card and repository metadata; see docs/dataset-research.md"
         ),
         category=candidate.categories[0],
         approval_status=ProcessingStatus.RESEARCH_ONLY,

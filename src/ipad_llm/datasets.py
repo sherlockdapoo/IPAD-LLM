@@ -3,6 +3,7 @@
 This module deliberately uses the Python standard library. Source acquisition is
 separate from processing; callers must provide an exact, reviewed source revision.
 """
+
 from __future__ import annotations
 
 import gzip
@@ -58,8 +59,14 @@ class SourceSpec:
 
     def validate(self, *, allow_noncommercial: bool = False) -> None:
         required = (
-            self.source_id, self.publisher, self.source_url, self.revision,
-            self.subset, self.license_id, self.license_url, self.provenance,
+            self.source_id,
+            self.publisher,
+            self.source_url,
+            self.revision,
+            self.subset,
+            self.license_id,
+            self.license_url,
+            self.provenance,
             self.category,
         )
         if any(not value.strip() for value in required):
@@ -121,9 +128,7 @@ def normalise_record_text(value: Mapping[str, Any]) -> str:
         for message in messages:
             if not isinstance(message, Mapping):
                 continue
-            role = str(
-                message.get("role") or message.get("from") or "unknown"
-            ).strip().lower()
+            role = str(message.get("role") or message.get("from") or "unknown").strip().lower()
             content = message.get("content") or message.get("value") or ""
             if isinstance(content, str) and content.strip():
                 parts.append(f"{role}: {content.strip()}")
@@ -141,8 +146,10 @@ class SplitConfig:
 
     def __post_init__(self) -> None:
         values = (
-            self.training, self.training_validation,
-            self.development_benchmarks, self.final_held_out,
+            self.training,
+            self.training_validation,
+            self.development_benchmarks,
+            self.final_held_out,
         )
         if any(value < 0 for value in values) or abs(sum(values) - 1.0) > 1e-9:
             raise DatasetError("Split proportions must be non-negative and sum to 1")

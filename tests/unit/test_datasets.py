@@ -6,11 +6,22 @@ from pathlib import Path
 from ipad_llm.analytics import read_analytics
 from ipad_llm.curriculum import CurriculumPlan, CurriculumStage, normalise_sampling_weights
 from ipad_llm.datasets import (
-    CorpusRecord, DatasetError, DatasetPolicyError, DatasetSplit, ProcessingConfig,
-    ProcessingStatus, SourceSpec, SplitConfig, assign_split, iter_jsonl, normalise_record_text,
+    CorpusRecord,
+    DatasetError,
+    DatasetPolicyError,
+    DatasetSplit,
+    ProcessingConfig,
+    ProcessingStatus,
+    SourceSpec,
+    SplitConfig,
+    assign_split,
+    iter_jsonl,
+    normalise_record_text,
 )
 from ipad_llm.pipeline import (
-    DatasetProcessor, ProtectedEvaluationError, read_final_held_out_for_evaluation,
+    DatasetProcessor,
+    ProtectedEvaluationError,
+    read_final_held_out_for_evaluation,
     read_training_split,
 )
 from ipad_llm.quality import DuplicateIndex, assess_quality
@@ -43,12 +54,14 @@ def approved_source():
 
 class DatasetPrimitiveTests(unittest.TestCase):
     def test_message_records_normalise_with_roles(self):
-        text = normalise_record_text({
-            "messages": [
-                {"role": "user", "content": "Explain this clearly."},
-                {"role": "assistant", "content": "Here is a detailed explanation."},
-            ]
-        })
+        text = normalise_record_text(
+            {
+                "messages": [
+                    {"role": "user", "content": "Explain this clearly."},
+                    {"role": "assistant", "content": "Here is a detailed explanation."},
+                ]
+            }
+        )
         self.assertEqual(
             text,
             "user: Explain this clearly.\nassistant: Here is a detailed explanation.",
@@ -57,8 +70,10 @@ class DatasetPrimitiveTests(unittest.TestCase):
     def test_split_config_requires_sum_one(self):
         with self.assertRaises(DatasetError):
             SplitConfig(
-                training=0.8, training_validation=0.1,
-                development_benchmarks=0.1, final_held_out=0.1,
+                training=0.8,
+                training_validation=0.1,
+                development_benchmarks=0.1,
+                final_held_out=0.1,
             )
 
     def test_group_split_is_deterministic(self):
@@ -100,8 +115,10 @@ class DatasetPrimitiveTests(unittest.TestCase):
     def test_quality_flags_potential_personal_data(self):
         config = ProcessingConfig()
         record = CorpusRecord(
-            "pii", "Contact user@example.com for more information about the account.",
-            "general_language", "example/source",
+            "pii",
+            "Contact user@example.com for more information about the account.",
+            "general_language",
+            "example/source",
         )
         result = assess_quality(record, config)
         self.assertFalse(result.accepted)
@@ -120,15 +137,17 @@ class DatasetPipelineTests(unittest.TestCase):
     def write_source(self, path, *, count=80, duplicate=False):
         rows = []
         for index in range(count):
-            rows.append({
-                "id": f"record-{index}",
-                "group_id": f"group-{index}",
-                "category": "general_language",
-                "text": (
-                    f"Record number {index} describes a distinct educational subject "
-                    f"with several useful facts and a unique identifier code {index * 37}."
-                ),
-            })
+            rows.append(
+                {
+                    "id": f"record-{index}",
+                    "group_id": f"group-{index}",
+                    "category": "general_language",
+                    "text": (
+                        f"Record number {index} describes a distinct educational subject "
+                        f"with several useful facts and a unique identifier code {index * 37}."
+                    ),
+                }
+            )
         if duplicate:
             rows.append({**rows[0], "id": "duplicate-record", "group_id": "duplicate-group"})
         path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
@@ -145,9 +164,10 @@ class DatasetPipelineTests(unittest.TestCase):
             self.assertEqual(manifest["status"], "complete")
             self.assertEqual(manifest["statistics"]["source_records"], 80)
             self.assertEqual(manifest["statistics"]["accepted_records"], 80)
-            self.assertEqual(set(manifest["statistics"]["records_by_split"]), {
-                split.value for split in DatasetSplit
-            })
+            self.assertEqual(
+                set(manifest["statistics"]["records_by_split"]),
+                {split.value for split in DatasetSplit},
+            )
             training_records = list(read_training_split(version, DatasetSplit.TRAIN))
             self.assertEqual(
                 len({record["record_id"] for record in training_records}),
@@ -155,9 +175,11 @@ class DatasetPipelineTests(unittest.TestCase):
             )
             with self.assertRaises(ProtectedEvaluationError):
                 list(read_training_split(version, DatasetSplit.HELD_OUT))
-            held_out = list(read_final_held_out_for_evaluation(
-                version, evaluation_run_id="eval-001", acknowledge_isolation=True
-            ))
+            held_out = list(
+                read_final_held_out_for_evaluation(
+                    version, evaluation_run_id="eval-001", acknowledge_isolation=True
+                )
+            )
             self.assertEqual(
                 len({record["record_id"] for record in held_out}),
                 manifest["statistics"]["records_by_split"][DatasetSplit.HELD_OUT.value],
@@ -206,6 +228,7 @@ class DatasetPipelineTests(unittest.TestCase):
     def test_tokenizer_revision_mismatch_is_rejected(self):
         class IncompatibleTokenizer(FakeTokenizer):
             revision = "other-revision"
+
         with self.assertRaises(DatasetError):
             DatasetProcessor(self.config, IncompatibleTokenizer())
 
@@ -234,13 +257,17 @@ class DatasetPipelineTests(unittest.TestCase):
                 approved_source(), source_file, root / "processed", version="v1"
             )
             with self.assertRaises(ProtectedEvaluationError):
-                list(read_final_held_out_for_evaluation(
-                    version, evaluation_run_id="", acknowledge_isolation=True
-                ))
+                list(
+                    read_final_held_out_for_evaluation(
+                        version, evaluation_run_id="", acknowledge_isolation=True
+                    )
+                )
             with self.assertRaises(ProtectedEvaluationError):
-                list(read_final_held_out_for_evaluation(
-                    version, evaluation_run_id="eval", acknowledge_isolation=False
-                ))
+                list(
+                    read_final_held_out_for_evaluation(
+                        version, evaluation_run_id="eval", acknowledge_isolation=False
+                    )
+                )
 
 
 class CurriculumTests(unittest.TestCase):

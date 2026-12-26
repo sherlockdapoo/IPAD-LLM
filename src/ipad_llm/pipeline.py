@@ -1,4 +1,5 @@
 """Streaming, auditable dataset processing and immutable version publication."""
+
 from __future__ import annotations
 
 import ctypes
@@ -16,8 +17,17 @@ from pathlib import Path
 from typing import Any
 
 from ipad_llm.datasets import (
-    CorpusRecord, DatasetError, DatasetPolicyError, DatasetSplit, ProcessingConfig,
-    SourceSpec, assign_split, iter_jsonl, stable_hash, utc_timestamp, write_jsonl,
+    CorpusRecord,
+    DatasetError,
+    DatasetPolicyError,
+    DatasetSplit,
+    ProcessingConfig,
+    SourceSpec,
+    assign_split,
+    iter_jsonl,
+    stable_hash,
+    utc_timestamp,
+    write_jsonl,
 )
 from ipad_llm.quality import DuplicateIndex, assess_quality
 
@@ -106,10 +116,16 @@ class DatasetProcessor:
         os.close(descriptor)
         staging = Path(tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent))
         stats: dict[str, Any] = {
-            "source_records": 0, "accepted_records": 0, "rejected_records": 0,
-            "duplicate_records": 0, "token_count": 0, "tokens_by_category": Counter(),
-            "records_by_split": Counter(), "rejections_by_reason": Counter(),
-            "sequence_length_sum": 0, "sequence_count": 0,
+            "source_records": 0,
+            "accepted_records": 0,
+            "rejected_records": 0,
+            "duplicate_records": 0,
+            "token_count": 0,
+            "tokens_by_category": Counter(),
+            "records_by_split": Counter(),
+            "rejections_by_reason": Counter(),
+            "sequence_length_sum": 0,
+            "sequence_count": 0,
         }
         source_hash = hashlib.sha256()
         try:
@@ -146,8 +162,7 @@ class DatasetProcessor:
                         token_ids = self.tokenizer.encode(record.text)
                         if not token_ids:
                             self._reject(
-                                rejected_path, raw, record.record_id,
-                                ("empty_tokenisation",), stats
+                                rejected_path, raw, record.record_id, ("empty_tokenisation",), stats
                             )
                             continue
                         split = assign_split(record.group_id, self.config.split)
@@ -241,7 +256,8 @@ class DatasetProcessor:
                     "rejections_by_reason": dict(stats["rejections_by_reason"]),
                     "average_sequence_length": (
                         stats["sequence_length_sum"] / stats["sequence_count"]
-                        if stats["sequence_count"] else 0.0
+                        if stats["sequence_count"]
+                        else 0.0
                     ),
                 },
                 "files": file_hashes,

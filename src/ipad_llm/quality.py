@@ -1,4 +1,5 @@
 """Deterministic quality screening, duplicate detection and audit reasons."""
+
 from __future__ import annotations
 
 import hashlib
@@ -76,10 +77,7 @@ class DuplicateIndex:
         words = re.findall(r"\w+", text.casefold())
         if len(words) < 3:
             return frozenset(words)
-        return frozenset(
-            " ".join(words[index : index + 3])
-            for index in range(len(words) - 2)
-        )
+        return frozenset(" ".join(words[index : index + 3]) for index in range(len(words) - 2))
 
     @staticmethod
     def _band(signature: int, index: int) -> int:
