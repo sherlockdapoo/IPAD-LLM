@@ -183,6 +183,7 @@ class DatasetProcessor:
                             record.text,
                             self.config.near_duplicate_hamming_distance,
                             split=split.value,
+                            group_id=record.group_id,
                         )
                         if duplicate_reason:
                             self._reject(
@@ -203,6 +204,10 @@ class DatasetProcessor:
                                 "source_id": record.source_id,
                                 "source_revision": source.revision,
                                 "split": split.value,
+                                "split_assignment": (
+                                    "source_fixed" if source.fixed_split else "group_hash_v1"
+                                ),
+                                "group_id_hash": stable_hash(record.group_id),
                                 "tokenizer_revision": self.config.tokenizer_revision,
                                 "token_ids": chunk,
                                 "token_count": len(chunk),
@@ -270,6 +275,9 @@ class DatasetProcessor:
                     "config_fingerprint": self.config.fingerprint(),
                     "software_version": "0.1.0",
                     "adapter": selected_adapter.name,
+                    "split_assignment_policy": (
+                        "source_fixed" if source.fixed_split else "sha256_group_bucket_v1"
+                    ),
                     "created_at": utc_timestamp(),
                 },
                 "statistics": {

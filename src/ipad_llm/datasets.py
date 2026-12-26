@@ -58,6 +58,7 @@ class SourceSpec:
     restrictions: tuple[str, ...] = ()
     upstream_sources: tuple[str, ...] = ()
     fixed_split: DatasetSplit | None = None
+    evaluation_only: bool = False
     official_license_reference: str | None = None
     license_evidence_reference: str | None = None
     license_text_sha256: str | None = None
@@ -89,6 +90,15 @@ class SourceSpec:
             raise DatasetError("Source revision must be a pinned 40- or 64-character commit")
         if self.fixed_split is not None and not isinstance(self.fixed_split, DatasetSplit):
             raise DatasetError("fixed_split must be a supported DatasetSplit value")
+        if not isinstance(self.evaluation_only, bool):
+            raise DatasetError("evaluation_only must be boolean")
+        if self.evaluation_only and self.fixed_split not in {
+            DatasetSplit.DEVELOPMENT,
+            DatasetSplit.HELD_OUT,
+        }:
+            raise DatasetPolicyError(
+                "Evaluation-only sources must be pinned to development or final held-out"
+            )
         if self.approval_status is not ProcessingStatus.APPROVED:
             raise DatasetPolicyError("Dataset source has not been explicitly approved")
         if not isinstance(self.commercial_use, bool):

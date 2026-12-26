@@ -52,6 +52,7 @@ class DuplicateIndex:
         if max_near_candidates < 0 or not 0 < near_similarity_threshold <= 1:
             raise ValueError("Invalid duplicate-index limits")
         self._exact: dict[str, str | None] = {}
+        self._groups: dict[str, str] = {}
         self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(8)]
         self._shingles: dict[int, list[tuple[frozenset[str], str | None]]] = {}
         self._count = 0
@@ -92,6 +93,7 @@ class DuplicateIndex:
             raise RuntimeError("Duplicate-index transaction already active")
         self._transaction_snapshot = (
             dict(self._exact),
+            dict(self._groups),
             [{key: set(values) for key, values in bucket.items()} for bucket in self._buckets],
             {key: list(values) for key, values in self._shingles.items()},
             self._count,
@@ -103,16 +105,29 @@ class DuplicateIndex:
     def rollback_transaction(self) -> None:
         if self._transaction_snapshot is None:
             return
-        self._exact, self._buckets, self._shingles, self._count = self._transaction_snapshot
+        self._exact, self._groups, self._buckets, self._shingles, self._count = (
+            self._transaction_snapshot
+        )
         self._transaction_snapshot = None
 
     def check_and_add(
-        self, text: str, max_hamming_distance: int = 3, *, split: str | None = None
+        self,
+        text: str,
+        max_hamming_distance: int = 3,
+        *,
+        split: str | None = None,
+        group_id: str | None = None,
     ) -> str | None:
         if not 0 <= max_hamming_distance <= 3:
             raise ValueError("max_hamming_distance must be between 0 and 3")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
+        group_digest = stable_hash(group_id) if group_id else None
+        if group_digest is not None and split is not None:
+            previous_group_split = self._groups.get(group_digest)
+            if previous_group_split is not None and previous_group_split != split:
+                return "conflicting_group_split_assignment"
+            self._groups[group_digest] = split
         if digest in self._exact:
             previous_split = self._exact[digest]
             return (
@@ -225,6 +240,14 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         )
         self._connection.execute(
             """
+            CREATE TABLE IF NOT EXISTS groups (
+                group_hash TEXT PRIMARY KEY,
+                split TEXT NOT NULL
+            )
+            """
+        )
+        self._connection.execute(
+            """
             CREATE TABLE IF NOT EXISTS bands (
                 band_index INTEGER NOT NULL,
                 band_value INTEGER NOT NULL,
@@ -259,12 +282,36 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             self._transaction_active = False
 
     def check_and_add(
-        self, text: str, max_hamming_distance: int = 3, *, split: str | None = None
+        self,
+        text: str,
+        max_hamming_distance: int = 3,
+        *,
+        split: str | None = None,
+        group_id: str | None = None,
     ) -> str | None:
         if not 0 <= max_hamming_distance <= 3:
             raise ValueError("max_hamming_distance must be between 0 and 3")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
+        group_digest = stable_hash(group_id) if group_id else None
+        if group_digest is not None and split is not None:
+            def register_group() -> str:
+                self._connection.execute(
+                    "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",
+                    (group_digest, split),
+                )
+                row = self._connection.execute(
+                    "SELECT split FROM groups WHERE group_hash = ?", (group_digest,)
+                ).fetchone()
+                return row[0]
+
+            if self._transaction_active:
+                registered_split = register_group()
+            else:
+                with self._connection:
+                    registered_split = register_group()
+            if registered_split != split:
+                return "conflicting_group_split_assignment"
         existing = self._connection.execute(
             "SELECT split FROM records WHERE digest = ?", (digest,)
         ).fetchone()

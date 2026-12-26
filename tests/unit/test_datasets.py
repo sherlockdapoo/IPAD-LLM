@@ -124,6 +124,16 @@ class DatasetPrimitiveTests(unittest.TestCase):
         splits = {assign_split(f"group-{index}", config) for index in range(1000)}
         self.assertEqual(splits, set(DatasetSplit))
 
+    def test_evaluation_only_source_cannot_be_assigned_to_training(self):
+        source = approved_source()
+        values = {field: getattr(source, field) for field in source.__dataclass_fields__}
+        values["evaluation_only"] = True
+        values["fixed_split"] = DatasetSplit.TRAIN
+        with self.assertRaises(DatasetPolicyError):
+            SourceSpec(**values).validate()
+        values["fixed_split"] = DatasetSplit.DEVELOPMENT
+        SourceSpec(**values).validate()
+
     def test_source_requires_explicit_approval(self):
         source = approved_source()
         values = {field: getattr(source, field) for field in source.__dataclass_fields__}
@@ -196,6 +206,22 @@ class DatasetPrimitiveTests(unittest.TestCase):
             "conflicting_split_duplicate",
         )
 
+    def test_group_id_cannot_be_assigned_to_conflicting_splits(self):
+        index = DuplicateIndex()
+        self.assertIsNone(index.check_and_add(
+            "Distinct first record with enough unique words for screening.",
+            split=DatasetSplit.TRAIN.value,
+            group_id="shared-conversation",
+        ))
+        self.assertEqual(
+            index.check_and_add(
+                "A completely different second record with enough unique words.",
+                split=DatasetSplit.HELD_OUT.value,
+                group_id="shared-conversation",
+            ),
+            "conflicting_group_split_assignment",
+        )
+
     def test_duplicate_index_transaction_rolls_back(self):
         index = DuplicateIndex()
         text = "A sufficiently long example with distinct information for testing."
@@ -218,6 +244,24 @@ class DatasetPrimitiveTests(unittest.TestCase):
                 self.assertIsNone(index.check_and_add(text))
             with SQLiteDuplicateIndex(database) as reopened:
                 self.assertEqual(reopened.check_and_add(text), "exact_duplicate")
+
+    def test_sqlite_group_split_conflict_is_detected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "groups.sqlite"
+            with SQLiteDuplicateIndex(database) as index:
+                self.assertIsNone(index.check_and_add(
+                    "First unrelated record with enough distinct content.",
+                    split=DatasetSplit.TRAIN.value,
+                    group_id="conversation-shared",
+                ))
+                self.assertEqual(
+                    index.check_and_add(
+                        "Second unrelated record with entirely different content.",
+                        split=DatasetSplit.HELD_OUT.value,
+                        group_id="conversation-shared",
+                    ),
+                    "conflicting_group_split_assignment",
+                )
 
     def test_sqlite_transaction_rolls_back_and_split_conflicts_are_detected(self):
         with tempfile.TemporaryDirectory() as temporary:
