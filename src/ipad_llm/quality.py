@@ -133,7 +133,11 @@ class DuplicateIndex:
                     union = shingles | previous
                     similarity = len(shingles & previous) / len(union) if union else 1.0
                     if similarity >= self._similarity_threshold:
-                        if split is not None and previous_split is not None and previous_split != split:
+                        if (
+                            split is not None
+                            and previous_split is not None
+                            and previous_split != split
+                        ):
                             return "conflicting_split_duplicate"
                         return "near_duplicate"
             for index, bucket in enumerate(self._buckets):
@@ -307,7 +311,10 @@ class SQLiteDuplicateIndex(DuplicateIndex):
 
         def insert_record() -> None:
             inserted = self._connection.execute(
-                "INSERT OR IGNORE INTO records(digest, signature, shingles, split) VALUES (?, ?, ?, ?)",
+                """
+                INSERT OR IGNORE INTO records(digest, signature, shingles, split)
+                VALUES (?, ?, ?, ?)
+                """,
                 (digest, f"{signature:016x}", json.dumps(sorted(shingles)), split),
             )
             if inserted.rowcount:

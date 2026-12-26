@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ipad_llm.adapters import DatasetAdapterRegistry, MessagesJSONLAdapter, TextJSONLAdapter
 from ipad_llm.analytics import read_analytics
-from ipad_llm.curriculum import CurriculumPlan, CurriculumStage, normalise_sampling_weights
+from ipad_llm.curriculum import CurriculumPlan, CurriculumStage, normalise_sampling_weights, sample_records
 from ipad_llm.datasets import (
     CorpusRecord,
     DatasetError,
@@ -50,10 +50,34 @@ def approved_source():
         approval_status=ProcessingStatus.APPROVED,
         commercial_use=True,
         attribution_required=True,
+        official_license_reference="https://www.apache.org/licenses/LICENSE-2.0",
+        license_evidence_reference="Synthetic test evidence: fixture licence text",
+        license_text_sha256="d" * 64,
+        commercial_use_assessment="Synthetic fixture: commercial use explicitly reviewed",
+        reviewer="automated-test-fixture",
+        approval_timestamp="2026-12-26T00:00:00Z",
+        approval_notes="Synthetic approval metadata used only by isolated tests.",
     )
 
 
 class DatasetPrimitiveTests(unittest.TestCase):
+    def test_metadata_is_allowlisted_and_sensitive_values_are_not_copied(self):
+        record = CorpusRecord.from_mapping(
+            {
+                "id": "record-1",
+                "text": "A harmless explanatory record with sufficient text.",
+                "language": "en",
+                "license_id": "Apache-2.0",
+                "email": "private@example.com",
+                "api_key": "secret-token-value",
+                "messages": [{"role": "user", "content": "private conversation metadata"}],
+                "arbitrary_source_payload": {"private": "value"},
+            },
+            source_id="example/source",
+            category="general_language",
+        )
+        self.assertEqual(record.metadata, {"language": "en", "license_id": "Apache-2.0"})
+
     def test_message_records_normalise_with_roles(self):
         text = normalise_record_text(
             {
@@ -157,6 +181,23 @@ class DatasetPrimitiveTests(unittest.TestCase):
             with self.assertRaisesRegex(DatasetError, "line 2"):
                 list(iter_jsonl(path))
 
+    def test_duplicate_index_detects_conflicting_split_assignments(self):
+        index = DuplicateIndex()
+        text = "A sufficiently long example with distinct information for testing."
+        self.assertIsNone(index.check_and_add(text, split=DatasetSplit.TRAIN.value))
+        self.assertEqual(
+            index.check_and_add(text, split=DatasetSplit.HELD_OUT.value),
+            "conflicting_split_duplicate",
+        )
+
+    def test_duplicate_index_transaction_rolls_back(self):
+        index = DuplicateIndex()
+        text = "A sufficiently long example with distinct information for testing."
+        index.begin_transaction()
+        self.assertIsNone(index.check_and_add(text))
+        index.rollback_transaction()
+        self.assertIsNone(index.check_and_add(text))
+
     def test_duplicate_index_detects_exact_duplicates(self):
         index = DuplicateIndex()
         text = "A sufficiently long example with distinct information for testing."
@@ -171,6 +212,20 @@ class DatasetPrimitiveTests(unittest.TestCase):
                 self.assertIsNone(index.check_and_add(text))
             with SQLiteDuplicateIndex(database) as reopened:
                 self.assertEqual(reopened.check_and_add(text), "exact_duplicate")
+
+    def test_sqlite_transaction_rolls_back_and_split_conflicts_are_detected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "transaction.sqlite"
+            text = "A sufficiently long example with distinct information for testing."
+            with SQLiteDuplicateIndex(database) as index:
+                index.begin_transaction()
+                self.assertIsNone(index.check_and_add(text, split=DatasetSplit.TRAIN.value))
+                index.rollback_transaction()
+                self.assertIsNone(index.check_and_add(text, split=DatasetSplit.HELD_OUT.value))
+                self.assertEqual(
+                    index.check_and_add(text, split=DatasetSplit.TRAIN.value),
+                    "conflicting_split_duplicate",
+                )
 
     def test_quality_flags_potential_personal_data(self):
         config = ProcessingConfig()
@@ -404,3 +459,19 @@ class CurriculumTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class CurriculumSamplingTests(unittest.TestCase):
+    def test_curriculum_sampling_is_reproducible_and_obeys_token_budget(self):
+        records = [
+            {"category": "general", "token_count": 5, "id": str(index)}
+            for index in range(10)
+        ] + [
+            {"category": "math", "token_count": 5, "id": f"m{index}"}
+            for index in range(10)
+        ]
+        first = sample_records(records, weights={"general": 1, "math": 1}, token_budget=30, seed=9)
+        second = sample_records(records, weights={"general": 1, "math": 1}, token_budget=30, seed=9)
+        self.assertEqual(first, second)
+        self.assertLessEqual(sum(record["token_count"] for record in first), 30)

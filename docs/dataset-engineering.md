@@ -70,3 +70,19 @@ read_analytics reads only completed manifests, verifies the exact JSONL inventor
 - Curriculum plans now bind dataset version identifiers, token budget, sequence length and seed. Sampling is deterministic for a fixed record order, weights and seed. Curriculum performance has not been experimentally evaluated.
 - Fine-grained restart from a durable byte-offset checkpoint is not yet implemented. Failed processing restarts from the pinned source; partial staging is discarded and the duplicate-index transaction rolls back.
 - Application-level held-out readers are API guards only. They do not provide operating-system isolation. Protect held-out files with separate filesystem permissions, identities or storage boundaries before any real evaluation workflow.
+
+
+### Adapter coverage and recovery boundary
+
+The adapter registry currently implements two streaming JSONL shapes:
+
+- Text JSONL: rows with a stable identifier and string text/content.
+- Messages JSONL: rows with a non-empty messages array; role/from and content/value aliases are normalised.
+
+These are reusable format adapters, not dataset approvals or complete upstream-specific integrations. In particular, OpenAssistant parent/child message-tree reconstruction, Parquet/Arrow readers, and any source-specific field mapping remain unimplemented until exact dataset subsets are selected and reviewed. Unsupported formats fail explicitly rather than being guessed.
+
+Duplicate-index transactions roll back on ordinary processing and publication exceptions. SQLite WAL recovery also rolls back an uncommitted transaction after process termination. There remains a narrow cross-resource crash window after the dataset directory is atomically promoted but before the SQLite transaction commits: a hard process or machine failure in that interval can leave a published version whose duplicate entries were rolled back. Automatic journal reconciliation for that case is not implemented yet. Do not treat the persistent index as crash-consistent across that boundary until recovery journaling is added and tested.
+
+The processor re-hashes the input after streaming and refuses publication if the bytes changed during processing. Failed runs discard staging and can be retried from the same pinned input; resumable byte-offset checkpoints are not implemented.
+
+Performance profiling on representative corpora has not been run. The current SQLite write transaction serialises concurrent import writers for the duration of an import, favouring consistency over parallel ingestion. Benchmark before changing that trade-off.

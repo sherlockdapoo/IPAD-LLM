@@ -109,12 +109,15 @@ class SourceSpec:
         )
         if any(not isinstance(value, str) or not value.strip() for value in evidence):
             raise DatasetPolicyError(
-                "Approved sources require official licence, evidence, assessment, reviewer, timestamp and notes"
+                "Approved sources require official licence, evidence, assessment, reviewer, "
+                "timestamp and notes"
             )
         if self.license_text_sha256 is not None and not re.fullmatch(
             r"[0-9a-f]{64}", self.license_text_sha256
         ):
-            raise DatasetPolicyError("Licence text SHA-256 must be a 64-character lowercase hex digest")
+            raise DatasetPolicyError(
+                "Licence text SHA-256 must be a 64-character lowercase hex digest"
+            )
         try:
             datetime.fromisoformat(self.approval_timestamp.replace("Z", "+00:00"))
         except (TypeError, ValueError) as error:
@@ -146,7 +149,7 @@ class CorpusRecord:
         return cls(
             record_id=record_id,
             text=text,
-            category=str(value.get("category") or category),
+            category=category,
             source_id=source_id,
             group_id=group_id,
             metadata=_allowlisted_metadata(value),

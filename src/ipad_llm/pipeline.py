@@ -17,6 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+from ipad_llm.adapters import DEFAULT_ADAPTERS, DatasetAdapter
 from ipad_llm.datasets import (
     CorpusRecord,
     DatasetError,
@@ -99,11 +100,13 @@ class DatasetProcessor:
         output_root: str | Path,
         *,
         version: str,
+        adapter: DatasetAdapter | None = None,
     ) -> Path:
         source.validate(allow_noncommercial=self.config.allow_noncommercial)
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
             raise DatasetError("Version must be a path-safe identifier of at most 128 characters")
         source_path = Path(input_path)
+        selected_adapter = adapter or DEFAULT_ADAPTERS.get("text-jsonl-v1")
         if not source_path.is_file():
             raise FileNotFoundError(source_path)
         destination = Path(output_root) / source.source_id.replace("/", "__") / version
@@ -132,7 +135,11 @@ class DatasetProcessor:
             "sequence_count": 0,
         }
         source_hash = hashlib.sha256()
+        published = False
+        transaction_started = False
         try:
+            self.duplicates.begin_transaction()
+            transaction_started = True
             split_paths = {
                 split: (staging / f"{split.value}.jsonl").open("w", encoding="utf-8")
                 for split in DatasetSplit
@@ -142,7 +149,7 @@ class DatasetProcessor:
                 with source_path.open("rb") as raw_stream:
                     for chunk in iter(lambda: raw_stream.read(1024 * 1024), b""):
                         source_hash.update(chunk)
-                for raw in iter_jsonl(source_path):
+                for raw in selected_adapter.iter_records(source_path):
                     stats["source_records"] += 1
                     try:
                         record = CorpusRecord.from_mapping(
@@ -153,15 +160,6 @@ class DatasetProcessor:
                             self._reject(
                                 rejected_path, raw, record.record_id, quality.reasons, stats
                             )
-                            continue
-                        duplicate_reason = self.duplicates.check_and_add(
-                            record.text, self.config.near_duplicate_hamming_distance
-                        )
-                        if duplicate_reason:
-                            self._reject(
-                                rejected_path, raw, record.record_id, (duplicate_reason,), stats
-                            )
-                            stats["duplicate_records"] += 1
                             continue
                         token_ids = self.tokenizer.encode(record.text)
                         if not token_ids:
@@ -181,6 +179,17 @@ class DatasetProcessor:
                         split = source.fixed_split or assign_split(
                             record.group_id, self.config.split
                         )
+                        duplicate_reason = self.duplicates.check_and_add(
+                            record.text,
+                            self.config.near_duplicate_hamming_distance,
+                            split=split.value,
+                        )
+                        if duplicate_reason:
+                            self._reject(
+                                rejected_path, raw, record.record_id, (duplicate_reason,), stats
+                            )
+                            stats["duplicate_records"] += 1
+                            continue
                         stride = self.config.max_sequence_length - self.config.sequence_overlap
                         for chunk_index, start in enumerate(range(0, len(token_ids), stride)):
                             chunk = token_ids[start : start + self.config.max_sequence_length]
@@ -227,6 +236,8 @@ class DatasetProcessor:
                     "sha256": _sha256_file(path),
                     "size_bytes": path.stat().st_size,
                 }
+            if _sha256_file(source_path) != source_hash.hexdigest():
+                raise DatasetError("Source file changed during processing; refusing publication")
             source_metadata = asdict(source)
             source_metadata["approval_status"] = source.approval_status.value
             source_metadata["raw_file_sha256"] = source_hash.hexdigest()
@@ -258,6 +269,7 @@ class DatasetProcessor:
                     },
                     "config_fingerprint": self.config.fingerprint(),
                     "software_version": "0.1.0",
+                    "adapter": selected_adapter.name,
                     "created_at": utc_timestamp(),
                 },
                 "statistics": {
@@ -282,8 +294,15 @@ class DatasetProcessor:
                 encoding="utf-8",
             )
             _promote_no_replace(staging, destination)
+            published = True
+            self.duplicates.commit_transaction()
+            transaction_started = False
             return destination
         except Exception:
+            if transaction_started:
+                self.duplicates.rollback_transaction()
+            if published:
+                shutil.rmtree(destination, ignore_errors=True)
             shutil.rmtree(staging, ignore_errors=True)
             raise
         finally:
@@ -294,13 +313,10 @@ class DatasetProcessor:
         for reason in reasons:
             stats["rejections_by_reason"][reason] += 1
         audit = {
-            "record_id": record_id,
-            "source_id": raw.get("source_id"),
+            "record_id_hash": stable_hash(record_id) if record_id else None,
             "reasons": list(reasons),
             "raw_record_hash": stable_hash(json.dumps(raw, ensure_ascii=False, sort_keys=True)),
         }
-        if self.config.retain_rejected_records:
-            audit["record"] = dict(raw)
         write_jsonl(stream, audit)
 
 

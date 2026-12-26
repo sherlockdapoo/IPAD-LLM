@@ -38,6 +38,13 @@ def source(source_id):
         approval_status=ProcessingStatus.APPROVED,
         commercial_use=True,
         attribution_required=True,
+        official_license_reference="https://www.apache.org/licenses/LICENSE-2.0",
+        license_evidence_reference="Synthetic test evidence: fixture licence text",
+        license_text_sha256="d" * 64,
+        commercial_use_assessment="Synthetic fixture: commercial use explicitly reviewed",
+        reviewer="automated-test-fixture",
+        approval_timestamp="2026-12-26T00:00:00Z",
+        approval_notes="Synthetic approval metadata used only by isolated tests.",
     )
 
 
@@ -95,7 +102,10 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
             config = ProcessingConfig(min_characters=20, near_duplicate_hamming_distance=0)
             with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
                 processor = DatasetProcessor(config, IntegrationTokenizer(), duplicate_index=index)
-                with patch("ipad_llm.pipeline._promote_no_replace", side_effect=OSError("simulated publication failure")):
+                with patch(
+                    "ipad_llm.pipeline._promote_no_replace",
+                    side_effect=OSError("simulated publication failure"),
+                ):
                     with self.assertRaises(OSError):
                         processor.process_jsonl(
                             source("fixture/transaction"), source_file,
@@ -159,7 +169,9 @@ class RealTokenizerIntegrationTests(unittest.TestCase):
         self.assertEqual(self.tokenizer.vocab_size, 8192)
         self.assertEqual(len(SPECIAL_TOKENS), 7)
         self.assertEqual(self.tokenizer.byte_alphabet_size, 256)
-        self.assertTrue(all(self.tokenizer.token_id(token) is not None for token in SPECIAL_TOKENS))
+        self.assertTrue(
+            all(self.tokenizer.token_id(token) is not None for token in SPECIAL_TOKENS)
+        )
 
     def test_unicode_byte_fallback_ids_and_repeatability(self):
         text = "Hello, café — 東京 — 🧪 — naïve."
@@ -174,6 +186,8 @@ class RealTokenizerIntegrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             self.tokenizer.save(temporary)
             loaded = ByteBPETokenizer.from_pretrained(temporary)
-            self.assertEqual(loaded.encode("stable unicode ✓"), self.tokenizer.encode("stable unicode ✓"))
+            self.assertEqual(
+                loaded.encode("stable unicode ✓"), self.tokenizer.encode("stable unicode ✓")
+            )
             with self.assertRaises(ValueError):
                 ByteBPETokenizer.from_pretrained(temporary, expected_revision="incompatible-revision")
