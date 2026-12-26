@@ -91,7 +91,6 @@ def normalise_sampling_weights(weights: Mapping[str, float]) -> dict[str, float]
     return {key: value / total for key, value in weights.items()}
 
 
-
 def sample_records(
     records: Sequence[dict[str, object]],
     *,
