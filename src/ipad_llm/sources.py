@@ -43,7 +43,8 @@ RESEARCH_CANDIDATES = (
         None,
         "candidate",
         (
-            "Educational-quality classifier is a proxy; review subset and underlying web provenance.",
+            "Educational-quality classifier is a proxy; review subset and "
+            "underlying web provenance.",
         ),
     ),
     ResearchCandidate(
