@@ -39,7 +39,6 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Inspect formatter diff
-        if: matrix.python-version == "3.11"
         run: ruff format --diff .
       - name: Check formatting
         run: ruff format --check .
