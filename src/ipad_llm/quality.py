@@ -51,10 +51,11 @@ class DuplicateIndex:
     ) -> None:
         if max_near_candidates < 0 or not 0 < near_similarity_threshold <= 1:
             raise ValueError("Invalid duplicate-index limits")
-        self._exact: set[str] = set()
+        self._exact: dict[str, str | None] = {}
         self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(8)]
-        self._shingles: dict[int, list[frozenset[str]]] = {}
+        self._shingles: dict[int, list[tuple[frozenset[str], str | None]]] = {}
         self._count = 0
+        self._transaction_snapshot = None
         self._max_candidates = max_near_candidates
         self._similarity_threshold = near_similarity_threshold
 
@@ -86,13 +87,39 @@ class DuplicateIndex:
     def _band(signature: int, index: int) -> int:
         return (signature >> (index * 8)) & 0xFF
 
-    def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+    def begin_transaction(self) -> None:
+        if self._transaction_snapshot is not None:
+            raise RuntimeError("Duplicate-index transaction already active")
+        self._transaction_snapshot = (
+            dict(self._exact),
+            [{key: set(values) for key, values in bucket.items()} for bucket in self._buckets],
+            {key: list(values) for key, values in self._shingles.items()},
+            self._count,
+        )
+
+    def commit_transaction(self) -> None:
+        self._transaction_snapshot = None
+
+    def rollback_transaction(self) -> None:
+        if self._transaction_snapshot is None:
+            return
+        self._exact, self._buckets, self._shingles, self._count = self._transaction_snapshot
+        self._transaction_snapshot = None
+
+    def check_and_add(
+        self, text: str, max_hamming_distance: int = 3, *, split: str | None = None
+    ) -> str | None:
         if not 0 <= max_hamming_distance <= 3:
             raise ValueError("max_hamming_distance must be between 0 and 3")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
         if digest in self._exact:
-            return "exact_duplicate"
+            previous_split = self._exact[digest]
+            return (
+                "conflicting_split_duplicate"
+                if split is not None and previous_split is not None and previous_split != split
+                else "exact_duplicate"
+            )
         signature = self.signature(normalised)
         shingles = self._shingle_set(normalised)
         if self._count < self._max_candidates:
@@ -102,16 +129,18 @@ class DuplicateIndex:
             for candidate in candidates:
                 if (signature ^ candidate).bit_count() > max_hamming_distance:
                     continue
-                for previous in self._shingles.get(candidate, ()):
+                for previous, previous_split in self._shingles.get(candidate, ()):
                     union = shingles | previous
                     similarity = len(shingles & previous) / len(union) if union else 1.0
                     if similarity >= self._similarity_threshold:
+                        if split is not None and previous_split is not None and previous_split != split:
+                            return "conflicting_split_duplicate"
                         return "near_duplicate"
             for index, bucket in enumerate(self._buckets):
                 bucket.setdefault(self._band(signature, index), set()).add(signature)
-            self._shingles.setdefault(signature, []).append(shingles)
+            self._shingles.setdefault(signature, []).append((shingles, split))
             self._count += 1
-        self._exact.add(digest)
+        self._exact[digest] = split
         return None
 
 
@@ -185,7 +214,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             CREATE TABLE IF NOT EXISTS records (
                 digest TEXT PRIMARY KEY,
                 signature TEXT NOT NULL,
-                shingles TEXT NOT NULL
+                shingles TEXT NOT NULL,
+                split TEXT
             )
             """
         )
@@ -199,18 +229,47 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             )
             """
         )
+        columns = {row[1] for row in self._connection.execute("PRAGMA table_info(records)")}
+        if "split" not in columns:
+            self._connection.execute("ALTER TABLE records ADD COLUMN split TEXT")
         self._connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_bands_lookup ON bands(band_index, band_value)"
         )
         self._connection.commit()
+        self._transaction_active = False
 
-    def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+    def begin_transaction(self) -> None:
+        if self._transaction_active:
+            raise RuntimeError("SQLite duplicate-index transaction already active")
+        self._connection.execute("BEGIN IMMEDIATE")
+        self._transaction_active = True
+
+    def commit_transaction(self) -> None:
+        if self._transaction_active:
+            self._connection.commit()
+            self._transaction_active = False
+
+    def rollback_transaction(self) -> None:
+        if self._transaction_active:
+            self._connection.rollback()
+            self._transaction_active = False
+
+    def check_and_add(
+        self, text: str, max_hamming_distance: int = 3, *, split: str | None = None
+    ) -> str | None:
         if not 0 <= max_hamming_distance <= 3:
             raise ValueError("max_hamming_distance must be between 0 and 3")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
-        if self._connection.execute("SELECT 1 FROM records WHERE digest = ?", (digest,)).fetchone():
-            return "exact_duplicate"
+        existing = self._connection.execute(
+            "SELECT split FROM records WHERE digest = ?", (digest,)
+        ).fetchone()
+        if existing:
+            return (
+                "conflicting_split_duplicate"
+                if split is not None and existing[0] is not None and existing[0] != split
+                else "exact_duplicate"
+            )
 
         signature = self.signature(normalised)
         shingles = self._shingle_set(normalised)
@@ -230,7 +289,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
 
         for candidate_digest in candidates:
             row = self._connection.execute(
-                "SELECT signature, shingles FROM records WHERE digest = ?",
+                "SELECT signature, shingles, split FROM records WHERE digest = ?",
                 (candidate_digest,),
             ).fetchone()
             if row is None:
@@ -242,22 +301,30 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             union = shingles | previous
             similarity = len(shingles & previous) / len(union) if union else 1.0
             if similarity >= self._similarity_threshold:
+                if split is not None and row[2] is not None and row[2] != split:
+                    return "conflicting_split_duplicate"
                 return "near_duplicate"
 
-        with self._connection:
+        def insert_record() -> None:
             inserted = self._connection.execute(
-                "INSERT OR IGNORE INTO records(digest, signature, shingles) VALUES (?, ?, ?)",
-                (digest, f"{signature:016x}", json.dumps(sorted(shingles))),
+                "INSERT OR IGNORE INTO records(digest, signature, shingles, split) VALUES (?, ?, ?, ?)",
+                (digest, f"{signature:016x}", json.dumps(sorted(shingles)), split),
             )
-            if inserted.rowcount == 0:
-                return "exact_duplicate"
-            self._connection.executemany(
-                "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
-                [(index, self._band(signature, index), digest) for index in range(8)],
-            )
+            if inserted.rowcount:
+                self._connection.executemany(
+                    "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
+                    [(index, self._band(signature, index), digest) for index in range(8)],
+                )
+
+        if self._transaction_active:
+            insert_record()
+        else:
+            with self._connection:
+                insert_record()
         return None
 
     def close(self) -> None:
+        self.rollback_transaction()
         self._connection.close()
 
     def __enter__(self) -> SQLiteDuplicateIndex:

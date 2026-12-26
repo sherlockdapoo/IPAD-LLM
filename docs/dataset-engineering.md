@@ -58,3 +58,15 @@ read_analytics reads only completed manifests, verifies the exact JSONL inventor
 - Current in-memory near-duplicate indexing is suitable for controlled small/medium processing only; larger corpora need a persistent LSH/MinHash index and sharded processing.
 - Current JSONL token arrays are inspectable but not storage-optimal; packed arrays require a future versioned storage format.
 - No training or performance claim follows from adding this infrastructure.
+
+
+## Reliability and security hardening
+
+- Corpus metadata uses a strict allowlist (language, license_id, subset, dataset_name); arbitrary source fields, conversation payloads and unrecognised metadata are discarded. Values are length/character constrained and common email, phone and credential patterns are rejected. This is minimisation, not comprehensive privacy detection.
+- Rejected-record output stores identifiers, rejection reasons and a content hash only. Raw rejected records cannot be enabled through configuration.
+- An approved source now requires an official licence reference, evidence reference, written commercial-use assessment, reviewer, ISO-8601 approval timestamp and reviewer notes. An optional SHA-256 digest can pin locally retained licence text. These fields are human attestations, not automated legal verification.
+- Duplicate indexes support processing transactions. The processor stages index mutations, publishes the immutable dataset version, and commits the index only after successful publication; exceptions roll back staged mutations. SQLite uses an explicit write transaction, while in-memory indexes restore a pre-run snapshot.
+- Exact duplicate records retain split provenance. Reuse of the same content across different split groups is recorded as a conflicting split duplicate and rejected. This reduces split leakage but does not replace semantic benchmark-contamination analysis.
+- Curriculum plans now bind dataset version identifiers, token budget, sequence length and seed. Sampling is deterministic for a fixed record order, weights and seed. Curriculum performance has not been experimentally evaluated.
+- Fine-grained restart from a durable byte-offset checkpoint is not yet implemented. Failed processing restarts from the pinned source; partial staging is discarded and the duplicate-index transaction rolls back.
+- Application-level held-out readers are API guards only. They do not provide operating-system isolation. Protect held-out files with separate filesystem permissions, identities or storage boundaries before any real evaluation workflow.

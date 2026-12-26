@@ -58,6 +58,13 @@ class SourceSpec:
     restrictions: tuple[str, ...] = ()
     upstream_sources: tuple[str, ...] = ()
     fixed_split: DatasetSplit | None = None
+    official_license_reference: str | None = None
+    license_evidence_reference: str | None = None
+    license_text_sha256: str | None = None
+    commercial_use_assessment: str | None = None
+    reviewer: str | None = None
+    approval_timestamp: str | None = None
+    approval_notes: str | None = None
 
     def validate(self, *, allow_noncommercial: bool = False) -> None:
         required = (
@@ -92,6 +99,26 @@ class SourceSpec:
             raise DatasetPolicyError("Attribution obligations must be explicitly reviewed")
         if self.license_id.lower() in {"other", "unknown", "cc", ""}:
             raise DatasetPolicyError("Dataset licence is not a sufficiently specific identifier")
+        evidence = (
+            self.official_license_reference,
+            self.license_evidence_reference,
+            self.commercial_use_assessment,
+            self.reviewer,
+            self.approval_timestamp,
+            self.approval_notes,
+        )
+        if any(not isinstance(value, str) or not value.strip() for value in evidence):
+            raise DatasetPolicyError(
+                "Approved sources require official licence, evidence, assessment, reviewer, timestamp and notes"
+            )
+        if self.license_text_sha256 is not None and not re.fullmatch(
+            r"[0-9a-f]{64}", self.license_text_sha256
+        ):
+            raise DatasetPolicyError("Licence text SHA-256 must be a 64-character lowercase hex digest")
+        try:
+            datetime.fromisoformat(self.approval_timestamp.replace("Z", "+00:00"))
+        except (TypeError, ValueError) as error:
+            raise DatasetPolicyError("Approval timestamp must be ISO-8601") from error
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,8 +149,35 @@ class CorpusRecord:
             category=str(value.get("category") or category),
             source_id=source_id,
             group_id=group_id,
-            metadata={key: item for key, item in value.items() if key not in {"text", "messages"}},
+            metadata=_allowlisted_metadata(value),
         )
+
+
+_METADATA_ALLOWLIST = frozenset({"language", "license_id", "subset", "dataset_name"})
+_METADATA_VALUE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._+:/-]{0,127}$")
+_METADATA_SENSITIVE = re.compile(
+    r"(?:[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|"
+    r"(?:api[_-]?key|password|secret|token)\s*[:=]|"
+    r"\+?\d[\d .()/-]{7,}\d)",
+    re.IGNORECASE,
+)
+
+
+def _allowlisted_metadata(value: Mapping[str, Any]) -> dict[str, str]:
+    """Keep only small, reviewed metadata fields; never copy arbitrary source payloads."""
+    result: dict[str, str] = {}
+    for key in _METADATA_ALLOWLIST:
+        item = value.get(key)
+        if not isinstance(item, str):
+            continue
+        candidate = item.strip()
+        if (
+            candidate
+            and _METADATA_VALUE.fullmatch(candidate)
+            and not _METADATA_SENSITIVE.search(candidate)
+        ):
+            result[key] = candidate
+    return result
 
 
 def normalise_record_text(value: Mapping[str, Any]) -> str:
@@ -199,6 +253,8 @@ class ProcessingConfig:
             raise DatasetError("Invalid quality thresholds")
         if not 0 <= self.max_repeated_line_ratio <= 1:
             raise DatasetError("Invalid repeated-line threshold")
+        if self.retain_rejected_records:
+            raise DatasetError("Raw rejected-record retention is disabled for privacy")
 
     def fingerprint(self) -> str:
         payload = json.dumps(asdict(self), sort_keys=True, separators=(",", ":"))

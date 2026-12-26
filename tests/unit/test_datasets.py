@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from ipad_llm.adapters import DatasetAdapterRegistry, MessagesJSONLAdapter, TextJSONLAdapter
 from ipad_llm.analytics import read_analytics
 from ipad_llm.curriculum import CurriculumPlan, CurriculumStage, normalise_sampling_weights
 from ipad_llm.datasets import (
@@ -121,6 +122,33 @@ class DatasetPrimitiveTests(unittest.TestCase):
         values["source_id"] = "../outside"
         with self.assertRaises(DatasetError):
             SourceSpec(**values).validate()
+
+    def test_adapter_registry_exposes_explicit_streaming_adapters(self):
+        registry = DatasetAdapterRegistry()
+        self.assertEqual(
+            set(registry.names()),
+            {TextJSONLAdapter.name, MessagesJSONLAdapter.name},
+        )
+        with self.assertRaises(DatasetError):
+            registry.get("unknown-dataset-format")
+
+    def test_messages_adapter_normalises_role_and_content_aliases(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "messages.jsonl"
+            path.write_text(
+                json.dumps(
+                    {
+                        "id": "conversation-1",
+                        "messages": [
+                            {"from": "user", "value": "Question"},
+                            {"role": "assistant", "content": "Answer"},
+                        ],
+                    }
+                ) + "\n",
+                encoding="utf-8",
+            )
+            rows = list(MessagesJSONLAdapter().iter_records(path))
+            self.assertEqual(rows[0]["messages"][0], {"role": "user", "content": "Question"})
 
     def test_jsonl_rejects_corrupt_rows(self):
         with tempfile.TemporaryDirectory() as temporary:

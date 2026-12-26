@@ -2,6 +2,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from ipad_llm.tokenizer import ByteBPETokenizer
 
 from ipad_llm.datasets import (
     ProcessingConfig,
@@ -77,6 +80,34 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                 self.assertEqual(second_manifest["statistics"]["duplicate_records"], 1)
                 self.assertEqual(second_manifest["statistics"]["accepted_records"], 0)
 
+    def test_failed_publication_rolls_back_persistent_duplicate_index_and_can_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "input.jsonl"
+            text = (
+                "A distinct scientific explanation contains enough useful words "
+                "to pass quality checks and exercise the persistent duplicate index."
+            )
+            source_file.write_text(
+                json.dumps({"id": "stable-record", "text": text}) + "\n",
+                encoding="utf-8",
+            )
+            config = ProcessingConfig(min_characters=20, near_duplicate_hamming_distance=0)
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = DatasetProcessor(config, IntegrationTokenizer(), duplicate_index=index)
+                with patch("ipad_llm.pipeline._promote_no_replace", side_effect=OSError("simulated publication failure")):
+                    with self.assertRaises(OSError):
+                        processor.process_jsonl(
+                            source("fixture/transaction"), source_file,
+                            root / "processed", version="failed",
+                        )
+                retry = processor.process_jsonl(
+                    source("fixture/transaction"), source_file,
+                    root / "processed", version="retry",
+                )
+                manifest = json.loads((retry / "dataset-manifest.json").read_text())
+                self.assertEqual(manifest["statistics"]["accepted_records"], 1)
+
     def test_invalid_source_policy_prevents_any_output(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -107,3 +138,42 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class RealTokenizerIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # 8,836 distinct printable-ASCII byte pairs provide enough BPE merge
+        # candidates to train the exact vocabulary without external data.
+        pairs = [
+            chr(left) + chr(right)
+            for left in range(33, 127)
+            for right in range(33, 127)
+        ]
+        cls.tokenizer = ByteBPETokenizer.train_from_iterator([" ".join(pairs)])
+
+    def test_exact_approved_vocabulary_and_special_tokens(self):
+        from ipad_llm.tokenizer import SPECIAL_TOKENS
+
+        self.assertEqual(self.tokenizer.vocab_size, 8192)
+        self.assertEqual(len(SPECIAL_TOKENS), 7)
+        self.assertEqual(self.tokenizer.byte_alphabet_size, 256)
+        self.assertTrue(all(self.tokenizer.token_id(token) is not None for token in SPECIAL_TOKENS))
+
+    def test_unicode_byte_fallback_ids_and_repeatability(self):
+        text = "Hello, café — 東京 — 🧪 — naïve."
+        first = self.tokenizer.encode(text)
+        second = self.tokenizer.encode(text)
+        self.assertEqual(first, second)
+        self.assertTrue(first)
+        self.assertTrue(all(type(token_id) is int and 0 <= token_id < 8192 for token_id in first))
+        self.assertEqual(self.tokenizer.decode(first), text)
+
+    def test_saved_tokenizer_revision_compatibility(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            self.tokenizer.save(temporary)
+            loaded = ByteBPETokenizer.from_pretrained(temporary)
+            self.assertEqual(loaded.encode("stable unicode ✓"), self.tokenizer.encode("stable unicode ✓"))
+            with self.assertRaises(ValueError):
+                ByteBPETokenizer.from_pretrained(temporary, expected_revision="incompatible-revision")
