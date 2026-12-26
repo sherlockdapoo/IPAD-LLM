@@ -205,9 +205,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
     def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
-        if self._connection.execute(
-            "SELECT 1 FROM records WHERE digest = ?", (digest,)
-        ).fetchone():
+        if self._connection.execute("SELECT 1 FROM records WHERE digest = ?", (digest,)).fetchone():
             return "exact_duplicate"
 
         signature = self.signature(normalised)
@@ -251,10 +249,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                 return "exact_duplicate"
             self._connection.executemany(
                 "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
-                [
-                    (index, self._band(signature, index), digest)
-                    for index in range(8)
-                ],
+                [(index, self._band(signature, index), digest) for index in range(8)],
             )
         return None
 
