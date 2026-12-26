@@ -295,6 +295,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         digest = stable_hash(normalised)
         group_digest = stable_hash(group_id) if group_id else None
         if group_digest is not None and split is not None:
+
             def register_group() -> str:
                 self._connection.execute(
                     "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",

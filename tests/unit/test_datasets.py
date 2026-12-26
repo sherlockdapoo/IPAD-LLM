@@ -208,11 +208,13 @@ class DatasetPrimitiveTests(unittest.TestCase):
 
     def test_group_id_cannot_be_assigned_to_conflicting_splits(self):
         index = DuplicateIndex()
-        self.assertIsNone(index.check_and_add(
-            "Distinct first record with enough unique words for screening.",
-            split=DatasetSplit.TRAIN.value,
-            group_id="shared-conversation",
-        ))
+        self.assertIsNone(
+            index.check_and_add(
+                "Distinct first record with enough unique words for screening.",
+                split=DatasetSplit.TRAIN.value,
+                group_id="shared-conversation",
+            )
+        )
         self.assertEqual(
             index.check_and_add(
                 "A completely different second record with enough unique words.",
@@ -249,11 +251,13 @@ class DatasetPrimitiveTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             database = Path(temporary) / "groups.sqlite"
             with SQLiteDuplicateIndex(database) as index:
-                self.assertIsNone(index.check_and_add(
-                    "First unrelated record with enough distinct content.",
-                    split=DatasetSplit.TRAIN.value,
-                    group_id="conversation-shared",
-                ))
+                self.assertIsNone(
+                    index.check_and_add(
+                        "First unrelated record with enough distinct content.",
+                        split=DatasetSplit.TRAIN.value,
+                        group_id="conversation-shared",
+                    )
+                )
                 self.assertEqual(
                     index.check_and_add(
                         "Second unrelated record with entirely different content.",
