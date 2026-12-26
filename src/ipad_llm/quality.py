@@ -87,6 +87,8 @@ class DuplicateIndex:
         return (signature >> (index * 8)) & 0xFF
 
     def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+        if not 0 <= max_hamming_distance <= 3:
+            raise ValueError("max_hamming_distance must be between 0 and 3")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
         if digest in self._exact:
@@ -203,6 +205,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         self._connection.commit()
 
     def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+        if not 0 <= max_hamming_distance <= 3:
+            raise ValueError("max_hamming_distance must be between 0 and 3")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
         if self._connection.execute("SELECT 1 FROM records WHERE digest = ?", (digest,)).fetchone():

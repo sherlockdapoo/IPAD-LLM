@@ -9,6 +9,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import math
 import re
 from collections.abc import Iterator, Mapping
 from dataclasses import asdict, dataclass, field
@@ -72,18 +73,24 @@ class SourceSpec:
         )
         if any(not value.strip() for value in required):
             raise DatasetError("Source metadata contains an empty required field")
+        source_parts = self.source_id.split("/")
+        if (
+            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,255}", self.source_id)
+            or any(part in {"", ".", ".."} for part in source_parts)
+        ):
+            raise DatasetError("Source identifier must be a safe publisher/dataset path")
         if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", self.revision):
             raise DatasetError("Source revision must be a pinned 40- or 64-character commit")
         if self.fixed_split is not None and not isinstance(self.fixed_split, DatasetSplit):
             raise DatasetError("fixed_split must be a supported DatasetSplit value")
         if self.approval_status is not ProcessingStatus.APPROVED:
             raise DatasetPolicyError("Dataset source has not been explicitly approved")
-        if self.commercial_use is None:
-            raise DatasetPolicyError("Commercial-use permission is unknown")
+        if not isinstance(self.commercial_use, bool):
+            raise DatasetPolicyError("Commercial-use permission must be explicitly reviewed")
         if not self.commercial_use and not allow_noncommercial:
             raise DatasetPolicyError("Non-commercial-only data is disabled by policy")
-        if self.attribution_required is None:
-            raise DatasetPolicyError("Attribution obligations have not been reviewed")
+        if not isinstance(self.attribution_required, bool):
+            raise DatasetPolicyError("Attribution obligations must be explicitly reviewed")
         if self.license_id.lower() in {"other", "unknown", "cc", ""}:
             raise DatasetPolicyError("Dataset licence is not a sufficiently specific identifier")
 
@@ -154,8 +161,10 @@ class SplitConfig:
             self.development_benchmarks,
             self.final_held_out,
         )
-        if any(value < 0 for value in values) or abs(sum(values) - 1.0) > 1e-9:
-            raise DatasetError("Split proportions must be non-negative and sum to 1")
+        if any(not math.isfinite(value) or value < 0 for value in values):
+            raise DatasetError("Split proportions must be finite and non-negative")
+        if abs(sum(values) - 1.0) > 1e-9:
+            raise DatasetError("Split proportions must sum to 1")
 
 
 @dataclass(frozen=True, slots=True)
@@ -176,6 +185,8 @@ class ProcessingConfig:
     def __post_init__(self) -> None:
         if self.config_version != 1:
             raise DatasetError("Unsupported processing configuration version")
+        if not isinstance(self.split, SplitConfig):
+            raise DatasetError("split must be a validated SplitConfig")
         if not self.tokenizer_revision or self.expected_vocab_size != 8192:
             raise DatasetError("Processing requires the approved 8192-entry tokenizer")
         if (
@@ -183,8 +194,8 @@ class ProcessingConfig:
             or not 0 <= self.sequence_overlap < self.max_sequence_length
         ):
             raise DatasetError("Invalid sequence length or overlap")
-        if not 0 <= self.near_duplicate_hamming_distance <= 8:
-            raise DatasetError("Near-duplicate distance must be between 0 and 8")
+        if not 0 <= self.near_duplicate_hamming_distance <= 3:
+            raise DatasetError("Near-duplicate distance must be between 0 and 3")
         if self.min_characters < 0 or not 0 <= self.min_unique_token_ratio <= 1:
             raise DatasetError("Invalid quality thresholds")
         if not 0 <= self.max_repeated_line_ratio <= 1:

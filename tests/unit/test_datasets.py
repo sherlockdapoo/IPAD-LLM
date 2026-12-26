@@ -76,6 +76,15 @@ class DatasetPrimitiveTests(unittest.TestCase):
                 final_held_out=0.1,
             )
 
+    def test_split_config_rejects_non_finite_proportions(self):
+        with self.assertRaises(DatasetError):
+            SplitConfig(
+                training=float("nan"),
+                training_validation=0.0,
+                development_benchmarks=0.0,
+                final_held_out=1.0,
+            )
+
     def test_group_split_is_deterministic(self):
         config = SplitConfig(0.25, 0.25, 0.25, 0.25, seed=7)
         self.assertEqual(
@@ -97,6 +106,20 @@ class DatasetPrimitiveTests(unittest.TestCase):
         values = {field: getattr(source, field) for field in source.__dataclass_fields__}
         values["commercial_use"] = None
         with self.assertRaises(DatasetPolicyError):
+            SourceSpec(**values).validate()
+
+    def test_source_rejects_non_boolean_commercial_metadata(self):
+        source = approved_source()
+        values = {field: getattr(source, field) for field in source.__dataclass_fields__}
+        values["commercial_use"] = "yes"
+        with self.assertRaises(DatasetPolicyError):
+            SourceSpec(**values).validate()
+
+    def test_source_rejects_path_traversal_identifier(self):
+        source = approved_source()
+        values = {field: getattr(source, field) for field in source.__dataclass_fields__}
+        values["source_id"] = "../outside"
+        with self.assertRaises(DatasetError):
             SourceSpec(**values).validate()
 
     def test_jsonl_rejects_corrupt_rows(self):
@@ -184,6 +207,8 @@ class DatasetPipelineTests(unittest.TestCase):
             )
             with self.assertRaises(ProtectedEvaluationError):
                 list(read_training_split(version, DatasetSplit.HELD_OUT))
+            with self.assertRaises(ProtectedEvaluationError):
+                list(read_training_split(version, DatasetSplit.HELD_OUT.value))
             held_out = list(
                 read_final_held_out_for_evaluation(
                     version, evaluation_run_id="eval-001", acknowledge_isolation=True
@@ -261,6 +286,34 @@ class DatasetPipelineTests(unittest.TestCase):
 
         with self.assertRaises(DatasetError):
             DatasetProcessor(self.config, IncompatibleTokenizer())
+
+    def test_invalid_token_ids_are_rejected(self):
+        class InvalidTokenizer(FakeTokenizer):
+            def encode(self, text):
+                return [self.vocab_size]
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=1)
+            processor = DatasetProcessor(self.config, InvalidTokenizer())
+            version = processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            manifest = json.loads((version / "dataset-manifest.json").read_text())
+            self.assertEqual(manifest["statistics"]["accepted_records"], 0)
+            self.assertEqual(manifest["statistics"]["rejections_by_reason"]["invalid_token_ids"], 1)
+
+    def test_path_traversal_version_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=1)
+            with self.assertRaises(DatasetError):
+                self.processor.process_jsonl(
+                    approved_source(), source_file, root / "processed", version=".."
+                )
+            self.assertFalse((root / "processed").exists())
 
     def test_analytics_verifies_artifact_hashes(self):
         with tempfile.TemporaryDirectory() as temporary:

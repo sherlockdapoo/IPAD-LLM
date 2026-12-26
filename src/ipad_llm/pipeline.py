@@ -7,6 +7,7 @@ import errno
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -101,8 +102,8 @@ class DatasetProcessor:
         version: str,
     ) -> Path:
         source.validate(allow_noncommercial=self.config.allow_noncommercial)
-        if not version or any(character in version for character in "/\\"):
-            raise DatasetError("Version must be a non-empty path-safe identifier")
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
+            raise DatasetError("Version must be a path-safe identifier of at most 128 characters")
         source_path = Path(input_path)
         if not source_path.is_file():
             raise FileNotFoundError(source_path)
@@ -114,7 +115,13 @@ class DatasetProcessor:
         except FileExistsError as error:
             raise DatasetError("Another processor owns this dataset version lock") from error
         os.close(descriptor)
-        staging = Path(tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent))
+        try:
+            staging = Path(
+                tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent)
+            )
+        except Exception:
+            lock_path.unlink(missing_ok=True)
+            raise
         stats: dict[str, Any] = {
             "source_records": 0,
             "accepted_records": 0,
@@ -163,6 +170,15 @@ class DatasetProcessor:
                         if not token_ids:
                             self._reject(
                                 rejected_path, raw, record.record_id, ("empty_tokenisation",), stats
+                            )
+                            continue
+                        if not isinstance(token_ids, (list, tuple)) or any(
+                            type(token_id) is not int
+                            or not 0 <= token_id < self.config.expected_vocab_size
+                            for token_id in token_ids
+                        ):
+                            self._reject(
+                                rejected_path, raw, record.record_id, ("invalid_token_ids",), stats
                             )
                             continue
                         split = source.fixed_split or assign_split(
@@ -291,13 +307,19 @@ class DatasetProcessor:
         write_jsonl(stream, audit)
 
 
-def read_training_split(version_dir: str | Path, split: DatasetSplit) -> Iterator[dict[str, Any]]:
+def read_training_split(
+    version_dir: str | Path, split: DatasetSplit | str
+) -> Iterator[dict[str, Any]]:
     """Stream a non-held-out split; training callers cannot request the protected split."""
-    if split is DatasetSplit.HELD_OUT:
+    try:
+        selected_split = DatasetSplit(split)
+    except (TypeError, ValueError) as error:
+        raise DatasetError("Unknown dataset split") from error
+    if selected_split is DatasetSplit.HELD_OUT:
         raise ProtectedEvaluationError(
             "Final held-out data is unavailable to training or general-purpose readers"
         )
-    path = Path(version_dir) / f"{split.value}.jsonl"
+    path = Path(version_dir) / f"{selected_split.value}.jsonl"
     if not path.is_file():
         raise FileNotFoundError(path)
     with path.open("r", encoding="utf-8") as stream:
@@ -310,7 +332,11 @@ def read_final_held_out_for_evaluation(
     version_dir: str | Path, *, evaluation_run_id: str, acknowledge_isolation: bool
 ) -> Iterator[dict[str, Any]]:
     """Open final held-out data only through an explicitly named evaluation operation."""
-    if not acknowledge_isolation or not evaluation_run_id.strip():
+    if (
+        not acknowledge_isolation
+        or not isinstance(evaluation_run_id, str)
+        or not evaluation_run_id.strip()
+    ):
         raise ProtectedEvaluationError(
             "Explicit evaluation-run identity and isolation acknowledgement are required"
         )
