@@ -56,6 +56,7 @@ class SourceSpec:
     attribution_required: bool | None = None
     restrictions: tuple[str, ...] = ()
     upstream_sources: tuple[str, ...] = ()
+    fixed_split: DatasetSplit | None = None
 
     def validate(self, *, allow_noncommercial: bool = False) -> None:
         required = (
@@ -73,6 +74,8 @@ class SourceSpec:
             raise DatasetError("Source metadata contains an empty required field")
         if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", self.revision):
             raise DatasetError("Source revision must be a pinned 40- or 64-character commit")
+        if self.fixed_split is not None and not isinstance(self.fixed_split, DatasetSplit):
+            raise DatasetError("fixed_split must be a supported DatasetSplit value")
         if self.approval_status is not ProcessingStatus.APPROVED:
             raise DatasetPolicyError("Dataset source has not been explicitly approved")
         if self.commercial_use is None:

@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
+import sqlite3
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from ipad_llm.datasets import CorpusRecord, ProcessingConfig, stable_hash
 
@@ -147,3 +150,119 @@ def assess_quality(record: CorpusRecord, config: ProcessingConfig) -> QualityRes
         "contains_secret_pattern": bool(_SECRET.search(text)),
     }
     return QualityResult(not reasons, tuple(sorted(set(reasons))), indicators)
+
+
+class SQLiteDuplicateIndex(DuplicateIndex):
+    """Persistent exact and near-duplicate index for multi-source processing.
+
+    SQLite keeps the full exact-hash and LSH indexes on disk, allowing separate
+    processor instances to share deduplication state across source imports and
+    interrupted processing sessions.
+    """
+
+    def __init__(
+        self,
+        database_path: str | Path,
+        *,
+        max_candidate_checks: int = 2048,
+        near_similarity_threshold: float = 0.85,
+    ) -> None:
+        if max_candidate_checks < 0:
+            raise ValueError("max_candidate_checks cannot be negative")
+        super().__init__(
+            max_near_candidates=max_candidate_checks,
+            near_similarity_threshold=near_similarity_threshold,
+        )
+        path = Path(database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._connection = sqlite3.connect(path)
+        self._connection.execute("PRAGMA foreign_keys = ON")
+        self._connection.execute("PRAGMA journal_mode = WAL")
+        self._connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS records (
+                digest TEXT PRIMARY KEY,
+                signature TEXT NOT NULL,
+                shingles TEXT NOT NULL
+            )
+            """
+        )
+        self._connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS bands (
+                band_index INTEGER NOT NULL,
+                band_value INTEGER NOT NULL,
+                digest TEXT NOT NULL REFERENCES records(digest),
+                PRIMARY KEY (band_index, band_value, digest)
+            )
+            """
+        )
+        self._connection.execute(
+            "CREATE INDEX IF NOT EXISTS idx_bands_lookup ON bands(band_index, band_value)"
+        )
+        self._connection.commit()
+
+    def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+        normalised = " ".join(text.casefold().split())
+        digest = stable_hash(normalised)
+        if self._connection.execute(
+            "SELECT 1 FROM records WHERE digest = ?", (digest,)
+        ).fetchone():
+            return "exact_duplicate"
+
+        signature = self.signature(normalised)
+        shingles = self._shingle_set(normalised)
+        candidates: set[str] = set()
+        if self._max_candidates:
+            for index in range(8):
+                band_value = self._band(signature, index)
+                rows = self._connection.execute(
+                    """
+                    SELECT digest FROM bands
+                    WHERE band_index = ? AND band_value = ?
+                    LIMIT ?
+                    """,
+                    (index, band_value, self._max_candidates),
+                )
+                candidates.update(row[0] for row in rows)
+
+        for candidate_digest in candidates:
+            row = self._connection.execute(
+                "SELECT signature, shingles FROM records WHERE digest = ?",
+                (candidate_digest,),
+            ).fetchone()
+            if row is None:
+                continue
+            candidate_signature = int(row[0], 16)
+            if (signature ^ candidate_signature).bit_count() > max_hamming_distance:
+                continue
+            previous = frozenset(json.loads(row[1]))
+            union = shingles | previous
+            similarity = len(shingles & previous) / len(union) if union else 1.0
+            if similarity >= self._similarity_threshold:
+                return "near_duplicate"
+
+        with self._connection:
+            inserted = self._connection.execute(
+                "INSERT OR IGNORE INTO records(digest, signature, shingles) VALUES (?, ?, ?)",
+                (digest, f"{signature:016x}", json.dumps(sorted(shingles))),
+            )
+            if inserted.rowcount == 0:
+                return "exact_duplicate"
+            self._connection.executemany(
+                "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
+                [
+                    (index, self._band(signature, index), digest)
+                    for index in range(8)
+                ],
+            )
+        return None
+
+    def close(self) -> None:
+        self._connection.close()
+
+    def __enter__(self) -> SQLiteDuplicateIndex:
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback) -> None:
+        self.close()

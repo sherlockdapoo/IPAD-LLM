@@ -165,7 +165,7 @@ class DatasetProcessor:
                                 rejected_path, raw, record.record_id, ("empty_tokenisation",), stats
                             )
                             continue
-                        split = assign_split(record.group_id, self.config.split)
+                        split = source.fixed_split or assign_split(record.group_id, self.config.split)
                         stride = self.config.max_sequence_length - self.config.sequence_overlap
                         for chunk_index, start in enumerate(range(0, len(token_ids), stride)):
                             chunk = token_ids[start : start + self.config.max_sequence_length]

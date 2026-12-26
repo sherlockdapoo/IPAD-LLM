@@ -24,7 +24,7 @@ from ipad_llm.pipeline import (
     read_final_held_out_for_evaluation,
     read_training_split,
 )
-from ipad_llm.quality import DuplicateIndex, assess_quality
+from ipad_llm.quality import DuplicateIndex, SQLiteDuplicateIndex, assess_quality
 
 
 class FakeTokenizer:
@@ -112,6 +112,15 @@ class DatasetPrimitiveTests(unittest.TestCase):
         self.assertIsNone(index.check_and_add(text))
         self.assertEqual(index.check_and_add(text), "exact_duplicate")
 
+    def test_sqlite_duplicate_index_persists_across_instances(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "dedup.sqlite"
+            text = "A sufficiently long example with distinct information for testing."
+            with SQLiteDuplicateIndex(database) as index:
+                self.assertIsNone(index.check_and_add(text))
+            with SQLiteDuplicateIndex(database) as reopened:
+                self.assertEqual(reopened.check_and_add(text), "exact_duplicate")
+
     def test_quality_flags_potential_personal_data(self):
         config = ProcessingConfig()
         record = CorpusRecord(
@@ -184,6 +193,27 @@ class DatasetPipelineTests(unittest.TestCase):
                 len({record["record_id"] for record in held_out}),
                 manifest["statistics"]["records_by_split"][DatasetSplit.HELD_OUT.value],
             )
+
+    def test_fixed_source_split_prevents_benchmark_records_entering_training(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=12)
+            values = {
+                field: getattr(approved_source(), field)
+                for field in approved_source().__dataclass_fields__
+            }
+            values["fixed_split"] = DatasetSplit.HELD_OUT
+            held_out_source = SourceSpec(**values)
+            version = self.processor.process_jsonl(
+                held_out_source, source_file, root / "processed", version="v1"
+            )
+            manifest = json.loads((version / "dataset-manifest.json").read_text())
+            self.assertEqual(
+                manifest["statistics"]["records_by_split"],
+                {DatasetSplit.HELD_OUT.value: 12},
+            )
+            self.assertEqual(list(read_training_split(version, DatasetSplit.TRAIN)), [])
 
     def test_duplicate_records_are_rejected_and_audited(self):
         with tempfile.TemporaryDirectory() as temporary:

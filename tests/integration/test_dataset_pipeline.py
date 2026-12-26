@@ -10,7 +10,7 @@ from ipad_llm.datasets import (
     SplitConfig,
 )
 from ipad_llm.pipeline import DatasetProcessor
-from ipad_llm.quality import DuplicateIndex
+from ipad_llm.quality import SQLiteDuplicateIndex
 
 
 class IntegrationTokenizer:
@@ -61,21 +61,21 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                 near_duplicate_hamming_distance=0,
                 split=SplitConfig(0.7, 0.1, 0.1, 0.1, seed=23),
             )
-            shared_index = DuplicateIndex()
-            processor = DatasetProcessor(
-                config, IntegrationTokenizer(), duplicate_index=shared_index
-            )
-            first = processor.process_jsonl(
-                source("fixture/first"), first_file, root / "processed", version="v1"
-            )
-            second = processor.process_jsonl(
-                source("fixture/second"), second_file, root / "processed", version="v1"
-            )
-            first_manifest = json.loads((first / "dataset-manifest.json").read_text())
-            second_manifest = json.loads((second / "dataset-manifest.json").read_text())
-            self.assertEqual(first_manifest["statistics"]["accepted_records"], 1)
-            self.assertEqual(second_manifest["statistics"]["duplicate_records"], 1)
-            self.assertEqual(second_manifest["statistics"]["accepted_records"], 0)
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as shared_index:
+                processor = DatasetProcessor(
+                    config, IntegrationTokenizer(), duplicate_index=shared_index
+                )
+                first = processor.process_jsonl(
+                    source("fixture/first"), first_file, root / "processed", version="v1"
+                )
+                second = processor.process_jsonl(
+                    source("fixture/second"), second_file, root / "processed", version="v1"
+                )
+                first_manifest = json.loads((first / "dataset-manifest.json").read_text())
+                second_manifest = json.loads((second / "dataset-manifest.json").read_text())
+                self.assertEqual(first_manifest["statistics"]["accepted_records"], 1)
+                self.assertEqual(second_manifest["statistics"]["duplicate_records"], 1)
+                self.assertEqual(second_manifest["statistics"]["accepted_records"], 0)
 
     def test_invalid_source_policy_prevents_any_output(self):
         with tempfile.TemporaryDirectory() as temporary:
