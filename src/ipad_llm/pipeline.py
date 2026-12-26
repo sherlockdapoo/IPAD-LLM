@@ -172,7 +172,7 @@ class DatasetProcessor:
                                 rejected_path, raw, record.record_id, ("empty_tokenisation",), stats
                             )
                             continue
-                        if not isinstance(token_ids, (list, tuple)) or any(
+                        if not isinstance(token_ids, list | tuple) or any(
                             type(token_id) is not int
                             or not 0 <= token_id < self.config.expected_vocab_size
                             for token_id in token_ids
