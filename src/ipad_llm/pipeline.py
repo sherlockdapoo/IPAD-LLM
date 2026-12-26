@@ -1,0 +1,347 @@
+"""Streaming, auditable dataset processing and immutable version publication."""
+
+from __future__ import annotations
+
+import ctypes
+import errno
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+from collections import Counter
+from collections.abc import Iterator, Mapping
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+from ipad_llm.datasets import (
+    CorpusRecord,
+    DatasetError,
+    DatasetPolicyError,
+    DatasetSplit,
+    ProcessingConfig,
+    SourceSpec,
+    assign_split,
+    iter_jsonl,
+    stable_hash,
+    utc_timestamp,
+    write_jsonl,
+)
+from ipad_llm.quality import DuplicateIndex, assess_quality
+
+
+class ProtectedEvaluationError(DatasetPolicyError):
+    """Raised when held-out data is accessed outside an explicit evaluation flow."""
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _promote_no_replace(staging: Path, destination: Path) -> None:
+    """Atomically publish a directory without ever replacing an existing version."""
+    if os.name == "nt":
+        os.rename(staging, destination)
+        return
+    if sys.platform == "linux":
+        libc = ctypes.CDLL(None, use_errno=True)
+        renameat2 = getattr(libc, "renameat2", None)
+        if renameat2 is None:
+            raise DatasetError("This Linux platform lacks atomic no-replace directory promotion")
+        renameat2.argtypes = [
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_uint,
+        ]
+        renameat2.restype = ctypes.c_int
+        result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
+        if result == 0:
+            return
+        error_number = ctypes.get_errno()
+        if error_number == errno.EEXIST:
+            raise FileExistsError(destination)
+        raise OSError(error_number, os.strerror(error_number), str(destination))
+    raise DatasetError("Safe atomic no-replace directory promotion is unsupported on this platform")
+
+
+class DatasetProcessor:
+    """Build a content-addressed dataset version from a reviewed, pinned source."""
+
+    def __init__(
+        self,
+        config: ProcessingConfig,
+        tokenizer: Any,
+        *,
+        duplicate_index: DuplicateIndex | None = None,
+    ) -> None:
+        if getattr(tokenizer, "revision", None) != config.tokenizer_revision:
+            raise DatasetError("Tokenizer revision does not match processing configuration")
+        if getattr(tokenizer, "vocab_size", None) != config.expected_vocab_size:
+            raise DatasetError("Tokenizer vocabulary does not match the approved specification")
+        if not callable(getattr(tokenizer, "encode", None)):
+            raise DatasetError("Tokenizer must provide encode(text)")
+        self.config = config
+        self.tokenizer = tokenizer
+        self.duplicates = duplicate_index if duplicate_index is not None else DuplicateIndex()
+
+    def process_jsonl(
+        self,
+        source: SourceSpec,
+        input_path: str | Path,
+        output_root: str | Path,
+        *,
+        version: str,
+    ) -> Path:
+        source.validate(allow_noncommercial=self.config.allow_noncommercial)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
+            raise DatasetError("Version must be a path-safe identifier of at most 128 characters")
+        source_path = Path(input_path)
+        if not source_path.is_file():
+            raise FileNotFoundError(source_path)
+        destination = Path(output_root) / source.source_id.replace("/", "__") / version
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        lock_path = destination.parent / f".{version}.processing.lock"
+        try:
+            descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError as error:
+            raise DatasetError("Another processor owns this dataset version lock") from error
+        os.close(descriptor)
+        try:
+            staging = Path(tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent))
+        except Exception:
+            lock_path.unlink(missing_ok=True)
+            raise
+        stats: dict[str, Any] = {
+            "source_records": 0,
+            "accepted_records": 0,
+            "rejected_records": 0,
+            "duplicate_records": 0,
+            "token_count": 0,
+            "tokens_by_category": Counter(),
+            "records_by_split": Counter(),
+            "rejections_by_reason": Counter(),
+            "sequence_length_sum": 0,
+            "sequence_count": 0,
+        }
+        source_hash = hashlib.sha256()
+        try:
+            split_paths = {
+                split: (staging / f"{split.value}.jsonl").open("w", encoding="utf-8")
+                for split in DatasetSplit
+            }
+            rejected_path = (staging / "rejected.jsonl").open("w", encoding="utf-8")
+            try:
+                with source_path.open("rb") as raw_stream:
+                    for chunk in iter(lambda: raw_stream.read(1024 * 1024), b""):
+                        source_hash.update(chunk)
+                for raw in iter_jsonl(source_path):
+                    stats["source_records"] += 1
+                    try:
+                        record = CorpusRecord.from_mapping(
+                            raw, source_id=source.source_id, category=source.category
+                        )
+                        quality = assess_quality(record, self.config)
+                        if not quality.accepted:
+                            self._reject(
+                                rejected_path, raw, record.record_id, quality.reasons, stats
+                            )
+                            continue
+                        duplicate_reason = self.duplicates.check_and_add(
+                            record.text, self.config.near_duplicate_hamming_distance
+                        )
+                        if duplicate_reason:
+                            self._reject(
+                                rejected_path, raw, record.record_id, (duplicate_reason,), stats
+                            )
+                            stats["duplicate_records"] += 1
+                            continue
+                        token_ids = self.tokenizer.encode(record.text)
+                        if not token_ids:
+                            self._reject(
+                                rejected_path, raw, record.record_id, ("empty_tokenisation",), stats
+                            )
+                            continue
+                        if not isinstance(token_ids, list | tuple) or any(
+                            type(token_id) is not int
+                            or not 0 <= token_id < self.config.expected_vocab_size
+                            for token_id in token_ids
+                        ):
+                            self._reject(
+                                rejected_path, raw, record.record_id, ("invalid_token_ids",), stats
+                            )
+                            continue
+                        split = source.fixed_split or assign_split(
+                            record.group_id, self.config.split
+                        )
+                        stride = self.config.max_sequence_length - self.config.sequence_overlap
+                        for chunk_index, start in enumerate(range(0, len(token_ids), stride)):
+                            chunk = token_ids[start : start + self.config.max_sequence_length]
+                            if not chunk:
+                                continue
+                            item = {
+                                "record_id": record.record_id,
+                                "parent_record_id": record.record_id,
+                                "chunk_index": chunk_index,
+                                "category": record.category,
+                                "source_id": record.source_id,
+                                "source_revision": source.revision,
+                                "split": split.value,
+                                "tokenizer_revision": self.config.tokenizer_revision,
+                                "token_ids": chunk,
+                                "token_count": len(chunk),
+                                "text_hash": stable_hash(record.text),
+                                "quality_indicators": quality.indicators,
+                                "metadata": dict(record.metadata),
+                            }
+                            write_jsonl(split_paths[split], item)
+                            stats["token_count"] += len(chunk)
+                            stats["tokens_by_category"][record.category] += len(chunk)
+                            stats["sequence_length_sum"] += len(chunk)
+                            stats["sequence_count"] += 1
+                        stats["accepted_records"] += 1
+                        stats["records_by_split"][split.value] += 1
+                    except DatasetError as error:
+                        self._reject(
+                            rejected_path,
+                            raw,
+                            str(raw.get("id", "")),
+                            (f"invalid_record:{error}",),
+                            stats,
+                        )
+            finally:
+                for stream in split_paths.values():
+                    stream.close()
+                rejected_path.close()
+
+            file_hashes = {}
+            for path in sorted(staging.glob("*.jsonl")):
+                file_hashes[path.name] = {
+                    "sha256": _sha256_file(path),
+                    "size_bytes": path.stat().st_size,
+                }
+            source_metadata = asdict(source)
+            source_metadata["approval_status"] = source.approval_status.value
+            source_metadata["raw_file_sha256"] = source_hash.hexdigest()
+            manifest = {
+                "format_version": 1,
+                "status": "complete",
+                "dataset_version": version,
+                "source": source_metadata,
+                "processing": {
+                    "config": {
+                        "config_version": self.config.config_version,
+                        "tokenizer_revision": self.config.tokenizer_revision,
+                        "expected_vocab_size": self.config.expected_vocab_size,
+                        "max_sequence_length": self.config.max_sequence_length,
+                        "sequence_overlap": self.config.sequence_overlap,
+                        "split": {
+                            "training": self.config.split.training,
+                            "training_validation": self.config.split.training_validation,
+                            "development_benchmarks": self.config.split.development_benchmarks,
+                            "final_held_out": self.config.split.final_held_out,
+                            "seed": self.config.split.seed,
+                        },
+                        "near_duplicate_hamming_distance": (
+                            self.config.near_duplicate_hamming_distance
+                        ),
+                        "min_characters": self.config.min_characters,
+                        "min_unique_token_ratio": self.config.min_unique_token_ratio,
+                        "max_repeated_line_ratio": self.config.max_repeated_line_ratio,
+                    },
+                    "config_fingerprint": self.config.fingerprint(),
+                    "software_version": "0.1.0",
+                    "created_at": utc_timestamp(),
+                },
+                "statistics": {
+                    "source_records": stats["source_records"],
+                    "accepted_records": stats["accepted_records"],
+                    "rejected_records": stats["rejected_records"],
+                    "duplicate_records": stats["duplicate_records"],
+                    "token_count": stats["token_count"],
+                    "tokens_by_category": dict(stats["tokens_by_category"]),
+                    "records_by_split": dict(stats["records_by_split"]),
+                    "rejections_by_reason": dict(stats["rejections_by_reason"]),
+                    "average_sequence_length": (
+                        stats["sequence_length_sum"] / stats["sequence_count"]
+                        if stats["sequence_count"]
+                        else 0.0
+                    ),
+                },
+                "files": file_hashes,
+            }
+            (staging / "dataset-manifest.json").write_text(
+                json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            _promote_no_replace(staging, destination)
+            return destination
+        except Exception:
+            shutil.rmtree(staging, ignore_errors=True)
+            raise
+        finally:
+            lock_path.unlink(missing_ok=True)
+
+    def _reject(self, stream, raw: Mapping[str, Any], record_id: str, reasons, stats) -> None:
+        stats["rejected_records"] += 1
+        for reason in reasons:
+            stats["rejections_by_reason"][reason] += 1
+        audit = {
+            "record_id": record_id,
+            "source_id": raw.get("source_id"),
+            "reasons": list(reasons),
+            "raw_record_hash": stable_hash(json.dumps(raw, ensure_ascii=False, sort_keys=True)),
+        }
+        if self.config.retain_rejected_records:
+            audit["record"] = dict(raw)
+        write_jsonl(stream, audit)
+
+
+def read_training_split(
+    version_dir: str | Path, split: DatasetSplit | str
+) -> Iterator[dict[str, Any]]:
+    """Stream a non-held-out split; training callers cannot request the protected split."""
+    try:
+        selected_split = DatasetSplit(split)
+    except (TypeError, ValueError) as error:
+        raise DatasetError("Unknown dataset split") from error
+    if selected_split is DatasetSplit.HELD_OUT:
+        raise ProtectedEvaluationError(
+            "Final held-out data is unavailable to training or general-purpose readers"
+        )
+    path = Path(version_dir) / f"{selected_split.value}.jsonl"
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    with path.open("r", encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                yield json.loads(line)
+
+
+def read_final_held_out_for_evaluation(
+    version_dir: str | Path, *, evaluation_run_id: str, acknowledge_isolation: bool
+) -> Iterator[dict[str, Any]]:
+    """Open final held-out data only through an explicitly named evaluation operation."""
+    if (
+        not acknowledge_isolation
+        or not isinstance(evaluation_run_id, str)
+        or not evaluation_run_id.strip()
+    ):
+        raise ProtectedEvaluationError(
+            "Explicit evaluation-run identity and isolation acknowledgement are required"
+        )
+    path = Path(version_dir) / f"{DatasetSplit.HELD_OUT.value}.jsonl"
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    with path.open("r", encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                yield json.loads(line)

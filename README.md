@@ -6,7 +6,7 @@ IPAD LLM is a research and engineering project to build a genuine, data-trained 
 
 ## Status
 
-Phase 2 adds the initial decoder-only Transformer, byte-level BPE tokenizer, and CPU inference path. The model is untrained until a separately approved training phase. Dataset acquisition, training infrastructure, production training, and deployment remain deferred.
+Phase 2 provides the initial decoder-only Transformer, byte-level BPE tokenizer, CPU inference path, and integrity-checked model bundle format. Phase 3 dataset engineering is under development on its dedicated branch. No datasets have been approved, downloaded or processed, and the model remains untrained. No training or paid infrastructure has been started.
 
 ## Roadmap
 
@@ -17,26 +17,25 @@ Phase 2 adds the initial decoder-only Transformer, byte-level BPE tokenizer, and
 5. Training and evaluation.
 6. Scaling and deployment.
 
-## Initial decisions
+## Initial model and tokenizer
 
-- Python 3.11, 3.12, and 3.13 are intended supported versions, subject to CI.
-- Model runtime: CPU-only PyTorch 2.7.1, Hugging Face Tokenizers 0.21.2, and NumPy 2.2.6, declared as the `model` extra and resolved into `uv.lock`.
-- Model architecture: decoder-only Transformer with 4 blocks, width 256, 4 attention heads, SwiGLU width 704, and 512-token context.
-- Tokenizer: byte-level BPE with exactly 8,192 total entries, including seven special tokens.
-- Software licence: Apache-2.0. This does not license datasets, external model weights, or third-party assets.
+- 5,310,720 trainable parameters.
+- Decoder-only Transformer: 4 blocks, width 256, 4 attention heads, SwiGLU width 704, 512-token context.
+- Pre-RMSNorm, RoPE, causal self-attention, tied input/output embeddings and FP32 correctness baseline.
+- Byte-level BPE with exactly 8,192 total entries, including seven special tokens.
 
-The architecture and tokenizer are implemented and tested. The model has not been trained and does not yet have learned language capability.
+The model has not been trained and does not yet have learned language capability. The current architecture is an initial baseline, not a permanent model-size ceiling. Dataset infrastructure is designed independently of parameter count and context length.
 
 ## Development
 
-```bash
-python -m venv .venv
-python -m pip install --upgrade pip uv
-uv sync --locked --extra model
-uv run python -m unittest discover -s tests/unit -v
-uv run python -m unittest discover -s tests/integration -v
-python scripts/check_environment.py
-uv build
-```
+Run the following from a Python 3.11–3.13 environment:
 
-Do not commit datasets, weights, checkpoints, experiment outputs, caches, credentials, or local environments. See [SECURITY.md](SECURITY.md) and the [project documentation](docs/architecture.md).
+    python -m venv .venv
+    python -m pip install --upgrade pip uv
+    uv sync --locked --extra model
+    uv run python -m unittest discover -s tests/unit -v
+    uv run python -m unittest discover -s tests/integration -v
+    python scripts/check_environment.py
+    uv build
+
+Do not commit datasets, weights, checkpoints, experiment outputs, caches, credentials, or local environments. See SECURITY.md and the project documentation.

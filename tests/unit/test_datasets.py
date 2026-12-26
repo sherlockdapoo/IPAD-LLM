@@ -1,0 +1,378 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from ipad_llm.analytics import read_analytics
+from ipad_llm.curriculum import CurriculumPlan, CurriculumStage, normalise_sampling_weights
+from ipad_llm.datasets import (
+    CorpusRecord,
+    DatasetError,
+    DatasetPolicyError,
+    DatasetSplit,
+    ProcessingConfig,
+    ProcessingStatus,
+    SourceSpec,
+    SplitConfig,
+    assign_split,
+    iter_jsonl,
+    normalise_record_text,
+)
+from ipad_llm.pipeline import (
+    DatasetProcessor,
+    ProtectedEvaluationError,
+    read_final_held_out_for_evaluation,
+    read_training_split,
+)
+from ipad_llm.quality import DuplicateIndex, SQLiteDuplicateIndex, assess_quality
+
+
+class FakeTokenizer:
+    revision = "byte-bpe-v1"
+    vocab_size = 8192
+
+    def encode(self, text):
+        return [sum(token.encode("utf-8")) % 8192 for token in text.split()]
+
+
+def approved_source():
+    return SourceSpec(
+        source_id="example/source",
+        publisher="Example",
+        source_url="https://example.invalid/dataset",
+        revision="a" * 40,
+        subset="default",
+        license_id="Apache-2.0",
+        license_url="https://www.apache.org/licenses/LICENSE-2.0",
+        provenance="Synthetic test fixture",
+        category="general_language",
+        approval_status=ProcessingStatus.APPROVED,
+        commercial_use=True,
+        attribution_required=True,
+    )
+
+
+class DatasetPrimitiveTests(unittest.TestCase):
+    def test_message_records_normalise_with_roles(self):
+        text = normalise_record_text(
+            {
+                "messages": [
+                    {"role": "user", "content": "Explain this clearly."},
+                    {"role": "assistant", "content": "Here is a detailed explanation."},
+                ]
+            }
+        )
+        self.assertEqual(
+            text,
+            "user: Explain this clearly.\nassistant: Here is a detailed explanation.",
+        )
+
+    def test_split_config_requires_sum_one(self):
+        with self.assertRaises(DatasetError):
+            SplitConfig(
+                training=0.8,
+                training_validation=0.1,
+                development_benchmarks=0.1,
+                final_held_out=0.1,
+            )
+
+    def test_split_config_rejects_non_finite_proportions(self):
+        with self.assertRaises(DatasetError):
+            SplitConfig(
+                training=float("nan"),
+                training_validation=0.0,
+                development_benchmarks=0.0,
+                final_held_out=1.0,
+            )
+
+    def test_group_split_is_deterministic(self):
+        config = SplitConfig(0.25, 0.25, 0.25, 0.25, seed=7)
+        self.assertEqual(
+            assign_split("conversation-1", config),
+            assign_split("conversation-1", config),
+        )
+        splits = {assign_split(f"group-{index}", config) for index in range(1000)}
+        self.assertEqual(splits, set(DatasetSplit))
+
+    def test_source_requires_explicit_approval(self):
+        source = approved_source()
+        values = {field: getattr(source, field) for field in source.__dataclass_fields__}
+        values["approval_status"] = ProcessingStatus.PENDING_REVIEW
+        with self.assertRaises(DatasetPolicyError):
+            SourceSpec(**values).validate()
+
+    def test_source_rejects_unknown_commercial_rights(self):
+        source = approved_source()
+        values = {field: getattr(source, field) for field in source.__dataclass_fields__}
+        values["commercial_use"] = None
+        with self.assertRaises(DatasetPolicyError):
+            SourceSpec(**values).validate()
+
+    def test_source_rejects_non_boolean_commercial_metadata(self):
+        source = approved_source()
+        values = {field: getattr(source, field) for field in source.__dataclass_fields__}
+        values["commercial_use"] = "yes"
+        with self.assertRaises(DatasetPolicyError):
+            SourceSpec(**values).validate()
+
+    def test_source_rejects_path_traversal_identifier(self):
+        source = approved_source()
+        values = {field: getattr(source, field) for field in source.__dataclass_fields__}
+        values["source_id"] = "../outside"
+        with self.assertRaises(DatasetError):
+            SourceSpec(**values).validate()
+
+    def test_jsonl_rejects_corrupt_rows(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "bad.jsonl"
+            path.write_text('{"id":"one","text":"valid"}\nnot-json\n', encoding="utf-8")
+            with self.assertRaisesRegex(DatasetError, "line 2"):
+                list(iter_jsonl(path))
+
+    def test_duplicate_index_detects_exact_duplicates(self):
+        index = DuplicateIndex()
+        text = "A sufficiently long example with distinct information for testing."
+        self.assertIsNone(index.check_and_add(text))
+        self.assertEqual(index.check_and_add(text), "exact_duplicate")
+
+    def test_sqlite_duplicate_index_persists_across_instances(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "dedup.sqlite"
+            text = "A sufficiently long example with distinct information for testing."
+            with SQLiteDuplicateIndex(database) as index:
+                self.assertIsNone(index.check_and_add(text))
+            with SQLiteDuplicateIndex(database) as reopened:
+                self.assertEqual(reopened.check_and_add(text), "exact_duplicate")
+
+    def test_quality_flags_potential_personal_data(self):
+        config = ProcessingConfig()
+        record = CorpusRecord(
+            "pii",
+            "Contact user@example.com for more information about the account.",
+            "general_language",
+            "example/source",
+        )
+        result = assess_quality(record, config)
+        self.assertFalse(result.accepted)
+        self.assertIn("potential_personal_email", result.reasons)
+
+
+class DatasetPipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.config = ProcessingConfig(
+            max_sequence_length=16,
+            split=SplitConfig(0.25, 0.25, 0.25, 0.25, seed=19),
+            min_characters=20,
+        )
+        self.processor = DatasetProcessor(self.config, FakeTokenizer())
+
+    def write_source(self, path, *, count=80, duplicate=False):
+        rows = []
+        for index in range(count):
+            rows.append(
+                {
+                    "id": f"record-{index}",
+                    "group_id": f"group-{index}",
+                    "category": "general_language",
+                    "text": (
+                        f"Record number {index} describes a distinct educational subject "
+                        f"with several useful facts and a unique identifier code {index * 37}."
+                    ),
+                }
+            )
+        if duplicate:
+            rows.append({**rows[0], "id": "duplicate-record", "group_id": "duplicate-group"})
+        path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+
+    def test_pipeline_publishes_manifest_and_all_four_splits(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            manifest = json.loads((version / "dataset-manifest.json").read_text())
+            self.assertEqual(manifest["status"], "complete")
+            self.assertEqual(manifest["statistics"]["source_records"], 80)
+            self.assertEqual(manifest["statistics"]["accepted_records"], 80)
+            self.assertEqual(
+                set(manifest["statistics"]["records_by_split"]),
+                {split.value for split in DatasetSplit},
+            )
+            training_records = list(read_training_split(version, DatasetSplit.TRAIN))
+            self.assertEqual(
+                len({record["record_id"] for record in training_records}),
+                manifest["statistics"]["records_by_split"][DatasetSplit.TRAIN.value],
+            )
+            with self.assertRaises(ProtectedEvaluationError):
+                list(read_training_split(version, DatasetSplit.HELD_OUT))
+            with self.assertRaises(ProtectedEvaluationError):
+                list(read_training_split(version, DatasetSplit.HELD_OUT.value))
+            held_out = list(
+                read_final_held_out_for_evaluation(
+                    version, evaluation_run_id="eval-001", acknowledge_isolation=True
+                )
+            )
+            self.assertEqual(
+                len({record["record_id"] for record in held_out}),
+                manifest["statistics"]["records_by_split"][DatasetSplit.HELD_OUT.value],
+            )
+
+    def test_fixed_source_split_prevents_benchmark_records_entering_training(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=12)
+            values = {
+                field: getattr(approved_source(), field)
+                for field in approved_source().__dataclass_fields__
+            }
+            values["fixed_split"] = DatasetSplit.HELD_OUT
+            held_out_source = SourceSpec(**values)
+            version = self.processor.process_jsonl(
+                held_out_source, source_file, root / "processed", version="v1"
+            )
+            manifest = json.loads((version / "dataset-manifest.json").read_text())
+            self.assertEqual(
+                manifest["statistics"]["records_by_split"],
+                {DatasetSplit.HELD_OUT.value: 12},
+            )
+            self.assertEqual(list(read_training_split(version, DatasetSplit.TRAIN)), [])
+
+    def test_duplicate_records_are_rejected_and_audited(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=20, duplicate=True)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            manifest = json.loads((version / "dataset-manifest.json").read_text())
+            self.assertEqual(manifest["statistics"]["duplicate_records"], 1)
+            self.assertIn("exact_duplicate", (version / "rejected.jsonl").read_text())
+
+    def test_existing_version_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=10)
+            first = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            before = (first / "dataset-manifest.json").read_bytes()
+            with self.assertRaises(FileExistsError):
+                self.processor.process_jsonl(
+                    approved_source(), source_file, root / "processed", version="v1"
+                )
+            self.assertEqual((first / "dataset-manifest.json").read_bytes(), before)
+
+    def test_corrupt_source_never_publishes_partial_version(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            source_file.write_text('{"id":"ok","text":"A valid long enough record here"}\n{bad\n')
+            with self.assertRaises(DatasetError):
+                self.processor.process_jsonl(
+                    approved_source(), source_file, root / "processed", version="v1"
+                )
+            parent = root / "processed" / "example__source"
+            self.assertFalse((parent / "v1").exists())
+            self.assertEqual(list(parent.glob("*.processing.lock")), [])
+
+    def test_tokenizer_revision_mismatch_is_rejected(self):
+        class IncompatibleTokenizer(FakeTokenizer):
+            revision = "other-revision"
+
+        with self.assertRaises(DatasetError):
+            DatasetProcessor(self.config, IncompatibleTokenizer())
+
+    def test_invalid_token_ids_are_rejected(self):
+        class InvalidTokenizer(FakeTokenizer):
+            def encode(self, text):
+                return [self.vocab_size]
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=1)
+            processor = DatasetProcessor(self.config, InvalidTokenizer())
+            version = processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            manifest = json.loads((version / "dataset-manifest.json").read_text())
+            self.assertEqual(manifest["statistics"]["accepted_records"], 0)
+            self.assertEqual(manifest["statistics"]["rejections_by_reason"]["invalid_token_ids"], 1)
+
+    def test_path_traversal_version_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=1)
+            with self.assertRaises(DatasetError):
+                self.processor.process_jsonl(
+                    approved_source(), source_file, root / "processed", version=".."
+                )
+            self.assertFalse((root / "processed").exists())
+
+    def test_analytics_verifies_artifact_hashes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=12)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            analytics = read_analytics(version)
+            self.assertEqual(analytics.source_records, 12)
+            self.assertGreater(analytics.storage_bytes, 0)
+            train_file = version / f"{DatasetSplit.TRAIN.value}.jsonl"
+            train_file.write_text(train_file.read_text() + "{}\n")
+            with self.assertRaises(DatasetError):
+                read_analytics(version)
+
+    def test_held_out_access_requires_explicit_evaluation_context(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=10)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            with self.assertRaises(ProtectedEvaluationError):
+                list(
+                    read_final_held_out_for_evaluation(
+                        version, evaluation_run_id="", acknowledge_isolation=True
+                    )
+                )
+            with self.assertRaises(ProtectedEvaluationError):
+                list(
+                    read_final_held_out_for_evaluation(
+                        version, evaluation_run_id="eval", acknowledge_isolation=False
+                    )
+                )
+
+
+class CurriculumTests(unittest.TestCase):
+    def test_curriculum_stages_are_configurable(self):
+        plan = CurriculumPlan(
+            "experiment-a",
+            (
+                CurriculumStage("foundation", ("general_language", "knowledge"), 1.0),
+                CurriculumStage("reasoning", ("reasoning", "math"), 0.4),
+            ),
+        )
+        self.assertEqual(len(plan.to_dict()["stages"]), 2)
+
+    def test_sampling_weights_normalise(self):
+        result = normalise_sampling_weights({"conversation": 2, "science": 1})
+        self.assertAlmostEqual(result["conversation"], 2 / 3)
+        self.assertAlmostEqual(sum(result.values()), 1.0)
+
+    def test_zero_sampling_weights_are_rejected(self):
+        with self.assertRaises(DatasetError):
+            normalise_sampling_weights({"conversation": 0, "science": 0})
+
+
+if __name__ == "__main__":
+    unittest.main()

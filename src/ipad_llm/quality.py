@@ -1,0 +1,267 @@
+"""Deterministic quality screening, duplicate detection and audit reasons."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sqlite3
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from ipad_llm.datasets import CorpusRecord, ProcessingConfig, stable_hash
+
+
+_EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
+_PHONE = re.compile(r"(?<!\w)(?:\+?\d[\d .()/-]{7,}\d)(?!\w)")
+_IP = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+_SECRET = re.compile(
+    r"\b(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*\S+",
+    re.I,
+)
+_PROMPT_ATTACK = re.compile(
+    r"\b(ignore|disregard)\s+(all\s+)?(previous|prior)\s+instructions\b",
+    re.I,
+)
+_BOILERPLATE = re.compile(
+    r"(cookie settings|enable javascript|all rights reserved|subscribe to our newsletter)",
+    re.I,
+)
+
+
+@dataclass(frozen=True, slots=True)
+class QualityResult:
+    accepted: bool
+    reasons: tuple[str, ...]
+    indicators: dict[str, float | int | bool] = field(default_factory=dict)
+
+
+class DuplicateIndex:
+    """Exact SHA-256 plus banded SimHash and shingle verification.
+
+    Locality-sensitive bands find a bounded candidate set. A candidate is only
+    called near-duplicate when its word-shingle Jaccard similarity also clears
+    the configured high-similarity threshold.
+    """
+
+    def __init__(
+        self,
+        max_near_candidates: int = 200_000,
+        near_similarity_threshold: float = 0.85,
+    ) -> None:
+        if max_near_candidates < 0 or not 0 < near_similarity_threshold <= 1:
+            raise ValueError("Invalid duplicate-index limits")
+        self._exact: set[str] = set()
+        self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(8)]
+        self._shingles: dict[int, list[frozenset[str]]] = {}
+        self._count = 0
+        self._max_candidates = max_near_candidates
+        self._similarity_threshold = near_similarity_threshold
+
+    @staticmethod
+    def signature(text: str) -> int:
+        words = re.findall(r"\w+", text.lower())
+        if not words:
+            return 0
+        weights = [0] * 64
+        for word in words:
+            digest = hashlib.blake2b(word.encode("utf-8"), digest_size=8).digest()
+            value = int.from_bytes(digest, "big")
+            for bit in range(64):
+                weights[bit] += 1 if value & (1 << bit) else -1
+        result = 0
+        for bit, weight in enumerate(weights):
+            if weight >= 0:
+                result |= 1 << bit
+        return result
+
+    @staticmethod
+    def _shingle_set(text: str) -> frozenset[str]:
+        words = re.findall(r"\w+", text.casefold())
+        if len(words) < 3:
+            return frozenset(words)
+        return frozenset(" ".join(words[index : index + 3]) for index in range(len(words) - 2))
+
+    @staticmethod
+    def _band(signature: int, index: int) -> int:
+        return (signature >> (index * 8)) & 0xFF
+
+    def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+        if not 0 <= max_hamming_distance <= 3:
+            raise ValueError("max_hamming_distance must be between 0 and 3")
+        normalised = " ".join(text.casefold().split())
+        digest = stable_hash(normalised)
+        if digest in self._exact:
+            return "exact_duplicate"
+        signature = self.signature(normalised)
+        shingles = self._shingle_set(normalised)
+        if self._count < self._max_candidates:
+            candidates: set[int] = set()
+            for index, bucket in enumerate(self._buckets):
+                candidates.update(bucket.get(self._band(signature, index), ()))
+            for candidate in candidates:
+                if (signature ^ candidate).bit_count() > max_hamming_distance:
+                    continue
+                for previous in self._shingles.get(candidate, ()):
+                    union = shingles | previous
+                    similarity = len(shingles & previous) / len(union) if union else 1.0
+                    if similarity >= self._similarity_threshold:
+                        return "near_duplicate"
+            for index, bucket in enumerate(self._buckets):
+                bucket.setdefault(self._band(signature, index), set()).add(signature)
+            self._shingles.setdefault(signature, []).append(shingles)
+            self._count += 1
+        self._exact.add(digest)
+        return None
+
+
+def assess_quality(record: CorpusRecord, config: ProcessingConfig) -> QualityResult:
+    text = record.text.strip()
+    reasons: list[str] = []
+    words = re.findall(r"\w+", text.casefold())
+    unique_ratio = len(set(words)) / len(words) if words else 0.0
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    repeated_ratio = 1 - (len(set(lines)) / len(lines)) if lines else 0.0
+    if not text:
+        reasons.append("empty")
+    if len(text) < config.min_characters:
+        reasons.append("too_short")
+    if words and unique_ratio < config.min_unique_token_ratio:
+        reasons.append("low_lexical_diversity")
+    if lines and repeated_ratio > config.max_repeated_line_ratio:
+        reasons.append("repetitive_lines")
+    if _EMAIL.search(text):
+        reasons.append("potential_personal_email")
+    if _PHONE.search(text):
+        reasons.append("potential_personal_phone")
+    if _IP.search(text):
+        reasons.append("potential_personal_ip")
+    if _SECRET.search(text):
+        reasons.append("possible_credential")
+    if _PROMPT_ATTACK.search(text):
+        reasons.append("suspicious_instruction_pattern")
+    if _BOILERPLATE.search(text):
+        reasons.append("boilerplate")
+    indicators: dict[str, float | int | bool] = {
+        "character_count": len(text),
+        "word_count": len(words),
+        "unique_token_ratio": round(unique_ratio, 6),
+        "repeated_line_ratio": round(repeated_ratio, 6),
+        "contains_email_pattern": bool(_EMAIL.search(text)),
+        "contains_phone_pattern": bool(_PHONE.search(text)),
+        "contains_secret_pattern": bool(_SECRET.search(text)),
+    }
+    return QualityResult(not reasons, tuple(sorted(set(reasons))), indicators)
+
+
+class SQLiteDuplicateIndex(DuplicateIndex):
+    """Persistent exact and near-duplicate index for multi-source processing.
+
+    SQLite keeps the full exact-hash and LSH indexes on disk, allowing separate
+    processor instances to share deduplication state across source imports and
+    interrupted processing sessions.
+    """
+
+    def __init__(
+        self,
+        database_path: str | Path,
+        *,
+        max_candidate_checks: int = 2048,
+        near_similarity_threshold: float = 0.85,
+    ) -> None:
+        if max_candidate_checks < 0:
+            raise ValueError("max_candidate_checks cannot be negative")
+        super().__init__(
+            max_near_candidates=max_candidate_checks,
+            near_similarity_threshold=near_similarity_threshold,
+        )
+        path = Path(database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._connection = sqlite3.connect(path)
+        self._connection.execute("PRAGMA foreign_keys = ON")
+        self._connection.execute("PRAGMA journal_mode = WAL")
+        self._connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS records (
+                digest TEXT PRIMARY KEY,
+                signature TEXT NOT NULL,
+                shingles TEXT NOT NULL
+            )
+            """
+        )
+        self._connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS bands (
+                band_index INTEGER NOT NULL,
+                band_value INTEGER NOT NULL,
+                digest TEXT NOT NULL REFERENCES records(digest),
+                PRIMARY KEY (band_index, band_value, digest)
+            )
+            """
+        )
+        self._connection.execute(
+            "CREATE INDEX IF NOT EXISTS idx_bands_lookup ON bands(band_index, band_value)"
+        )
+        self._connection.commit()
+
+    def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+        if not 0 <= max_hamming_distance <= 3:
+            raise ValueError("max_hamming_distance must be between 0 and 3")
+        normalised = " ".join(text.casefold().split())
+        digest = stable_hash(normalised)
+        if self._connection.execute("SELECT 1 FROM records WHERE digest = ?", (digest,)).fetchone():
+            return "exact_duplicate"
+
+        signature = self.signature(normalised)
+        shingles = self._shingle_set(normalised)
+        candidates: set[str] = set()
+        if self._max_candidates:
+            for index in range(8):
+                band_value = self._band(signature, index)
+                rows = self._connection.execute(
+                    """
+                    SELECT digest FROM bands
+                    WHERE band_index = ? AND band_value = ?
+                    LIMIT ?
+                    """,
+                    (index, band_value, self._max_candidates),
+                )
+                candidates.update(row[0] for row in rows)
+
+        for candidate_digest in candidates:
+            row = self._connection.execute(
+                "SELECT signature, shingles FROM records WHERE digest = ?",
+                (candidate_digest,),
+            ).fetchone()
+            if row is None:
+                continue
+            candidate_signature = int(row[0], 16)
+            if (signature ^ candidate_signature).bit_count() > max_hamming_distance:
+                continue
+            previous = frozenset(json.loads(row[1]))
+            union = shingles | previous
+            similarity = len(shingles & previous) / len(union) if union else 1.0
+            if similarity >= self._similarity_threshold:
+                return "near_duplicate"
+
+        with self._connection:
+            inserted = self._connection.execute(
+                "INSERT OR IGNORE INTO records(digest, signature, shingles) VALUES (?, ?, ?)",
+                (digest, f"{signature:016x}", json.dumps(sorted(shingles))),
+            )
+            if inserted.rowcount == 0:
+                return "exact_duplicate"
+            self._connection.executemany(
+                "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
+                [(index, self._band(signature, index), digest) for index in range(8)],
+            )
+        return None
+
+    def close(self) -> None:
+        self._connection.close()
+
+    def __enter__(self) -> SQLiteDuplicateIndex:
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback) -> None:
+        self.close()
