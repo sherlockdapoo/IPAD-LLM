@@ -1,40 +1,48 @@
-# Dataset Governance
+# Dataset governance
 
 Copyright 2026 Sherlock
 
 ## Status
 
-No dataset has been approved, downloaded, processed, or included in training by Phase 1. The sources below are research candidates only, not licence determinations or inclusion claims.
+Phase 3 implements model-independent dataset processing primitives and a research-only source catalogue. No external dataset has been approved, downloaded, processed or included in training. Research candidates are not inclusion approvals.
 
-## Manifest classes
+See dataset-research.md for pinned candidate revisions, observed licence metadata, dataset sizes, decisions and token-budget scenarios. See dataset-engineering.md for processing, split and recovery boundaries.
 
-Maintain separate manifests for training, training validation, development benchmarks, and final held-out evaluation. The final held-out set must not be used for training or model selection.
+## Four isolated groups
 
-## Candidate research areas
+Maintain four distinct dataset groups:
 
-| Capability | Candidate sources | Required review |
-|---|---|---|
-| General text | FineWeb, Cosmopedia | Exact subset/revision, provenance, terms, personal-data risk, filtering |
-| Conversation | OpenAssistant (OASST1), UltraChat | Exact release, source rights, user-content terms, safety and quality |
-| Instructions | Tulu 3 SFT mixture, No Robots | Mixture composition, upstream licences, redistribution conditions |
-| Reasoning | AI2 ARC, GSM8K | Dataset-specific licence, benchmark contamination, split integrity |
-| Maths/science | OpenMathInstruct-2, SciQ | Source provenance, generated-content terms, attribution, quality |
-| Coding | Stack v2, Common Pile Stack v2, CodeParrot | Per-source licence, repository terms, attribution, code safety |
+1. Training data.
+2. Training-validation data.
+3. Development benchmarks.
+4. Protected final held-out evaluation data.
 
-Public accessibility does not establish permission to use a dataset. Composite datasets require review of their constituent sources and exact selected revision.
+The final held-out set must not enter training, validation, prompt development or model tuning. The general training reader rejects the final held-out split. The evaluation reader requires an explicit evaluation-run identifier and isolation acknowledgement. This is an application-level safeguard, not an operating-system security boundary; filesystem permissions and workflow-level separation are also required.
 
-## Required manifest metadata
+## Source approval gate
 
-Record canonical name, publisher, URL, exact revision, subset, split, licence and terms reference, provenance, upstream constituents, download date, processing-code revision, manifest hash, raw/accepted/rejected example counts, token counts, deduplication statistics, PII screening, split assignment, restrictions, and approval status.
+Every source must have a canonical publisher and URL, exact immutable source revision, subset, specific licence identifier and reference, provenance, category, commercial-use determination and attribution review. A source is not processable until it is explicitly marked approved. Unknown, generic or mixed licence metadata is insufficient. Composite datasets require component-level review.
+
+The current approval fields are human attestations. They do not constitute legal advice or automatically verify upstream rights.
+
+## Provenance and version metadata
+
+Every processed version records source identity and revision, licence, subset, source-file SHA-256, processing configuration and fingerprint, tokenizer revision, split seed and proportions, software version, timestamp, record/token counts, rejection reasons, storage sizes and per-file hashes. Versions are immutable and are not overwritten.
 
 ## Quality and leakage controls
 
-Inspect provenance, licence, format, corruption, language, quality, duplicates, and safety risks before processing. Keep source records and processing logs. Detect exact and near-duplicates across splits. Check benchmark contamination and protect final held-out data from training, validation, prompt templates, and tuning.
+The current quality engine records measurable indicators and reason codes for empty/short content, lexical diversity, repeated lines, boilerplate, suspicious instruction patterns, possible credentials and potential personal data. Exact duplicates use normalised SHA-256; near duplicates use bounded SimHash locality-sensitive buckets with Hamming verification. A shared index supports cross-source checks during one processing session.
+
+These heuristics do not detect every semantic duplicate, factual contradiction, unsafe record, generated-text defect or personal-data pattern. Human review remains required. Raw rejected records are not retained by default; the system stores a record hash and rejection reasons.
+
+## Tokenizer compatibility
+
+The dataset engine validates the existing byte-level BPE tokenizer revision and 8,192-entry vocabulary. It stores token IDs with the tokenizer revision. Sequence length is configurable and independent of model architecture; long examples are chunked rather than silently truncated. A future tokenizer revision requires re-tokenisation.
+
+## Recovery and reproducibility
+
+Processing occurs in a staging directory under an exclusive lock. The source file is hashed, each output file is hashed, and a complete manifest is written before atomic no-replace publication. An interrupted run can be restarted from its immutable pinned source and configuration. Fine-grained in-place resume is not yet implemented; inspect stale locks and staging directories before operator cleanup.
 
 ## Licensing boundary
 
-Apache-2.0 applies to project software only. It does not automatically apply to datasets, pretrained weights, generated corpora, or third-party assets. Review each asset independently before download, processing, training, or redistribution.
-
-## Approval gate
-
-A dataset is not authorised until its exact revision, licence, provenance, quality, safety, and split policy have been reviewed and explicitly approved. Phase 1 performs no dataset downloads or processing.
+Apache-2.0 applies to project software only. It does not automatically license datasets, pretrained weights, generated corpora or third-party assets. Each source requires its own review before acquisition, processing, training or redistribution.

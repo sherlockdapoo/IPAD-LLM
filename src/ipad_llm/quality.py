@@ -1,0 +1,115 @@
+"""Deterministic quality screening, duplicate detection and audit reasons."""
+from __future__ import annotations
+
+import hashlib
+import re
+from dataclasses import dataclass, field
+
+from ipad_llm.datasets import CorpusRecord, ProcessingConfig, stable_hash
+
+
+_EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
+_PHONE = re.compile(r"(?<!\w)(?:\+?\d[\d .()/-]{7,}\d)(?!\w)")
+_IP = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+_SECRET = re.compile(r"\b(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*\S+", re.I)
+_PROMPT_ATTACK = re.compile(r"\b(ignore|disregard)\s+(all\s+)?(previous|prior)\s+instructions\b", re.I)
+_BOILERPLATE = re.compile(r"(cookie settings|enable javascript|all rights reserved|subscribe to our newsletter)", re.I)
+
+
+@dataclass(frozen=True, slots=True)
+class QualityResult:
+    accepted: bool
+    reasons: tuple[str, ...]
+    indicators: dict[str, float | int | bool] = field(default_factory=dict)
+
+
+class DuplicateIndex:
+    """Exact SHA-256 plus 8-band SimHash LSH for bounded near-duplicate checks.
+
+    With eight 8-bit bands, any signatures within Hamming distance <= 3 must
+    share at least one band. Candidate verification still uses exact Hamming
+    distance, so band collisions do not themselves reject an example.
+    """
+
+    def __init__(self, max_near_candidates: int = 200_000) -> None:
+        self._exact: set[str] = set()
+        self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(8)]
+        self._count = 0
+        self._max_candidates = max_near_candidates
+
+    @staticmethod
+    def signature(text: str) -> int:
+        words = re.findall(r"\w+", text.lower())
+        if not words:
+            return 0
+        weights = [0] * 64
+        for word in words:
+            value = int.from_bytes(hashlib.blake2b(word.encode("utf-8"), digest_size=8).digest(), "big")
+            for bit in range(64):
+                weights[bit] += 1 if value & (1 << bit) else -1
+        result = 0
+        for bit, weight in enumerate(weights):
+            if weight >= 0:
+                result |= 1 << bit
+        return result
+
+    @staticmethod
+    def _band(signature: int, index: int) -> int:
+        return (signature >> (index * 8)) & 0xFF
+
+    def check_and_add(self, text: str, max_hamming_distance: int = 3) -> str | None:
+        normalised = " ".join(text.casefold().split())
+        digest = stable_hash(normalised)
+        if digest in self._exact:
+            return "exact_duplicate"
+        signature = self.signature(normalised)
+        if self._count < self._max_candidates:
+            candidates: set[int] = set()
+            for index, bucket in enumerate(self._buckets):
+                candidates.update(bucket.get(self._band(signature, index), ()))
+            if any((signature ^ candidate).bit_count() <= max_hamming_distance for candidate in candidates):
+                return "near_duplicate"
+            for index, bucket in enumerate(self._buckets):
+                bucket.setdefault(self._band(signature, index), set()).add(signature)
+            self._count += 1
+        self._exact.add(digest)
+        return None
+
+
+def assess_quality(record: CorpusRecord, config: ProcessingConfig) -> QualityResult:
+    text = record.text.strip()
+    reasons: list[str] = []
+    words = re.findall(r"\w+", text.casefold())
+    unique_ratio = len(set(words)) / len(words) if words else 0.0
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    repeated_ratio = 1 - (len(set(lines)) / len(lines)) if lines else 0.0
+    if not text:
+        reasons.append("empty")
+    if len(text) < config.min_characters:
+        reasons.append("too_short")
+    if words and unique_ratio < config.min_unique_token_ratio:
+        reasons.append("low_lexical_diversity")
+    if lines and repeated_ratio > config.max_repeated_line_ratio:
+        reasons.append("repetitive_lines")
+    if _EMAIL.search(text):
+        reasons.append("potential_personal_email")
+    if _PHONE.search(text):
+        reasons.append("potential_personal_phone")
+    if _IP.search(text):
+        reasons.append("potential_personal_ip")
+    if _SECRET.search(text):
+        reasons.append("possible_credential")
+    if _PROMPT_ATTACK.search(text):
+        reasons.append("suspicious_instruction_pattern")
+    if _BOILERPLATE.search(text):
+        reasons.append("boilerplate")
+    indicators: dict[str, float | int | bool] = {
+        "character_count": len(text),
+        "word_count": len(words),
+        "unique_token_ratio": round(unique_ratio, 6),
+        "repeated_line_ratio": round(repeated_ratio, 6),
+        "contains_email_pattern": bool(_EMAIL.search(text)),
+        "contains_phone_pattern": bool(_PHONE.search(text)),
+        "contains_secret_pattern": bool(_SECRET.search(text)),
+    }
+    return QualityResult(not reasons, tuple(sorted(set(reasons))), indicators)

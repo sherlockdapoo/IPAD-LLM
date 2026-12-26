@@ -1,0 +1,60 @@
+# Dataset research and licensing assessment
+
+Research snapshot: 2026-12-26.
+Status: research only. No dataset is approved, downloaded, or processed for model development.
+
+This catalogue records the exact Hugging Face Hub revision observed during research. Revisions are commit identifiers, not moving branch names. Row counts and storage sizes are Hub-reported metadata and may represent multiple configurations or splits; they are not token counts. A candidate remains blocked until the exact subset, licence text, upstream terms, attribution, privacy, safety and intended use are reviewed and explicitly approved.
+
+## Candidate assessment
+
+| Dataset | Capability | Observed licence | Pinned Hub revision | Rows / storage observed | Decision |
+|---|---|---|---|---|---|
+| [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) | General language, knowledge | ODC-BY-1.0 | 9bb295ddab0e05d785b879661af7260fed5140fc | 52,453,695,892 rows; ~54.8 TB | Defer: enormous, attribution and Common Crawl provenance/privacy review required |
+| [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) | Educational text, knowledge | ODC-BY-1.0 | 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9 | Not established in this query | Candidate: classifier-scored educational web text; review source rights and quality proxy |
+| [Cosmopedia v0.1](https://huggingface.co/datasets/HuggingFaceTB/cosmopedia) | Educational explanations, knowledge | Apache-2.0 (Hub card) | 0ae6ec63f91742bd2d1eaef4f02232c55d719385 | 31,064,744 rows; ~92.2 GB | Candidate: synthetic generated text; measure factuality, style and repetition |
+| [SmolLM-Corpus](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus) | Education, knowledge, code | ODC-BY-1.0 (Hub card) | 3ba9d605774198c5868892d7a8deda78031a781f | Not established in this query | Defer: composite; review each subset and upstream licence separately |
+| [OASST1](https://huggingface.co/datasets/OpenAssistant/oasst1) | Natural conversation, instruction following | Apache-2.0 | fdf72ae0827c1cda404aff25b6603abec9e3399b | 88,838 Hub rows; ~231.5 MB | Candidate: human-generated multilingual conversation; preserve tree structure and inspect moderation/privacy |
+| [UltraChat 200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k) | Conversation, instruction following | MIT (Hub card) | 8049631c405ae6576f93f445c6b8166f76f5505a | 515,311 Hub rows; ~1.62 GB | Candidate: model-generated dialogue; inspect provenance, repetition and quality |
+| [Tulu 3 SFT mixture](https://huggingface.co/datasets/allenai/tulu-3-sft-mixture) | Instructions, reasoning, maths, code | ODC-BY-1.0 collection; mixed upstream terms | b14afda60f1bbebe55d5d2fa1e4df5042f97f8be | 939,343 Hub rows; ~1.41 GB | Do not ingest wholesale: includes non-commercial and heterogeneous subsets |
+| [No Robots](https://huggingface.co/datasets/HuggingFaceH4/no_robots) | Human-written instructions | CC-BY-NC-4.0 | e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b | 10,000 rows; ~22.1 MB | Exclude under default commercial-use policy |
+| [AI2 ARC](https://huggingface.co/datasets/allenai/ai2_arc) | Science, reading comprehension, reasoning | CC-BY-SA-4.0 | 210d026faf9955653af8916fad021475a3f00453 | 7,787 rows; ~1.22 MB | Candidate only after share-alike and benchmark-contamination review |
+| [GSM8K](https://huggingface.co/datasets/openai/gsm8k) | Maths and reasoning | MIT (Hub card) | 740312add88f781978c0658806c59bc2815b9866 | 17,584 Hub rows; ~5.90 MB | Evaluation candidate; split isolation and contamination review before assigning any split |
+| [OpenMathInstruct-2](https://huggingface.co/datasets/nvidia/OpenMathInstruct-2) | Maths, reasoning | CC-BY-4.0 | 469216e3f46f4dacf476b382e192485ea51a143e | 21,972,791 Hub rows; ~12.6 GB | Candidate: synthetic solutions; source-problem overlap with GSM8K/MATH requires decontamination |
+| [SciQ](https://huggingface.co/datasets/allenai/sciq) | Science, reading comprehension | CC-BY-NC-3.0 | 2c94ad3e1aafab77146f384e23536f97a4849815 | 13,679 rows; ~4.68 MB | Exclude under default commercial-use policy |
+| [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2) | Programming, technical knowledge | other; gated terms | b84e2366c1d9e6966a869939bf9c74e848cf28ac | 5,138,458,090 Hub rows; ~724 GB | Exclude pending agreement and per-repository licence/attribution/removal review |
+| [CodeParrot Clean](https://huggingface.co/datasets/codeparrot/codeparrot-clean) | Python code | No explicit licence surfaced in inspected metadata | 35a59fb025bc0a102f7d96eac09d145b896d487b | 5,170,076 rows; ~12.8 GB | Exclude until licence and source repository rights are clarified |
+| [OpenWebMath](https://huggingface.co/datasets/open-web-math/open-web-math) | Mathematical web text | Not established from inspected metadata | fde8ef8de2300f5e778f56261843dab89f230815 | Card reports 6.3M documents / 14.7B tokens | Exclude until exact licence and Common Crawl terms are verified |
+
+## Additional findings
+
+- The Tulu 3 mixture card explicitly says some component datasets are non-commercial. Its aggregate ODC-BY-1.0 label is not sufficient to clear all constituent data.
+- The Stack v2 requires acknowledgement of access terms; its contents retain original repository licences and bulk download has additional agreement requirements.
+- common-pile/stack-v2 did not resolve to an official Hub dataset in the exact-ID lookup. It is not treated as a verified source.
+- A dataset card's licence tag is evidence to investigate, not a legal opinion or a substitute for reading the full licence and upstream terms.
+- The exact revision is pinned here for reproducibility. The selected subset and split are still unresolved for every candidate.
+
+## Current selection status
+
+No source has APPROVED status. The first sources worth a focused legal and quality review are OASST1, UltraChat 200k, Cosmopedia, FineWeb-Edu, and selected OpenMathInstruct-2 subsets. This is a research shortlist, not permission to ingest them. Benchmark datasets should be managed separately from training corpora.
+
+## Token-budget planning
+
+The following are planning scenarios, not training instructions or measured optima. They use 5× / 20× / 50× tokens per parameter as low / reference / high planning multipliers. The 20× reference is inspired by compute-optimal scaling research, but extrapolating it to a 5.31M model is uncertain: the cited experiments focused on models from roughly 70M parameters upward, and the best token budget depends on compute, data quality, architecture, repetition and objective.
+
+| Model size scenario | Conservative (5×) | Moderate (20×) | Ambitious (50×) |
+|---|---:|---:|---:|
+| Current 5.31M | 26.6M tokens | 106.2M tokens | 265.5M tokens |
+| Future 100M | 0.5B tokens | 2B tokens | 5B tokens |
+| Future 1B | 5B tokens | 20B tokens | 50B tokens |
+| Future 7B | 35B tokens | 140B tokens | 350B tokens |
+
+These figures are total tokens seen by the optimiser, not unique corpus tokens. Repeated epochs increase tokens seen without increasing corpus diversity. A later training phase must choose a token budget only after profiling the actual device, establishing a validation baseline, and measuring learning curves and overfitting.
+
+## Storage planning assumptions
+
+The current JSONL token representation is human-inspectable but storage-inefficient. For rough capacity planning only, assume 4–8 bytes per token for JSON integer text plus separators, before metadata, source text, indexes and filesystem overhead. Thus 100M processed tokens could occupy approximately 0.4–0.8 GB for token arrays alone. This is an estimate, not a measurement. A future packed binary format could reduce token storage, but requires a versioned format migration and compatibility tests. Raw data storage depends heavily on source format and compression; use actual source file sizes and measured processed output sizes before provisioning.
+
+## References
+
+- Official dataset cards and Hub metadata linked in the table; pinned revisions are the exact commit SHAs inspected on 2026-12-26.
+- Hoffmann et al., [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556), NeurIPS 2022. The paper studies the trade-off between model parameters, tokens and compute; it does not prescribe a universal multiplier for this project.

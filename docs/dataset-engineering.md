@@ -1,0 +1,60 @@
+# Dataset engine architecture
+
+## Scope and non-goals
+
+Phase 3 introduces model-independent dataset infrastructure. It does not modify ModelConfig, the Transformer, the byte-level BPE tokenizer, baseline bundles, inference, or training. It does not download datasets or begin model training. Dataset acquisition is separate from processing and requires a pinned source plus explicit licence approval.
+
+## Package boundaries
+
+- datasets.py: source metadata, policy gate, records, split/config types, stable hashes and streaming JSONL input.
+- sources.py: research-only catalogue of inspected candidates and pinned Hub revisions.
+- quality.py: deterministic heuristic quality indicators, PII/credential pattern screening, boilerplate flags and exact/near-duplicate detection.
+- pipeline.py: streaming normalisation, tokenisation, context chunking, split routing, rejection audit, manifest creation, immutable publication and protected split readers.
+- curriculum.py: model-independent ordered stages and configurable sampling weights.
+- analytics.py: manifest-backed corpus analytics with artifact hash and inventory verification.
+
+The code uses the standard library and the existing tokenizer interface. It intentionally does not add the Hugging Face datasets library, Arrow, pandas or a download client as a mandatory dependency. External source loaders can supply mappings to a future adapter; this release's built-in importer is JSONL and JSONL.GZ.
+
+## Licence and provenance gate
+
+A SourceSpec requires a publisher, URL, exact 40/64-character commit, subset, specific licence identifier, licence reference, provenance and category. It is rejected unless its status is explicitly APPROVED, commercial-use status is known and compatible with the configured policy, and attribution obligations have been reviewed. other, unknown and generic cc licence labels are rejected. Research catalogue entries are never automatically promoted to approved sources.
+
+The approval booleans are human attestations, not automated legal determinations. The system does not independently prove that a publisher owns every record or that a licence covers every upstream component.
+
+## Quality engine
+
+Each record receives deterministic indicators: character/word counts, unique-token ratio and repeated-line ratio. Configurable rules flag empty/short content, low lexical diversity, repeated lines, boilerplate, suspicious instruction patterns, possible credentials, and potential email/phone/IP personal data. Rejection reasons and a hash of each rejected raw record are retained. Raw rejected content is not retained by default; the opt-in retention flag must be considered against privacy and licence restrictions.
+
+Exact duplicates use normalised-text SHA-256. Near-duplicate candidates use 64-bit SimHash locality-sensitive bands and exact Hamming verification. This is a heuristic, not semantic deduplication. A shared DuplicateIndex can be passed to successive source processors to detect cross-source duplicates in one processing session. The in-memory index is capped; after the cap, exact deduplication continues but near-duplicate detection stops adding candidates. Very large corpora need a persistent external index before processing at scale.
+
+The rules are intentionally transparent and explainable. They do not reliably identify factual contradictions, all low-quality generated text, all PII, or every safety-policy violation. Human review and more capable classifiers remain necessary before large-scale ingestion.
+
+## Split integrity
+
+The system names four separate groups: training, training_validation, development_benchmarks, and final_held_out. Split ratios and seed are configuration, not fixed category proportions. A stable hash of a group identifier assigns all records from one conversation/group to the same split. Each processed record carries its split, source revision, tokenizer revision and source/category identifiers.
+
+General-purpose training readers reject the final held-out split. A separate evaluation reader requires a named evaluation run and explicit isolation acknowledgement. This is an application-level guardrail, not an operating-system security boundary: the files must also be stored with restrictive filesystem permissions and excluded from training manifests, backups used for training, prompts and tuning workflows. Development benchmarks can be repeatedly observed and must be tracked as such. Benchmark contamination checks are not yet semantic; exact and near-duplicate screening is the current foundation.
+
+## Tokenisation and model independence
+
+The processor validates the existing tokenizer revision and 8,192-entry vocabulary. The configured sequence length is independent of model architecture and defaults to the current 512-token context. Long records are split into overlapping or non-overlapping token chunks according to configuration; no content is silently truncated. Token IDs and their tokenizer revision are stored in each example. Reuse with a future tokenizer requires re-tokenisation; reuse with a compatible unchanged tokenizer is possible. Model configuration is intentionally not embedded in corpus identity, so the same corpus can support multiple model sizes and context lengths.
+
+## Immutable versions and recovery
+
+A version includes source revision, licence metadata, raw-file SHA-256, processing configuration and fingerprint, tokenizer revision, timestamp, software version, statistics and per-file hashes. Processing writes to a sibling staging directory, holds an exclusive lock, hashes the source before processing, and publishes only a complete version using atomic no-replace directory promotion. Existing versions are never overwritten.
+
+An interrupted or corrupt run cannot publish a complete manifest. Restart by preserving the raw source, inspecting/removing only an operator-confirmed stale lock and incomplete staging directory, then re-running with the same pinned source and configuration. The current implementation is restartable from the immutable source, not checkpoint-resumable within a partially processed file. Fine-grained offset recovery is deferred until a durable journal and replay protocol can be tested.
+
+## Analytics
+
+read_analytics reads only completed manifests, verifies the exact JSONL inventory and SHA-256/byte size of each listed artifact, then exposes source/accepted/rejected/duplicate counts, tokens, per-category tokens, split counts, rejection reasons, average sequence length and storage bytes. It never fabricates processing metrics. No actual corpus has been processed in this phase.
+
+## Future scaling
+
+- Category names are data values rather than a fixed enum; new categories do not require schema changes.
+- Sampling weights and curriculum stages are experiment configuration.
+- Source and processing manifests do not hardcode model parameter counts.
+- Token budgets and sequence length are independent configuration.
+- Current in-memory near-duplicate indexing is suitable for controlled small/medium processing only; larger corpora need a persistent LSH/MinHash index and sharded processing.
+- Current JSONL token arrays are inspectable but not storage-optimal; packed arrays require a future versioned storage format.
+- No training or performance claim follows from adding this infrastructure.
