@@ -43,7 +43,13 @@ def _promote_no_replace(staging: Path, destination: Path) -> None:
         renameat2 = getattr(libc, "renameat2", None)
         if renameat2 is None:
             raise DatasetError("This Linux platform lacks atomic no-replace directory promotion")
-        renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+        renameat2.argtypes = [
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_uint,
+        ]
         renameat2.restype = ctypes.c_int
         result = renameat2(-100, os.fsencode(staging), -100, os.fsencode(destination), 1)
         if result == 0:
@@ -123,18 +129,25 @@ class DatasetProcessor:
                         )
                         quality = assess_quality(record, self.config)
                         if not quality.accepted:
-                            self._reject(rejected_path, raw, record.record_id, quality.reasons, stats)
+                            self._reject(
+                                rejected_path, raw, record.record_id, quality.reasons, stats
+                            )
                             continue
                         duplicate_reason = self.duplicates.check_and_add(
                             record.text, self.config.near_duplicate_hamming_distance
                         )
                         if duplicate_reason:
-                            self._reject(rejected_path, raw, record.record_id, (duplicate_reason,), stats)
+                            self._reject(
+                                rejected_path, raw, record.record_id, (duplicate_reason,), stats
+                            )
                             stats["duplicate_records"] += 1
                             continue
                         token_ids = self.tokenizer.encode(record.text)
                         if not token_ids:
-                            self._reject(rejected_path, raw, record.record_id, ("empty_tokenisation",), stats)
+                            self._reject(
+                                rejected_path, raw, record.record_id,
+                                ("empty_tokenisation",), stats
+                            )
                             continue
                         split = assign_split(record.group_id, self.config.split)
                         stride = self.config.max_sequence_length - self.config.sequence_overlap
@@ -166,8 +179,11 @@ class DatasetProcessor:
                         stats["records_by_split"][split.value] += 1
                     except DatasetError as error:
                         self._reject(
-                            rejected_path, raw, str(raw.get("id", "")),
-                            (f"invalid_record:{error}",), stats
+                            rejected_path,
+                            raw,
+                            str(raw.get("id", "")),
+                            (f"invalid_record:{error}",),
+                            stats,
                         )
             finally:
                 for stream in split_paths.values():

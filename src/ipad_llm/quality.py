@@ -11,9 +11,18 @@ from ipad_llm.datasets import CorpusRecord, ProcessingConfig, stable_hash
 _EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 _PHONE = re.compile(r"(?<!\w)(?:\+?\d[\d .()/-]{7,}\d)(?!\w)")
 _IP = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
-_SECRET = re.compile(r"\b(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*\S+", re.I)
-_PROMPT_ATTACK = re.compile(r"\b(ignore|disregard)\s+(all\s+)?(previous|prior)\s+instructions\b", re.I)
-_BOILERPLATE = re.compile(r"(cookie settings|enable javascript|all rights reserved|subscribe to our newsletter)", re.I)
+_SECRET = re.compile(
+    r"\b(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*\S+",
+    re.I,
+)
+_PROMPT_ATTACK = re.compile(
+    r"\b(ignore|disregard)\s+(all\s+)?(previous|prior)\s+instructions\b",
+    re.I,
+)
+_BOILERPLATE = re.compile(
+    r"(cookie settings|enable javascript|all rights reserved|subscribe to our newsletter)",
+    re.I,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,7 +53,8 @@ class DuplicateIndex:
             return 0
         weights = [0] * 64
         for word in words:
-            value = int.from_bytes(hashlib.blake2b(word.encode("utf-8"), digest_size=8).digest(), "big")
+            digest = hashlib.blake2b(word.encode("utf-8"), digest_size=8).digest()
+            value = int.from_bytes(digest, "big")
             for bit in range(64):
                 weights[bit] += 1 if value & (1 << bit) else -1
         result = 0
@@ -67,7 +77,11 @@ class DuplicateIndex:
             candidates: set[int] = set()
             for index, bucket in enumerate(self._buckets):
                 candidates.update(bucket.get(self._band(signature, index), ()))
-            if any((signature ^ candidate).bit_count() <= max_hamming_distance for candidate in candidates):
+            near_match = any(
+                (signature ^ candidate).bit_count() <= max_hamming_distance
+                for candidate in candidates
+            )
+            if near_match:
                 return "near_duplicate"
             for index, bucket in enumerate(self._buckets):
                 bucket.setdefault(self._band(signature, index), set()).add(signature)

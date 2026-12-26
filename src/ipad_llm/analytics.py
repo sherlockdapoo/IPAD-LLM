@@ -65,7 +65,9 @@ def read_analytics(version_dir: str | Path) -> CorpusAnalytics:
         with path.open("rb") as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b""):
                 digest_builder.update(chunk)
-        if digest_builder.hexdigest() != record.get("sha256") or path.stat().st_size != record.get("size_bytes"):
+        digest_matches = digest_builder.hexdigest() == record.get("sha256")
+        size_matches = path.stat().st_size == record.get("size_bytes")
+        if not digest_matches or not size_matches:
             raise DatasetError(f"Dataset artifact integrity check failed: {name}")
     stats = manifest.get("statistics")
     if not isinstance(stats, dict):

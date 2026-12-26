@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Iterable, Iterator, Mapping, TextIO
+from typing import Any, Iterator, Mapping, TextIO
 
 
 class DatasetError(ValueError):
@@ -87,7 +87,13 @@ class CorpusRecord:
     metadata: Mapping[str, Any] = field(default_factory=dict)
 
     @classmethod
-    def from_mapping(cls, value: Mapping[str, Any], *, source_id: str, category: str) -> "CorpusRecord":
+    def from_mapping(
+        cls,
+        value: Mapping[str, Any],
+        *,
+        source_id: str,
+        category: str,
+    ) -> "CorpusRecord":
         record_id = str(value.get("id") or value.get("record_id") or "").strip()
         if not record_id:
             raise DatasetError("Record is missing a stable id")
@@ -114,7 +120,9 @@ def normalise_record_text(value: Mapping[str, Any]) -> str:
         for message in messages:
             if not isinstance(message, Mapping):
                 continue
-            role = str(message.get("role") or message.get("from") or "unknown").strip().lower()
+            role = str(
+                message.get("role") or message.get("from") or "unknown"
+            ).strip().lower()
             content = message.get("content") or message.get("value") or ""
             if isinstance(content, str) and content.strip():
                 parts.append(f"{role}: {content.strip()}")
@@ -159,7 +167,10 @@ class ProcessingConfig:
             raise DatasetError("Unsupported processing configuration version")
         if not self.tokenizer_revision or self.expected_vocab_size != 8192:
             raise DatasetError("Processing requires the approved 8192-entry tokenizer")
-        if self.max_sequence_length < 1 or not 0 <= self.sequence_overlap < self.max_sequence_length:
+        if (
+            self.max_sequence_length < 1
+            or not 0 <= self.sequence_overlap < self.max_sequence_length
+        ):
             raise DatasetError("Invalid sequence length or overlap")
         if not 0 <= self.near_duplicate_hamming_distance <= 8:
             raise DatasetError("Near-duplicate distance must be between 0 and 8")
@@ -184,7 +195,10 @@ def assign_split(group_id: str, config: SplitConfig) -> DatasetSplit:
     edges = (
         (config.training, DatasetSplit.TRAIN),
         (config.training + config.training_validation, DatasetSplit.TRAIN_VALIDATION),
-        (config.training + config.training_validation + config.development_benchmarks, DatasetSplit.DEVELOPMENT),
+        (
+            config.training + config.training_validation + config.development_benchmarks,
+            DatasetSplit.DEVELOPMENT,
+        ),
     )
     for edge, split in edges:
         if fraction < edge:
