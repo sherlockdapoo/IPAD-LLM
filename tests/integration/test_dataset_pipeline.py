@@ -154,14 +154,17 @@ if __name__ == "__main__":
 class RealTokenizerIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # 8,836 distinct printable-ASCII byte pairs provide enough BPE merge
-        # candidates to train the exact vocabulary without external data.
-        pairs = [
-            chr(left) + chr(right)
-            for left in range(33, 127)
-            for right in range(33, 127)
-        ]
-        cls.tokenizer = ByteBPETokenizer.train_from_iterator([" ".join(pairs)])
+        # 20,000 unique four-letter words provide enough staged BPE merges
+        # (character pairs, then word-pair merges) without external data.
+        def word(index):
+            letters = []
+            for _ in range(4):
+                index, remainder = divmod(index, 26)
+                letters.append(chr(ord("a") + remainder))
+            return "".join(reversed(letters))
+
+        corpus = " ".join(word(index) for index in range(20_000))
+        cls.tokenizer = ByteBPETokenizer.train_from_iterator([corpus])
 
     def test_exact_approved_vocabulary_and_special_tokens(self):
         from ipad_llm.tokenizer import SPECIAL_TOKENS
