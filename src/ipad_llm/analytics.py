@@ -44,6 +44,8 @@ class CorpusAnalytics:
 def read_analytics(version_dir: str | Path) -> CorpusAnalytics:
     root = Path(version_dir)
     manifest_path = root / "dataset-manifest.json"
+    if root.is_symlink() or not root.is_dir():
+        raise DatasetError("Dataset version directory is missing or unsafe")
     if not manifest_path.is_file() or manifest_path.is_symlink():
         raise DatasetError("Dataset manifest is missing or unsafe")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -53,12 +55,31 @@ def read_analytics(version_dir: str | Path) -> CorpusAnalytics:
     if not isinstance(file_records, dict):
         raise DatasetError("Dataset file inventory is missing")
     expected_names = set(file_records)
-    actual_names = {path.name for path in root.glob("*.jsonl") if path.is_file()}
-    if expected_names != actual_names:
+    actual_paths = list(root.rglob("*"))
+    if any(path.is_symlink() for path in actual_paths):
+        raise DatasetError("Dataset version contains a symbolic link")
+    actual_names = {
+        path.relative_to(root).as_posix() for path in actual_paths if path.is_file()
+    }
+    if expected_names | {"dataset-manifest.json"} != actual_names:
         raise DatasetError("Dataset file inventory does not match the version directory")
     for name, record in file_records.items():
-        if Path(name).name != name or not isinstance(record, dict):
-            raise DatasetError("Dataset manifest contains an unsafe file path")
+        if (
+            Path(name).name != name
+            or Path(name).is_absolute()
+            or not isinstance(record, dict)
+            or set(record) != {"sha256", "size_bytes"}
+        ):
+            raise DatasetError("Dataset manifest contains an unsafe file record")
+        if (
+            not isinstance(record["sha256"], str)
+            or len(record["sha256"]) != 64
+            or any(character not in "0123456789abcdef" for character in record["sha256"])
+            or isinstance(record["size_bytes"], bool)
+            or not isinstance(record["size_bytes"], int)
+            or record["size_bytes"] < 0
+        ):
+            raise DatasetError("Dataset manifest contains invalid integrity metadata")
         path = root / name
         if path.is_symlink() or not path.is_file():
             raise DatasetError(f"Dataset artifact is missing or unsafe: {name}")

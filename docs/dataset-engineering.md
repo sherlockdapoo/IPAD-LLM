@@ -86,3 +86,12 @@ Duplicate-index transactions roll back on ordinary processing and publication ex
 The processor re-hashes the input after streaming and refuses publication if the bytes changed during processing. Failed runs discard staging and can be retried from the same pinned input; resumable byte-offset checkpoints are not implemented.
 
 Performance profiling on representative corpora has not been run. The current SQLite write transaction serialises concurrent import writers for the duration of an import, favouring consistency over parallel ingestion. Benchmark before changing that trade-off.
+
+
+## Split integrity and audit details
+
+Group assignments are stable across sources and persisted as SHA-256 group identifiers with their split. Reusing a conversation/group identifier under a different split is rejected even when the record text differs. Exact and near-duplicate content also carries split provenance; conflicting split reuse is rejected. Records include a hashed group identifier and whether their split was assigned by a pinned source rule or the stable group-hash policy.
+
+Sources marked evaluation-only must be explicitly pinned to development benchmarks or final held-out evaluation; they cannot be assigned to training or training-validation. This is a metadata guard and depends on the source reviewer correctly marking benchmark/evaluation sources.
+
+The analytics reader now rejects unexpected files, symbolic links, unsafe inventory paths and malformed file-integrity metadata before returning corpus statistics.

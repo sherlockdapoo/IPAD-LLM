@@ -417,6 +417,26 @@ class DatasetPipelineTests(unittest.TestCase):
             self.assertFalse((parent / "v1").exists())
             self.assertEqual(list(parent.glob("*.processing.lock")), [])
 
+    def test_analytics_rejects_unlisted_artifacts_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=8)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+            extra = version / "unexpected.txt"
+            extra.write_text("not in the manifest", encoding="utf-8")
+            with self.assertRaises(DatasetError):
+                read_analytics(version)
+            extra.unlink()
+            external = root / "external.txt"
+            external.write_text("external", encoding="utf-8")
+            link = version / "unexpected-link.jsonl"
+            link.symlink_to(external)
+            with self.assertRaises(DatasetError):
+                read_analytics(version)
+
     def test_tokenizer_revision_mismatch_is_rejected(self):
         class IncompatibleTokenizer(FakeTokenizer):
             revision = "other-revision"
