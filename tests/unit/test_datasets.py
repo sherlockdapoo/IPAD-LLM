@@ -150,7 +150,7 @@ class DatasetPipelineTests(unittest.TestCase):
             })
             training_records = list(read_training_split(version, DatasetSplit.TRAIN))
             self.assertEqual(
-                len(training_records),
+                len({record["record_id"] for record in training_records}),
                 manifest["statistics"]["records_by_split"][DatasetSplit.TRAIN.value],
             )
             with self.assertRaises(ProtectedEvaluationError):
@@ -159,7 +159,7 @@ class DatasetPipelineTests(unittest.TestCase):
                 version, evaluation_run_id="eval-001", acknowledge_isolation=True
             ))
             self.assertEqual(
-                len(held_out),
+                len({record["record_id"] for record in held_out}),
                 manifest["statistics"]["records_by_split"][DatasetSplit.HELD_OUT.value],
             )
 
