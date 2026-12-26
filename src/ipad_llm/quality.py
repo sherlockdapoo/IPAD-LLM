@@ -33,18 +33,26 @@ class QualityResult:
 
 
 class DuplicateIndex:
-    """Exact SHA-256 plus 8-band SimHash LSH for bounded near-duplicate checks.
+    """Exact SHA-256 plus banded SimHash and shingle verification.
 
-    With eight 8-bit bands, any signatures within Hamming distance <= 3 must
-    share at least one band. Candidate verification still uses exact Hamming
-    distance, so band collisions do not themselves reject an example.
+    Locality-sensitive bands find a bounded candidate set. A candidate is only
+    called near-duplicate when its word-shingle Jaccard similarity also clears
+    the configured high-similarity threshold.
     """
 
-    def __init__(self, max_near_candidates: int = 200_000) -> None:
+    def __init__(
+        self,
+        max_near_candidates: int = 200_000,
+        near_similarity_threshold: float = 0.85,
+    ) -> None:
+        if max_near_candidates < 0 or not 0 < near_similarity_threshold <= 1:
+            raise ValueError("Invalid duplicate-index limits")
         self._exact: set[str] = set()
         self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(8)]
+        self._shingles: dict[int, list[frozenset[str]]] = {}
         self._count = 0
         self._max_candidates = max_near_candidates
+        self._similarity_threshold = near_similarity_threshold
 
     @staticmethod
     def signature(text: str) -> int:
@@ -64,6 +72,16 @@ class DuplicateIndex:
         return result
 
     @staticmethod
+    def _shingle_set(text: str) -> frozenset[str]:
+        words = re.findall(r"\w+", text.casefold())
+        if len(words) < 3:
+            return frozenset(words)
+        return frozenset(
+            " ".join(words[index : index + 3])
+            for index in range(len(words) - 2)
+        )
+
+    @staticmethod
     def _band(signature: int, index: int) -> int:
         return (signature >> (index * 8)) & 0xFF
 
@@ -73,18 +91,22 @@ class DuplicateIndex:
         if digest in self._exact:
             return "exact_duplicate"
         signature = self.signature(normalised)
+        shingles = self._shingle_set(normalised)
         if self._count < self._max_candidates:
             candidates: set[int] = set()
             for index, bucket in enumerate(self._buckets):
                 candidates.update(bucket.get(self._band(signature, index), ()))
-            near_match = any(
-                (signature ^ candidate).bit_count() <= max_hamming_distance
-                for candidate in candidates
-            )
-            if near_match:
-                return "near_duplicate"
+            for candidate in candidates:
+                if (signature ^ candidate).bit_count() > max_hamming_distance:
+                    continue
+                for previous in self._shingles.get(candidate, ()):
+                    union = shingles | previous
+                    similarity = len(shingles & previous) / len(union) if union else 1.0
+                    if similarity >= self._similarity_threshold:
+                        return "near_duplicate"
             for index, bucket in enumerate(self._buckets):
                 bucket.setdefault(self._band(signature, index), set()).add(signature)
+            self._shingles.setdefault(signature, []).append(shingles)
             self._count += 1
         self._exact.add(digest)
         return None
