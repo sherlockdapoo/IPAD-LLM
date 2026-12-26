@@ -58,3 +58,37 @@ The current JSONL token representation is human-inspectable but storage-ineffici
 
 - Official dataset cards and Hub metadata linked in the table; pinned revisions are the exact commit SHAs inspected on 2026-12-26.
 - Hoffmann et al., [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556), NeurIPS 2022. The paper studies the trade-off between model parameters, tokens and compute; it does not prescribe a universal multiplier for this project.
+
+## Commercial-use, attribution and subset review
+
+The summaries below describe the general obligations associated with the observed licence identifier. They are not a legal clearance of the dataset contents or upstream records.
+
+| Observed licence | Commercial use at licence level | Attribution / conditions to review |
+|---|---|---|
+| ODC-BY-1.0 | Generally permitted | Attribute the database/source, retain required notices, link the licence and indicate changes as required by the licence |
+| Apache-2.0 | Permitted | Include the licence and applicable NOTICE/copyright notices; preserve relevant attribution and state changes where required |
+| MIT | Permitted | Include the copyright and permission notice with copies or substantial portions |
+| CC-BY-4.0 | Permitted | Give appropriate credit, link the licence, indicate changes and avoid implying endorsement |
+| CC-BY-SA-4.0 | Permitted | Give appropriate credit and assess ShareAlike obligations for adaptations and redistribution |
+| CC-BY-NC-4.0 / CC-BY-NC-3.0 | Not permitted for commercial use | Attribution is required, but the non-commercial restriction makes these incompatible with the default project policy |
+| other, unknown, mixed or gated terms | Not established | Do not acquire or ingest until exact terms and upstream rights are reviewed |
+
+Important source-specific conclusions:
+
+- FineWeb, FineWeb-Edu and the SmolLM-Corpus carry ODC-BY metadata, but the underlying web-source provenance, subset-level terms and privacy risks still require review.
+- Cosmopedia, OASST1 and the Tulu 3 mixture have Apache-2.0 or ODC-BY collection metadata respectively, but collection metadata does not clear every upstream record in a composite mixture.
+- UltraChat 200k and GSM8K have MIT metadata; preserve the required copyright and permission notices and check the exact source card and revision.
+- AI2 ARC and OpenMathInstruct-2 have Creative Commons attribution/share-alike or attribution terms; benchmark overlap and redistribution obligations need separate review.
+- No Robots and SciQ are non-commercial and remain excluded under the default policy.
+- The Stack v2 is gated and retains per-repository original licences; its aggregate metadata is not a substitute for per-repository rights review.
+- CodeParrot Clean and OpenWebMath remain excluded because the exact applicable licence was not established in the inspected metadata.
+
+### Subset and language status
+
+The Hub commit SHA is pinned for each candidate, but the exact configuration/subset and split to be used have not yet been selected and pinned for any candidate. The word "default" in the research-only helper is a placeholder, not an approved subset. This is a deliberate blocker: no candidate can pass the source approval gate until the exact subset and its terms are recorded.
+
+OASST1 is multilingual. For the other candidates, language coverage must be confirmed against the exact configuration and source card before ingestion; do not assume that a dataset-level label or a broad corpus description establishes its language distribution.
+
+### Privacy, safety and quality risks
+
+Web-crawl datasets may contain personal information, copyrighted source material, boilerplate and unsafe content. Conversation datasets may contain user-provided personal information, moderation-sensitive content or malformed message trees. Synthetic datasets may contain factual errors, repetitive patterns or model-generated artifacts. The Phase 3 heuristic filters are an initial screening layer, not a guarantee that all such material is detected. Each chosen subset requires sampling, manual review, duplicate/contamination checks and documented rejection thresholds before approval.
