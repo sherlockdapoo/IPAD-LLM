@@ -9,11 +9,12 @@ import gzip
 import hashlib
 import json
 import re
+from collections.abc import Iterator, Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Iterator, Mapping, TextIO
+from typing import Any, TextIO
 
 
 class DatasetError(ValueError):
@@ -93,7 +94,7 @@ class CorpusRecord:
         *,
         source_id: str,
         category: str,
-    ) -> "CorpusRecord":
+    ) -> CorpusRecord:
         record_id = str(value.get("id") or value.get("record_id") or "").strip()
         if not record_id:
             raise DatasetError("Record is missing a stable id")
@@ -181,16 +182,16 @@ class ProcessingConfig:
 
     def fingerprint(self) -> str:
         payload = json.dumps(asdict(self), sort_keys=True, separators=(",", ":"))
-        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+        return hashlib.sha256(payload.encode()).hexdigest()
 
 
 def stable_hash(value: str) -> str:
-    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+    return hashlib.sha256(value.encode()).hexdigest()
 
 
 def assign_split(group_id: str, config: SplitConfig) -> DatasetSplit:
     """Assign whole groups deterministically so conversation siblings cannot leak."""
-    digest = hashlib.sha256(f"{config.seed}:{group_id}".encode("utf-8")).digest()
+    digest = hashlib.sha256(f"{config.seed}:{group_id}".encode()).digest()
     fraction = int.from_bytes(digest[:8], "big") / 2**64
     edges = (
         (config.training, DatasetSplit.TRAIN),

@@ -29,7 +29,10 @@ RESEARCH_CANDIDATES = (
         52_453_695_892,
         54_812_538_723_397,
         "defer",
-        ("Very large; ODC-BY attribution; Common Crawl source-rights and personal-data review; subset pinning required.",),
+        (
+            "Very large; ODC-BY attribution; Common Crawl source-rights and personal-data review; "
+            "subset pinning required.",
+        ),
     ),
     ResearchCandidate(
         "HuggingFaceFW/fineweb-edu",
@@ -39,7 +42,9 @@ RESEARCH_CANDIDATES = (
         None,
         None,
         "candidate",
-        ("Educational-quality classifier is a proxy; review subset and underlying web provenance.",),
+        (
+            "Educational-quality classifier is a proxy; review subset and underlying web provenance.",
+        ),
     ),
     ResearchCandidate(
         "HuggingFaceTB/cosmopedia",
@@ -59,7 +64,10 @@ RESEARCH_CANDIDATES = (
         None,
         None,
         "defer",
-        ("Composite corpus; each subset and upstream source requires separate licence and provenance review.",),
+        (
+            "Composite corpus; each subset and upstream source requires separate licence "
+            "and provenance review.",
+        ),
     ),
     ResearchCandidate(
         "OpenAssistant/oasst1",
@@ -69,7 +77,10 @@ RESEARCH_CANDIDATES = (
         88_838,
         231_507_594,
         "candidate",
-        ("Human-authored multilingual conversation; privacy, moderation and message-tree reconstruction required.",),
+        (
+            "Human-authored multilingual conversation; privacy, moderation and message-tree "
+            "reconstruction required.",
+        ),
     ),
     ResearchCandidate(
         "HuggingFaceH4/ultrachat_200k",
@@ -89,7 +100,10 @@ RESEARCH_CANDIDATES = (
         939_343,
         1_412_964_994,
         "exclude_mixture_pending_review",
-        ("Mixture contains non-commercial subsets and heterogeneous upstream licences; do not ingest wholesale.",),
+        (
+            "Mixture contains non-commercial subsets and heterogeneous upstream licences; "
+            "do not ingest wholesale.",
+        ),
     ),
     ResearchCandidate(
         "HuggingFaceH4/no_robots",
@@ -109,7 +123,10 @@ RESEARCH_CANDIDATES = (
         7_787,
         1_222_570,
         "candidate_with_sharealike_review",
-        ("Share-alike obligations and benchmark contamination require legal and evaluation review.",),
+        (
+            "Share-alike obligations and benchmark contamination require legal and "
+            "evaluation review.",
+        ),
     ),
     ResearchCandidate(
         "openai/gsm8k",
@@ -129,7 +146,10 @@ RESEARCH_CANDIDATES = (
         21_972_791,
         12_628_474_179,
         "candidate",
-        ("Generated solutions; source problems include benchmark-derived content; decontaminate and cite.",),
+        (
+            "Generated solutions; source problems include benchmark-derived content; "
+            "decontaminate and cite.",
+        ),
     ),
     ResearchCandidate(
         "allenai/sciq",
@@ -149,7 +169,10 @@ RESEARCH_CANDIDATES = (
         5_138_458_090,
         724_047_171_015,
         "exclude_pending_terms",
-        ("Gated terms; bulk download agreement; per-repository original licences and removal policy apply.",),
+        (
+            "Gated terms; bulk download agreement; per-repository original licences and "
+            "removal policy apply.",
+        ),
     ),
     ResearchCandidate(
         "codeparrot/codeparrot-clean",
@@ -159,7 +182,10 @@ RESEARCH_CANDIDATES = (
         5_170_076,
         12_807_700_898,
         "exclude_unknown_license",
-        ("No explicit machine-readable licence surfaced in repository metadata; do not ingest until rights are clarified.",),
+        (
+            "No explicit machine-readable licence surfaced in repository metadata; "
+            "do not ingest until rights are clarified.",
+        ),
     ),
     ResearchCandidate(
         "open-web-math/open-web-math",
@@ -169,7 +195,10 @@ RESEARCH_CANDIDATES = (
         None,
         None,
         "exclude_unknown_license",
-        ("Underlying Common Crawl rights and exact licence were not sufficiently established from the inspected metadata.",),
+        (
+            "Underlying Common Crawl rights and exact licence were not sufficiently "
+            "established from the inspected metadata.",
+        ),
     ),
 )
 

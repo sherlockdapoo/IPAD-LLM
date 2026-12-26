@@ -10,9 +10,10 @@ import shutil
 import sys
 import tempfile
 from collections import Counter
+from collections.abc import Iterator, Mapping
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Iterator, Mapping
+from typing import Any
 
 from ipad_llm.datasets import (
     CorpusRecord, DatasetError, DatasetPolicyError, DatasetSplit, ProcessingConfig,
@@ -218,7 +219,9 @@ class DatasetProcessor:
                             "final_held_out": self.config.split.final_held_out,
                             "seed": self.config.split.seed,
                         },
-                        "near_duplicate_hamming_distance": self.config.near_duplicate_hamming_distance,
+                        "near_duplicate_hamming_distance": (
+                            self.config.near_duplicate_hamming_distance
+                        ),
                         "min_characters": self.config.min_characters,
                         "min_unique_token_ratio": self.config.min_unique_token_ratio,
                         "max_repeated_line_ratio": self.config.max_repeated_line_ratio,
