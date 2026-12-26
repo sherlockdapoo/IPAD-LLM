@@ -77,7 +77,10 @@ class CurriculumPlan:
 def normalise_sampling_weights(weights: Mapping[str, float]) -> dict[str, float]:
     if not weights or any(
         not isinstance(key, str) or not key.strip()
-        or not isinstance(value, int | float) or isinstance(value, bool) or not math.isfinite(value) or value < 0
+        or not isinstance(value, int | float)
+        or isinstance(value, bool)
+        or not math.isfinite(value)
+        or value < 0
         for key, value in weights.items()
     ):
         raise DatasetError("Sampling weights must be non-empty and non-negative")
