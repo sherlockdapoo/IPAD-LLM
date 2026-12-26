@@ -58,9 +58,7 @@ def read_analytics(version_dir: str | Path) -> CorpusAnalytics:
     actual_paths = list(root.rglob("*"))
     if any(path.is_symlink() for path in actual_paths):
         raise DatasetError("Dataset version contains a symbolic link")
-    actual_names = {
-        path.relative_to(root).as_posix() for path in actual_paths if path.is_file()
-    }
+    actual_names = {path.relative_to(root).as_posix() for path in actual_paths if path.is_file()}
     if expected_names | {"dataset-manifest.json"} != actual_names:
         raise DatasetError("Dataset file inventory does not match the version directory")
     for name, record in file_records.items():
