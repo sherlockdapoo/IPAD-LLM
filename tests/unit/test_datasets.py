@@ -371,6 +371,7 @@ class DatasetPipelineTests(unittest.TestCase):
                 for field in approved_source().__dataclass_fields__
             }
             values["fixed_split"] = DatasetSplit.HELD_OUT
+            values["evaluation_only"] = True
             held_out_source = SourceSpec(**values)
             version = self.processor.process_jsonl(
                 held_out_source, source_file, root / "processed", version="v1"
