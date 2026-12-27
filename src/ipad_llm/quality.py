@@ -56,7 +56,7 @@ class DuplicateIndex:
         self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(8)]
         self._shingles: dict[int, list[tuple[frozenset[str], str | None]]] = {}
         self._count = 0
-        self._transaction_snapshot = None
+        self._transaction_undo: list[tuple[str, str | int]] | None = None
         self._max_candidates = max_near_candidates
         self._similarity_threshold = near_similarity_threshold
 
@@ -89,26 +89,38 @@ class DuplicateIndex:
         return (signature >> (index * 8)) & 0xFF
 
     def begin_transaction(self) -> None:
-        if self._transaction_snapshot is not None:
+        if self._transaction_undo is not None:
             raise RuntimeError("Duplicate-index transaction already active")
-        self._transaction_snapshot = (
-            dict(self._exact),
-            dict(self._groups),
-            [{key: set(values) for key, values in bucket.items()} for bucket in self._buckets],
-            {key: list(values) for key, values in self._shingles.items()},
-            self._count,
-        )
+        # Record only mutations made by this transaction. A full index snapshot
+        # scales with corpus size and can double peak memory during each import.
+        self._transaction_undo = []
 
     def commit_transaction(self) -> None:
-        self._transaction_snapshot = None
+        self._transaction_undo = None
 
     def rollback_transaction(self) -> None:
-        if self._transaction_snapshot is None:
+        if self._transaction_undo is None:
             return
-        self._exact, self._groups, self._buckets, self._shingles, self._count = (
-            self._transaction_snapshot
-        )
-        self._transaction_snapshot = None
+        for kind, value in reversed(self._transaction_undo):
+            if kind == "exact":
+                self._exact.pop(str(value), None)
+            elif kind == "group":
+                self._groups.pop(str(value), None)
+            elif kind == "shingle":
+                signature = int(value)
+                entries = self._shingles.get(signature)
+                if entries:
+                    entries.pop()
+                    self._count -= 1
+                    if not entries:
+                        self._shingles.pop(signature, None)
+                        for bucket in self._buckets:
+                            values = bucket.get(self._band(signature, self._buckets.index(bucket)))
+                            if values is not None:
+                                values.discard(signature)
+                                if not values:
+                                    bucket.pop(self._band(signature, self._buckets.index(bucket)), None)
+        self._transaction_undo = None
 
     def check_and_add(
         self,
@@ -127,7 +139,10 @@ class DuplicateIndex:
             previous_group_split = self._groups.get(group_digest)
             if previous_group_split is not None and previous_group_split != split:
                 return "conflicting_group_split_assignment"
-            self._groups[group_digest] = split
+            if previous_group_split is None:
+                self._groups[group_digest] = split
+                if self._transaction_undo is not None:
+                    self._transaction_undo.append(("group", group_digest))
         if digest in self._exact:
             previous_split = self._exact[digest]
             return (
@@ -159,7 +174,11 @@ class DuplicateIndex:
                 bucket.setdefault(self._band(signature, index), set()).add(signature)
             self._shingles.setdefault(signature, []).append((shingles, split))
             self._count += 1
+            if self._transaction_undo is not None:
+                self._transaction_undo.append(("shingle", signature))
         self._exact[digest] = split
+        if self._transaction_undo is not None:
+            self._transaction_undo.append(("exact", digest))
         return None
 
 
@@ -377,6 +396,95 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             with self._connection:
                 insert_record()
         return None
+
+    def recover_published_version(self, version_dir: str | Path) -> int:
+        """Idempotently reconcile dedup state from a verified published version."""
+        root = Path(version_dir)
+        manifest_path = root / "dataset-manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("status") != "complete":
+            raise ValueError("Cannot recover an incomplete dataset version")
+        inserted_count = 0
+        with self._connection:
+            for split in (
+                "training",
+                "training_validation",
+                "development_benchmarks",
+                "final_held_out",
+            ):
+                path = root / f"{split}.jsonl"
+                if not path.exists():
+                    continue
+                with path.open("r", encoding="utf-8") as stream:
+                    for line in stream:
+                        if not line.strip():
+                            continue
+                        item = json.loads(line)
+                        if item.get("chunk_index") != 0:
+                            continue
+                        digest = item.get("text_hash")
+                        signature_text = item.get("dedup_signature")
+                        shingles = item.get("dedup_shingles")
+                        group_hash = item.get("group_id_hash")
+                        assigned_split = item.get("split")
+                        if (
+                            not isinstance(digest, str)
+                            or not isinstance(signature_text, str)
+                            or not isinstance(shingles, list)
+                            or not all(isinstance(value, str) for value in shingles)
+                            or not isinstance(group_hash, str)
+                            or assigned_split != split
+                        ):
+                            raise ValueError("Published record lacks valid deduplication recovery metadata")
+                        self._connection.execute(
+                            "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",
+                            (group_hash, assigned_split),
+                        )
+                        group_row = self._connection.execute(
+                            "SELECT split FROM groups WHERE group_hash = ?", (group_hash,)
+                        ).fetchone()
+                        if group_row is None or group_row[0] != assigned_split:
+                            raise ValueError("Recovered group has a conflicting split assignment")
+                        cursor = self._connection.execute(
+                            """
+                            INSERT OR IGNORE INTO records(digest, signature, shingles, split)
+                            VALUES (?, ?, ?, ?)
+                            """,
+                            (digest, signature_text, json.dumps(shingles), assigned_split),
+                        )
+                        if cursor.rowcount:
+                            signature = int(signature_text, 16)
+                            self._connection.executemany(
+                                "INSERT OR IGNORE INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
+                                [
+                                    (index, self._band(signature, index), digest)
+                                    for index in range(8)
+                                ],
+                            )
+                            inserted_count += 1
+                        else:
+                            existing = self._connection.execute(
+                                "SELECT split FROM records WHERE digest = ?", (digest,)
+                            ).fetchone()
+                            if existing is None or existing[0] != assigned_split:
+                                raise ValueError("Recovered duplicate has a conflicting split assignment")
+        return inserted_count
+
+    def database_metrics(self) -> dict[str, int]:
+        """Return inspectable SQLite index size and row-count diagnostics."""
+        page_count = int(self._connection.execute("PRAGMA page_count").fetchone()[0])
+        page_size = int(self._connection.execute("PRAGMA page_size").fetchone()[0])
+        records = int(self._connection.execute("SELECT COUNT(*) FROM records").fetchone()[0])
+        groups = int(self._connection.execute("SELECT COUNT(*) FROM groups").fetchone()[0])
+        bands = int(self._connection.execute("SELECT COUNT(*) FROM bands").fetchone()[0])
+        return {
+            "records": records,
+            "groups": groups,
+            "band_rows": bands,
+            "page_count": page_count,
+            "page_size_bytes": page_size,
+            "database_bytes": page_count * page_size,
+        }
 
     def close(self) -> None:
         self.rollback_transaction()
