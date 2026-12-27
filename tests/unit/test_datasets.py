@@ -537,8 +537,6 @@ class CurriculumTests(unittest.TestCase):
             normalise_sampling_weights({"conversation": 0, "science": 0})
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class CurriculumSamplingTests(unittest.TestCase):
@@ -571,3 +569,7 @@ class CurriculumStreamingTests(unittest.TestCase):
         self.assertLessEqual(sum(item["token_count"] for item in first), 20)
         self.assertTrue(all(item["category"] in {"general", "math"} for item in first))
         self.assertTrue(all(item["token_count"] > 0 for item in first))
+
+
+if __name__ == "__main__":
+    unittest.main()
