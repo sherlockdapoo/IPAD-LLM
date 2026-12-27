@@ -129,6 +129,7 @@ def run_workload(record_count: int, *, near_candidates: int = 512) -> dict[str, 
             min_unique_token_ratio=0.01,
             near_duplicate_hamming_distance=7,
             tokenizer_revision="synthetic-whitespace-v1",
+            max_duplicate_candidates_per_band=near_candidates,
         )
         database = root / "dedup.sqlite"
         tracemalloc.start()
