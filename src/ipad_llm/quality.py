@@ -114,12 +114,13 @@ class DuplicateIndex:
                     self._count -= 1
                     if not entries:
                         self._shingles.pop(signature, None)
-                        for bucket in self._buckets:
-                            values = bucket.get(self._band(signature, self._buckets.index(bucket)))
+                        for index, bucket in enumerate(self._buckets):
+                            band_value = self._band(signature, index)
+                            values = bucket.get(band_value)
                             if values is not None:
                                 values.discard(signature)
                                 if not values:
-                                    bucket.pop(self._band(signature, self._buckets.index(bucket)), None)
+                                    bucket.pop(band_value, None)
         self._transaction_undo = None
 
     def check_and_add(
@@ -422,7 +423,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                         item = json.loads(line)
                         if item.get("chunk_index") != 0:
                             continue
-                        digest = item.get("text_hash")
+                        digest = item.get("dedup_digest")
                         signature_text = item.get("dedup_signature")
                         shingles = item.get("dedup_shingles")
                         group_hash = item.get("group_id_hash")
