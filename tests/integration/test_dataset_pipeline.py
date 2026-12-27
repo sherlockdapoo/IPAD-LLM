@@ -352,6 +352,46 @@ class PublicationRecoveryTests(unittest.TestCase):
                     "exact_duplicate",
                 )
 
+    def test_crash_after_sqlite_commit_before_journal_cleanup_is_reconciled(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, text = self._write_source(root)
+            journal_path = (
+                root / "processed" / "fixture__post-commit" / ".v1.transaction.json"
+            )
+            original_unlink = Path.unlink
+
+            def interrupt_journal_cleanup(path, *args, **kwargs):
+                if path == journal_path:
+                    raise SystemExit("simulated crash after SQLite commit")
+                return original_unlink(path, *args, **kwargs)
+
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = self._processor(index)
+                with patch.object(Path, "unlink", new=interrupt_journal_cleanup):
+                    with self.assertRaisesRegex(SystemExit, "after SQLite commit"):
+                        processor.process_jsonl(
+                            source("fixture/post-commit", fixed_split=DatasetSplit.TRAIN),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+
+            version = root / "processed" / "fixture__post-commit" / "v1"
+            self.assertTrue((version / "dataset-manifest.json").is_file())
+            self.assertTrue(journal_path.is_file())
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as recovered_index:
+                processor = self._processor(recovered_index)
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 1, "discarded": 0},
+                )
+                self.assertFalse(journal_path.exists())
+                self.assertEqual(
+                    recovered_index.check_and_add(text, split="training", group_id="recover-1"),
+                    "exact_duplicate",
+                )
+
     def test_missing_published_version_fails_closed_without_erasing_index(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
