@@ -1,0 +1,133 @@
+"""Synthetic, opt-in dataset-engine benchmark; never downloads external data."""
+from __future__ import annotations
+
+import argparse
+import json
+import tempfile
+import time
+import tracemalloc
+from pathlib import Path
+
+from ipad_llm.datasets import ProcessingConfig, ProcessingStatus, SourceSpec
+from ipad_llm.pipeline import DatasetProcessor
+from ipad_llm.quality import SQLiteDuplicateIndex
+
+
+class SyntheticTokenizer:
+    revision = "byte-bpe-v1"
+    vocab_size = 8192
+
+    def encode(self, text: str) -> list[int]:
+        return [2 + (sum(token.encode("utf-8")) % 8190) for token in text.split()]
+
+
+def _source() -> SourceSpec:
+    return SourceSpec(
+        source_id="synthetic/performance",
+        publisher="Local synthetic benchmark",
+        source_url="https://example.invalid/synthetic",
+        revision="e" * 40,
+        subset="generated-only",
+        license_id="Apache-2.0",
+        license_url="https://www.apache.org/licenses/LICENSE-2.0",
+        provenance="Generated deterministically by the local benchmark script.",
+        category="synthetic",
+        approval_status=ProcessingStatus.APPROVED,
+        commercial_use=True,
+        attribution_required=False,
+        official_license_reference="https://www.apache.org/licenses/LICENSE-2.0",
+        license_evidence_reference="Synthetic benchmark fixture; no external content.",
+        commercial_use_assessment="Synthetic records contain no third-party material.",
+        reviewer="local-benchmark",
+        approval_timestamp="2026-12-27T00:00:00Z",
+        approval_notes="Synthetic performance fixture only.",
+    )
+
+
+def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, object]:
+    if record_count < 1 or near_candidates < 0:
+        raise ValueError("record_count must be positive and near_candidates non-negative")
+    with tempfile.TemporaryDirectory(prefix="ipad-llm-benchmark-") as temporary:
+        root = Path(temporary)
+        source_file = root / "synthetic.jsonl"
+        with source_file.open("w", encoding="utf-8") as stream:
+            for index in range(record_count):
+                row = {
+                    "id": f"record-{index:09d}",
+                    "group_id": f"group-{index:09d}",
+                    "text": (
+                        f"Synthetic record {index} explains topic {index % 997} with "
+                        f"distinct identifier {index * 7919} and repeatable benchmark content."
+                    ),
+                }
+                stream.write(json.dumps(row, separators=(",", ":")) + "\\n")
+        config = ProcessingConfig(
+            min_characters=12,
+            min_unique_token_ratio=0.01,
+            near_duplicate_hamming_distance=3,
+        )
+        database = root / "dedup.sqlite"
+        tracemalloc.start()
+        started = time.perf_counter()
+        with SQLiteDuplicateIndex(database, max_candidate_checks=near_candidates) as index:
+            processor = DatasetProcessor(config, SyntheticTokenizer(), duplicate_index=index)
+            version = processor.process_jsonl(
+                _source(), source_file, root / "processed", version=f"n-{record_count}"
+            )
+            elapsed = time.perf_counter() - started
+            metrics = index.database_metrics()
+        _, peak_memory = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
+        manifest = json.loads((version / "dataset-manifest.json").read_text(encoding="utf-8"))
+        output_bytes = sum(path.stat().st_size for path in version.iterdir() if path.is_file())
+        database_bytes = sum(
+            path.stat().st_size
+            for path in (database, Path(f"{database}-wal"), Path(f"{database}-shm"))
+            if path.exists()
+        )
+        accepted = int(manifest["statistics"]["accepted_records"])
+        tokens = int(manifest["statistics"]["token_count"])
+        return {
+            "records_requested": record_count,
+            "records_processed": int(manifest["statistics"]["source_records"]),
+            "records_accepted": accepted,
+            "tokens_processed": tokens,
+            "elapsed_seconds": round(elapsed, 6),
+            "records_per_second": round(record_count / elapsed, 3) if elapsed else None,
+            "tokens_per_second": round(tokens / elapsed, 3) if elapsed else None,
+            "peak_python_tracemalloc_bytes": peak_memory,
+            "near_duplicate_candidate_limit_per_band": near_candidates,
+            "sqlite": metrics,
+            "dataset_storage_bytes": output_bytes,
+            "sqlite_storage_bytes_including_wal": database_bytes,
+            "total_storage_bytes": output_bytes + database_bytes,
+            "measurements_are_synthetic": True,
+            "limitations": [
+                "tracemalloc excludes native SQLite allocations and process RSS",
+                "timing includes JSONL writing, tokenisation, quality checks, deduplication and publication",
+                "near-duplicate candidate retrieval is bounded by the configured per-band limit",
+                "results depend on host hardware, filesystem, Python and SQLite versions",
+            ],
+        }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--records",
+        type=int,
+        nargs="+",
+        default=[10_000],
+        help="synthetic workload sizes (for example 10000 100000 1000000)",
+    )
+    parser.add_argument("--near-candidates", type=int, default=128)
+    args = parser.parse_args()
+    results = [
+        run_workload(count, near_candidates=args.near_candidates)
+        for count in args.records
+    ]
+    print(json.dumps(results, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
