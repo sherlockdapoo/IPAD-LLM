@@ -40,3 +40,6 @@ jobs:
         run: ruff check .
       - name: Check formatting
         run: ruff format --check .
+      - name: Temporary formatter diff diagnostics
+        if: always()
+        run: ruff format --diff tests/integration/test_dataset_pipeline.py || true
