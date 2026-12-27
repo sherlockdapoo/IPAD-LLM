@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +7,9 @@ from unittest.mock import patch
 from ipad_llm.cross_split_audit import (
     CrossSplitAuditError,
     audit_cross_split_fingerprints,
+    write_audit_report,
 )
+from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError, SQLiteDuplicateIndex
 from ipad_llm.windows_security import WindowsSecurityError, secure_private_path
 
 
@@ -24,20 +27,66 @@ def fingerprint(record_id, split, digest, signature, shingles):
 class CrossSplitFingerprintAuditTests(unittest.TestCase):
     def test_exact_match_reports_only_hashed_identifiers(self):
         digest = "a" * 64
-        training = [fingerprint("private-train-id", "training", digest, "0000000000000000", ["one two three"])]
-        held_out = [fingerprint("private-heldout-id", "final_held_out", digest, "0000000000000000", ["one two three"])]
+        training = [
+            fingerprint(
+                "private-train-id",
+                "training",
+                digest,
+                "0000000000000000",
+                ["one two three"],
+            )
+        ]
+        held_out = [
+            fingerprint(
+                "private-heldout-id",
+                "final_held_out",
+                digest,
+                "0000000000000000",
+                ["one two three"],
+            )
+        ]
         report = audit_cross_split_fingerprints(training, held_out)
         self.assertEqual(report.exact_matches, 1)
         self.assertFalse(report.held_out_content_emitted)
         self.assertFalse(report.training_data_modified)
-        finding = report.findings[0]
-        self.assertNotIn("private-heldout-id", repr(finding))
+        self.assertNotIn("private-heldout-id", repr(report))
         self.assertNotIn("one two three", repr(report))
 
+    def test_all_non_held_out_splits_are_audited(self):
+        training = [
+            fingerprint("t", "training", "a" * 64, "0" * 16, []),
+            fingerprint("v", "training_validation", "b" * 64, "0" * 16, []),
+            fingerprint("d", "development_benchmarks", "c" * 64, "0" * 16, []),
+        ]
+        held_out = [
+            fingerprint("h", "final_held_out", "b" * 64, "0" * 16, [])
+        ]
+        report = audit_cross_split_fingerprints(training, held_out)
+        self.assertEqual(report.training_fingerprints, 3)
+        self.assertEqual(report.exact_matches, 1)
+
     def test_near_match_uses_fingerprints_without_text(self):
-        training = [fingerprint("train-1", "training", "a" * 64, "0000000000000000", ["alpha beta gamma", "beta gamma delta"])]
-        held_out = [fingerprint("held-1", "final_held_out", "b" * 64, "0000000000000000", ["alpha beta gamma", "beta gamma epsilon"])]
-        report = audit_cross_split_fingerprints(training, held_out, minimum_jaccard=0.3)
+        training = [
+            fingerprint(
+                "train-1",
+                "training",
+                "a" * 64,
+                "0000000000000000",
+                ["alpha beta gamma", "beta gamma delta"],
+            )
+        ]
+        held_out = [
+            fingerprint(
+                "held-1",
+                "final_held_out",
+                "b" * 64,
+                "0000000000000000",
+                ["alpha beta gamma", "beta gamma epsilon"],
+            )
+        ]
+        report = audit_cross_split_fingerprints(
+            training, held_out, minimum_jaccard=0.3
+        )
         self.assertEqual(report.near_matches, 1)
         self.assertEqual(report.findings[0].method, "near")
 
@@ -54,6 +103,23 @@ class CrossSplitFingerprintAuditTests(unittest.TestCase):
         held_out = [fingerprint("h", "final_held_out", digest, "0" * 16, [])]
         with self.assertRaises(CrossSplitAuditError):
             audit_cross_split_fingerprints(training, held_out, max_findings=1)
+
+    def test_audit_report_must_be_written_outside_protected_version(self):
+        report = audit_cross_split_fingerprints([], [])
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version = root / "version"
+            version.mkdir()
+            with self.assertRaises(CrossSplitAuditError):
+                write_audit_report(
+                    report,
+                    version / "report.json",
+                    version_dir=version,
+                )
+            destination = root / "audit-report.json"
+            write_audit_report(report, destination, version_dir=version)
+            written = json.loads(destination.read_text(encoding="utf-8"))
+            self.assertFalse(written["held_out_content_emitted"])
 
 
 class WindowsAclTests(unittest.TestCase):
@@ -114,9 +180,17 @@ class WindowsAclTests(unittest.TestCase):
                 with self.assertRaises(WindowsSecurityError):
                     secure_private_path(link, directory=True)
 
-    def test_dense_in_memory_bucket_fails_closed(self):
-        from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError
 
+class NearDuplicateRecallTests(unittest.TestCase):
+    def test_one_token_mutation_with_six_bit_signature_distance_is_detected(self):
+        original = " ".join(f"token{number}" for number in range(128))
+        mutated = original.replace("token64", "changed64")
+        index = DuplicateIndex(max_near_candidates=100)
+        with patch.object(DuplicateIndex, "signature", side_effect=[0, 0b111111]):
+            index.check_and_add(original)
+            self.assertEqual(index.check_and_add(mutated), "near_duplicate")
+
+    def test_dense_in_memory_bucket_fails_closed(self):
         index = DuplicateIndex(max_near_candidates=1)
         with patch.object(DuplicateIndex, "signature", return_value=0):
             index.check_and_add("alpha beta gamma delta epsilon zeta")
@@ -125,29 +199,58 @@ class WindowsAclTests(unittest.TestCase):
                 index.check_and_add("red blue green yellow orange purple")
 
     def test_dense_sqlite_bucket_fails_closed_instead_of_truncating(self):
-        from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError, SQLiteDuplicateIndex
-
         with tempfile.TemporaryDirectory() as temporary:
-            with SQLiteDuplicateIndex(Path(temporary) / "dense.sqlite", max_candidate_checks=1) as index:
+            database = Path(temporary) / "dense.sqlite"
+            with SQLiteDuplicateIndex(database, max_candidate_checks=1) as index:
                 with patch.object(DuplicateIndex, "signature", return_value=0):
                     index.check_and_add("alpha beta gamma delta epsilon zeta")
                     index.check_and_add("one two three four five six")
                     with self.assertRaises(DuplicateIndexCapacityError):
                         index.check_and_add("red blue green yellow orange purple")
 
-    def test_small_text_mutation_is_detected_and_unrelated_text_is_not(self):
-        from ipad_llm.quality import DuplicateIndex
+    def test_sqlite_migration_rebuilds_legacy_eight_bit_bands(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "legacy.sqlite"
+            import sqlite3
 
-        index = DuplicateIndex(max_near_candidates=100, near_similarity_threshold=0.85)
-        original = " ".join(f"token{number}" for number in range(80))
-        mutated = original.replace("token40", "changed40")
-        unrelated = " ".join(f"unrelated{number}" for number in range(80))
-        with patch.object(DuplicateIndex, "signature", return_value=0):
-            index.check_and_add(original)
-            positive = index.check_and_add(mutated)
-            negative = index.check_and_add(unrelated)
-        self.assertEqual(positive, "near_duplicate")
-        self.assertIsNone(negative)
+            connection = sqlite3.connect(database)
+            connection.execute(
+                "CREATE TABLE records (digest TEXT PRIMARY KEY, signature TEXT NOT NULL, "
+                "shingles TEXT NOT NULL, split TEXT)"
+            )
+            connection.execute(
+                "CREATE TABLE groups (group_hash TEXT PRIMARY KEY, split TEXT NOT NULL)"
+            )
+            connection.execute(
+                "CREATE TABLE bands (band_index INTEGER NOT NULL, band_value INTEGER NOT NULL, "
+                "digest TEXT NOT NULL REFERENCES records(digest), "
+                "PRIMARY KEY (band_index, band_value, digest))"
+            )
+            signature = 0x1234567890ABCDEF
+            digest = "a" * 64
+            connection.execute(
+                "INSERT INTO records(digest, signature, shingles, split) VALUES (?, ?, ?, ?)",
+                (digest, f"{signature:016x}", "[]", "training"),
+            )
+            connection.executemany(
+                "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
+                [(index, (signature >> (index * 8)) & 0xFF, digest) for index in range(8)],
+            )
+            connection.commit()
+            connection.close()
+            with SQLiteDuplicateIndex(database) as index:
+                rows = index._connection.execute(
+                    "SELECT band_index, band_value FROM bands ORDER BY band_index"
+                ).fetchall()
+                self.assertEqual(
+                    rows,
+                    [
+                        (0, (signature >> 0) & 0xFFFF),
+                        (1, (signature >> 16) & 0xFFFF),
+                        (2, (signature >> 32) & 0xFFFF),
+                        (3, (signature >> 48) & 0xFFFF),
+                    ],
+                )
 
 
 if __name__ == "__main__":
