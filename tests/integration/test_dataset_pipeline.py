@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from ipad_llm import pipeline as pipeline_module
 from ipad_llm.analytics import read_analytics
 from ipad_llm.tokenizer import ByteBPETokenizer
 
@@ -97,6 +98,61 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                 self.assertEqual(first_manifest["statistics"]["accepted_records"], 1)
                 self.assertEqual(second_manifest["statistics"]["duplicate_records"], 1)
                 self.assertEqual(second_manifest["statistics"]["accepted_records"], 0)
+
+    def test_source_mutation_after_initial_hash_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "input.jsonl"
+            source_file.write_text(
+                json.dumps(
+                    {
+                        "id": "original",
+                        "text": "An original scientific explanation with enough words for quality checks.",
+                    }
+                )
+                + "\\n",
+                encoding="utf-8",
+            )
+            config = ProcessingConfig(min_characters=20, near_duplicate_hamming_distance=0)
+            destination = root / "processed" / "fixture__source-hash" / "v1"
+            original_hash = pipeline_module._sha256_file
+            calls = 0
+
+            def mutate_after_initial_hash(path):
+                nonlocal calls
+                digest = original_hash(path)
+                calls += 1
+                if calls == 1:
+                    source_file.write_text(
+                        json.dumps(
+                            {
+                                "id": "mutated",
+                                "text": "A different scientific explanation with enough words for quality checks.",
+                            }
+                        )
+                        + "\\n",
+                        encoding="utf-8",
+                    )
+                return digest
+
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = DatasetProcessor(
+                    config, IntegrationTokenizer(), duplicate_index=index
+                )
+                with patch(
+                    "ipad_llm.pipeline._sha256_file",
+                    side_effect=mutate_after_initial_hash,
+                ):
+                    with self.assertRaisesRegex(DatasetError, "Source file changed"):
+                        processor.process_jsonl(
+                            source("fixture/source-hash", fixed_split=DatasetSplit.TRAIN),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+                self.assertEqual(calls, 2)
+                self.assertEqual(index.database_metrics()["records"], 0)
+                self.assertFalse(destination.exists())
 
     def test_failed_publication_rolls_back_persistent_duplicate_index_and_can_retry(self):
         with tempfile.TemporaryDirectory() as temporary:
