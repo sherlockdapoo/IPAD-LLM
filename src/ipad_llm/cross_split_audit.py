@@ -115,14 +115,14 @@ def audit_cross_split_fingerprints(
     training_records: Iterable[Mapping[str, Any]],
     held_out_records: Iterable[Mapping[str, Any]],
     *,
-    max_hamming_distance: int = 3,
+    max_hamming_distance: int = 6,
     minimum_jaccard: float = 0.85,
     max_findings: int = 100_000,
     max_candidates_per_band: int = 50_000,
 ) -> CrossSplitAuditReport:
     """Compare non-content fingerprints; overflow aborts rather than hiding matches."""
     if (
-        not 0 <= max_hamming_distance <= 3
+        not 0 <= max_hamming_distance <= 6
         or not 0 < minimum_jaccard <= 1
         or max_findings < 1
         or max_candidates_per_band < 1
@@ -154,14 +154,22 @@ def audit_cross_split_fingerprints(
                 raise CrossSplitAuditError("Finding limit exceeded; audit is incomplete")
             continue
         candidate_indexes: set[int] = set()
+        probe_radius = 1 if max_hamming_distance > 3 else 0
         for band_index in range(4):
-            value = (protected.signature >> (band_index * 16)) & 0xFFFF
-            bucket = bands.get((band_index, value), ())
-            if len(bucket) > max_candidates_per_band:
+            base = (protected.signature >> (band_index * 16)) & 0xFFFF
+            probe_values = (
+                (base,)
+                if probe_radius == 0
+                else (base, *(base ^ (1 << bit) for bit in range(16)))
+            )
+            band_candidates: set[int] = set()
+            for value in probe_values:
+                band_candidates.update(bands.get((band_index, value), ()))
+            if len(band_candidates) > max_candidates_per_band:
                 raise CrossSplitAuditError(
-                    "Cross-split LSH bucket limit exceeded; audit is incomplete"
+                    "Cross-split LSH candidate limit exceeded; audit is incomplete"
                 )
-            candidate_indexes.update(bucket)
+            candidate_indexes.update(band_candidates)
         for candidate_index in candidate_indexes:
             candidate = training[candidate_index]
             distance = (candidate.signature ^ protected.signature).bit_count()
