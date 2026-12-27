@@ -129,7 +129,7 @@ These controls reduce accidental exposure and provide an audit trail, but they a
 
 The in-memory index now records only per-transaction mutations for rollback rather than copying its complete exact, group, LSH and shingle structures at transaction start. Rollback cost and temporary memory therefore scale with the current import's mutations rather than the entire pre-existing index.
 
-SQLite continues to use WAL mode, explicit write transactions, full synchronous commit durability and a 30-second busy timeout. Its writer transaction still spans an import, so concurrent writers are serialised for the duration of processing. LSH candidate retrieval batches all eight bands into one indexed query per record; a window rank preserves the configured cap independently per band. `database_metrics()` reports row/page counts, database bytes, candidate-query and candidate-row counts, writer-lock wait and transaction duration. It does not replace host-level I/O or RSS profiling, and no concurrency throughput improvement is claimed.
+SQLite continues to use WAL mode, explicit write transactions, full synchronous commit durability and a 30-second busy timeout. Its writer transaction still spans an import, so concurrent writers are serialised for the duration of processing. LSH candidate retrieval batches all eight bands into one SQL statement per record, using eight indexed subqueries with an independent SQL `LIMIT` for each band. `database_metrics()` reports row/page counts, database bytes, candidate-query and candidate-row counts, writer-lock wait and transaction duration. It does not replace host-level I/O or RSS profiling, and no concurrency throughput improvement is claimed.
 
 ### Benchmark contamination interface
 
