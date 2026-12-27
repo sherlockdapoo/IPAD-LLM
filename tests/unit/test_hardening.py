@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -142,7 +143,7 @@ class CrossSplitFingerprintAuditTests(unittest.TestCase):
                 payload = json.dumps(row) + "\n"
                 path.write_text(payload, encoding="utf-8")
                 inventory[filename] = {
-                    "sha256": __import__("hashlib").sha256(payload.encode()).hexdigest(),
+                    "sha256": hashlib.sha256(payload.encode()).hexdigest(),
                     "size_bytes": len(payload.encode()),
                 }
             (version / "final_held_out.jsonl").chmod(0o600)
@@ -168,7 +169,7 @@ class WindowsAclTests(unittest.TestCase):
     def test_non_windows_acl_request_fails_closed(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary)
-            with patch("ipad_llm.windows_security.os.name", "posix"):
+            with patch("ipad_llm.windows_security._is_windows", return_value=False):
                 with self.assertRaises(WindowsSecurityError):
                     secure_private_path(path, directory=True)
 
@@ -185,7 +186,7 @@ class WindowsAclTests(unittest.TestCase):
                 "verified",
             ]
             with (
-                patch("ipad_llm.windows_security.os.name", "nt"),
+                patch("ipad_llm.windows_security._is_windows", return_value=True),
                 patch("ipad_llm.windows_security._run", side_effect=responses) as run,
             ):
                 result = secure_private_path(path, directory=True)
