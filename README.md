@@ -39,3 +39,5 @@ Run the following from a Python 3.11–3.13 environment:
     uv build
 
 Do not commit datasets, weights, checkpoints, experiment outputs, caches, credentials, or local environments. See SECURITY.md and the project documentation.
+
+Phase 3's hardening work adds a Linux/Windows test matrix and fail-closed Windows ACL handling for held-out data. Windows directory durability uses write-through rename operations rather than claiming POSIX directory-fsync equivalence. Cross-split fingerprint auditing is an explicit, separate evaluation operation; it does not modify training data or curriculum state. See [PR #4 hardening](docs/pr4-hardening.md) for details. The Windows behaviour remains subject to CI and target-volume validation.
