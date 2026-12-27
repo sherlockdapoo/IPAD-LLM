@@ -685,7 +685,8 @@ def read_final_held_out_for_evaluation(
         0o600,
     )
     try:
-        os.fchmod(audit_descriptor, 0o600)
+        if hasattr(os, "fchmod"):
+            os.fchmod(audit_descriptor, 0o600)
         os.write(
             audit_descriptor,
             (json.dumps(audit, sort_keys=True) + "\n").encode("utf-8"),
