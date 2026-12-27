@@ -239,8 +239,10 @@ class DatasetProcessor:
             else DuplicateIndex(max_near_candidates=config.max_duplicate_candidates_per_band)
         )
         for index in (self.duplicates, self.held_out_duplicates):
-            if getattr(index, "candidate_limit", config.max_duplicate_candidates_per_band)
-            != config.max_duplicate_candidates_per_band:
+            if (
+                getattr(index, "candidate_limit", config.max_duplicate_candidates_per_band)
+                != config.max_duplicate_candidates_per_band
+            ):
                 raise DatasetError(
                     "Duplicate index candidate limit must match ProcessingConfig"
                 )
