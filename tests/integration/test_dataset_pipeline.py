@@ -161,8 +161,6 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
             self.assertFalse((root / "processed").exists())
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class RealTokenizerIntegrationTests(unittest.TestCase):
@@ -558,8 +556,6 @@ class InMemoryDuplicateTransactionTests(unittest.TestCase):
         self.assertIsNone(index.check_and_add(text))
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 
