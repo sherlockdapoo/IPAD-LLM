@@ -322,6 +322,9 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                     stream.close()
                 rejected_path.close()
 
+            held_out_path = staging / f"{DatasetSplit.HELD_OUT.value}.jsonl"
+            if held_out_path.exists():
+                os.chmod(held_out_path, 0o600)
             file_hashes = {}
             for path in sorted(staging.glob("*.jsonl")):
                 file_hashes[path.name] = {
@@ -524,7 +527,12 @@ def read_training_split(
         raise ProtectedEvaluationError(
             "Final held-out data is unavailable to training or general-purpose readers"
         )
-    path = Path(version_dir) / f"{selected_split.value}.jsonl"
+    version_path = Path(version_dir)
+    if version_path.is_symlink():
+        raise ProtectedEvaluationError("Dataset version directories cannot be symbolic links")
+    path = version_path / f"{selected_split.value}.jsonl"
+    if path.is_symlink():
+        raise ProtectedEvaluationError("Training readers refuse symbolic-link split files")
     if not path.is_file():
         raise FileNotFoundError(path)
     with path.open("r", encoding="utf-8") as stream:
@@ -545,9 +553,30 @@ def read_final_held_out_for_evaluation(
         raise ProtectedEvaluationError(
             "Explicit evaluation-run identity and isolation acknowledgement are required"
         )
-    path = Path(version_dir) / f"{DatasetSplit.HELD_OUT.value}.jsonl"
+    version_path = Path(version_dir)
+    if version_path.is_symlink():
+        raise ProtectedEvaluationError("Dataset version directories cannot be symbolic links")
+    path = version_path / f"{DatasetSplit.HELD_OUT.value}.jsonl"
+    if path.is_symlink():
+        raise ProtectedEvaluationError("Evaluation reader refuses symbolic-link held-out files")
     if not path.is_file():
         raise FileNotFoundError(path)
+    audit_path = version_path.parent / ".evaluation-access.jsonl"
+    if audit_path.is_symlink():
+        raise ProtectedEvaluationError("Evaluation audit log cannot be a symbolic link")
+    audit = {
+        "event": "final_held_out_read",
+        "evaluation_run_id": evaluation_run_id,
+        "dataset_version": version_path.name,
+        "held_out_sha256": _sha256_file(path),
+        "timestamp": utc_timestamp(),
+    }
+    descriptor = os.open(audit_path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
+    try:
+        os.write(descriptor, (json.dumps(audit, sort_keys=True) + "\\n").encode("utf-8"))
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
     with path.open("r", encoding="utf-8") as stream:
         for line in stream:
             if line.strip():
