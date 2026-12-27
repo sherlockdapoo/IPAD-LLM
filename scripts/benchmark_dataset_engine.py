@@ -172,6 +172,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             ),
             "measurements_are_synthetic": True,
             "controlled_near_duplicate_rate": 0.01,
+            "max_candidate_checks_per_band": near_candidates,
             "limitations": [
                 "tracemalloc excludes native SQLite allocations and process RSS",
                 "timing includes JSONL writing, tokenisation, quality checks, "
