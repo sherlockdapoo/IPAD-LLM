@@ -243,9 +243,7 @@ class DatasetProcessor:
                 getattr(index, "candidate_limit", config.max_duplicate_candidates_per_band)
                 != config.max_duplicate_candidates_per_band
             ):
-                raise DatasetError(
-                    "Duplicate index candidate limit must match ProcessingConfig"
-                )
+                raise DatasetError("Duplicate index candidate limit must match ProcessingConfig")
         if self.duplicates is self.held_out_duplicates:
             raise DatasetError("Training and final held-out duplicate indexes must be separate")
         training_database = getattr(self.duplicates, "database_path", None)
