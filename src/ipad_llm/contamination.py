@@ -52,6 +52,7 @@ def _review_preview(value: str) -> str:
         flags=re.I,
     )
     preview = re.sub(r"(?<!\w)\+?\d[\d .()/-]{7,}\d(?!\w)", "[redacted-number]", preview)
+    preview = re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "[redacted-ip]", preview)
     return preview
 
 
