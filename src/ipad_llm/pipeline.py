@@ -285,6 +285,8 @@ class DatasetProcessor:
                 if os.name == "nt":
                     secure_private_path(staging, directory=True)
             except Exception:
+                if "staging" in locals():
+                    shutil.rmtree(staging, ignore_errors=True)
                 journal_path.unlink(missing_ok=True)
                 lock_path.unlink(missing_ok=True)
                 raise
@@ -296,6 +298,8 @@ class DatasetProcessor:
                 if os.name == "nt":
                     secure_private_path(staging, directory=True)
             except Exception:
+                if "staging" in locals():
+                    shutil.rmtree(staging, ignore_errors=True)
                 lock_path.unlink(missing_ok=True)
                 raise
         stats: dict[str, Any] = {
