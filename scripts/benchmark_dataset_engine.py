@@ -61,7 +61,6 @@ def _source() -> SourceSpec:
     )
 
 
-
 def _process_peak_rss_bytes() -> int | None:
     if os.name == "nt":
         import ctypes
