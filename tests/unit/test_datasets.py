@@ -575,5 +575,28 @@ class CurriculumStreamingTests(unittest.TestCase):
         self.assertTrue(all(item["token_count"] > 0 for item in first))
 
 
+class DuplicateCandidateConfigurationTests(unittest.TestCase):
+    def test_processing_config_applies_candidate_limit_to_default_indexes(self):
+        config = ProcessingConfig(max_duplicate_candidates_per_band=17)
+        processor = DatasetProcessor(config, FakeTokenizer())
+        self.assertEqual(processor.duplicates.candidate_limit, 17)
+        self.assertEqual(processor.held_out_duplicates.candidate_limit, 17)
+
+    def test_injected_index_limit_must_match_processing_config(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with SQLiteDuplicateIndex(
+                Path(temporary) / "dedup.sqlite", max_candidate_checks=10
+            ) as index:
+                with self.assertRaisesRegex(DatasetError, "must match ProcessingConfig"):
+                    DatasetProcessor(
+                        ProcessingConfig(max_duplicate_candidates_per_band=11),
+                        FakeTokenizer(),
+                        duplicate_index=index,
+                    )
+
+    def test_candidate_limit_must_be_positive(self):
+        with self.assertRaises(DatasetError):
+            ProcessingConfig(max_duplicate_candidates_per_band=0)
+
 if __name__ == "__main__":
     unittest.main()
