@@ -181,6 +181,7 @@ class WindowsAclTests(unittest.TestCase):
                 f'"DOMAIN\\user","{sid}"',
                 "processed",
                 "processed",
+                "processed",
                 f"{path} *{sid}:(OI)(CI)(F)",
                 "verified",
                 "verified",
@@ -201,6 +202,7 @@ class WindowsAclTests(unittest.TestCase):
             path = Path(temporary)
             responses = [
                 f'"DOMAIN\\user","{sid}"',
+                "processed",
                 "processed",
                 "processed",
                 f"{path} *{sid}:(OI)(CI)(F) *{other}:(I)(F)",
