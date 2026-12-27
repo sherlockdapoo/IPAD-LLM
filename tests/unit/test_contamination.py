@@ -44,7 +44,7 @@ class SemanticContaminationTests(unittest.TestCase):
 
     def test_reworded_answer_uses_reviewable_ngram_evidence(self):
         result = self.detector.scan(
-            [CorpusCandidate("r7", "source/a", "A positive product results because negative signs cancel under integer multiplication rules.", "training")]
+            [CorpusCandidate("r7", "source/a", "The product is positive because negative signs cancel under integer rules.", "training")]
         )
         self.assertTrue(any("answer_ngram_overlap" in item.methods for item in result))
 
@@ -74,12 +74,15 @@ class SemanticContaminationTests(unittest.TestCase):
 
     def test_false_positive_evidence_is_reviewable_without_benchmark_answer_dump(self):
         result = self.detector.scan(
-            [CorpusCandidate("r6", "source/a", "The integer multiplication rule is useful in mathematics.", "training")]
+            [CorpusCandidate("r6", "source/a", "Explain why multiplying two negative values produces a positive result in this unrelated chapter. Contact user@example.com.", "training")]
         )
+        self.assertTrue(result)
         for match in result:
             self.assertTrue(match.candidate_hash)
             self.assertTrue(match.benchmark_field_hash)
             self.assertLessEqual(len(match.review_preview), 160)
+            self.assertNotIn("user@example.com", match.review_preview)
+            self.assertIn("[redacted-email]", match.review_preview)
 
 
 if __name__ == "__main__":
