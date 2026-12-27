@@ -393,7 +393,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                     self.candidate_rows_returned += 1
                     candidates.setdefault(row[0], (row[1], row[2], row[3]))
 
-        for candidate_digest, row in candidates.items():
+        for row in candidates.values():
             candidate_signature = int(row[0], 16)
             if (signature ^ candidate_signature).bit_count() > max_hamming_distance:
                 continue
