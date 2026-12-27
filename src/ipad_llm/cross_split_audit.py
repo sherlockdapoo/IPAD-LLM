@@ -63,7 +63,9 @@ class CrossSplitAuditReport:
     curriculum_modified: bool = False
 
 
-def _fingerprints(records: Iterable[Mapping[str, Any]], expected_split: str) -> Iterator[Fingerprint]:
+def _fingerprints(
+    records: Iterable[Mapping[str, Any]], expected_split: str
+) -> Iterator[Fingerprint]:
     for item in records:
         allowed_splits = (
             {"training", "training_validation", "development_benchmarks"}
@@ -108,9 +110,14 @@ def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
                 if not isinstance(value, dict):
                     raise CrossSplitAuditError("Audit JSONL rows must be objects")
                 if value.get("chunk_index") == 0:
+                    allowed = (
+                        {"training", "training_validation", "development_benchmarks"}
+                        if expected_split == "non_held_out"
+                        else {expected_split}
+                    )
+                    if value.get("split") not in allowed:
+                        raise CrossSplitAuditError("Audit JSONL row has an unexpected split")
                     yield value
-
-
 def audit_cross_split_fingerprints(
     training_records: Iterable[Mapping[str, Any]],
     held_out_records: Iterable[Mapping[str, Any]],
@@ -176,7 +183,9 @@ def audit_cross_split_fingerprints(
             if distance > max_hamming_distance:
                 continue
             union = candidate.shingles | protected.shingles
-            similarity = len(candidate.shingles & protected.shingles) / len(union) if union else 1.0
+            similarity = (
+                len(candidate.shingles & protected.shingles) / len(union) if union else 1.0
+            )
             if similarity >= minimum_jaccard:
                 near_count += 1
                 findings.append(CrossSplitFinding(
@@ -220,7 +229,10 @@ def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) 
             "held_out_sha256": digest,
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
-        os.write(descriptor, (json.dumps(event, sort_keys=True) + "\n").encode("utf-8"))
+        payload = (json.dumps(event, sort_keys=True) + "\n").encode("utf-8")
+        offset = 0
+        while offset < len(payload):
+            offset += os.write(descriptor, payload[offset:])
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
@@ -232,7 +244,7 @@ def audit_published_version(
     *,
     evaluation_run_id: str,
     acknowledge_isolation: bool,
-    max_hamming_distance: int = 3,
+    max_hamming_distance: int = 6,
     minimum_jaccard: float = 0.85,
     max_findings: int = 100_000,
     max_candidates_per_band: int = 50_000,
@@ -243,7 +255,9 @@ def audit_published_version(
         or not isinstance(evaluation_run_id, str)
         or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}", evaluation_run_id)
     ):
-        raise CrossSplitAuditError("Explicit evaluation identity and isolation acknowledgement are required")
+        raise CrossSplitAuditError(
+            "Explicit evaluation identity and isolation acknowledgement are required"
+        )
     root = Path(version_dir)
     if root.is_symlink() or not root.is_dir():
         raise CrossSplitAuditError("Dataset version directory is unsafe")
