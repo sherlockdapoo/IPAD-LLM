@@ -118,6 +118,8 @@ def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
                     if value.get("split") not in allowed:
                         raise CrossSplitAuditError("Audit JSONL row has an unexpected split")
                     yield value
+
+
 def audit_cross_split_fingerprints(
     training_records: Iterable[Mapping[str, Any]],
     held_out_records: Iterable[Mapping[str, Any]],
@@ -311,6 +313,8 @@ def audit_published_version(
         max_findings=max_findings,
         max_candidates_per_band=max_candidates_per_band,
     )
+
+
 def write_audit_report(
     report: CrossSplitAuditReport,
     destination: str | Path,
