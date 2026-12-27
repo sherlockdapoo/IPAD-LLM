@@ -577,6 +577,28 @@ class SQLiteTransactionMetricsTests(unittest.TestCase):
             self.assertEqual(metrics["candidate_query_count"], 2)
             self.assertGreaterEqual(metrics["candidate_rows_returned"], 8)
 
+    def test_batched_lsh_query_keeps_candidate_limit_per_band(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with SQLiteDuplicateIndex(
+                Path(temporary) / "candidate-cap.sqlite",
+                max_candidate_checks=2,
+                near_similarity_threshold=1.0,
+            ) as index:
+                index.begin_transaction()
+                with patch.object(index, "signature", return_value=0):
+                    for value in range(5):
+                        result = index.check_and_add(
+                            f"distinct synthetic phrase {value} alpha beta",
+                            split=DatasetSplit.TRAIN.value,
+                            group_id=f"candidate-cap-{value}",
+                        )
+                        self.assertIsNone(result)
+                index.commit_transaction()
+                metrics = index.database_metrics()
+            self.assertEqual(metrics["records"], 5)
+            self.assertEqual(metrics["candidate_query_count"], 5)
+            self.assertEqual(metrics["candidate_rows_returned"], 56)
+
 
 class HeldOutIndexSeparationTests(unittest.TestCase):
     def test_crash_recovery_replays_held_out_only_into_its_separate_index(self):
