@@ -49,6 +49,41 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _process_is_alive(pid: int) -> bool:
+    if pid < 1:
+        return False
+    if os.name != "nt":
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        return True
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    open_process = kernel32.OpenProcess
+    open_process.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+    open_process.restype = ctypes.c_void_p
+    handle = open_process(0x1000, False, pid)
+    if not handle:
+        error_number = ctypes.get_last_error()
+        if error_number in {5, 87, 1168}:
+            return error_number == 5
+        raise OSError(error_number, "OpenProcess failed while checking lock owner")
+    try:
+        exit_code = ctypes.c_ulong()
+        get_exit_code = kernel32.GetExitCodeProcess
+        get_exit_code.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
+        get_exit_code.restype = ctypes.c_int
+        if not get_exit_code(handle, ctypes.byref(exit_code)):
+            error_number = ctypes.get_last_error()
+            raise OSError(error_number, "GetExitCodeProcess failed while checking lock owner")
+        return exit_code.value == 259
+    finally:
+        close_handle = kernel32.CloseHandle
+        close_handle.argtypes = [ctypes.c_void_p]
+        close_handle.restype = ctypes.c_int
+        close_handle(handle)
 def _windows_move_write_through(source: Path, destination: Path, *, replace: bool) -> None:
     """Use same-volume Win32 rename with MOVEFILE_WRITE_THROUGH."""
     move_file = ctypes.WinDLL("kernel32", use_last_error=True).MoveFileExW
@@ -249,16 +284,11 @@ class DatasetProcessor:
                 owner_pid = owner.get("pid")
                 owner_host = owner.get("host")
                 if owner_host == socket.gethostname() and isinstance(owner_pid, int):
-                    try:
-                        os.kill(owner_pid, 0)
-                    except ProcessLookupError:
+                    if not _process_is_alive(owner_pid):
                         raise DatasetError(
                             "Stale dataset lock detected; inspect its journal and staging "
-                            "directory "
-                            "before manually removing the lock"
+                            "directory before manually removing the lock"
                         ) from error
-                    except PermissionError:
-                        pass
                 elif owner_host != socket.gethostname():
                     raise DatasetError(
                         "Dataset lock belongs to another host; verify that operation before cleanup"
@@ -616,15 +646,8 @@ class DatasetProcessor:
                         )
                     if type(owner_pid) is not int or owner_pid < 1:
                         raise DatasetError("Processing lock has no valid process ID")
-                    try:
-                        os.kill(owner_pid, 0)
+                    if _process_is_alive(owner_pid):
                         continue
-                    except ProcessLookupError:
-                        pass
-                    except PermissionError as error:
-                        raise DatasetError(
-                            "Cannot verify processing lock owner; recovery is deferred"
-                        ) from error
                 except (OSError, TypeError, json.JSONDecodeError, AttributeError) as error:
                     raise DatasetError("Processing lock metadata is unreadable") from error
             try:
