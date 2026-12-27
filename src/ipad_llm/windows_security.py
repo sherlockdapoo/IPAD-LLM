@@ -15,11 +15,8 @@ from pathlib import Path
 
 _REPARSE_POINT = 0x0400
 
-
 class WindowsSecurityError(RuntimeError):
     """Raised when a protected Windows path cannot be secured."""
-
-
 
 def _run(arguments: list[str]) -> str:
     try:
@@ -37,8 +34,6 @@ def _run(arguments: list[str]) -> str:
         raise WindowsSecurityError("Windows ACL operation failed") from error
     return result.stdout + result.stderr
 
-
-
 def _current_user_sid() -> str:
     output = _run(["whoami", "/user", "/fo", "csv", "/nh"])
     try:
@@ -53,8 +48,6 @@ def _current_user_sid() -> str:
         raise WindowsSecurityError("Could not verify the current Windows user SID")
     return sid
 
-
-
 def _reject_reparse_path(path: Path) -> None:
     candidate = Path(os.path.abspath(path))
     for item in (candidate, *candidate.parents):
@@ -64,7 +57,6 @@ def _reject_reparse_path(path: Path) -> None:
             raise WindowsSecurityError("Could not inspect every path component") from error
         if item.is_symlink() or (getattr(info, "st_file_attributes", 0) & _REPARSE_POINT):
             raise WindowsSecurityError("Protected paths cannot contain symlinks or reparse points")
-
 
 def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
     """Restrict an existing file/directory to the current user and verify its DACL.
