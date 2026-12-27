@@ -330,6 +330,61 @@ class PublicationRecoveryTests(unittest.TestCase):
                         version="v1",
                     )
             self.assertTrue(lock.is_file())
+\n\n
+
+    def test_recovery_skips_an_active_concurrent_import(self):
+        import threading
+        from ipad_llm.datasets import iter_jsonl
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, _ = self._write_source(root)
+            started = threading.Event()
+            release = threading.Event()
+            errors = []
+
+            class BlockingAdapter:
+                name = "blocking-jsonl-test"
+
+                def iter_records(self, path):
+                    started.set()
+                    if not release.wait(timeout=10):
+                        raise RuntimeError("test release timed out")
+                    yield from iter_jsonl(path)
+
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = self._processor(index)
+
+                def run_first():
+                    try:
+                        processor.process_jsonl(
+                            source("fixture/concurrent"),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                            adapter=BlockingAdapter(),
+                        )
+                    except Exception as error:
+                        errors.append(error)
+
+                worker = threading.Thread(target=run_first)
+                worker.start()
+                self.assertTrue(started.wait(timeout=10))
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 0, "discarded": 0},
+                )
+                with self.assertRaisesRegex(ValueError, "Another processor owns"):
+                    processor.process_jsonl(
+                        source("fixture/concurrent"),
+                        source_file,
+                        root / "processed",
+                        version="v1",
+                    )
+                release.set()
+                worker.join(timeout=10)
+                self.assertFalse(worker.is_alive())
+                self.assertEqual(errors, [])
 \n\nclass InMemoryDuplicateTransactionTests(unittest.TestCase):
     def test_rollback_uses_mutation_log_and_restores_index(self):
         from ipad_llm.quality import DuplicateIndex
