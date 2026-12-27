@@ -40,6 +40,3 @@ jobs:
         run: ruff check .
       - name: Check formatting
         run: ruff format --check .
-      - name: Temporary formatter diagnostics
-        if: always() && matrix.python-version == '3.12'
-        run: ruff format --diff . || true
