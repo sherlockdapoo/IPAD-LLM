@@ -4,6 +4,7 @@ This module compares corpus candidates only with explicitly supplied benchmark
 references (normally development benchmarks). It deliberately does not load or
 open final held-out evaluation material.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -28,8 +29,7 @@ def _ngrams(tokens: list[str], size: int) -> frozenset[str]:
     if len(tokens) < size:
         return frozenset({" ".join(tokens)})
     return frozenset(
-        " ".join(tokens[index : index + size])
-        for index in range(len(tokens) - size + 1)
+        " ".join(tokens[index : index + size]) for index in range(len(tokens) - size + 1)
     )
 
 
