@@ -248,6 +248,16 @@ def audit_published_version(
         raise CrossSplitAuditError("Dataset manifest file inventory is invalid")
     training_path = root / "training.jsonl"
     held_out_path = root / "final_held_out.jsonl"
+    if os.name == "nt":
+        secure_private_path(root, directory=True)
+        secure_private_path(held_out_path, directory=False)
+    else:
+        if stat.S_IMODE(root.stat().st_mode) & 0o077:
+            raise CrossSplitAuditError("Dataset version directory permissions are not private")
+        if held_out_path.is_symlink() or not held_out_path.is_file():
+            raise CrossSplitAuditError("Held-out audit input is missing or unsafe")
+        if stat.S_IMODE(held_out_path.stat().st_mode) & 0o077:
+            raise CrossSplitAuditError("Held-out file permissions are not private")
     for path in (training_path, held_out_path):
         metadata = files.get(path.name)
         if path.is_symlink() or not path.is_file() or not isinstance(metadata, dict):
@@ -256,15 +266,7 @@ def audit_published_version(
         if digest != metadata.get("sha256") or size != metadata.get("size_bytes"):
             raise CrossSplitAuditError("Audit input failed manifest integrity verification")
         if path == held_out_path:
-            if os.name == "nt":
-                secure_private_path(path, directory=False)
-            elif stat.S_IMODE(path.stat().st_mode) & 0o077:
-                raise CrossSplitAuditError("Held-out file permissions are not private")
             held_out_digest = digest
-    if os.name == "nt":
-        secure_private_path(root, directory=True)
-    elif stat.S_IMODE(root.stat().st_mode) & 0o077:
-        raise CrossSplitAuditError("Dataset version directory permissions are not private")
     _append_audit_event(root, evaluation_run_id, held_out_digest)
     return audit_cross_split_fingerprints(
         _read_jsonl(training_path, "training"),
