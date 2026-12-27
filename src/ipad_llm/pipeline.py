@@ -49,10 +49,23 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _windows_move_write_through(source: Path, destination: Path, *, replace: bool) -> None:
+    """Use same-volume Win32 rename with MOVEFILE_WRITE_THROUGH."""
+    move_file = ctypes.WinDLL("kernel32", use_last_error=True).MoveFileExW
+    move_file.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint]
+    move_file.restype = ctypes.c_int
+    flags = 0x00000008 | (0x00000001 if replace else 0)
+    if not move_file(str(source), str(destination), flags):
+        error_number = ctypes.get_last_error()
+        if error_number in {80, 183}:
+            raise FileExistsError(destination)
+        raise OSError(error_number, "MoveFileExW failed", str(destination))
+
+
 def _promote_no_replace(staging: Path, destination: Path) -> None:
     """Atomically publish a directory without ever replacing an existing version."""
     if os.name == "nt":
-        os.rename(staging, destination)
+        _windows_move_write_through(staging, destination, replace=False)
         return
     if sys.platform == "linux":
         libc = ctypes.CDLL(None, use_errno=True)
@@ -79,6 +92,9 @@ def _promote_no_replace(staging: Path, destination: Path) -> None:
 
 def _fsync_directory(path: Path) -> None:
     if os.name == "nt":
+        # Windows has no portable POSIX-equivalent directory fsync. Critical
+        # renames use MoveFileExW(MOVEFILE_WRITE_THROUGH); stale journal removal
+        # is safe because replay is idempotent. Do not claim POSIX semantics.
         return
     descriptor = os.open(path, os.O_RDONLY)
     try:
@@ -97,7 +113,10 @@ def _atomic_write_json(path: Path, value: Mapping[str, Any]) -> None:
             stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temporary, path)
+        if os.name == "nt":
+            _windows_move_write_through(temporary, path, replace=True)
+        else:
+            os.replace(temporary, path)
         _fsync_directory(path.parent)
     finally:
         temporary.unlink(missing_ok=True)
