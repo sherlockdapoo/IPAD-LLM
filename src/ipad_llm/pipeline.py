@@ -175,9 +175,7 @@ class DatasetProcessor:
         self.tokenizer = tokenizer
         self.duplicates = duplicate_index if duplicate_index is not None else DuplicateIndex()
         self.held_out_duplicates = (
-            held_out_duplicate_index
-            if held_out_duplicate_index is not None
-            else DuplicateIndex()
+            held_out_duplicate_index if held_out_duplicate_index is not None else DuplicateIndex()
         )
         if self.duplicates is self.held_out_duplicates:
             raise DatasetError("Training and final held-out duplicate indexes must be separate")
@@ -201,9 +199,8 @@ class DatasetProcessor:
     ) -> Path:
         source.validate(allow_noncommercial=self.config.allow_noncommercial)
         output_base = Path(output_root)
-        if (
-            callable(getattr(self.duplicates, "recover_published_version", None))
-            or callable(getattr(self.held_out_duplicates, "recover_published_version", None))
+        if callable(getattr(self.duplicates, "recover_published_version", None)) or callable(
+            getattr(self.held_out_duplicates, "recover_published_version", None)
         ):
             self.recover_publications(output_base)
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
@@ -217,10 +214,9 @@ class DatasetProcessor:
         destination.parent.mkdir(parents=True, exist_ok=True)
         lock_path = destination.parent / f".{version}.processing.lock"
         journal_path = destination.parent / f".{version}.transaction.json"
-        persistent_recovery = (
-            callable(getattr(self.duplicates, "recover_published_version", None))
-            or callable(getattr(self.held_out_duplicates, "recover_published_version", None))
-        )
+        persistent_recovery = callable(
+            getattr(self.duplicates, "recover_published_version", None)
+        ) or callable(getattr(self.held_out_duplicates, "recover_published_version", None))
         operation_id = stable_hash(
             f"{source.source_id}:{source.revision}:{version}:"
             f"{self.config.fingerprint()}:{expected_source_hash}:{selected_adapter.name}"
@@ -359,10 +355,7 @@ class DatasetProcessor:
                         split = source.fixed_split or assign_split(
                             record.group_id, self.config.split
                         )
-                        if (
-                            split is DatasetSplit.HELD_OUT
-                            and not held_out_transaction_started
-                        ):
+                        if split is DatasetSplit.HELD_OUT and not held_out_transaction_started:
                             self.held_out_duplicates.begin_transaction()
                             held_out_transaction_started = True
                         active_duplicate_index = (
@@ -409,9 +402,7 @@ class DatasetProcessor:
                                 "group_id_hash": stable_hash(record.group_id),
                                 "tokenizer_revision": self.config.tokenizer_revision,
                                 "dedup_digest": dedup_digest if chunk_index == 0 else None,
-                                "dedup_signature": (
-                                    dedup_signature if chunk_index == 0 else None
-                                ),
+                                "dedup_signature": (dedup_signature if chunk_index == 0 else None),
                                 "dedup_shingles": dedup_shingles if chunk_index == 0 else None,
                                 "token_ids": chunk,
                                 "token_count": len(chunk),
@@ -719,9 +710,7 @@ def _append_held_out_access_audit(
     held_out_path = version_path / f"{DatasetSplit.HELD_OUT.value}.jsonl"
     if version_path.is_symlink() or held_out_path.is_symlink():
         raise ProtectedEvaluationError("Held-out audit refuses symbolic-link paths")
-    descriptor = os.open(
-        held_out_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-    )
+    descriptor = os.open(held_out_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
     stream = os.fdopen(descriptor, "rb")
     if not stat.S_ISREG(os.fstat(descriptor).st_mode):
         stream.close()
@@ -816,9 +805,7 @@ def read_final_held_out_for_evaluation(
     audit_path = version_path.parent / ".evaluation-access.jsonl"
     if audit_path.is_symlink():
         raise ProtectedEvaluationError("Evaluation audit log cannot be a symbolic link")
-    held_out_descriptor = os.open(
-        path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-    )
+    held_out_descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
     held_out_stream = os.fdopen(held_out_descriptor, "rb")
     if not stat.S_ISREG(os.fstat(held_out_descriptor).st_mode):
         held_out_stream.close()
