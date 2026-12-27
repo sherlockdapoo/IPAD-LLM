@@ -365,6 +365,61 @@ class PublicationRecoveryTests(unittest.TestCase):
             self.assertTrue(lock.is_file())
 \n\n
 
+    def test_concurrent_distinct_imports_serialize_on_shared_sqlite_index(self):
+        import threading
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            database = root / "shared.sqlite"
+            with SQLiteDuplicateIndex(database):
+                pass
+            text = (
+                "A shared synthetic record validates serialized concurrent imports "
+                "against one persistent duplicate index."
+            )
+            sources = []
+            for index in range(2):
+                source_file = root / f"source-{index}.jsonl"
+                source_file.write_text(
+                    json.dumps({"id": "shared-record", "text": text}) + "\n",
+                    encoding="utf-8",
+                )
+                sources.append((source_file, f"fixture/concurrent-{index}"))
+            barrier = threading.Barrier(2)
+            results = []
+            errors = []
+
+            def run_import(source_file, source_id):
+                try:
+                    with SQLiteDuplicateIndex(database) as index:
+                        processor = self._processor(index)
+                        barrier.wait(timeout=10)
+                        version = processor.process_jsonl(
+                            source(source_id, fixed_split=DatasetSplit.TRAIN),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+                        manifest = json.loads(
+                            (version / "dataset-manifest.json").read_text(encoding="utf-8")
+                        )
+                        results.append(manifest["statistics"])
+                except Exception as error:
+                    errors.append(error)
+
+            workers = [
+                threading.Thread(target=run_import, args=item) for item in sources
+            ]
+            for worker in workers:
+                worker.start()
+            for worker in workers:
+                worker.join(timeout=20)
+            self.assertTrue(all(not worker.is_alive() for worker in workers))
+            self.assertEqual(errors, [])
+            self.assertEqual(len(results), 2)
+            self.assertEqual(sum(item["accepted_records"] for item in results), 1)
+            self.assertEqual(sum(item["duplicate_records"] for item in results), 1)
+
     def test_recovery_skips_an_active_concurrent_import(self):
         import threading
         from ipad_llm.datasets import iter_jsonl
