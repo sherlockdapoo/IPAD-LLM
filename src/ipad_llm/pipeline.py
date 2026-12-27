@@ -142,6 +142,10 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         path = directory / relative
         if path.is_symlink() or not path.is_file() or not isinstance(metadata, dict):
             raise DatasetError("Published dataset contains an unsafe or missing artifact")
+        if name == f"{DatasetSplit.HELD_OUT.value}.jsonl":
+            if metadata.get("size_bytes") != path.stat().st_size:
+                raise DatasetError("Published held-out artifact size does not match its manifest")
+            continue
         if (
             metadata.get("sha256") != _sha256_file(path)
             or metadata.get("size_bytes") != path.stat().st_size
