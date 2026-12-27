@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import platform
-import random
+import sqlite3
 import sys
 import time
 
@@ -19,7 +19,6 @@ def _git_sha() -> str | None:
 def run_benchmark(*, pairs: int = 100, seed: int = 20261227) -> dict[str, object]:
     if pairs < 1:
         raise ValueError("pairs must be positive")
-    rng = random.Random(seed)
     index = DuplicateIndex(max_near_candidates=max(10_000, pairs * 20))
     references: list[str] = []
     positives: list[str] = []
@@ -55,7 +54,7 @@ def run_benchmark(*, pairs: int = 100, seed: int = 20261227) -> dict[str, object
         "git_commit_sha": _git_sha(),
         "python_version": sys.version.split()[0],
         "operating_system": platform.platform(),
-        "sqlite_version": None,
+        "sqlite_version": sqlite3.sqlite_version,
         "generator": {
             "seed": seed,
             "positive_pairs": pairs,
