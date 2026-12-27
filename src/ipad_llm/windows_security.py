@@ -42,7 +42,14 @@ def _current_user_sid() -> str:
         fields = next(csv.reader([line for line in output.splitlines() if line.strip()]))
     except (StopIteration, csv.Error) as error:
         raise WindowsSecurityError("Could not identify the current Windows user SID") from error
-    sid = next((field.strip() for field in fields if re.fullmatch(r"S-1-\d+(?:-\d+)+", field.strip())), None)
+    sid = next(
+        (
+            field.strip()
+            for field in fields
+            if re.fullmatch(r"S-1-\d+(?:-\d+)+", field.strip())
+        ),
+        None,
+    )
     if sid is None:
         raise WindowsSecurityError("Could not verify the current Windows user SID")
     return sid
@@ -55,7 +62,7 @@ def _reject_reparse_path(path: Path) -> None:
             info = os.lstat(item)
         except OSError as error:
             raise WindowsSecurityError("Could not inspect every path component") from error
-        if item.is_symlink() or getattr(info, "st_file_attributes", 0) & _REPARSE_POINT:
+        if item.is_symlink() or (
             raise WindowsSecurityError("Protected paths cannot contain symlinks or reparse points")
 
 
@@ -87,7 +94,7 @@ def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
     _run(["icacls", str(target), "/L", "/grant:r", grant])
     verified = _run(["icacls", str(target), "/L"])
     _reject_reparse_path(target)
-    found_sids = set(re.findall(r"S-1-\\d+(?:-\\d+)+", verified))
+    found_sids = set(re.findall(r"S-1-\d+(?:-\d+)+", verified))
     if found_sids != {sid} or "(I)" in verified or "(F)" not in verified:
         raise WindowsSecurityError("The resulting Windows DACL is not the expected private ACL")
     if directory and ("(OI)" not in verified or "(CI)" not in verified):
