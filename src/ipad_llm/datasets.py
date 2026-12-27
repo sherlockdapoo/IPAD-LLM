@@ -246,6 +246,7 @@ class ProcessingConfig:
     sequence_overlap: int = 0
     split: SplitConfig = field(default_factory=SplitConfig)
     near_duplicate_hamming_distance: int = 7
+    max_duplicate_candidates_per_band: int = 512
     min_characters: int = 24
     min_unique_token_ratio: float = 0.12
     max_repeated_line_ratio: float = 0.60
@@ -266,6 +267,8 @@ class ProcessingConfig:
             raise DatasetError("Invalid sequence length or overlap")
         if not 0 <= self.near_duplicate_hamming_distance <= 7:
             raise DatasetError("Near-duplicate distance must be between 0 and 7")
+        if self.max_duplicate_candidates_per_band < 1:
+            raise DatasetError("Duplicate candidate limit must be positive")
         if self.min_characters < 0 or not 0 <= self.min_unique_token_ratio <= 1:
             raise DatasetError("Invalid quality thresholds")
         if not 0 <= self.max_repeated_line_ratio <= 1:
