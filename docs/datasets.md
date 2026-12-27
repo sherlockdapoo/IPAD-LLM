@@ -46,3 +46,7 @@ Processing occurs in a staging directory under an exclusive lock. The source fil
 ## Licensing boundary
 
 Apache-2.0 applies to project software only. It does not automatically license datasets, pretrained weights, generated corpora or third-party assets. Each source requires its own review before acquisition, processing, training or redistribution.
+
+## Controlled cross-split fingerprint audit
+
+The optional `ipad_llm.cross_split_audit.audit_published_version` operation requires an explicit evaluation-run ID and isolation acknowledgement. It verifies published input hashes and the held-out storage boundary before reading final held-out data. It compares only fingerprints, emits hashed identifiers and match metadata, and does not change dataset contents or curriculum state. Findings must remain a separate audit artefact and must not be used for training selection or model tuning. See [PR #4 hardening](pr4-hardening.md) for its threat model and limitations.
