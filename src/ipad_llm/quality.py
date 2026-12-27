@@ -103,6 +103,7 @@ class DuplicateIndex:
     @property
     def candidate_limit(self) -> int:
         return self._max_candidates
+
     def begin_transaction(self) -> None:
         if self._transaction_undo is not None:
             raise RuntimeError("Duplicate-index transaction already active")
