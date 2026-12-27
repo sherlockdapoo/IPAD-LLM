@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -291,18 +292,37 @@ class SQLiteDuplicateIndex(DuplicateIndex):
     def begin_transaction(self) -> None:
         if self._transaction_active:
             raise RuntimeError("SQLite duplicate-index transaction already active")
+        requested_at = time.perf_counter()
         self._connection.execute("BEGIN IMMEDIATE")
+        acquired_at = time.perf_counter()
+        self.last_transaction_lock_wait_seconds = acquired_at - requested_at
+        self._transaction_started_at = acquired_at
         self._transaction_active = True
 
     def commit_transaction(self) -> None:
         if self._transaction_active:
-            self._connection.commit()
+            started_at = self._transaction_started_at
+            try:
+                self._connection.commit()
+            except Exception:
+                if started_at is not None:
+                    self.last_transaction_duration_seconds = time.perf_counter() - started_at
+                raise
+            self.last_transaction_duration_seconds = (
+                time.perf_counter() - started_at if started_at is not None else None
+            )
             self._transaction_active = False
+            self._transaction_started_at = None
 
     def rollback_transaction(self) -> None:
         if self._transaction_active:
+            started_at = self._transaction_started_at
             self._connection.rollback()
+            self.last_transaction_duration_seconds = (
+                time.perf_counter() - started_at if started_at is not None else None
+            )
             self._transaction_active = False
+            self._transaction_started_at = None
 
     def check_and_add(
         self,
@@ -522,7 +542,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                     raise ValueError(f"Published split failed integrity verification: {split}")
         return inserted_count
 
-    def database_metrics(self) -> dict[str, int]:
+    def database_metrics(self) -> dict[str, int | float | None]:
         """Return inspectable SQLite index size and row-count diagnostics."""
         page_count = int(self._connection.execute("PRAGMA page_count").fetchone()[0])
         page_size = int(self._connection.execute("PRAGMA page_size").fetchone()[0])
@@ -536,6 +556,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             "page_count": page_count,
             "page_size_bytes": page_size,
             "database_bytes": page_count * page_size,
+            "transaction_duration_seconds": self.last_transaction_duration_seconds,
+            "transaction_lock_wait_seconds": self.last_transaction_lock_wait_seconds,
         }
 
     def close(self) -> None:
