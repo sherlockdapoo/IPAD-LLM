@@ -127,7 +127,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
         config = ProcessingConfig(
             min_characters=12,
             min_unique_token_ratio=0.01,
-            near_duplicate_hamming_distance=6,
+            near_duplicate_hamming_distance=7,
             tokenizer_revision="synthetic-whitespace-v1",
         )
         database = root / "dedup.sqlite"
@@ -152,7 +152,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
                 text = synthetic_text(index_value)
                 dedup_index.check_and_add(
                     text,
-                    max_hamming_distance=6,
+                    max_hamming_distance=7,
                     split="training",
                     group_id=f"group-{index_value:09d}",
                 )
