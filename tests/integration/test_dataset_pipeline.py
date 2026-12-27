@@ -557,6 +557,18 @@ class SQLiteTransactionMetricsTests(unittest.TestCase):
                     split=DatasetSplit.TRAIN.value,
                     group_id="timing-row",
                 )
+                near_duplicate = index.check_and_add(
+                    "alpha beta",
+                    split=DatasetSplit.TRAIN.value,
+                    group_id="near-duplicate-a",
+                )
+                self.assertIsNone(near_duplicate)
+                near_duplicate = index.check_and_add(
+                    "alpha gamma",
+                    split=DatasetSplit.TRAIN.value,
+                    group_id="near-duplicate-b",
+                )
+                self.assertEqual(near_duplicate, "near_duplicate")
                 index.commit_transaction()
                 metrics = index.database_metrics()
             self.assertGreaterEqual(metrics["transaction_lock_wait_seconds"], 0.0)
