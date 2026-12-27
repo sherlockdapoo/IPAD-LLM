@@ -5,11 +5,13 @@ from __future__ import annotations
 import ctypes
 import errno
 import hashlib
+import io
 import json
 import os
 import re
 import shutil
 import socket
+import stat
 import sys
 import tempfile
 from collections import Counter
@@ -196,6 +198,8 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
             descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError as error:
             try:
+                if lock_path.is_symlink():
+                    raise DatasetError("Processing lock cannot be a symbolic link")
                 owner = json.loads(lock_path.read_text(encoding="utf-8"))
                 owner_pid = owner.get("pid")
                 owner_host = owner.get("host")
@@ -627,7 +631,8 @@ def read_training_split(
         raise ProtectedEvaluationError("Training readers refuse symbolic-link split files")
     if not path.is_file():
         raise FileNotFoundError(path)
-    with path.open("r", encoding="utf-8") as stream:
+    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    with os.fdopen(descriptor, "r", encoding="utf-8") as stream:
         for line in stream:
             if line.strip():
                 yield json.loads(line)
@@ -656,20 +661,42 @@ def read_final_held_out_for_evaluation(
     audit_path = version_path.parent / ".evaluation-access.jsonl"
     if audit_path.is_symlink():
         raise ProtectedEvaluationError("Evaluation audit log cannot be a symbolic link")
+    held_out_descriptor = os.open(
+        path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    )
+    held_out_stream = os.fdopen(held_out_descriptor, "rb")
+    if not stat.S_ISREG(os.fstat(held_out_descriptor).st_mode):
+        held_out_stream.close()
+        raise ProtectedEvaluationError("Held-out evaluation artifact must be a regular file")
+    digest = hashlib.sha256()
+    for chunk in iter(lambda: held_out_stream.read(1024 * 1024), b""):
+        digest.update(chunk)
+    held_out_stream.seek(0)
     audit = {
         "event": "final_held_out_read",
         "evaluation_run_id": evaluation_run_id,
         "dataset_version": version_path.name,
-        "held_out_sha256": _sha256_file(path),
+        "held_out_sha256": digest.hexdigest(),
         "timestamp": utc_timestamp(),
     }
-    descriptor = os.open(audit_path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
+    audit_descriptor = os.open(
+        audit_path,
+        os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
+        0o600,
+    )
     try:
-        os.write(descriptor, (json.dumps(audit, sort_keys=True) + "\n").encode("utf-8"))
-        os.fsync(descriptor)
+        os.fchmod(audit_descriptor, 0o600)
+        os.write(
+            audit_descriptor,
+            (json.dumps(audit, sort_keys=True) + "\n").encode("utf-8"),
+        )
+        os.fsync(audit_descriptor)
+    except Exception:
+        held_out_stream.close()
+        raise
     finally:
-        os.close(descriptor)
-    with path.open("r", encoding="utf-8") as stream:
+        os.close(audit_descriptor)
+    with io.TextIOWrapper(held_out_stream, encoding="utf-8") as stream:
         for line in stream:
             if line.strip():
                 yield json.loads(line)
