@@ -19,7 +19,7 @@ class ContaminationError(ValueError):
 
 
 def _normalise(value: str) -> str:
-    return " ".join(re.findall(r"\\w+", unicodedata.normalize("NFKC", value).casefold()))
+    return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", value).casefold()))
 
 
 def _ngrams(tokens: list[str], size: int) -> frozenset[str]:
@@ -43,11 +43,18 @@ class BenchmarkExample:
     split: str = "development_benchmarks"
 
     def __post_init__(self) -> None:
-        if not self.benchmark_id.strip() or not self.question.strip():
+        if (
+            not isinstance(self.benchmark_id, str)
+            or not isinstance(self.question, str)
+            or not self.benchmark_id.strip()
+            or not self.question.strip()
+        ):
             raise ContaminationError("Benchmark ID and question are required")
         if self.split != "development_benchmarks":
             raise ContaminationError("Only development benchmarks may be indexed; final held-out is prohibited")
-        if not isinstance(self.passages, tuple) or any(not item.strip() for item in self.passages):
+        if not isinstance(self.passages, tuple) or any(
+            not isinstance(item, str) or not item.strip() for item in self.passages
+        ):
             raise ContaminationError("Benchmark passages must be a tuple of non-empty strings")
 
 
@@ -131,6 +138,13 @@ class SemanticContaminationDetector:
     def scan(self, candidates: Iterable[CorpusCandidate]) -> list[ContaminationMatch]:
         matches: list[ContaminationMatch] = []
         for candidate in candidates:
+            if (
+                not isinstance(candidate.record_id, str)
+                or not isinstance(candidate.source_id, str)
+                or not isinstance(candidate.text, str)
+                or not isinstance(candidate.split, str)
+            ):
+                raise ContaminationError("Corpus candidate fields must be strings")
             if candidate.split == "final_held_out":
                 raise ContaminationError("Final held-out evaluation data must never enter contamination scans")
             if not candidate.record_id.strip() or not candidate.source_id.strip():
@@ -146,16 +160,16 @@ class SemanticContaminationDetector:
                     evidence.setdefault(benchmark_id, {})["known_benchmark_id"] = 1.0
             for field in self._exact.get(_digest(normalised), ()):
                 evidence.setdefault(field.benchmark_id, {})["exact_text"] = 1.0
-            overlaps: dict[tuple[str, str], tuple[int, _BenchmarkField, int]] = {}
+            overlaps: dict[tuple[str, str, str], tuple[int, _BenchmarkField, int]] = {}
             for shingle in candidate_shingles:
                 for field, field_size in self._inverted.get(shingle, ()):
-                    key = (field.benchmark_id, field.field_type)
+                    key = (field.benchmark_id, field.field_type, field.normalised)
                     previous = overlaps.get(key)
                     if previous is None:
                         overlaps[key] = (1, field, field_size)
                     else:
                         overlaps[key] = (previous[0] + 1, field, field_size)
-            for (benchmark_id, field_type), (intersection, field, field_size) in overlaps.items():
+            for (benchmark_id, field_type, _), (intersection, field, field_size) in overlaps.items():
                 union = len(candidate_shingles) + field_size - intersection
                 score = intersection / union if union else 0.0
                 if score >= self.minimum_jaccard:
@@ -165,7 +179,7 @@ class SemanticContaminationDetector:
                 field = self._first_field[benchmark_id]
                 scores = [value for value in methods.values() if isinstance(value, float)]
                 score = max(scores, default=1.0)
-                preview = candidate.text[:160].replace("\\n", " ")
+                preview = candidate.text[:160].replace("\n", " ")
                 matches.append(
                     ContaminationMatch(
                         record_id=candidate.record_id,
