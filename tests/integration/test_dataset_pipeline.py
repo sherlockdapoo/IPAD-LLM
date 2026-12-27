@@ -145,9 +145,7 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                 return digest
 
             with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
-                processor = DatasetProcessor(
-                    config, IntegrationTokenizer(), duplicate_index=index
-                )
+                processor = DatasetProcessor(config, IntegrationTokenizer(), duplicate_index=index)
                 with patch(
                     "ipad_llm.pipeline._sha256_file",
                     side_effect=mutate_after_initial_hash,
