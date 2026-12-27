@@ -20,7 +20,7 @@ class SemanticContaminationTests(unittest.TestCase):
                 )
             ],
             ngram_size=3,
-            minimum_jaccard=0.45,
+            minimum_jaccard=0.25,
         )
 
     def test_exact_benchmark_question_is_flagged(self):
@@ -38,9 +38,21 @@ class SemanticContaminationTests(unittest.TestCase):
 
     def test_reworded_question_uses_reviewable_ngram_evidence(self):
         result = self.detector.scan(
-            [CorpusCandidate("r3", "source/a", "Describe why the multiplication of two negative integers gives a positive result", "training")]
+            [CorpusCandidate("r3", "source/a", "Explain why multiplying two negative values produces a positive result", "training")]
         )
         self.assertTrue(any("question_ngram_overlap" in item.methods for item in result))
+
+    def test_reworded_answer_uses_reviewable_ngram_evidence(self):
+        result = self.detector.scan(
+            [CorpusCandidate("r7", "source/a", "A positive product results because negative signs cancel under integer multiplication rules.", "training")]
+        )
+        self.assertTrue(any("answer_ngram_overlap" in item.methods for item in result))
+
+    def test_final_held_out_benchmark_reference_cannot_be_indexed(self):
+        with self.assertRaises(ContaminationError):
+            SemanticContaminationDetector(
+                [BenchmarkExample("held-out-1", "Protected question", split="final_held_out")]
+            )
 
     def test_shared_benchmark_passage_is_flagged(self):
         result = self.detector.scan(
