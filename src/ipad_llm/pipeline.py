@@ -179,23 +179,61 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         selected_adapter = adapter or DEFAULT_ADAPTERS.get("text-jsonl-v1")
         if not source_path.is_file():
             raise FileNotFoundError(source_path)
+        expected_source_hash = _sha256_file(source_path)
         destination = output_base / source.source_id.replace("/", "__") / version
         destination.parent.mkdir(parents=True, exist_ok=True)
         lock_path = destination.parent / f".{version}.processing.lock"
         journal_path = destination.parent / f".{version}.transaction.json"
+        persistent_recovery = callable(
+            getattr(self.duplicates, "recover_published_version", None)
+        )
         operation_id = stable_hash(
-            f"{source.source_id}:{source.revision}:{version}:{self.config.fingerprint()}"
+            f"{source.source_id}:{source.revision}:{version}:"
+            f"{self.config.fingerprint()}:{expected_source_hash}"
         )
         try:
             descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError as error:
             raise DatasetError("Another processor owns this dataset version lock") from error
-        os.close(descriptor)
-        try:
-            staging = Path(tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent))
-        except Exception:
-            lock_path.unlink(missing_ok=True)
-            raise
+        lock_metadata = {
+            "pid": os.getpid(),
+            "host": __import__("socket").gethostname(),
+            "operation_id": operation_id,
+            "created_at": utc_timestamp(),
+        }
+        with os.fdopen(descriptor, "w", encoding="utf-8") as lock_stream:
+            json.dump(lock_metadata, lock_stream, sort_keys=True)
+            lock_stream.flush()
+            os.fsync(lock_stream.fileno())
+        if persistent_recovery:
+            staging = destination.parent / f".{version}.staging-{operation_id[:16]}"
+            try:
+                _atomic_write_json(
+                    journal_path,
+                    {
+                        "journal_version": 1,
+                        "operation_id": operation_id,
+                        "state": "processing",
+                        "destination": str(destination.resolve()),
+                        "staging": str(staging.resolve()),
+                        "source_sha256": expected_source_hash,
+                        "config_fingerprint": self.config.fingerprint(),
+                        "created_at": utc_timestamp(),
+                    },
+                )
+                staging.mkdir(mode=0o700)
+            except Exception:
+                journal_path.unlink(missing_ok=True)
+                lock_path.unlink(missing_ok=True)
+                raise
+        else:
+            try:
+                staging = Path(
+                    tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent)
+                )
+            except Exception:
+                lock_path.unlink(missing_ok=True)
+                raise
         stats: dict[str, Any] = {
             "source_records": 0,
             "accepted_records": 0,
@@ -393,7 +431,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                 encoding="utf-8",
             )
             _fsync_staging_tree(staging)
-            if callable(getattr(self.duplicates, "recover_published_version", None)):
+            if persistent_recovery:
                 _atomic_write_json(
                     journal_path,
                     {
@@ -402,7 +440,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         "state": "prepared",
                         "destination": str(destination.resolve()),
                         "staging": str(staging.resolve()),
-                        "source_sha256": source_hash.hexdigest(),
+                        "source_sha256": expected_source_hash,
                         "config_fingerprint": self.config.fingerprint(),
                         "created_at": utc_timestamp(),
                     },
@@ -410,7 +448,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
             _promote_no_replace(staging, destination)
             published = True
             _fsync_directory(destination.parent)
-            if journal_path.exists():
+            if persistent_recovery:
                 _atomic_write_json(
                     journal_path,
                     {
@@ -419,7 +457,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         "state": "published",
                         "destination": str(destination.resolve()),
                         "staging": str(staging.resolve()),
-                        "source_sha256": source_hash.hexdigest(),
+                        "source_sha256": expected_source_hash,
                         "config_fingerprint": self.config.fingerprint(),
                         "created_at": utc_timestamp(),
                     },
@@ -464,7 +502,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                 if (
                     not isinstance(journal, dict)
                     or journal.get("journal_version") != 1
-                    or journal.get("state") not in {"prepared", "published"}
+                    or journal.get("state") not in {"processing", "prepared", "published"}
                 ):
                     raise DatasetError("Malformed publication journal")
                 destination = Path(journal["destination"]).resolve()
