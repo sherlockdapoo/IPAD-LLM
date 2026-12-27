@@ -555,20 +555,20 @@ class SQLiteTransactionMetricsTests(unittest.TestCase):
                 max_candidate_checks=8,
                 near_similarity_threshold=0.2,
             ) as index:
-                index.signature = lambda _: 0
                 index.begin_transaction()
-                near_duplicate = index.check_and_add(
-                    "alpha beta",
-                    split=DatasetSplit.TRAIN.value,
-                    group_id="near-duplicate-a",
-                )
-                self.assertIsNone(near_duplicate)
-                near_duplicate = index.check_and_add(
-                    "alpha gamma",
-                    split=DatasetSplit.TRAIN.value,
-                    group_id="near-duplicate-b",
-                )
-                self.assertEqual(near_duplicate, "near_duplicate")
+                with patch.object(index, "signature", return_value=0):
+                    near_duplicate = index.check_and_add(
+                        "alpha beta",
+                        split=DatasetSplit.TRAIN.value,
+                        group_id="near-duplicate-a",
+                    )
+                    self.assertIsNone(near_duplicate)
+                    near_duplicate = index.check_and_add(
+                        "alpha gamma",
+                        split=DatasetSplit.TRAIN.value,
+                        group_id="near-duplicate-b",
+                    )
+                    self.assertEqual(near_duplicate, "near_duplicate")
                 index.commit_transaction()
                 metrics = index.database_metrics()
             self.assertGreaterEqual(metrics["transaction_lock_wait_seconds"], 0.0)
