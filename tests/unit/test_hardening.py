@@ -223,11 +223,11 @@ class WindowsAclTests(unittest.TestCase):
                     secure_private_path(link, directory=True)
 
 class NearDuplicateRecallTests(unittest.TestCase):
-    def test_one_token_mutation_with_six_bit_signature_distance_is_detected(self):
+    def test_one_token_mutation_with_seven_bit_signature_distance_is_detected(self):
         original = " ".join(f"token{number}" for number in range(128))
         mutated = original.replace("token64", "changed64")
         index = DuplicateIndex(max_near_candidates=100)
-        with patch.object(DuplicateIndex, "signature", side_effect=[0, 0b111111]):
+        with patch.object(DuplicateIndex, "signature", side_effect=[0, 0b1111111]):
             index.check_and_add(original)
             self.assertEqual(index.check_and_add(mutated), "near_duplicate")
 
