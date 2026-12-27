@@ -245,7 +245,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         )
         path = Path(database_path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        self._connection = sqlite3.connect(path)
+        self.database_path = path.resolve()
+        self._connection = sqlite3.connect(self.database_path)
         self._connection.execute("PRAGMA foreign_keys = ON")
         self._connection.execute("PRAGMA journal_mode = WAL")
         self._connection.execute("PRAGMA synchronous = FULL")
@@ -400,8 +401,25 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                 insert_record()
         return None
 
-    def recover_published_version(self, version_dir: str | Path) -> int:
-        """Idempotently reconcile dedup state from a verified published version."""
+    def recover_published_version(
+        self,
+        version_dir: str | Path,
+        *,
+        splits: tuple[str, ...] = (
+            "training",
+            "training_validation",
+            "development_benchmarks",
+        ),
+    ) -> int:
+        """Idempotently reconcile only the explicitly selected dataset splits."""
+        allowed_splits = {
+            "training",
+            "training_validation",
+            "development_benchmarks",
+            "final_held_out",
+        }
+        if not splits or any(split not in allowed_splits for split in splits):
+            raise ValueError("Recovery requires an explicit set of supported dataset splits")
         root = Path(version_dir)
         manifest_path = root / "dataset-manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -409,12 +427,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             raise ValueError("Cannot recover an incomplete dataset version")
         inserted_count = 0
         with self._connection:
-            for split in (
-                "training",
-                "training_validation",
-                "development_benchmarks",
-                "final_held_out",
-            ):
+            for split in splits:
                 path = root / f"{split}.jsonl"
                 if not path.exists():
                     continue
