@@ -74,6 +74,7 @@ class WindowsAclTests(unittest.TestCase):
                 "processed",
                 f"{path} *{sid}:(OI)(CI)(F)",
                 "verified",
+                "verified",
             ]
             with (
                 patch("ipad_llm.windows_security.os.name", "nt"),
@@ -81,7 +82,7 @@ class WindowsAclTests(unittest.TestCase):
             ):
                 result = secure_private_path(path, directory=True)
             self.assertEqual(result["user_sid"], sid)
-            self.assertEqual(run.call_count, 5)
+            self.assertEqual(run.call_count, 6)
             self.assertIn("/inheritance:r", run.call_args_list[2].args[0])
 
     def test_acl_with_an_additional_sid_is_rejected(self):
@@ -112,6 +113,41 @@ class WindowsAclTests(unittest.TestCase):
             with patch("ipad_llm.windows_security.os.name", "nt"):
                 with self.assertRaises(WindowsSecurityError):
                     secure_private_path(link, directory=True)
+
+    def test_dense_in_memory_bucket_fails_closed(self):
+        from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError
+
+        index = DuplicateIndex(max_near_candidates=1)
+        with patch.object(DuplicateIndex, "signature", return_value=0):
+            index.check_and_add("alpha beta gamma delta epsilon zeta")
+            index.check_and_add("one two three four five six")
+            with self.assertRaises(DuplicateIndexCapacityError):
+                index.check_and_add("red blue green yellow orange purple")
+
+    def test_dense_sqlite_bucket_fails_closed_instead_of_truncating(self):
+        from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError, SQLiteDuplicateIndex
+
+        with tempfile.TemporaryDirectory() as temporary:
+            with SQLiteDuplicateIndex(Path(temporary) / "dense.sqlite", max_candidate_checks=1) as index:
+                with patch.object(DuplicateIndex, "signature", return_value=0):
+                    index.check_and_add("alpha beta gamma delta epsilon zeta")
+                    index.check_and_add("one two three four five six")
+                    with self.assertRaises(DuplicateIndexCapacityError):
+                        index.check_and_add("red blue green yellow orange purple")
+
+    def test_small_text_mutation_is_detected_and_unrelated_text_is_not(self):
+        from ipad_llm.quality import DuplicateIndex
+
+        index = DuplicateIndex(max_near_candidates=100, near_similarity_threshold=0.85)
+        original = " ".join(f"token{number}" for number in range(80))
+        mutated = original.replace("token40", "changed40")
+        unrelated = " ".join(f"unrelated{number}" for number in range(80))
+        with patch.object(DuplicateIndex, "signature", return_value=0):
+            index.check_and_add(original)
+            positive = index.check_and_add(mutated)
+            negative = index.check_and_add(unrelated)
+        self.assertEqual(positive, "near_duplicate")
+        self.assertIsNone(negative)
 
 
 if __name__ == "__main__":
