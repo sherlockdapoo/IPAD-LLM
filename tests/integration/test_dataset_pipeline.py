@@ -161,8 +161,6 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
             self.assertFalse((root / "processed").exists())
 
 
-
-
 class RealTokenizerIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -360,9 +358,6 @@ class PublicationRecoveryTests(unittest.TestCase):
                 )
                 self.assertTrue((version / "dataset-manifest.json").is_file())
 
-
-
-
     def test_crash_during_processing_discards_staged_files(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -421,9 +416,6 @@ class PublicationRecoveryTests(unittest.TestCase):
                     )
             self.assertTrue(lock.is_file())
 
-
-
-
     def test_concurrent_distinct_imports_serialize_on_shared_sqlite_index(self):
         import threading
 
@@ -466,9 +458,7 @@ class PublicationRecoveryTests(unittest.TestCase):
                 except Exception as error:
                     errors.append(error)
 
-            workers = [
-                threading.Thread(target=run_import, args=item) for item in sources
-            ]
+            workers = [threading.Thread(target=run_import, args=item) for item in sources]
             for worker in workers:
                 worker.start()
             for worker in workers:
@@ -747,8 +737,9 @@ class HeldOutIsolationTests(unittest.TestCase):
             if os.name != "nt":
                 self.assertEqual(heldout_path.stat().st_mode & 0o777, 0o600)
             list(
-                __import__("ipad_llm.pipeline", fromlist=["read_final_held_out_for_evaluation"])
-                .read_final_held_out_for_evaluation(
+                __import__(
+                    "ipad_llm.pipeline", fromlist=["read_final_held_out_for_evaluation"]
+                ).read_final_held_out_for_evaluation(
                     version, evaluation_run_id="audit-test-001", acknowledge_isolation=True
                 )
             )
