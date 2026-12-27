@@ -364,7 +364,7 @@ class HeldOutIsolationTests(unittest.TestCase):
                         "text": "A protected benchmark record contains enough distinct words for testing.",
                     }
                 )
-                + "\\n",
+                + "\n",
                 encoding="utf-8",
             )
             values = {
