@@ -206,7 +206,7 @@ class PublicationRecoveryTests(unittest.TestCase):
             "A distinctive educational record describes reliable dataset recovery "
             "and persistent duplicate index consistency across process interruptions."
         )
-        path.write_text(json.dumps({"id": "recover-1", "text": text}) + "\\n", encoding="utf-8")
+        path.write_text(json.dumps({"id": "recover-1", "text": text}) + "\n", encoding="utf-8")
         return path, text
 
     def _processor(self, index):
@@ -274,7 +274,63 @@ class PublicationRecoveryTests(unittest.TestCase):
                 self.assertTrue((version / "dataset-manifest.json").is_file())
 
 
-class InMemoryDuplicateTransactionTests(unittest.TestCase):
+
+
+    def test_crash_during_processing_discards_staged_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, _ = self._write_source(root)
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = self._processor(index)
+                with patch("ipad_llm.pipeline.write_jsonl", side_effect=SystemExit("simulated crash")):
+                    with self.assertRaises(SystemExit):
+                        processor.process_jsonl(
+                            source("fixture/during-processing"),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as recovered_index:
+                processor = self._processor(recovered_index)
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 0, "discarded": 1},
+                )
+                parent = root / "processed" / "fixture__during-processing"
+                self.assertEqual(list(parent.glob(".v1.staging-*")), [])
+                self.assertFalse((parent / ".v1.transaction.json").exists())
+
+    def test_stale_lock_is_detected_and_never_stolen_automatically(self):
+        import socket
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, _ = self._write_source(root)
+            parent = root / "processed" / "fixture__stale"
+            parent.mkdir(parents=True)
+            lock = parent / ".v1.processing.lock"
+            lock.write_text(
+                json.dumps(
+                    {
+                        "pid": 99999999,
+                        "host": socket.gethostname(),
+                        "operation_id": "stale-operation",
+                        "created_at": "2026-12-26T00:00:00Z",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = self._processor(index)
+                with self.assertRaisesRegex(ValueError, "Stale dataset lock"):
+                    processor.process_jsonl(
+                        source("fixture/stale"),
+                        source_file,
+                        root / "processed",
+                        version="v1",
+                    )
+            self.assertTrue(lock.is_file())
+\n\nclass InMemoryDuplicateTransactionTests(unittest.TestCase):
     def test_rollback_uses_mutation_log_and_restores_index(self):
         from ipad_llm.quality import DuplicateIndex
 
