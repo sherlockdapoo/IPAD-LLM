@@ -45,7 +45,7 @@ jobs:
         if: matrix.python-version == '3.12'
         run: >-
           uv run --locked python scripts/benchmark_dataset_engine.py
-          --records 10000 100000 --near-candidates 8
+          --records 10000 100000 --near-candidates 128
       - name: Run synthetic deduplication recall profile (Python 3.12 only)
         if: matrix.python-version == '3.12'
         run: uv run --locked python scripts/benchmark_dedup_recall.py
