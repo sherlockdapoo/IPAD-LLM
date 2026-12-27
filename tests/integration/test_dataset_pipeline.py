@@ -245,6 +245,34 @@ class PublicationRecoveryTests(unittest.TestCase):
                     "exact_duplicate",
                 )
 
+    def test_sqlite_commit_error_preserves_published_version_for_recovery(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, text = self._write_source(root)
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = self._processor(index)
+                with patch.object(index, "commit_transaction", side_effect=OSError("commit outcome uncertain")):
+                    with self.assertRaisesRegex(OSError, "commit outcome uncertain"):
+                        processor.process_jsonl(
+                            source("fixture/commit-error"),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+            version = root / "processed" / "fixture__commit-error" / "v1"
+            self.assertTrue((version / "dataset-manifest.json").is_file())
+            self.assertTrue((version.parent / ".v1.transaction.json").is_file())
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as recovered_index:
+                processor = self._processor(recovered_index)
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 1, "discarded": 0},
+                )
+                self.assertEqual(
+                    recovered_index.check_and_add(text, split="training", group_id="recover-1"),
+                    "exact_duplicate",
+                )
+
     def test_crash_before_promotion_discards_staging_and_allows_retry(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
