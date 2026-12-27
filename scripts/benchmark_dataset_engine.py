@@ -23,6 +23,17 @@ class SyntheticTokenizer:
         return [2 + (sum(token.encode("utf-8")) % 8190) for token in text.split()]
 
 
+_WORD_BANK = tuple(f"term{index:04d}" for index in range(4096))
+
+
+def synthetic_text(index: int) -> str:
+    tokens = random.Random(index).choices(_WORD_BANK, k=32)
+    if index > 0 and index % 100 == 0:
+        tokens = random.Random(index - 1).choices(_WORD_BANK, k=32)
+        tokens[-1] = f"mutation{index}"
+    return f"Synthetic corpus record {index} " + " ".join(tokens)
+
+
 def _source() -> SourceSpec:
     return SourceSpec(
         source_id="synthetic/performance",
@@ -57,10 +68,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
                 row = {
                     "id": f"record-{index:09d}",
                     "group_id": f"group-{index:09d}",
-                    "text": (
-                        f"Synthetic record {index} explains topic {index % 997} with "
-                        f"distinct identifier {index * 7919} and repeatable benchmark content."
-                    ),
+                    "text": synthetic_text(index),
                 }
                 stream.write(json.dumps(row, separators=(",", ":")) + "\n")
         config = ProcessingConfig(
@@ -87,11 +95,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
         ) as dedup_index:
             dedup_index.begin_transaction()
             for index_value in range(record_count):
-                text = (
-                    f"Synthetic record {index_value} explains topic {index_value % 997} "
-                    f"with distinct identifier {index_value * 7919} "
-                    "and repeatable benchmark content."
-                )
+                text = synthetic_text(index_value)
                 dedup_index.check_and_add(
                     text,
                     max_hamming_distance=3,
