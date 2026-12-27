@@ -149,14 +149,14 @@ The script generates local synthetic JSONL only and reports elapsed time, record
 
 #### Latest verified PR benchmark measurements
 
-The latest completed post-optimisation benchmark is from pull-request-triggered GitHub Actions run **52126087611**, job **Tests (Python 3.12)** (job ID **161181961432**), on PR code commit `d3cce94cc993e300c7ff153d1128b5ddfbb333f8`. The job log identifies CPython **3.12.16** on a GitHub-hosted Linux runner.
+The latest completed pull-request-triggered post-optimisation benchmark is from GitHub Actions run **52129955952**, job **Tests (Python 3.12)** (job ID **161194201073**), on PR head commit `9f43635216c735f51c8a359d6ffbc55b6f979d8d`. The job log identifies CPython **3.12.16** on a GitHub-hosted Linux runner.
 
 | Synthetic records | Elapsed processing time | Records/s | Tokens/s | Python tracemalloc peak |
 |---:|---:|---:|---:|---:|
-| 10,000 | 55.978609 s | 178.640 | 6,431.028 | 3,427,721 bytes |
-| 100,000 | 578.306034 s | 172.919 | 6,225.078 | 14,291,816 bytes |
+| 10,000 | 56.138765 s | 178.130 | 6,412.681 | 3,427,771 bytes |
+| 100,000 | 586.708514 s | 170.442 | 6,135.926 | 14,291,875 bytes |
 
-For the 100,000-record workload, the pre-batching baseline was 928.11 seconds and 107.75 records/s (3,879 tokens/s). Against that baseline, the latest measured result is approximately **60.5% higher in records/s** and takes approximately **37.7% less processing time**. For 10,000 records, the prior baseline was 91.04 seconds and 109.84 records/s (3,954 tokens/s); the latest run is approximately **62.6% higher in records/s** and takes approximately **38.5% less processing time**. These are comparisons between synthetic runs, not guarantees for real corpora or other hardware.
+For the 100,000-record workload, the pre-batching baseline was 928.11 seconds and 107.75 records/s (3,879 tokens/s). Against that baseline, the latest measured result is approximately **58.2% higher in records/s** and takes approximately **36.8% less processing time**. For 10,000 records, the prior baseline was 91.04 seconds and 109.84 records/s (3,954 tokens/s); the latest run is approximately **62.2% higher in records/s** and takes approximately **38.3% less processing time**. These are comparisons between synthetic runs, not guarantees for real corpora or other hardware.
 
 The 100,000-record benchmark reports 1,106,518,431 bytes of total benchmark storage. This total aggregates the generated dataset and separate SQLite/index benchmark artifacts (including primary, isolated deduplication and recovery databases); it is **not** the storage requirement of one production dataset import. The 10,000-record run reports 110,341,886 bytes on the same aggregate basis.
 
