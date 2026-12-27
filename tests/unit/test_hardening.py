@@ -7,6 +7,7 @@ from unittest.mock import patch
 from ipad_llm.cross_split_audit import (
     CrossSplitAuditError,
     audit_cross_split_fingerprints,
+    audit_published_version,
     write_audit_report,
 )
 from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError, SQLiteDuplicateIndex
@@ -117,6 +118,53 @@ class CrossSplitFingerprintAuditTests(unittest.TestCase):
             written = json.loads(destination.read_text(encoding="utf-8"))
             self.assertFalse(written["held_out_content_emitted"])
 
+    def test_published_version_audit_requires_context_and_records_access(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version = root / "version-1"
+            version.mkdir(mode=0o700)
+            rows = {
+                "training.jsonl": fingerprint(
+                    "train-id", "training", "a" * 64, "0" * 16, ["alpha beta gamma"]
+                ),
+                "training_validation.jsonl": fingerprint(
+                    "validation-id", "training_validation", "b" * 64, "1" * 16, []
+                ),
+                "development_benchmarks.jsonl": fingerprint(
+                    "dev-id", "development_benchmarks", "c" * 64, "2" * 16, []
+                ),
+                "final_held_out.jsonl": fingerprint(
+                    "heldout-id", "final_held_out", "a" * 64, "0" * 16, ["alpha beta gamma"]
+                ),
+            }
+            inventory = {}
+            for filename, row in rows.items():
+                row["chunk_index"] = 0
+                path = version / filename
+                payload = json.dumps(row) + "\n"
+                path.write_text(payload, encoding="utf-8")
+                inventory[filename] = {
+                    "sha256": __import__("hashlib").sha256(payload.encode()).hexdigest(),
+                    "size_bytes": len(payload.encode()),
+                }
+            (version / "final_held_out.jsonl").chmod(0o600)
+            (version / "dataset-manifest.json").write_text(
+                json.dumps({"status": "complete", "files": inventory}),
+                encoding="utf-8",
+            )
+            with self.assertRaises(CrossSplitAuditError):
+                audit_published_version(
+                    version, evaluation_run_id="test-run-1", acknowledge_isolation=False
+                )
+            report = audit_published_version(
+                version, evaluation_run_id="test-run-1", acknowledge_isolation=True
+            )
+            self.assertEqual(report.exact_matches, 1)
+            self.assertEqual(report.training_fingerprints, 3)
+            audit_log = (root / ".evaluation-access.jsonl").read_text(encoding="utf-8")
+            self.assertIn("test-run-1", audit_log)
+            self.assertNotIn("heldout-id", audit_log)
+            self.assertNotIn("alpha beta gamma", audit_log)
 
 class WindowsAclTests(unittest.TestCase):
     def test_non_windows_acl_request_fails_closed(self):
