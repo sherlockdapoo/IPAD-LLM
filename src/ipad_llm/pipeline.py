@@ -279,6 +279,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         }
         source_hash = hashlib.sha256()
         published = False
+        index_committed = False
         transaction_started = False
         try:
             self.duplicates.begin_transaction()
@@ -495,17 +496,21 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                 )
             self.duplicates.commit_transaction()
             transaction_started = False
+            index_committed = True
             journal_path.unlink(missing_ok=True)
             _fsync_directory(destination.parent)
             return destination
         except Exception:
             if transaction_started:
                 self.duplicates.rollback_transaction()
-            if published:
+            # Once a journaled version has been promoted, keep it and the journal
+            # for recovery if the SQLite commit or journal cleanup is uncertain.
+            if published and not journal_path.exists() and not index_committed:
                 shutil.rmtree(destination, ignore_errors=True)
                 _fsync_directory(destination.parent)
             shutil.rmtree(staging, ignore_errors=True)
-            journal_path.unlink(missing_ok=True)
+            if not journal_path.exists() or not published:
+                journal_path.unlink(missing_ok=True)
             raise
         finally:
             lock_path.unlink(missing_ok=True)
