@@ -149,18 +149,18 @@ The script generates local synthetic JSONL only and reports elapsed time, record
 
 #### Latest verified PR benchmark measurements
 
-The post-optimisation measurements below are from the completed pull-request-triggered GitHub Actions run **52107390452**, job **Tests (Python 3.12)**, on the PR #4 head at that time. The log identifies Python **3.12.16** on a GitHub-hosted Linux runner.
+The latest completed post-optimisation benchmark is from pull-request-triggered GitHub Actions run **52126087611**, job **Tests (Python 3.12)** (job ID **161181961432**), on PR code commit `d3cce94cc993e300c7ff153d1128b5ddfbb333f8`. The job log identifies CPython **3.12.16** on a GitHub-hosted Linux runner.
 
 | Synthetic records | Elapsed processing time | Records/s | Tokens/s | Python tracemalloc peak |
 |---:|---:|---:|---:|---:|
-| 10,000 | 56.374690 s | 177.385 | 6,385.844 | 3,427,771 bytes |
-| 100,000 | 581.642699 s | 171.927 | 6,189.367 | 14,291,866 bytes |
+| 10,000 | 55.978609 s | 178.640 | 6,431.028 | 3,427,721 bytes |
+| 100,000 | 578.306034 s | 172.919 | 6,225.078 | 14,291,816 bytes |
 
-For the 100,000-record workload, the pre-batching baseline was 928.11 seconds and 107.75 records/s (3,879 tokens/s). The post-optimisation run is approximately **59.6% higher in records/s** and takes approximately **37.3% less processing time**. For 10,000 records, the baseline was 91.04 seconds and 109.84 records/s (3,954 tokens/s); the post-optimisation run is approximately **61.5% higher in records/s** and takes approximately **38.1% less processing time**.
+For the 100,000-record workload, the pre-batching baseline was 928.11 seconds and 107.75 records/s (3,879 tokens/s). Against that baseline, the latest measured result is approximately **60.5% higher in records/s** and takes approximately **37.7% less processing time**. For 10,000 records, the prior baseline was 91.04 seconds and 109.84 records/s (3,954 tokens/s); the latest run is approximately **62.6% higher in records/s** and takes approximately **38.5% less processing time**. These are comparisons between synthetic runs, not guarantees for real corpora or other hardware.
 
-The 100,000-record benchmark reports 1,106,518,431 bytes of total benchmark storage. This total aggregates the generated dataset and separate SQLite/index benchmark artifacts (including the primary, isolated deduplication and recovery databases); it is **not** the storage requirement of one production dataset import. The 10,000-record run reports 110,341,886 bytes on the same aggregate basis.
+The 100,000-record benchmark reports 1,106,518,431 bytes of total benchmark storage. This total aggregates the generated dataset and separate SQLite/index benchmark artifacts (including primary, isolated deduplication and recovery databases); it is **not** the storage requirement of one production dataset import. The 10,000-record run reports 110,341,886 bytes on the same aggregate basis.
 
-These measurements are synthetic and specific to one GitHub-hosted Linux environment and Python 3.12.16. Python `tracemalloc` excludes native SQLite allocations and process RSS. Results depend on host hardware, filesystem, Python and SQLite versions; they do not establish laptop or real-corpus performance. No representative real-corpus profile has been run. The CI workflow runs the 10,000- and 100,000-record profiles with an eight-candidate-per-band LSH limit. The script also reports isolated deduplication throughput, recovery replay time and index/storage growth. One-million-record runs remain opt-in and may require substantial time, disk space and memory.
+These measurements use synthetic data only and are specific to one GitHub-hosted Linux environment and Python 3.12.16. Python `tracemalloc` excludes native SQLite allocations and process RSS. Timing includes JSONL writing, tokenisation, quality checks, deduplication and publication, while source generation is outside the measured interval. Results depend on host hardware, filesystem, Python and SQLite versions; they do not establish laptop or real-corpus performance. No representative real-corpus profile has been run. The CI workflow runs the 10,000- and 100,000-record profiles with an eight-candidate-per-band LSH limit. The script also reports isolated deduplication throughput, recovery replay time and index/storage growth. One-million-record runs remain opt-in and may require substantial time, disk space and memory.
 
 ### Streaming curriculum sampling
 
