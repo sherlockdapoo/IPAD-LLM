@@ -51,7 +51,7 @@ class DuplicateIndex:
 
     def __init__(
         self,
-        max_near_candidates: int = 200_000,
+        max_near_candidates: int = 512,
         near_similarity_threshold: float = 0.85,
     ) -> None:
         if max_near_candidates < 1 or not 0 < near_similarity_threshold <= 1:
@@ -100,6 +100,9 @@ class DuplicateIndex:
             return (base,)
         return (base, *(base ^ (1 << bit) for bit in range(16)))
 
+    @property
+    def candidate_limit(self) -> int:
+        return self._max_candidates
     def begin_transaction(self) -> None:
         if self._transaction_undo is not None:
             raise RuntimeError("Duplicate-index transaction already active")
@@ -168,13 +171,17 @@ class DuplicateIndex:
         candidates: set[int] = set()
         probe_radius = 1 if max_hamming_distance > 3 else 0
         for index, bucket in enumerate(self._buckets):
+            band_candidates: set[int] = set()
             for band_value in self._band_probe_values(signature, index, radius=probe_radius):
-                candidates.update(bucket.get(band_value, ()))
-        candidate_records = sum(len(self._shingles.get(candidate, ())) for candidate in candidates)
-        if candidate_records > self._max_candidates:
-            raise DuplicateIndexCapacityError(
-                "Near-duplicate candidate limit exceeded; refusing an incomplete comparison"
+                band_candidates.update(bucket.get(band_value, ()))
+            candidate_records = sum(
+                len(self._shingles.get(candidate, ())) for candidate in band_candidates
             )
+            if candidate_records > self._max_candidates:
+                raise DuplicateIndexCapacityError(
+                    "Near-duplicate candidate limit exceeded; refusing an incomplete comparison"
+                )
+            candidates.update(band_candidates)
         for candidate in candidates:
             if (signature ^ candidate).bit_count() > max_hamming_distance:
                 continue
@@ -248,7 +255,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         self,
         database_path: str | Path,
         *,
-        max_candidate_checks: int = 2048,
+        max_candidate_checks: int = 512,
         near_similarity_threshold: float = 0.85,
     ) -> None:
         if max_candidate_checks < 1:
