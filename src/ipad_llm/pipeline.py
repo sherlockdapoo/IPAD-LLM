@@ -634,7 +634,7 @@ def read_final_held_out_for_evaluation(
     }
     descriptor = os.open(audit_path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
     try:
-        os.write(descriptor, (json.dumps(audit, sort_keys=True) + "\\n").encode("utf-8"))
+        os.write(descriptor, (json.dumps(audit, sort_keys=True) + "\n").encode("utf-8"))
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
