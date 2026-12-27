@@ -550,13 +550,13 @@ class InMemoryDuplicateTransactionTests(unittest.TestCase):
 class SQLiteTransactionMetricsTests(unittest.TestCase):
     def test_sqlite_reports_writer_wait_and_transaction_duration(self):
         with tempfile.TemporaryDirectory() as temporary:
-            with SQLiteDuplicateIndex(Path(temporary) / "metrics.sqlite") as index:
+            with SQLiteDuplicateIndex(
+                Path(temporary) / "metrics.sqlite",
+                max_candidate_checks=8,
+                near_similarity_threshold=0.2,
+            ) as index:
+                index.signature = lambda _: 0
                 index.begin_transaction()
-                index.check_and_add(
-                    "A synthetic row for transaction timing instrumentation.",
-                    split=DatasetSplit.TRAIN.value,
-                    group_id="timing-row",
-                )
                 near_duplicate = index.check_and_add(
                     "alpha beta",
                     split=DatasetSplit.TRAIN.value,
@@ -574,6 +574,8 @@ class SQLiteTransactionMetricsTests(unittest.TestCase):
             self.assertGreaterEqual(metrics["transaction_lock_wait_seconds"], 0.0)
             self.assertGreaterEqual(metrics["transaction_duration_seconds"], 0.0)
             self.assertEqual(metrics["records"], 1)
+            self.assertEqual(metrics["candidate_query_count"], 16)
+            self.assertGreaterEqual(metrics["candidate_rows_returned"], 8)
 
 
 class HeldOutIndexSeparationTests(unittest.TestCase):
