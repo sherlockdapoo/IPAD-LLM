@@ -138,13 +138,13 @@ class DuplicateIndex:
     def check_and_add(
         self,
         text: str,
-        max_hamming_distance: int = 6,
+        max_hamming_distance: int = 7,
         *,
         split: str | None = None,
         group_id: str | None = None,
     ) -> str | None:
-        if not 0 <= max_hamming_distance <= 6:
-            raise ValueError("max_hamming_distance must be between 0 and 6")
+        if not 0 <= max_hamming_distance <= 7:
+            raise ValueError("max_hamming_distance must be between 0 and 7")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
         group_digest = stable_hash(group_id) if group_id else None
@@ -370,13 +370,13 @@ class SQLiteDuplicateIndex(DuplicateIndex):
     def check_and_add(
         self,
         text: str,
-        max_hamming_distance: int = 6,
+        max_hamming_distance: int = 7,
         *,
         split: str | None = None,
         group_id: str | None = None,
     ) -> str | None:
-        if not 0 <= max_hamming_distance <= 6:
-            raise ValueError("max_hamming_distance must be between 0 and 6")
+        if not 0 <= max_hamming_distance <= 7:
+            raise ValueError("max_hamming_distance must be between 0 and 7")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
         group_digest = stable_hash(group_id) if group_id else None
