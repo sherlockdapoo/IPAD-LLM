@@ -92,7 +92,9 @@ def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
     _reject_reparse_path(target)
     found_sids = set(re.findall(r"S-1-\d+(?:-\d+)+", verified))
     if found_sids != {sid} or "(I)" in verified or "(F)" not in verified:
-        raise WindowsSecurityError(f"The resulting Windows DACL is not the expected private ACL: {verified!r}")
+        raise WindowsSecurityError(
+            f"The resulting Windows DACL is not the expected private ACL: {verified!r}"
+        )
     if directory and ("(OI)" not in verified or "(CI)" not in verified):
         raise WindowsSecurityError("The directory ACL does not protect child files and directories")
     _run(["icacls", str(target), "/L", "/verify"])
