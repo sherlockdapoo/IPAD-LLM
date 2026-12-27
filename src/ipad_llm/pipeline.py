@@ -84,6 +84,8 @@ def _process_is_alive(pid: int) -> bool:
         close_handle.argtypes = [ctypes.c_void_p]
         close_handle.restype = ctypes.c_int
         close_handle(handle)
+
+
 def _windows_move_write_through(source: Path, destination: Path, *, replace: bool) -> None:
     """Use same-volume Win32 rename with MOVEFILE_WRITE_THROUGH."""
     move_file = ctypes.WinDLL("kernel32", use_last_error=True).MoveFileExW
