@@ -63,8 +63,9 @@ def _reject_reparse_path(path: Path) -> None:
         except OSError as error:
             raise WindowsSecurityError("Could not inspect every path component") from error
         if item.is_symlink() or (
+            getattr(info, "st_file_attributes", 0) & _REPARSE_POINT
+        ):
             raise WindowsSecurityError("Protected paths cannot contain symlinks or reparse points")
-
 
 def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
     """Restrict an existing file/directory to the current user and verify its DACL.
