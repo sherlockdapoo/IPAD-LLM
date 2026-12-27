@@ -316,7 +316,11 @@ class PublicationRecoveryTests(unittest.TestCase):
                     {"recovered": 0, "discarded": 0},
                 )
                 self.assertEqual(
-                    recovered_index.check_and_add(text, split="training", group_id="recover-1"),
+                    recovered_index.check_and_add(
+                        text,
+                        split="training",
+                        group_id="recover-1",
+                    ),
                     "exact_duplicate",
                 )
 
@@ -371,7 +375,10 @@ class PublicationRecoveryTests(unittest.TestCase):
                 with patch.object(Path, "unlink", new=interrupt_journal_cleanup):
                     with self.assertRaisesRegex(SystemExit, "after SQLite commit"):
                         processor.process_jsonl(
-                            source("fixture/post-commit", fixed_split=DatasetSplit.TRAIN),
+                            source(
+                                "fixture/post-commit",
+                                fixed_split=DatasetSplit.TRAIN,
+                            ),
                             source_file,
                             root / "processed",
                             version="v1",
