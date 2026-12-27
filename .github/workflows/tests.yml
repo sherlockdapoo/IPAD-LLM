@@ -17,6 +17,8 @@ jobs:
   unit-and-integration:
     name: Tests (Python ${{ matrix.python-version }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    env:
+      IPAD_LLM_GIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     strategy:
       fail-fast: false
       matrix:
@@ -44,5 +46,8 @@ jobs:
         run: >-
           uv run --locked python scripts/benchmark_dataset_engine.py
           --records 10000 100000 --near-candidates 8
+      - name: Run synthetic deduplication recall profile (Python 3.12 only)
+        if: matrix.python-version == '3.12'
+        run: uv run --locked python scripts/benchmark_dedup_recall.py
       - name: Check runtime environment
         run: uv run --locked python scripts/check_environment.py
