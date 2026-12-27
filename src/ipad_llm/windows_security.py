@@ -4,6 +4,7 @@ The helper deliberately relies on the Windows icacls utility and verifies the
 resulting explicit DACL. If the effective ACL cannot be established and
 verified, callers must stop publication.
 """
+
 from __future__ import annotations
 
 import csv
@@ -43,11 +44,7 @@ def _current_user_sid() -> str:
     except (StopIteration, csv.Error) as error:
         raise WindowsSecurityError("Could not identify the current Windows user SID") from error
     sid = next(
-        (
-            field.strip()
-            for field in fields
-            if re.fullmatch(r"S-1-\d+(?:-\d+)+", field.strip())
-        ),
+        (field.strip() for field in fields if re.fullmatch(r"S-1-\d+(?:-\d+)+", field.strip())),
         None,
     )
     if sid is None:
@@ -62,9 +59,7 @@ def _reject_reparse_path(path: Path) -> None:
             info = os.lstat(item)
         except OSError as error:
             raise WindowsSecurityError("Could not inspect every path component") from error
-        if item.is_symlink() or (
-            getattr(info, "st_file_attributes", 0) & _REPARSE_POINT
-        ):
+        if item.is_symlink() or (getattr(info, "st_file_attributes", 0) & _REPARSE_POINT):
             raise WindowsSecurityError("Protected paths cannot contain symlinks or reparse points")
 
 def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
