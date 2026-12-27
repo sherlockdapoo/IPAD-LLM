@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 import random
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
 from ipad_llm.datasets import DatasetError
@@ -92,30 +92,53 @@ def normalise_sampling_weights(weights: Mapping[str, float]) -> dict[str, float]
 
 
 def sample_records(
-    records: Sequence[dict[str, object]],
+    records: Iterable[dict[str, object]],
     *,
     weights: Mapping[str, float],
     token_budget: int,
     seed: int,
 ) -> list[dict[str, object]]:
-    """Select a deterministic category-weighted sample within a token budget."""
+    """Select a reproducible category-weighted sample with budget-bounded memory.
+
+    Each category keeps at most its allocated token budget in candidate records.
+    Reservoir replacement means the implementation does not retain the entire
+    corpus in memory; the result is deterministic for a fixed input order.
+    """
     if token_budget < 1 or seed < 0:
         raise DatasetError("token_budget must be positive and seed non-negative")
     normalised = normalise_sampling_weights(weights)
-    by_category: dict[str, list[dict[str, object]]] = {}
+    targets = {key: int(token_budget * weight) for key, weight in normalised.items()}
+    reservoirs: dict[str, list[dict[str, object]]] = {key: [] for key in normalised}
+    seen: dict[str, int] = {key: 0 for key in normalised}
+    rngs = {key: random.Random(f"{seed}:{key}") for key in normalised}
+
     for record in records:
         category = record.get("category")
         token_count = record.get("token_count")
-        if category not in normalised or type(token_count) is not int or token_count < 0:
+        if (
+            not isinstance(category, str)
+            or category not in normalised
+            or type(token_count) is not int
+            or token_count < 1
+        ):
             continue
-        by_category.setdefault(str(category), []).append(record)
-    rng = random.Random(seed)
+        capacity = targets[category]
+        if capacity < 1:
+            continue
+        seen[category] += 1
+        reservoir = reservoirs[category]
+        if len(reservoir) < capacity:
+            reservoir.append(record)
+        else:
+            replacement = rngs[category].randrange(seen[category])
+            if replacement < capacity:
+                reservoir[replacement] = record
+
     selected: list[dict[str, object]] = []
     used = 0
-    targets = {key: int(token_budget * weight) for key, weight in normalised.items()}
-    for category in sorted(by_category):
-        candidates = list(by_category[category])
-        rng.shuffle(candidates)
+    for category in sorted(reservoirs):
+        candidates = reservoirs[category]
+        random.Random(f"{seed}:{category}:order").shuffle(candidates)
         category_budget = targets[category]
         category_used = 0
         for record in candidates:
