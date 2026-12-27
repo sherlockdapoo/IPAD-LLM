@@ -12,6 +12,8 @@ The staging directory is secured before split files are created. The final held-
 
 On POSIX, the existing private staging directory and held-out file modes remain in place. The Windows ACL path does not weaken Linux permissions.
 
+The Windows lock-owner liveness check uses `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)` and `GetExitCodeProcess`; it does not call `os.kill(pid, 0)`, because Windows defines signal value zero as `CTRL_C_EVENT`. POSIX retains the conventional `os.kill(pid, 0)` existence check. Access-denied Windows process queries are treated as active/unknown, so recovery fails closed.
+
 ## Windows publication and durability
 
 Windows file contents are flushed with the existing file-handle `fsync` calls. Critical file replacement and directory promotion use Win32 `MoveFileExW` with `MOVEFILE_WRITE_THROUGH`; no-replace publication omits `MOVEFILE_REPLACE_EXISTING`. A collision therefore fails instead of replacing an existing dataset version.
@@ -20,7 +22,7 @@ Windows does not expose a portable Python equivalent of POSIX directory `fsync`.
 
 ## Cross-split fingerprint audit
 
-`ipad_llm.cross_split_audit` provides a separate, explicit audit operation. It requires an evaluation-run identifier and an isolation acknowledgement. It verifies the published manifest and both input-file hashes, checks the held-out storage boundary before reading the protected file, and appends an access-audit event.
+`ipad_llm.cross_split_audit` provides a separate, explicit audit operation. It requires an evaluation-run identifier and an isolation acknowledgement. It verifies the published manifest and hashes for all non-held-out split files plus the held-out file, checks the held-out storage boundary before reading the protected file, and appends an access-audit event.
 
 The audit compares only fingerprints already recorded in chunk-zero dataset records:
 - SHA-256 of normalised text for exact matches.
@@ -33,7 +35,7 @@ The audit is deterministic fingerprint screening, not semantic deduplication. De
 
 ## Near-duplicate candidate limits and recall
 
-The in-memory index now applies its candidate bound to the number of candidate records examined for a query, rather than stopping indexing after a global record count. SQLite applies its bound independently to each of the eight 8-bit LSH bands and fetches one row beyond the configured limit to detect overflow.
+The in-memory index now applies its candidate bound to the number of candidate records examined for a query, rather than stopping indexing after a global record count. SQLite applies its bound independently to each of the four 16-bit LSH bands after one-bit multi-probe expansion and fetches one row beyond the configured limit to detect overflow.
 
 If any candidate bound is exceeded, `DuplicateIndexCapacityError` aborts the comparison. The engine does not silently truncate candidates and continue as if deduplication were complete. The setting is therefore a resource ceiling with fail-closed behaviour, not a recall-preserving sampling setting.
 
