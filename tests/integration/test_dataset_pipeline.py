@@ -8,6 +8,7 @@ from ipad_llm.analytics import read_analytics
 from ipad_llm.tokenizer import ByteBPETokenizer
 
 from ipad_llm.datasets import (
+    DatasetError,
     DatasetSplit,
     ProcessingConfig,
     ProcessingStatus,
@@ -638,6 +639,20 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
             event = json.loads(audit.read_text(encoding="utf-8").splitlines()[0])
             self.assertEqual(event["evaluation_run_id"], "audit-test-001")
             self.assertEqual(event["event"], "final_held_out_read")
+            heldout_path.write_text(
+                heldout_path.read_text(encoding="utf-8").replace("protected", "tampered!"),
+                encoding="utf-8",
+            )
+            with self.assertRaises(DatasetError):
+                list(
+                    __import__(
+                        "ipad_llm.pipeline", fromlist=["read_final_held_out_for_evaluation"]
+                    ).read_final_held_out_for_evaluation(
+                        version,
+                        evaluation_run_id="audit-test-002",
+                        acknowledge_isolation=True,
+                    )
+                )
             train_path = version / "training.jsonl"
             train_path.unlink()
             try:
