@@ -520,7 +520,9 @@ class PublicationRecoveryTests(unittest.TestCase):
             release.set()
             worker.join(timeout=10)
             self.assertFalse(worker.is_alive())
-            self.assertEqual(errors, [])\n\nclass InMemoryDuplicateTransactionTests(unittest.TestCase):
+            self.assertEqual(errors, [])
+
+class InMemoryDuplicateTransactionTests(unittest.TestCase):
     def test_rollback_uses_mutation_log_and_restores_index(self):
         from ipad_llm.quality import DuplicateIndex
 
