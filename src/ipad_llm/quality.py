@@ -421,7 +421,9 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         if not splits or any(split not in allowed_splits for split in splits):
             raise ValueError("Recovery requires an explicit set of supported dataset splits")
         if self._transaction_active:
-            raise RuntimeError("Cannot recover a published version inside an active index transaction")
+            raise RuntimeError(
+                "Cannot recover a published version inside an active index transaction"
+            )
         root = Path(version_dir)
         manifest_path = root / "dataset-manifest.json"
         if root.is_symlink() or manifest_path.is_symlink() or not manifest_path.is_file():
@@ -496,7 +498,10 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                         if cursor.rowcount:
                             signature = int(signature_text, 16)
                             self._connection.executemany(
-                                "INSERT OR IGNORE INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
+                                """
+                                INSERT OR IGNORE INTO bands(band_index, band_value, digest)
+                                VALUES (?, ?, ?)
+                                """,
                                 [
                                     (index, self._band(signature, index), digest)
                                     for index in range(8)
@@ -508,7 +513,9 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                                 "SELECT split FROM records WHERE digest = ?", (digest,)
                             ).fetchone()
                             if existing is None or existing[0] != assigned_split:
-                                raise ValueError("Recovered duplicate has a conflicting split assignment")
+                                raise ValueError(
+                                    "Recovered duplicate has a conflicting split assignment"
+                                )
                 if (
                     byte_count != metadata.get("size_bytes")
                     or digest_builder.hexdigest() != metadata.get("sha256")
