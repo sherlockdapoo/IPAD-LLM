@@ -543,8 +543,6 @@ class CurriculumTests(unittest.TestCase):
             normalise_sampling_weights({"conversation": 0, "science": 0})
 
 
-
-
 class CurriculumSamplingTests(unittest.TestCase):
     def test_curriculum_sampling_is_reproducible_and_obeys_token_budget(self):
         records = [
