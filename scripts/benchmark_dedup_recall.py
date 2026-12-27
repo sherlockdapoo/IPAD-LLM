@@ -24,13 +24,13 @@ def run_benchmark(*, pairs: int = 100, seed: int = 20261227) -> dict[str, object
     positives: list[str] = []
     negatives: list[str] = []
     for pair in range(pairs):
-        words = [f"topic{pair}term{number}" for number in range(128)]
+        words = [f"topic{seed}_{pair}_term{number}" for number in range(128)]
         references.append(" ".join(words))
         changed = list(words)
-        changed[64] = f"topic{pair}mutation64"
+        changed[64] = f"topic{seed}_{pair}_mutation64"
         positives.append(" ".join(changed))
         negatives.append(
-            " ".join(f"unrelated{pair}term{number}" for number in range(128))
+            " ".join(f"unrelated{seed}_{pair}_term{number}" for number in range(128))
         )
 
     started = time.perf_counter()
@@ -48,8 +48,16 @@ def run_benchmark(*, pairs: int = 100, seed: int = 20261227) -> dict[str, object
         else:
             true_negative += 1
     elapsed = time.perf_counter() - started
-    precision = true_positive / (true_positive + false_positive) if true_positive + false_positive else 1.0
-    recall = true_positive / (true_positive + false_negative) if true_positive + false_negative else 1.0
+    precision = (
+        true_positive / (true_positive + false_positive)
+        if true_positive + false_positive
+        else 1.0
+    )
+    recall = (
+        true_positive / (true_positive + false_negative)
+        if true_positive + false_negative
+        else 1.0
+    )
     return {
         "git_commit_sha": _git_sha(),
         "python_version": sys.version.split()[0],
@@ -71,7 +79,8 @@ def run_benchmark(*, pairs: int = 100, seed: int = 20261227) -> dict[str, object
         "recall": round(recall, 6),
         "false_positive_rate": (
             round(false_positive / (false_positive + true_negative), 6)
-            if false_positive + true_negative else 0.0
+            if false_positive + true_negative
+            else 0.0
         ),
         "elapsed_seconds": round(elapsed, 6),
         "queries_per_second": round((2 * pairs) / elapsed, 3) if elapsed else None,
