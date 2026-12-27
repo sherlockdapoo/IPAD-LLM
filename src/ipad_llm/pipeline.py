@@ -152,6 +152,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         tokenizer: Any,
         *,
         duplicate_index: DuplicateIndex | None = None,
+        held_out_duplicate_index: DuplicateIndex | None = None,
     ) -> None:
         if getattr(tokenizer, "revision", None) != config.tokenizer_revision:
             raise DatasetError("Tokenizer revision does not match processing configuration")
@@ -162,6 +163,21 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         self.config = config
         self.tokenizer = tokenizer
         self.duplicates = duplicate_index if duplicate_index is not None else DuplicateIndex()
+        self.held_out_duplicates = (
+            held_out_duplicate_index
+            if held_out_duplicate_index is not None
+            else DuplicateIndex()
+        )
+        if self.duplicates is self.held_out_duplicates:
+            raise DatasetError("Training and final held-out duplicate indexes must be separate")
+        training_database = getattr(self.duplicates, "database_path", None)
+        held_out_database = getattr(self.held_out_duplicates, "database_path", None)
+        if (
+            training_database is not None
+            and held_out_database is not None
+            and Path(training_database).resolve() == Path(held_out_database).resolve()
+        ):
+            raise DatasetError("Training and final held-out indexes cannot share a SQLite database")
 
     def process_jsonl(
         self,
@@ -174,7 +190,10 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
     ) -> Path:
         source.validate(allow_noncommercial=self.config.allow_noncommercial)
         output_base = Path(output_root)
-        if callable(getattr(self.duplicates, "recover_published_version", None)):
+        if (
+            callable(getattr(self.duplicates, "recover_published_version", None))
+            or callable(getattr(self.held_out_duplicates, "recover_published_version", None))
+        ):
             self.recover_publications(output_base)
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
             raise DatasetError("Version must be a path-safe identifier of at most 128 characters")
@@ -187,8 +206,9 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         destination.parent.mkdir(parents=True, exist_ok=True)
         lock_path = destination.parent / f".{version}.processing.lock"
         journal_path = destination.parent / f".{version}.transaction.json"
-        persistent_recovery = callable(
-            getattr(self.duplicates, "recover_published_version", None)
+        persistent_recovery = (
+            callable(getattr(self.duplicates, "recover_published_version", None))
+            or callable(getattr(self.held_out_duplicates, "recover_published_version", None))
         )
         operation_id = stable_hash(
             f"{source.source_id}:{source.revision}:{version}:"
