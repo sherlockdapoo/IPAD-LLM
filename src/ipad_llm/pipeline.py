@@ -76,9 +76,6 @@ def _promote_no_replace(staging: Path, destination: Path) -> None:
     raise DatasetError("Safe atomic no-replace directory promotion is unsupported on this platform")
 
 
-
-
-
 def _fsync_directory(path: Path) -> None:
     if os.name == "nt":
         return
