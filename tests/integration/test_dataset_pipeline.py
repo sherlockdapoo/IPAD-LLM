@@ -7,6 +7,7 @@ from unittest.mock import patch
 from ipad_llm.tokenizer import ByteBPETokenizer
 
 from ipad_llm.datasets import (
+    DatasetSplit,
     ProcessingConfig,
     ProcessingStatus,
     SourceSpec,
@@ -24,7 +25,7 @@ class IntegrationTokenizer:
         return [index % 8192 for index, _ in enumerate(text.split(), start=2)]
 
 
-def source(source_id):
+def source(source_id, *, fixed_split=None):
     return SourceSpec(
         source_id=source_id,
         publisher="Synthetic fixture",
@@ -35,6 +36,7 @@ def source(source_id):
         license_url="https://www.apache.org/licenses/LICENSE-2.0",
         provenance="Synthetic integration fixture",
         category="conversation",
+        fixed_split=fixed_split,
         approval_status=ProcessingStatus.APPROVED,
         commercial_use=True,
         attribution_required=True,
@@ -76,10 +78,10 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                     config, IntegrationTokenizer(), duplicate_index=shared_index
                 )
                 first = processor.process_jsonl(
-                    source("fixture/first"), first_file, root / "processed", version="v1"
+                    source("fixture/first", fixed_split=DatasetSplit.TRAIN), first_file, root / "processed", version="v1"
                 )
                 second = processor.process_jsonl(
-                    source("fixture/second"), second_file, root / "processed", version="v1"
+                    source("fixture/second", fixed_split=DatasetSplit.TRAIN), second_file, root / "processed", version="v1"
                 )
                 first_manifest = json.loads((first / "dataset-manifest.json").read_text())
                 second_manifest = json.loads((second / "dataset-manifest.json").read_text())
@@ -222,7 +224,7 @@ class PublicationRecoveryTests(unittest.TestCase):
                 with patch.object(index, "commit_transaction", side_effect=SystemExit("simulated crash")):
                     with self.assertRaises(SystemExit):
                         processor.process_jsonl(
-                            source("fixture/recovery"),
+                            source("fixture/recovery", fixed_split=DatasetSplit.TRAIN),
                             source_file,
                             root / "processed",
                             version="v1",
@@ -254,7 +256,7 @@ class PublicationRecoveryTests(unittest.TestCase):
                 with patch.object(index, "commit_transaction", side_effect=OSError("commit outcome uncertain")):
                     with self.assertRaisesRegex(OSError, "commit outcome uncertain"):
                         processor.process_jsonl(
-                            source("fixture/commit-error"),
+                            source("fixture/commit-error", fixed_split=DatasetSplit.TRAIN),
                             source_file,
                             root / "processed",
                             version="v1",
@@ -282,7 +284,7 @@ class PublicationRecoveryTests(unittest.TestCase):
                 with patch("ipad_llm.pipeline._promote_no_replace", side_effect=SystemExit("simulated crash")):
                     with self.assertRaises(SystemExit):
                         processor.process_jsonl(
-                            source("fixture/pre-promotion"),
+                            source("fixture/pre-promotion", fixed_split=DatasetSplit.TRAIN),
                             source_file,
                             root / "processed",
                             version="v1",
@@ -313,7 +315,7 @@ class PublicationRecoveryTests(unittest.TestCase):
                 with patch("ipad_llm.pipeline.write_jsonl", side_effect=SystemExit("simulated crash")):
                     with self.assertRaises(SystemExit):
                         processor.process_jsonl(
-                            source("fixture/during-processing"),
+                            source("fixture/during-processing", fixed_split=DatasetSplit.TRAIN),
                             source_file,
                             root / "processed",
                             version="v1",
@@ -389,7 +391,7 @@ class PublicationRecoveryTests(unittest.TestCase):
                     with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
                         processor = self._processor(index)
                         processor.process_jsonl(
-                            source("fixture/concurrent"),
+                            source("fixture/concurrent", fixed_split=DatasetSplit.TRAIN),
                             source_file,
                             root / "processed",
                             version="v1",
