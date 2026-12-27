@@ -190,7 +190,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         )
         operation_id = stable_hash(
             f"{source.source_id}:{source.revision}:{version}:"
-            f"{self.config.fingerprint()}:{expected_source_hash}"
+            f"{self.config.fingerprint()}:{expected_source_hash}:{selected_adapter.name}"
         )
         try:
             descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
@@ -231,6 +231,10 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         if persistent_recovery:
             staging = destination.parent / f".{version}.staging-{operation_id[:16]}"
             try:
+                if staging.exists():
+                    raise DatasetError(
+                        "An unjournalled staging directory already exists; inspect it before retrying"
+                    )
                 _atomic_write_json(
                     journal_path,
                     {
@@ -520,6 +524,33 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         for journal_path in sorted(root.rglob(".*.transaction.json")):
             if journal_path.is_symlink() or not journal_path.is_file():
                 raise DatasetError("Unsafe publication journal encountered")
+            lock_path = journal_path.with_name(
+                journal_path.name.removesuffix(".transaction.json") + ".processing.lock"
+            )
+            if lock_path.exists():
+                if lock_path.is_symlink() or not lock_path.is_file():
+                    raise DatasetError("Unsafe processing lock encountered during recovery")
+                try:
+                    owner = json.loads(lock_path.read_text(encoding="utf-8"))
+                    owner_pid = owner.get("pid")
+                    owner_host = owner.get("host")
+                    if owner_host != socket.gethostname():
+                        raise DatasetError(
+                            "A journal is locked by another host; recovery is deferred"
+                        )
+                    if not isinstance(owner_pid, int):
+                        raise DatasetError("Processing lock has no valid process ID")
+                    try:
+                        os.kill(owner_pid, 0)
+                        continue
+                    except ProcessLookupError:
+                        pass
+                    except PermissionError as error:
+                        raise DatasetError(
+                            "Cannot verify processing lock owner; recovery is deferred"
+                        ) from error
+                except (OSError, TypeError, json.JSONDecodeError, AttributeError) as error:
+                    raise DatasetError("Processing lock metadata is unreadable") from error
             try:
                 journal = json.loads(journal_path.read_text(encoding="utf-8"))
                 if (
