@@ -813,9 +813,14 @@ def read_final_held_out_for_evaluation(
         held_out_stream.close()
         raise DatasetError("Held-out evaluation manifest is missing or unsafe")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    file_metadata = manifest.get("files", {}).get(path.name) if isinstance(manifest, dict) else None
+    file_inventory = manifest.get("files") if isinstance(manifest, dict) else None
+    file_metadata = file_inventory.get(path.name) if isinstance(file_inventory, dict) else None
     if (
-        not isinstance(file_metadata, dict)
+        not isinstance(manifest, dict)
+        or manifest.get("status") != "complete"
+        or not isinstance(file_metadata, dict)
+        or not isinstance(file_metadata.get("sha256"), str)
+        or type(file_metadata.get("size_bytes")) is not int
         or file_metadata.get("sha256") != digest.hexdigest()
         or file_metadata.get("size_bytes") != os.fstat(held_out_descriptor).st_size
     ):
