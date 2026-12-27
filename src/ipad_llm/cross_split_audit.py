@@ -138,14 +138,14 @@ def audit_cross_split_fingerprints(
     training_records: Iterable[Mapping[str, Any]],
     held_out_records: Iterable[Mapping[str, Any]],
     *,
-    max_hamming_distance: int = 6,
+    max_hamming_distance: int = 7,
     minimum_jaccard: float = 0.85,
     max_findings: int = 100_000,
     max_candidates_per_band: int = 50_000,
 ) -> CrossSplitAuditReport:
     """Compare non-content fingerprints; overflow aborts rather than hiding matches."""
     if (
-        not 0 <= max_hamming_distance <= 6
+        not 0 <= max_hamming_distance <= 7
         or not 0 < minimum_jaccard <= 1
         or max_findings < 1
         or max_candidates_per_band < 1
@@ -274,7 +274,7 @@ def audit_published_version(
     *,
     evaluation_run_id: str,
     acknowledge_isolation: bool,
-    max_hamming_distance: int = 6,
+    max_hamming_distance: int = 7,
     minimum_jaccard: float = 0.85,
     max_findings: int = 100_000,
     max_candidates_per_band: int = 50_000,
