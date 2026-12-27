@@ -562,9 +562,7 @@ class DatasetProcessor:
     def recover_publications(self, output_root: str | Path) -> dict[str, int]:
         """Reconcile journals against separately scoped persistent dedup indexes."""
         training_recover = getattr(self.duplicates, "recover_published_version", None)
-        held_out_recover = getattr(
-            self.held_out_duplicates, "recover_published_version", None
-        )
+        held_out_recover = getattr(self.held_out_duplicates, "recover_published_version", None)
         if not callable(training_recover) and not callable(held_out_recover):
             return {"recovered": 0, "discarded": 0}
         root = Path(output_root).resolve()
