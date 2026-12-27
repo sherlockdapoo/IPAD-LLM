@@ -145,8 +145,14 @@ class SemanticContaminationDetector:
                 or not isinstance(candidate.split, str)
             ):
                 raise ContaminationError("Corpus candidate fields must be strings")
-            if candidate.split == "final_held_out":
-                raise ContaminationError("Final held-out evaluation data must never enter contamination scans")
+            if candidate.split not in {
+                "training",
+                "training_validation",
+                "development_benchmarks",
+            }:
+                raise ContaminationError(
+                    "Only training, training-validation and development candidates may be scanned"
+                )
             if not candidate.record_id.strip() or not candidate.source_id.strip():
                 raise ContaminationError("Corpus candidate requires record and source identifiers")
             normalised = _normalise(candidate.text)
@@ -155,11 +161,17 @@ class SemanticContaminationDetector:
             tokens = normalised.split()
             candidate_shingles = _ngrams(tokens, self.ngram_size)
             evidence: dict[str, dict[str, object]] = {}
+            evidence_fields: dict[str, _BenchmarkField] = {}
+            best_scores: dict[str, float] = {}
             for benchmark_id in candidate.known_benchmark_ids:
                 if benchmark_id in self._ids:
                     evidence.setdefault(benchmark_id, {})["known_benchmark_id"] = 1.0
+                    evidence_fields.setdefault(benchmark_id, self._first_field[benchmark_id])
+                    best_scores[benchmark_id] = 1.0
             for field in self._exact.get(_digest(normalised), ()):
                 evidence.setdefault(field.benchmark_id, {})["exact_text"] = 1.0
+                evidence_fields[field.benchmark_id] = field
+                best_scores[field.benchmark_id] = 1.0
             overlaps: dict[tuple[str, str, str], tuple[int, _BenchmarkField, int]] = {}
             for shingle in candidate_shingles:
                 for field, field_size in self._inverted.get(shingle, ()):
@@ -175,8 +187,11 @@ class SemanticContaminationDetector:
                 if score >= self.minimum_jaccard:
                     method = f"{field_type}_ngram_overlap"
                     evidence.setdefault(benchmark_id, {})[method] = score
+                    if score >= best_scores.get(benchmark_id, 0.0):
+                        evidence_fields[benchmark_id] = field
+                        best_scores[benchmark_id] = score
             for benchmark_id, methods in evidence.items():
-                field = self._first_field[benchmark_id]
+                field = evidence_fields.get(benchmark_id, self._first_field[benchmark_id])
                 scores = [value for value in methods.values() if isinstance(value, float)]
                 score = max(scores, default=1.0)
                 preview = candidate.text[:160].replace("\n", " ")
