@@ -5,6 +5,7 @@ It never returns held-out text, answers, shingle values, or raw identifiers.
 Findings are audit evidence only: callers must not use them for curriculum,
 training-parameter selection, or model tuning.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -153,11 +154,17 @@ def audit_cross_split_fingerprints(
         exact_candidates = exact.get(protected.digest, ())
         for candidate in exact_candidates:
             exact_count += 1
-            findings.append(CrossSplitFinding(
-                candidate.record_id_hash, protected.record_id_hash,
-                candidate.source_id_hash, protected.source_id_hash,
-                "exact", 1.0, 0,
-            ))
+            findings.append(
+                CrossSplitFinding(
+                    candidate.record_id_hash,
+                    protected.record_id_hash,
+                    candidate.source_id_hash,
+                    protected.source_id_hash,
+                    "exact",
+                    1.0,
+                    0,
+                )
+            )
         if exact_candidates:
             if len(findings) >= max_findings:
                 raise CrossSplitAuditError("Finding limit exceeded; audit is incomplete")
@@ -167,9 +174,7 @@ def audit_cross_split_fingerprints(
         for band_index in range(4):
             base = (protected.signature >> (band_index * 16)) & 0xFFFF
             probe_values = (
-                (base,)
-                if probe_radius == 0
-                else (base, *(base ^ (1 << bit) for bit in range(16)))
+                (base,) if probe_radius == 0 else (base, *(base ^ (1 << bit) for bit in range(16)))
             )
             band_candidates: set[int] = set()
             for value in probe_values:
@@ -185,16 +190,20 @@ def audit_cross_split_fingerprints(
             if distance > max_hamming_distance:
                 continue
             union = candidate.shingles | protected.shingles
-            similarity = (
-                len(candidate.shingles & protected.shingles) / len(union) if union else 1.0
-            )
+            similarity = len(candidate.shingles & protected.shingles) / len(union) if union else 1.0
             if similarity >= minimum_jaccard:
                 near_count += 1
-                findings.append(CrossSplitFinding(
-                    candidate.record_id_hash, protected.record_id_hash,
-                    candidate.source_id_hash, protected.source_id_hash,
-                    "near", round(similarity, 6), distance,
-                ))
+                findings.append(
+                    CrossSplitFinding(
+                        candidate.record_id_hash,
+                        protected.record_id_hash,
+                        candidate.source_id_hash,
+                        protected.source_id_hash,
+                        "near",
+                        round(similarity, 6),
+                        distance,
+                    )
+                )
                 if len(findings) >= max_findings:
                     raise CrossSplitAuditError("Finding limit exceeded; audit is incomplete")
     return CrossSplitAuditReport(
@@ -302,11 +311,7 @@ def audit_published_version(
             held_out_digest = digest
     _append_audit_event(root, evaluation_run_id, held_out_digest)
     return audit_cross_split_fingerprints(
-        (
-            record
-            for path in training_paths
-            for record in _read_jsonl(path, "non_held_out")
-        ),
+        (record for path in training_paths for record in _read_jsonl(path, "non_held_out")),
         _read_jsonl(held_out_path, "final_held_out"),
         max_hamming_distance=max_hamming_distance,
         minimum_jaccard=minimum_jaccard,
