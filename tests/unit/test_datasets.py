@@ -544,3 +544,24 @@ class CurriculumSamplingTests(unittest.TestCase):
         second = sample_records(records, weights={"general": 1, "math": 1}, token_budget=30, seed=9)
         self.assertEqual(first, second)
         self.assertLessEqual(sum(record["token_count"] for record in first), 30)
+
+
+class CurriculumStreamingTests(unittest.TestCase):
+    def test_streaming_generator_sampling_is_reproducible_and_budget_bounded(self):
+        def records():
+            for index in range(5000):
+                yield {"category": "general", "token_count": 1, "id": f"g-{index}"}
+                yield {"category": "math", "token_count": 2, "id": f"m-{index}"}
+                yield {"category": "ignored", "token_count": 1, "id": f"x-{index}"}
+                yield {"category": "general", "token_count": 0, "id": f"z-{index}"}
+
+        first = sample_records(
+            records(), weights={"general": 1, "math": 1}, token_budget=20, seed=41
+        )
+        second = sample_records(
+            records(), weights={"general": 1, "math": 1}, token_budget=20, seed=41
+        )
+        self.assertEqual(first, second)
+        self.assertLessEqual(sum(item["token_count"] for item in first), 20)
+        self.assertTrue(all(item["category"] in {"general", "math"} for item in first))
+        self.assertTrue(all(item["token_count"] > 0 for item in first))
