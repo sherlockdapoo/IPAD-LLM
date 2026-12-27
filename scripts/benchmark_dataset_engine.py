@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import platform
 import random
+import sqlite3
+import sys
 import tempfile
 import time
 import tracemalloc
@@ -55,6 +59,49 @@ def _source() -> SourceSpec:
         approval_timestamp="2026-12-27T00:00:00Z",
         approval_notes="Synthetic performance fixture only.",
     )
+
+
+
+def _process_peak_rss_bytes() -> int | None:
+    if os.name == "nt":
+        import ctypes
+
+        class ProcessMemoryCounters(ctypes.Structure):
+            _fields_ = [
+                ("cb", ctypes.c_ulong),
+                ("PageFaultCount", ctypes.c_ulong),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+
+        counters = ProcessMemoryCounters()
+        counters.cb = ctypes.sizeof(counters)
+        process = ctypes.windll.kernel32.GetCurrentProcess()
+        if ctypes.windll.psapi.GetProcessMemoryInfo(
+            process, ctypes.byref(counters), counters.cb
+        ):
+            return int(counters.PeakWorkingSetSize)
+        return None
+    if sys.platform == "linux":
+        try:
+            for line in Path("/proc/self/status").read_text().splitlines():
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1]) * 1024
+        except (OSError, ValueError, IndexError):
+            return None
+    try:
+        import resource
+
+        value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return int(value if sys.platform == "darwin" else value * 1024)
+    except (ImportError, OSError, ValueError):
+        return None
 
 
 def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, object]:
@@ -142,6 +189,11 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
         accepted = int(manifest["statistics"]["accepted_records"])
         tokens = int(manifest["statistics"]["token_count"])
         return {
+            "git_commit_sha": os.environ.get("IPAD_LLM_GIT_SHA"),
+            "python_version": sys.version.split()[0],
+            "operating_system": platform.platform(),
+            "sqlite_version": sqlite3.sqlite_version,
+            "process_peak_rss_bytes": _process_peak_rss_bytes(),
             "records_requested": record_count,
             "records_processed": int(manifest["statistics"]["source_records"]),
             "records_accepted": accepted,
@@ -177,7 +229,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
                 "tracemalloc excludes native SQLite allocations and process RSS",
                 "timing includes JSONL writing, tokenisation, quality checks, "
                 "deduplication and publication",
-                "near-duplicate candidate retrieval is bounded by the configured per-band limit",
+                "dense near-duplicate buckets above the configured per-band limit fail closed",
                 "results depend on host hardware, filesystem, Python and SQLite versions",
             ],
         }
