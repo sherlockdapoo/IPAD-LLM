@@ -404,7 +404,9 @@ class DatasetProcessor:
                                 "dedup_digest": stable_hash(normalised_record_text)
                                 if chunk_index == 0
                                 else None,
-                                "dedup_signature": f"{active_duplicate_index.signature(normalised_record_text):016x}"
+                                "dedup_signature": (
+                                    f"{active_duplicate_index.signature(normalised_record_text):016x}"
+                                )
                                 if chunk_index == 0
                                 else None,
                                 "dedup_shingles": sorted(
