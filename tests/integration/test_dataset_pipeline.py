@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from ipad_llm.analytics import read_analytics
 from ipad_llm.tokenizer import ByteBPETokenizer
 
 from ipad_llm.datasets import (
@@ -25,7 +26,7 @@ class IntegrationTokenizer:
         return [index % 8192 for index, _ in enumerate(text.split(), start=2)]
 
 
-def source(source_id, *, fixed_split=None):
+def source(source_id, *, fixed_split=None, evaluation_only=False):
     return SourceSpec(
         source_id=source_id,
         publisher="Synthetic fixture",
@@ -37,6 +38,7 @@ def source(source_id, *, fixed_split=None):
         provenance="Synthetic integration fixture",
         category="conversation",
         fixed_split=fixed_split,
+        evaluation_only=evaluation_only,
         approval_status=ProcessingStatus.APPROVED,
         commercial_use=True,
         attribution_required=True,
@@ -441,7 +443,77 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class HeldOutIsolationTests(unittest.TestCase):
+
+
+class HeldOutIndexSeparationTests(unittest.TestCase):
+    def test_held_out_records_never_enter_training_duplicate_index(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "heldout.jsonl"
+            text = (
+                "A protected evaluation example must stay outside the training "
+                "duplicate index and its ordinary analytics reader."
+            )
+            source_file.write_text(
+                json.dumps({"id": "heldout-1", "text": text}) + "\n",
+                encoding="utf-8",
+            )
+            training_db = root / "training.sqlite"
+            heldout_db = root / "evaluation.sqlite"
+            with (
+                SQLiteDuplicateIndex(training_db) as training_index,
+                SQLiteDuplicateIndex(heldout_db) as heldout_index,
+            ):
+                processor = DatasetProcessor(
+                    ProcessingConfig(min_characters=10),
+                    IntegrationTokenizer(),
+                    duplicate_index=training_index,
+                    held_out_duplicate_index=heldout_index,
+                )
+                version = processor.process_jsonl(
+                    source(
+                        "fixture/protected",
+                        fixed_split=DatasetSplit.HELD_OUT,
+                        evaluation_only=True,
+                    ),
+                    source_file,
+                    root / "processed",
+                    version="v1",
+                )
+                self.assertEqual(training_index.database_metrics()["records"], 0)
+                self.assertEqual(heldout_index.database_metrics()["records"], 1)
+                self.assertIsNone(
+                    training_index.check_and_add(
+                        text, split=DatasetSplit.TRAIN.value, group_id="heldout-1"
+                    )
+                )
+                self.assertEqual(
+                    heldout_index.check_and_add(
+                        text, split=DatasetSplit.HELD_OUT.value, group_id="heldout-1"
+                    ),
+                    "exact_duplicate",
+                )
+                original_open = Path.open
+
+                def guarded_open(path, *args, **kwargs):
+                    if path.name == "final_held_out.jsonl":
+                        raise AssertionError("General analytics attempted to read held-out content")
+                    return original_open(path, *args, **kwargs)
+
+                with patch.object(Path, "open", guarded_open):
+                    analytics = read_analytics(version)
+                self.assertEqual(analytics.processing_status, "complete")
+
+            with SQLiteDuplicateIndex(training_db) as shared_index:
+                with self.assertRaises(ValueError):
+                    DatasetProcessor(
+                        ProcessingConfig(min_characters=10),
+                        IntegrationTokenizer(),
+                        duplicate_index=shared_index,
+                        held_out_duplicate_index=shared_index,
+                    )
+
+\nclass HeldOutIsolationTests(unittest.TestCase):
     def test_evaluation_reads_are_audited_and_training_rejects_symlinks(self):
         import os
 
