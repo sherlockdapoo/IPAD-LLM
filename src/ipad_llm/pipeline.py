@@ -781,7 +781,7 @@ def read_final_held_out_for_evaluation(
     if (
         not acknowledge_isolation
         or not isinstance(evaluation_run_id, str)
-        or not evaluation_run_id.strip()
+        or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}", evaluation_run_id)
     ):
         raise ProtectedEvaluationError(
             "Explicit evaluation-run identity and isolation acknowledgement are required"
