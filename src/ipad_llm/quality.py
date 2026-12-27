@@ -93,6 +93,13 @@ class DuplicateIndex:
     def _band(signature: int, index: int) -> int:
         return (signature >> (index * 16)) & 0xFFFF
 
+    @classmethod
+    def _band_probe_values(cls, signature: int, index: int, *, radius: int) -> tuple[int, ...]:
+        base = cls._band(signature, index)
+        if radius == 0:
+            return (base,)
+        return (base, *(base ^ (1 << bit) for bit in range(16)))
+
     def begin_transaction(self) -> None:
         if self._transaction_undo is not None:
             raise RuntimeError("Duplicate-index transaction already active")
@@ -131,13 +138,13 @@ class DuplicateIndex:
     def check_and_add(
         self,
         text: str,
-        max_hamming_distance: int = 3,
+        max_hamming_distance: int = 6,
         *,
         split: str | None = None,
         group_id: str | None = None,
     ) -> str | None:
-        if not 0 <= max_hamming_distance <= 3:
-            raise ValueError("max_hamming_distance must be between 0 and 3")
+        if not 0 <= max_hamming_distance <= 6:
+            raise ValueError("max_hamming_distance must be between 0 and 6")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
         group_digest = stable_hash(group_id) if group_id else None
@@ -159,8 +166,10 @@ class DuplicateIndex:
         signature = self.signature(normalised)
         shingles = self._shingle_set(normalised)
         candidates: set[int] = set()
+        probe_radius = 1 if max_hamming_distance > 3 else 0
         for index, bucket in enumerate(self._buckets):
-            candidates.update(bucket.get(self._band(signature, index), ()))
+            for band_value in self._band_probe_values(signature, index, radius=probe_radius):
+                candidates.update(bucket.get(band_value, ()))
         candidate_records = sum(len(self._shingles.get(candidate, ())) for candidate in candidates)
         if candidate_records > self._max_candidates:
             raise DuplicateIndexCapacityError(
@@ -407,39 +416,29 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         shingles = self._shingle_set(normalised)
         candidates: dict[str, tuple[str, str, str | None]] = {}
         if self._max_candidates:
-            band_values = [(index, self._band(signature, index)) for index in range(4)]
-            lookup = """
-                SELECT
-                    bands.band_index,
-                    records.digest,
-                    records.signature,
-                    records.shingles,
-                    records.split
-                FROM bands
-                JOIN records ON records.digest = bands.digest
-                WHERE bands.band_index = ? AND bands.band_value = ?
-                ORDER BY bands.digest
-                LIMIT ?
-            """
-            query = " UNION ALL ".join(f"SELECT * FROM ({lookup})" for _ in band_values)
-            parameters = [
-                value
-                for index, band_value in band_values
-                for value in (index, band_value, self._max_candidates + 1)
-            ]
-            query += " ORDER BY 1, 2"
-            rows = self._connection.execute(query, parameters)
-            self.candidate_query_count += 1
-            bucket_counts = [0] * len(band_values)
-            for row in rows:
-                self.candidate_rows_returned += 1
-                bucket_counts[row[0]] += 1
-                if bucket_counts[row[0]] > self._max_candidates:
+            probe_radius = 1 if max_hamming_distance > 3 else 0
+            for band_index in range(4):
+                probe_values = self._band_probe_values(
+                    signature, band_index, radius=probe_radius
+                )
+                placeholders = ", ".join("?" for _ in probe_values)
+                query = (
+                    "SELECT records.digest, records.signature, records.shingles, records.split "
+                    "FROM bands JOIN records ON records.digest = bands.digest "
+                    f"WHERE bands.band_index = ? AND bands.band_value IN ({placeholders}) "
+                    "ORDER BY records.digest LIMIT ?"
+                )
+                rows = self._connection.execute(
+                    query, (band_index, *probe_values, self._max_candidates + 1)
+                ).fetchall()
+                self.candidate_query_count += 1
+                self.candidate_rows_returned += len(rows)
+                if len(rows) > self._max_candidates:
                     raise DuplicateIndexCapacityError(
-                        "SQLite LSH bucket candidate limit exceeded; refusing an incomplete comparison"
+                        "SQLite LSH candidate limit exceeded; refusing an incomplete comparison"
                     )
-                candidates.setdefault(row[1], (row[2], row[3], row[4]))
-
+                for row in rows:
+                    candidates.setdefault(row[0], (row[1], row[2], row[3]))
         for row in candidates.values():
             candidate_signature = int(row[0], 16)
             if (signature ^ candidate_signature).bit_count() > max_hamming_distance:
