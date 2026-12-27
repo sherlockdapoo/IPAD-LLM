@@ -352,11 +352,14 @@ class PublicationRecoveryTests(unittest.TestCase):
                         raise RuntimeError("test release timed out")
                     yield from iter_jsonl(path)
 
-            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
-                processor = self._processor(index)
+            class RecoveryProbe:
+                def recover_published_version(self, _path):
+                    raise AssertionError("Active transaction must not be replayed")
 
-                def run_first():
-                    try:
+            def run_first():
+                try:
+                    with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                        processor = self._processor(index)
                         processor.process_jsonl(
                             source("fixture/concurrent"),
                             source_file,
@@ -364,28 +367,31 @@ class PublicationRecoveryTests(unittest.TestCase):
                             version="v1",
                             adapter=BlockingAdapter(),
                         )
-                    except Exception as error:
-                        errors.append(error)
+                except Exception as error:
+                    errors.append(error)
 
-                worker = threading.Thread(target=run_first)
-                worker.start()
-                self.assertTrue(started.wait(timeout=10))
-                self.assertEqual(
-                    processor.recover_publications(root / "processed"),
-                    {"recovered": 0, "discarded": 0},
+            worker = threading.Thread(target=run_first)
+            worker.start()
+            self.assertTrue(started.wait(timeout=10))
+            config = ProcessingConfig(min_characters=20, near_duplicate_hamming_distance=0)
+            processor = DatasetProcessor(
+                config, IntegrationTokenizer(), duplicate_index=RecoveryProbe()
+            )
+            self.assertEqual(
+                processor.recover_publications(root / "processed"),
+                {"recovered": 0, "discarded": 0},
+            )
+            with self.assertRaisesRegex(ValueError, "Another processor owns"):
+                processor.process_jsonl(
+                    source("fixture/concurrent"),
+                    source_file,
+                    root / "processed",
+                    version="v1",
                 )
-                with self.assertRaisesRegex(ValueError, "Another processor owns"):
-                    processor.process_jsonl(
-                        source("fixture/concurrent"),
-                        source_file,
-                        root / "processed",
-                        version="v1",
-                    )
-                release.set()
-                worker.join(timeout=10)
-                self.assertFalse(worker.is_alive())
-                self.assertEqual(errors, [])
-\n\nclass InMemoryDuplicateTransactionTests(unittest.TestCase):
+            release.set()
+            worker.join(timeout=10)
+            self.assertFalse(worker.is_alive())
+            self.assertEqual(errors, [])\n\nclass InMemoryDuplicateTransactionTests(unittest.TestCase):
     def test_rollback_uses_mutation_log_and_restores_index(self):
         from ipad_llm.quality import DuplicateIndex
 
