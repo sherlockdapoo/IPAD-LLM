@@ -129,7 +129,7 @@ These controls reduce accidental exposure and provide an audit trail, but they a
 
 The in-memory index now records only per-transaction mutations for rollback rather than copying its complete exact, group, LSH and shingle structures at transaction start. Rollback cost and temporary memory therefore scale with the current import's mutations rather than the entire pre-existing index.
 
-SQLite continues to use WAL mode, explicit write transactions, full synchronous commit durability and a 30-second busy timeout. Its writer transaction still spans an import, so concurrent writers are serialised for the duration of processing. LSH candidate retrieval batches all eight bands into one SQL statement per record, using eight indexed subqueries with an independent SQL `LIMIT` for each band. `database_metrics()` reports row/page counts, database bytes, candidate-query and candidate-row counts, writer-lock wait and transaction duration. It does not replace host-level I/O or RSS profiling, and no concurrency throughput improvement is claimed.
+SQLite continues to use WAL mode, explicit write transactions, full synchronous commit durability and a 30-second busy timeout. Its writer transaction still spans an import, so concurrent writers are serialised for the duration of processing. LSH candidate retrieval partitions each 64-bit SimHash signature into four 16-bit bands and batches the four band lookups into one SQL statement per record. For the configured Hamming radius of seven, one-bit multi-probe retrieval checks each exact band value and its one-bit neighbours; exact Hamming distance and shingle overlap are then verified. The per-band candidate ceiling is enforced independently for each band. `database_metrics()` reports row/page counts, database bytes, candidate-query and candidate-row counts, writer-lock wait and transaction duration. It does not replace host-level I/O or RSS profiling, and no concurrency throughput improvement is claimed.
 
 ### Benchmark contamination interface
 
@@ -142,25 +142,67 @@ The detector refuses benchmark references not marked as development benchmarks a
 Run the opt-in synthetic benchmark from the repository root:
 
 ```bash
-uv run python scripts/benchmark_dataset_engine.py --records 10000 100000 1000000
+uv run python scripts/benchmark_dataset_engine.py --records 10000 100000 --near-candidates 512
 ```
 
-The script generates local synthetic JSONL only and reports elapsed time, records/s, tokens/s, Python `tracemalloc` peak, SQLite row/page metrics, dataset storage and SQLite/WAL storage. Use `--near-candidates` to change the bounded LSH candidate limit. Timing includes quality checks, tokenisation, deduplication, JSONL writes, hashing and publication; source generation is outside the measured processing interval.
+The script generates local synthetic JSONL only and reports elapsed time, records/s, tokens/s, Python `tracemalloc` peak, process peak RSS where supported, SQLite/index metrics, storage and recovery replay throughput. The CI dataset-engine profile explicitly uses `--near-candidates 512`, which sets the candidate ceiling to 512 records per LSH band for this workload. The `ProcessingConfig.max_duplicate_candidates_per_band` default is also 512; the in-memory and SQLite duplicate indexes enforce the configured per-band ceiling. Timing includes quality checks, tokenisation, deduplication, JSONL writes, hashing and publication; source generation is outside the measured processing interval. The one-million-record profile is opt-in and was not part of the cited CI measurements.
 
-#### Latest verified PR benchmark measurements
+#### Verified cross-platform CI benchmark measurements
 
-The latest completed pull-request-triggered post-optimisation benchmark is from GitHub Actions run **52129955952**, job **Tests (Python 3.12)** (job ID **161194201073**), on PR head commit `9f43635216c735f51c8a359d6ffbc55b6f979d8d`. The job log identifies CPython **3.12.16** on a GitHub-hosted Linux runner.
+The paired Ubuntu/Windows benchmark is from GitHub Actions [Tests run 52139385829](https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/52139385829). The benchmark source commit and PR head tested by that run was `e22ce1d8d7fdd3f3a4d2f5733ed620261a9642ff`. This is the benchmark/code commit, not the later documentation-only PR head `e48c7ea88d4703080a475b1e2d0565462c4fc5b6`; the benchmark results below must not be described as having been run on that later documentation commit.
 
-| Synthetic records | Elapsed processing time | Records/s | Tokens/s | Python tracemalloc peak |
-|---:|---:|---:|---:|---:|
-| 10,000 | 56.138765 s | 178.130 | 6,412.681 | 3,427,771 bytes |
-| 100,000 | 586.708514 s | 170.442 | 6,135.926 | 14,291,875 bytes |
+The dataset-engine profile used synthetic JSONL, a controlled 1% near-duplicate rate, 10,000 and 100,000 records, and a 512-candidate ceiling per LSH band. The measured processing interval includes JSONL writing, tokenisation, quality checks, deduplication and publication. Source generation is outside the measured interval.
 
-For the 100,000-record workload, the pre-batching baseline was 928.11 seconds and 107.75 records/s (3,879 tokens/s). Against that baseline, the latest measured result is approximately **58.2% higher in records/s** and takes approximately **36.8% less processing time**. For 10,000 records, the prior baseline was 91.04 seconds and 109.84 records/s (3,954 tokens/s); the latest run is approximately **62.2% higher in records/s** and takes approximately **38.3% less processing time**. These are comparisons between synthetic runs, not guarantees for real corpora or other hardware.
+##### Dataset-engine throughput and memory
 
-The 100,000-record benchmark reports 1,106,518,431 bytes of total benchmark storage. This total aggregates the generated dataset and separate SQLite/index benchmark artifacts (including primary, isolated deduplication and recovery databases); it is **not** the storage requirement of one production dataset import. The 10,000-record run reports 110,341,886 bytes on the same aggregate basis.
+| Platform / records | Elapsed | Records/s | Tokens/s | Python peak | Process peak RSS | Recovery replay |
+|---|---:|---:|---:|---:|---:|---:|
+| Ubuntu / 10k | 52.309 s | 191.172 | 6,882.179 | 3.40 MB | 34.34 MB | 0.467 s; 21,007 records/s |
+| Windows / 10k | 57.273 s | 174.602 | 6,285.666 | 3.42 MB | 34.62 MB | 1.094 s; 8,967 records/s |
+| Ubuntu / 100k | 678.572 s | 147.368 | 5,305.261 | 15.19 MB | 59.89 MB | 8.005 s; 12,234 records/s |
+| Windows / 100k | 794.220 s | 125.910 | 4,532.748 | 15.21 MB | 38.30 MB | 18.597 s; 5,266 records/s |
 
-These measurements use synthetic data only and are specific to one GitHub-hosted Linux environment and Python 3.12.16. Python `tracemalloc` excludes native SQLite allocations and process RSS. Timing includes JSONL writing, tokenisation, quality checks, deduplication and publication, while source generation is outside the measured interval. Results depend on host hardware, filesystem, Python and SQLite versions; they do not establish laptop or real-corpus performance. No representative real-corpus profile has been run. The CI workflow runs the 10,000- and 100,000-record profiles with an eight-candidate-per-band LSH limit. The script also reports isolated deduplication throughput, recovery replay time and index/storage growth. One-million-record runs remain opt-in and may require substantial time, disk space and memory.
+Python peak is measured by `tracemalloc`; process peak RSS is the platform process high-water mark and includes native allocations. These are different measurements. RSS values are not a controlled cross-OS memory comparison because runner environments and measurement APIs differ.
+
+##### SQLite and deduplication profile
+
+| Platform / records | SQLite | Transaction time | Dedup-only time | Dedup records/s | SQLite DB size |
+|---|---:|---:|---:|---:|---:|
+| Ubuntu / 10k | 3.46.1 | 3.909 s | 3.914 s | 2,555.126 | 23.38 MB |
+| Windows / 10k | 3.49.1 | 6.002 s | 6.046 s | 1,653.914 | 23.38 MB |
+| Ubuntu / 100k | 3.46.1 | 121.088 s | 121.119 s | 825.631 | 235.13 MB |
+| Windows / 100k | 3.49.1 | 207.418 s | 207.502 s | 481.923 | 235.13 MB |
+
+SQLite transaction time covers the benchmark's deduplication write transaction; it is not a standalone database microbenchmark. The 100k workload returned about 10 million LSH candidate rows, so candidate verification and SQLite query work dominate this synthetic workload.
+
+The 10k profile processed 360,000 tokens; the 100k profile processed 3,600,000 tokens on each platform. All requested records were accepted. The separate precision/recall microbenchmark uses a 10,000 candidate ceiling; that setting is not the dataset-engine profile's 512-per-band ceiling.
+
+##### Synthetic precision/recall
+
+| Metric | Ubuntu | Windows |
+|---|---:|---:|
+| True positives | 100 | 100 |
+| False positives | 0 | 0 |
+| False negatives | 0 | 0 |
+| True negatives | 100 | 100 |
+| Precision | 1.000 | 1.000 |
+| Recall | 1.000 | 1.000 |
+| F1 | 1.000 | 1.000 |
+| False-positive rate | 0.000 | 0.000 |
+| Queries/s | 866.490 | 908.621 |
+| Elapsed | 0.231 s | 0.220 s |
+
+The deterministic generator used seed `20261227`, 100 positive pairs and 100 negative pairs, 128 tokens per record, exactly one token mutation per positive, and a 50% known-duplicate query rate. These are deliberately controlled synthetic results, not a representative corpus or a statistically meaningful production recall estimate.
+
+##### Candidate limits and interpretation
+
+The default candidate ceiling is 512 per LSH band for the dataset-engine profile. The separate precision/recall microbenchmark uses `candidate_limit=10000` so its small controlled test set does not trigger the resource guard. If a candidate bucket exceeds its configured ceiling, the index raises `DuplicateIndexCapacityError` and aborts the comparison; it does not silently truncate candidates or report an incomplete comparison as complete. This is a fail-closed resource limit, not a recall-preserving sampling mechanism.
+
+The 64-bit signature is divided into four 16-bit bands. One-bit multi-probe retrieval supports candidate generation through Hamming radius seven; exact Hamming distance and shingle Jaccard verification follow. The synthetic precision/recall result does not establish semantic duplicate recall, and the Jaccard stage can still miss semantically related content with insufficient shingle overlap.
+
+The paired benchmark's Ubuntu and Windows results are not controlled hardware comparisons. Python patch versions differ (Ubuntu 3.12.16; Windows 3.12.10), as do SQLite versions (3.46.1 and 3.49.1), hosted runner hardware, storage, filesystem and runner contention. The Windows slowdown in SQLite/deduplication and recovery is observed in this run but cannot be attributed to the operating system alone. The 100k profile is materially slower than 10k and has a large candidate-row workload; profile representative data and qualify the workload on the target laptop before real ingestion.
+
+All results in this section are synthetic. They do not demonstrate real-world duplicate recall, representative-corpus throughput, target-laptop performance, model quality or training progress. No real dataset was downloaded or processed for these measurements.
 
 ### Streaming curriculum sampling
 
