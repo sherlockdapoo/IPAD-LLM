@@ -239,7 +239,8 @@ class DatasetProcessor:
                         os.kill(owner_pid, 0)
                     except ProcessLookupError:
                         raise DatasetError(
-                            "Stale dataset lock detected; inspect its journal and staging directory "
+                            "Stale dataset lock detected; inspect its journal and staging "
+                            "directory "
                             "before manually removing the lock"
                         ) from error
                     except PermissionError:
@@ -268,7 +269,8 @@ class DatasetProcessor:
             try:
                 if staging.exists():
                     raise DatasetError(
-                        "An unjournalled staging directory already exists; inspect it before retrying"
+                        "An unjournalled staging directory already exists; "
+                        "inspect it before retrying"
                     )
                 _atomic_write_json(
                     journal_path,
@@ -398,10 +400,14 @@ class DatasetProcessor:
                                 ),
                                 "group_id_hash": stable_hash(record.group_id),
                                 "tokenizer_revision": self.config.tokenizer_revision,
-                                "dedup_digest": stable_hash(" ".join(record.text.casefold().split()))
+                                "dedup_digest": (
+                                    stable_hash(" ".join(record.text.casefold().split()))
+                                )
                                 if chunk_index == 0
                                 else None,
-                                "dedup_signature": f"{active_duplicate_index.signature(' '.join(record.text.casefold().split())):016x}"
+                                "dedup_signature": (
+                                    f"{active_duplicate_index.signature(' '.join(record.text.casefold().split())):016x}"
+                                )
                                 if chunk_index == 0
                                 else None,
                                 "dedup_shingles": sorted(
@@ -621,11 +627,15 @@ class DatasetProcessor:
                 ):
                     raise DatasetError("Malformed publication journal")
                 if journal.get("duplicate_index_path") != _index_identity(self.duplicates):
-                    raise DatasetError("Publication journal refers to a different training duplicate index")
+                    raise DatasetError(
+                        "Publication journal refers to a different training duplicate index"
+                    )
                 if journal.get("held_out_duplicate_index_path") != _index_identity(
                     self.held_out_duplicates
                 ):
-                    raise DatasetError("Publication journal refers to a different held-out duplicate index")
+                    raise DatasetError(
+                        "Publication journal refers to a different held-out duplicate index"
+                    )
                 destination = Path(journal["destination"]).resolve()
                 staging = Path(journal["staging"]).resolve()
                 if not destination.is_relative_to(root) or not staging.is_relative_to(root):
@@ -635,7 +645,9 @@ class DatasetProcessor:
                 if destination.exists():
                     manifest = _verify_published_version(destination)
                     if manifest.get("operation_id") != journal.get("operation_id"):
-                        raise DatasetError("Published version operation identity does not match journal")
+                        raise DatasetError(
+                            "Published version operation identity does not match journal"
+                        )
                     if manifest.get("source", {}).get("raw_file_sha256") != journal.get(
                         "source_sha256"
                     ):
@@ -681,7 +693,9 @@ class DatasetProcessor:
                 lock_path.unlink(missing_ok=True)
                 _fsync_directory(journal_path.parent)
             except (KeyError, OSError, TypeError, json.JSONDecodeError) as error:
-                raise DatasetError(f"Cannot recover publication journal {journal_path.name}") from error
+                raise DatasetError(
+                    f"Cannot recover publication journal {journal_path.name}"
+                ) from error
         return {"recovered": recovered, "discarded": discarded}
 
     def _reject(self, stream, raw: Mapping[str, Any], record_id: str, reasons, stats) -> None:
