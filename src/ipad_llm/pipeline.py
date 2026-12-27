@@ -305,7 +305,6 @@ class DatasetProcessor:
             "sequence_length_sum": 0,
             "sequence_count": 0,
         }
-        source_hash = hashlib.sha256()
         published = False
         index_committed = False
         transaction_started = False
@@ -319,9 +318,6 @@ class DatasetProcessor:
             }
             rejected_path = (staging / "rejected.jsonl").open("w", encoding="utf-8")
             try:
-                with source_path.open("rb") as raw_stream:
-                    for chunk in iter(lambda: raw_stream.read(1024 * 1024), b""):
-                        source_hash.update(chunk)
                 for raw in selected_adapter.iter_records(source_path):
                     stats["source_records"] += 1
                     try:
@@ -436,11 +432,11 @@ class DatasetProcessor:
                     "sha256": _sha256_file(path),
                     "size_bytes": path.stat().st_size,
                 }
-            if _sha256_file(source_path) != source_hash.hexdigest():
+            if _sha256_file(source_path) != expected_source_hash:
                 raise DatasetError("Source file changed during processing; refusing publication")
             source_metadata = asdict(source)
             source_metadata["approval_status"] = source.approval_status.value
-            source_metadata["raw_file_sha256"] = source_hash.hexdigest()
+            source_metadata["raw_file_sha256"] = expected_source_hash
             manifest = {
                 "format_version": 1,
                 "status": "complete",
