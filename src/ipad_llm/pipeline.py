@@ -73,7 +73,74 @@ def _promote_no_replace(staging: Path, destination: Path) -> None:
     raise DatasetError("Safe atomic no-replace directory promotion is unsupported on this platform")
 
 
-class DatasetProcessor:
+
+
+
+def _fsync_directory(path: Path) -> None:
+    if os.name == "nt":
+        return
+    descriptor = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def _atomic_write_json(path: Path, value: Mapping[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    temporary = Path(temporary_name)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            json.dump(value, stream, ensure_ascii=False, sort_keys=True, indent=2)
+            stream.write("\\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+        _fsync_directory(path.parent)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _fsync_staging_tree(staging: Path) -> None:
+    for path in staging.iterdir():
+        if path.is_file() and not path.is_symlink():
+            with path.open("rb") as stream:
+                os.fsync(stream.fileno())
+    _fsync_directory(staging)
+
+
+def _verify_published_version(directory: Path) -> dict[str, Any]:
+    manifest_path = directory / "dataset-manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise DatasetError("Published dataset is missing its regular manifest")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise DatasetError("Published dataset manifest is unreadable") from error
+    if not isinstance(manifest, dict) or manifest.get("status") != "complete":
+        raise DatasetError("Published dataset manifest is not complete")
+    files = manifest.get("files")
+    if not isinstance(files, dict):
+        raise DatasetError("Published dataset file inventory is invalid")
+    expected = set(files) | {"dataset-manifest.json"}
+    actual = {item.name for item in directory.iterdir()}
+    if actual != expected:
+        raise DatasetError("Published dataset file inventory does not match its manifest")
+    for name, metadata in files.items():
+        relative = Path(name)
+        if relative.is_absolute() or ".." in relative.parts or len(relative.parts) != 1:
+            raise DatasetError("Published dataset contains an unsafe inventory path")
+        path = directory / relative
+        if path.is_symlink() or not path.is_file() or not isinstance(metadata, dict):
+            raise DatasetError("Published dataset contains an unsafe or missing artifact")
+        if (
+            metadata.get("sha256") != _sha256_file(path)
+            or metadata.get("size_bytes") != path.stat().st_size
+        ):
+            raise DatasetError("Published dataset artifact failed integrity verification")
+    return manifest
+\n\nclass DatasetProcessor:
     """Build a content-addressed dataset version from a reviewed, pinned source."""
 
     def __init__(
@@ -103,15 +170,22 @@ class DatasetProcessor:
         adapter: DatasetAdapter | None = None,
     ) -> Path:
         source.validate(allow_noncommercial=self.config.allow_noncommercial)
+        output_base = Path(output_root)
+        if callable(getattr(self.duplicates, "recover_published_version", None)):
+            self.recover_publications(output_base)
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
             raise DatasetError("Version must be a path-safe identifier of at most 128 characters")
         source_path = Path(input_path)
         selected_adapter = adapter or DEFAULT_ADAPTERS.get("text-jsonl-v1")
         if not source_path.is_file():
             raise FileNotFoundError(source_path)
-        destination = Path(output_root) / source.source_id.replace("/", "__") / version
+        destination = output_base / source.source_id.replace("/", "__") / version
         destination.parent.mkdir(parents=True, exist_ok=True)
         lock_path = destination.parent / f".{version}.processing.lock"
+        journal_path = destination.parent / f".{version}.transaction.json"
+        operation_id = stable_hash(
+            f"{source.source_id}:{source.revision}:{version}:{self.config.fingerprint()}"
+        )
         try:
             descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError as error:
@@ -209,6 +283,19 @@ class DatasetProcessor:
                                 ),
                                 "group_id_hash": stable_hash(record.group_id),
                                 "tokenizer_revision": self.config.tokenizer_revision,
+                                "dedup_digest": stable_hash(" ".join(record.text.casefold().split()))
+                                if chunk_index == 0
+                                else None,
+                                "dedup_signature": f"{self.duplicates.signature(' '.join(record.text.casefold().split())):016x}"
+                                if chunk_index == 0
+                                else None,
+                                "dedup_shingles": sorted(
+                                    self.duplicates._shingle_set(
+                                        " ".join(record.text.casefold().split())
+                                    )
+                                )
+                                if chunk_index == 0
+                                else None,
                                 "token_ids": chunk,
                                 "token_count": len(chunk),
                                 "text_hash": stable_hash(record.text),
@@ -249,6 +336,7 @@ class DatasetProcessor:
             manifest = {
                 "format_version": 1,
                 "status": "complete",
+                "operation_id": operation_id,
                 "dataset_version": version,
                 "source": source_metadata,
                 "processing": {
@@ -301,20 +389,116 @@ class DatasetProcessor:
                 json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
                 encoding="utf-8",
             )
+            _fsync_staging_tree(staging)
+            if callable(getattr(self.duplicates, "recover_published_version", None)):
+                _atomic_write_json(
+                    journal_path,
+                    {
+                        "journal_version": 1,
+                        "operation_id": operation_id,
+                        "state": "prepared",
+                        "destination": str(destination.resolve()),
+                        "staging": str(staging.resolve()),
+                        "source_sha256": source_hash.hexdigest(),
+                        "config_fingerprint": self.config.fingerprint(),
+                        "created_at": utc_timestamp(),
+                    },
+                )
             _promote_no_replace(staging, destination)
             published = True
+            _fsync_directory(destination.parent)
+            if journal_path.exists():
+                _atomic_write_json(
+                    journal_path,
+                    {
+                        "journal_version": 1,
+                        "operation_id": operation_id,
+                        "state": "published",
+                        "destination": str(destination.resolve()),
+                        "staging": str(staging.resolve()),
+                        "source_sha256": source_hash.hexdigest(),
+                        "config_fingerprint": self.config.fingerprint(),
+                        "created_at": utc_timestamp(),
+                    },
+                )
             self.duplicates.commit_transaction()
             transaction_started = False
+            journal_path.unlink(missing_ok=True)
+            _fsync_directory(destination.parent)
             return destination
         except Exception:
             if transaction_started:
                 self.duplicates.rollback_transaction()
             if published:
                 shutil.rmtree(destination, ignore_errors=True)
+                _fsync_directory(destination.parent)
             shutil.rmtree(staging, ignore_errors=True)
+            journal_path.unlink(missing_ok=True)
             raise
         finally:
             lock_path.unlink(missing_ok=True)
+
+    def recover_publications(self, output_root: str | Path) -> dict[str, int]:
+        """Reconcile durable publication journals with the persistent SQLite index.
+
+        A valid promoted version is authoritative: its deduplication rows are
+        replayed idempotently. A journal without a promoted version is an
+        abandoned pre-publication operation and its staging directory is removed.
+        """
+        recover = getattr(self.duplicates, "recover_published_version", None)
+        if not callable(recover):
+            return {"recovered": 0, "discarded": 0}
+        root = Path(output_root).resolve()
+        if not root.exists():
+            return {"recovered": 0, "discarded": 0}
+        recovered = 0
+        discarded = 0
+        for journal_path in sorted(root.rglob(".*.transaction.json")):
+            if journal_path.is_symlink() or not journal_path.is_file():
+                raise DatasetError("Unsafe publication journal encountered")
+            try:
+                journal = json.loads(journal_path.read_text(encoding="utf-8"))
+                if (
+                    not isinstance(journal, dict)
+                    or journal.get("journal_version") != 1
+                    or journal.get("state") not in {"prepared", "published"}
+                ):
+                    raise DatasetError("Malformed publication journal")
+                destination = Path(journal["destination"]).resolve()
+                staging = Path(journal["staging"]).resolve()
+                if not destination.is_relative_to(root) or not staging.is_relative_to(root):
+                    raise DatasetError("Publication journal path escapes the dataset root")
+                if destination.parent != journal_path.parent.resolve():
+                    raise DatasetError("Publication journal destination does not match its location")
+                if destination.exists():
+                    manifest = _verify_published_version(destination)
+                    if manifest.get("operation_id") != journal.get("operation_id"):
+                        raise DatasetError("Published version operation identity does not match journal")
+                    if manifest.get("source", {}).get("raw_file_sha256") != journal.get(
+                        "source_sha256"
+                    ):
+                        raise DatasetError("Published version source hash does not match journal")
+                    if manifest.get("processing", {}).get("config_fingerprint") != journal.get(
+                        "config_fingerprint"
+                    ):
+                        raise DatasetError("Published version configuration does not match journal")
+                    recover(destination)
+                    recovered += 1
+                else:
+                    discarded += 1
+                if staging.exists():
+                    if staging.is_symlink() or staging.parent != destination.parent:
+                        raise DatasetError("Unsafe abandoned staging directory")
+                    shutil.rmtree(staging)
+                journal_path.unlink()
+                lock_path = journal_path.with_name(
+                    journal_path.name.removesuffix(".transaction.json") + ".processing.lock"
+                )
+                lock_path.unlink(missing_ok=True)
+                _fsync_directory(journal_path.parent)
+            except (KeyError, OSError, TypeError, json.JSONDecodeError) as error:
+                raise DatasetError(f"Cannot recover publication journal {journal_path.name}") from error
+        return {"recovered": recovered, "discarded": discarded}
 
     def _reject(self, stream, raw: Mapping[str, Any], record_id: str, reasons, stats) -> None:
         stats["rejected_records"] += 1
