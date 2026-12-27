@@ -402,7 +402,9 @@ class PublicationRecoveryTests(unittest.TestCase):
                         version="v1",
                     )
             self.assertTrue(lock.is_file())
-\n\n
+
+
+
 
     def test_concurrent_distinct_imports_serialize_on_shared_sqlite_index(self):
         import threading
@@ -687,7 +689,8 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
                         held_out_duplicate_index=heldout_index,
                     )
 
-\nclass HeldOutIsolationTests(unittest.TestCase):
+
+class HeldOutIsolationTests(unittest.TestCase):
     def test_evaluation_reads_are_audited_and_training_rejects_symlinks(self):
         import os
 
