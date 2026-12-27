@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import sys
 import tempfile
 from collections import Counter
@@ -194,10 +195,32 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         try:
             descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError as error:
+            try:
+                owner = json.loads(lock_path.read_text(encoding="utf-8"))
+                owner_pid = owner.get("pid")
+                owner_host = owner.get("host")
+                if owner_host == socket.gethostname() and isinstance(owner_pid, int):
+                    try:
+                        os.kill(owner_pid, 0)
+                    except ProcessLookupError:
+                        raise DatasetError(
+                            "Stale dataset lock detected; inspect its journal and staging directory "
+                            "before manually removing the lock"
+                        ) from error
+                    except PermissionError:
+                        pass
+                elif owner_host != socket.gethostname():
+                    raise DatasetError(
+                        "Dataset lock belongs to another host; verify that operation before cleanup"
+                    ) from error
+            except (OSError, TypeError, json.JSONDecodeError, AttributeError):
+                raise DatasetError(
+                    "Dataset lock metadata is unreadable; manual inspection is required"
+                ) from error
             raise DatasetError("Another processor owns this dataset version lock") from error
         lock_metadata = {
             "pid": os.getpid(),
-            "host": __import__("socket").gethostname(),
+            "host": socket.gethostname(),
             "operation_id": operation_id,
             "created_at": utc_timestamp(),
         }
