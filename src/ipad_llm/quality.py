@@ -161,7 +161,8 @@ class DuplicateIndex:
         candidates: set[int] = set()
         for index, bucket in enumerate(self._buckets):
             candidates.update(bucket.get(self._band(signature, index), ()))
-        if len(candidates) > self._max_candidates:
+        candidate_records = sum(len(self._shingles.get(candidate, ())) for candidate in candidates)
+        if candidate_records > self._max_candidates:
             raise DuplicateIndexCapacityError(
                 "Near-duplicate candidate limit exceeded; refusing an incomplete comparison"
             )
