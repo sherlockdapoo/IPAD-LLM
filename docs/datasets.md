@@ -31,7 +31,7 @@ Every processed version records source identity and revision, licence, subset, s
 
 ## Quality and leakage controls
 
-The current quality engine records measurable indicators and reason codes for empty/short content, lexical diversity, repeated lines, boilerplate, suspicious instruction patterns, possible credentials and potential personal data. Exact duplicates use normalised SHA-256; near duplicates use bounded SimHash locality-sensitive buckets with Hamming verification. A shared index supports cross-source checks during one processing session.
+The quality engine records measurable indicators and reason codes for empty/short content, lexical diversity, repeated lines, boilerplate, suspicious instruction patterns, possible credentials and potential personal data. Exact duplicates use normalised SHA-256; near duplicates use bounded SimHash locality-sensitive buckets with Hamming verification. Training, training-validation and development share a non-held-out index; final held-out records use a separate index.
 
 These heuristics do not detect every semantic duplicate, factual contradiction, unsafe record, generated-text defect or personal-data pattern. Human review remains required. Raw rejected records are not retained by default; the system stores a record hash and rejection reasons.
 
