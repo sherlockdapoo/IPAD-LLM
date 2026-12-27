@@ -152,7 +152,9 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         ):
             raise DatasetError("Published dataset artifact failed integrity verification")
     return manifest
-\n\nclass DatasetProcessor:
+
+
+class DatasetProcessor:
     """Build a content-addressed dataset version from a reviewed, pinned source."""
 
     def __init__(
