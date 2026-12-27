@@ -666,6 +666,10 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         )
                     recovered += 1
                 else:
+                    if journal.get("state") == "published":
+                        raise DatasetError(
+                            "Published journal points to a missing version; duplicate-index state is uncertain"
+                        )
                     discarded += 1
                 if staging.exists():
                     if staging.is_symlink() or staging.parent != destination.parent:
