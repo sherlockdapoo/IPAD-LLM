@@ -35,10 +35,10 @@ def _digest(value: str) -> str:
 
 
 def _review_preview(value: str) -> str:
-    preview = value[:160].replace("\\n", " ")
-    preview = re.sub(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}", "[redacted-email]", preview, flags=re.I)
-    preview = re.sub(r"\\b(?:api[_-]?key|password|secret|token)\\s*[:=]\\s*\\S+", "[redacted-secret]", preview, flags=re.I)
-    preview = re.sub(r"(?<!\\w)\\+?\\d[\\d .()/-]{7,}\\d(?!\\w)", "[redacted-number]", preview)
+    preview = value[:160].replace("\n", " ")
+    preview = re.sub(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", "[redacted-email]", preview, flags=re.I)
+    preview = re.sub(r"\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*\S+", "[redacted-secret]", preview, flags=re.I)
+    preview = re.sub(r"(?<!\w)\+?\d[\d .()/-]{7,}\d(?!\w)", "[redacted-number]", preview)
     return preview
 
 
