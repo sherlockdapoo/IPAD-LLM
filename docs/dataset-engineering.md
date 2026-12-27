@@ -25,7 +25,7 @@ The approval booleans are human attestations, not automated legal determinations
 
 Each record receives deterministic indicators: character/word counts, unique-token ratio and repeated-line ratio. Configurable rules flag empty/short content, low lexical diversity, repeated lines, boilerplate, suspicious instruction patterns, possible credentials, and potential email/phone/IP personal data. Rejection reasons and a hash of each rejected raw record are retained. Raw rejected content is not retained by default; the opt-in retention flag must be considered against privacy and licence restrictions.
 
-Exact duplicates use normalised-text SHA-256. Near-duplicate candidates use 64-bit SimHash locality-sensitive bands and exact Hamming verification. This is a heuristic, not semantic deduplication. A shared DuplicateIndex can be passed to successive source processors to detect cross-source duplicates in one processing session. SQLiteDuplicateIndex provides a persistent disk-backed exact-hash and LSH index that can be reused across imports and restarts. Its candidate query is bounded and remains a heuristic; very large corpora still need sharding, capacity planning and profiling.
+Exact duplicates use normalised-text SHA-256. Near-duplicate candidates use 64-bit SimHash locality-sensitive bands and exact Hamming verification. This is a heuristic, not semantic deduplication. Training, training-validation and development records share the non-held-out index for cross-source checks. Final held-out records use a separate index and never enter the training duplicate database. SQLiteDuplicateIndex provides a persistent disk-backed exact-hash and LSH index; its candidate query is bounded and remains a heuristic. Very large corpora still need sharding, capacity planning and profiling.
 
 The rules are intentionally transparent and explainable. They do not reliably identify factual contradictions, all low-quality generated text, all PII, or every safety-policy violation. Human review and more capable classifiers remain necessary before large-scale ingestion.
 
@@ -33,7 +33,7 @@ The rules are intentionally transparent and explainable. They do not reliably id
 
 The system names four separate groups: training, training_validation, development_benchmarks, and final_held_out. Split ratios and seed are configuration, not fixed category proportions. A stable hash of a group identifier assigns all records from one conversation/group to the same split. Sources that are intrinsically benchmark or held-out sources can pin fixed_split to development_benchmarks or final_held_out, preventing their records from being randomly assigned to training. Each processed record carries its split, source revision, tokenizer revision and source/category identifiers.
 
-General-purpose training readers reject the final held-out split. A separate evaluation reader requires a named evaluation run and explicit isolation acknowledgement. This is an application-level guardrail, not an operating-system security boundary: the files must also be stored with restrictive filesystem permissions and excluded from training manifests, backups used for training, prompts and tuning workflows. Development benchmarks can be repeatedly observed and must be tracked as such. Benchmark contamination checks are not yet semantic; exact and near-duplicate screening is the current foundation.
+General-purpose training readers reject the final held-out split. A separate evaluation reader requires a named evaluation run and explicit isolation acknowledgement, verifies the held-out file hash and records access. Held-out files use owner-only permissions, and general analytics does not open their contents. These are application-level controls, not an operating-system security boundary: same-user processes can still read them. Use a separate OS identity and storage permission boundary before real evaluation. Development benchmarks can be repeatedly observed and must be tracked as such.
 
 ## Tokenisation and model independence
 
@@ -43,7 +43,7 @@ The processor validates the existing tokenizer revision and 8,192-entry vocabula
 
 A version includes source revision, licence metadata, raw-file SHA-256, processing configuration and fingerprint, tokenizer revision, timestamp, software version, statistics and per-file hashes. Processing writes to a sibling staging directory, holds an exclusive lock, hashes the source before processing, and publishes only a complete version using atomic no-replace directory promotion. Existing versions are never overwritten.
 
-An interrupted or corrupt run cannot publish a complete manifest. Restart by preserving the raw source, inspecting/removing only an operator-confirmed stale lock and incomplete staging directory, then re-running with the same pinned source and configuration. The current implementation is restartable from the immutable source, not checkpoint-resumable within a partially processed file. Fine-grained offset recovery is deferred until a durable journal and replay protocol can be tested.
+Incomplete staging output is not published as a completed version. For SQLite-backed imports, a durable sidecar journal coordinates staging, no-replace promotion and index commitment; recovery validates the published version and replays deduplication state idempotently. Interrupted imports that have not published still restart from the beginning of the pinned source: durable byte-offset checkpoints and in-file resume are not implemented.
 
 ## Analytics
 
@@ -69,7 +69,7 @@ read_analytics reads only completed manifests, verifies the exact JSONL inventor
 - Exact duplicate records retain split provenance. Reuse of the same content across different split groups is recorded as a conflicting split duplicate and rejected. This reduces split leakage but does not replace semantic benchmark-contamination analysis.
 - Curriculum plans now bind dataset version identifiers, token budget, sequence length and seed. Sampling is deterministic for a fixed record order, weights and seed. Curriculum performance has not been experimentally evaluated.
 - Fine-grained restart from a durable byte-offset checkpoint is not yet implemented. Failed processing restarts from the pinned source; partial staging is discarded and the duplicate-index transaction rolls back.
-- Application-level held-out readers are API guards only. They do not provide operating-system isolation. Protect held-out files with separate filesystem permissions, identities or storage boundaries before any real evaluation workflow.
+- Held-out file permissions and audit logging reduce accidental access, but they do not protect against another process running as the same OS identity. Use separate filesystem ownership and permissions before real evaluation.
 
 
 ### Adapter coverage and recovery boundary
@@ -81,11 +81,11 @@ The adapter registry currently implements two streaming JSONL shapes:
 
 These are reusable format adapters, not dataset approvals or complete upstream-specific integrations. In particular, OpenAssistant parent/child message-tree reconstruction, Parquet/Arrow readers, and any source-specific field mapping remain unimplemented until exact dataset subsets are selected and reviewed. Unsupported formats fail explicitly rather than being guessed.
 
-Duplicate-index transactions roll back on ordinary processing and publication exceptions. SQLite WAL recovery also rolls back an uncommitted transaction after process termination. There remains a narrow cross-resource crash window after the dataset directory is atomically promoted but before the SQLite transaction commits: a hard process or machine failure in that interval can leave a published version whose duplicate entries were rolled back. Automatic journal reconciliation for that case is not implemented yet. Do not treat the persistent index as crash-consistent across that boundary until recovery journaling is added and tested.
+SQLite WAL recovery rolls back an uncommitted transaction after process termination. The sidecar journal covers the cross-resource window after directory promotion and before SQLite commit: recovery verifies the published version and idempotently reconstructs the matching index. A journal that refers to a missing published version fails closed because index state may already have committed.
 
 The processor re-hashes the input after streaming and refuses publication if the bytes changed during processing. Failed runs discard staging and can be retried from the same pinned input; resumable byte-offset checkpoints are not implemented.
 
-Performance profiling on representative corpora has not been run. The current SQLite write transaction serialises concurrent import writers for the duration of an import, favouring consistency over parallel ingestion. Benchmark before changing that trade-off.
+No representative real-corpus profile has been run. CI runs synthetic 10,000- and 100,000-record workloads and reports pipeline, isolated deduplication and index-replay throughput. The current SQLite write transaction serialises concurrent import writers for the duration of an import, favouring consistency over parallel ingestion. Benchmark on the target laptop/storage before changing that trade-off.
 
 
 ## Split integrity and audit details
