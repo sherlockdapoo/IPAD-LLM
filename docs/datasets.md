@@ -17,7 +17,7 @@ Maintain four distinct dataset groups:
 3. Development benchmarks.
 4. Protected final held-out evaluation data.
 
-The final held-out set must not enter training, validation, prompt development or model tuning. The general training reader rejects the final held-out split. The evaluation reader requires an explicit evaluation-run identifier and isolation acknowledgement. This is an application-level safeguard, not an operating-system security boundary; filesystem permissions and workflow-level separation are also required.
+The final held-out set must not enter training, validation, prompt development or model tuning. The general training reader rejects the final held-out split. Final held-out records use a separate duplicate index and are not inserted into the training deduplication database. General analytics does not open held-out content. The evaluation reader requires an explicit evaluation-run identifier and isolation acknowledgement and writes an access audit event. This is still not an operating-system security boundary: same-user processes can access owner-readable files, so separate OS identities and storage permissions are required for strong isolation.
 
 ## Source approval gate
 
@@ -41,7 +41,7 @@ The dataset engine validates the existing byte-level BPE tokenizer revision and 
 
 ## Recovery and reproducibility
 
-Processing occurs in a staging directory under an exclusive lock. The source file is hashed, each output file is hashed, and a complete manifest is written before atomic no-replace publication. An interrupted run can be restarted from its immutable pinned source and configuration. Fine-grained in-place resume is not yet implemented; inspect stale locks and staging directories before operator cleanup.
+Processing occurs in a staging directory under an exclusive lock. The source file is hashed, each output file is hashed, and a complete manifest is written before atomic no-replace publication. An interrupted publication is reconciled through a durable journal and the matching SQLite index. Recovery is idempotent and validates the published manifest and non-held-out artifacts before replaying index state. Fine-grained processing resume is not yet implemented; interrupted pre-publication imports restart from the immutable pinned source and configuration. Inspect stale locks and staging directories before operator cleanup.
 
 ## Licensing boundary
 
