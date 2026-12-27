@@ -652,6 +652,14 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                             ),
                         )
                     if callable(held_out_recover):
+                        _append_held_out_access_audit(
+                            destination,
+                            event="held_out_dedup_recovery",
+                            evaluation_run_id=f"recovery-{journal['operation_id']}",
+                            expected_sha256=manifest.get("files", {})
+                            .get("final_held_out.jsonl", {})
+                            .get("sha256"),
+                        )
                         held_out_recover(
                             destination,
                             splits=("final_held_out",),
@@ -680,6 +688,63 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
             "raw_record_hash": stable_hash(json.dumps(raw, ensure_ascii=False, sort_keys=True)),
         }
         write_jsonl(stream, audit)
+
+
+def _append_held_out_access_audit(
+    version_path: Path,
+    *,
+    event: str,
+    evaluation_run_id: str,
+    expected_sha256: str | None = None,
+) -> str:
+    held_out_path = version_path / f"{DatasetSplit.HELD_OUT.value}.jsonl"
+    if version_path.is_symlink() or held_out_path.is_symlink():
+        raise ProtectedEvaluationError("Held-out audit refuses symbolic-link paths")
+    descriptor = os.open(
+        held_out_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    )
+    stream = os.fdopen(descriptor, "rb")
+    if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+        stream.close()
+        raise ProtectedEvaluationError("Held-out audit requires a regular file")
+    digest = hashlib.sha256()
+    for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+        digest.update(chunk)
+    stream.close()
+    digest_value = digest.hexdigest()
+    if expected_sha256 is not None and digest_value != expected_sha256:
+        raise DatasetError("Held-out artifact failed its manifest hash during audited access")
+    audit_path = version_path.parent / ".evaluation-access.jsonl"
+    if audit_path.is_symlink():
+        raise ProtectedEvaluationError("Evaluation audit log cannot be a symbolic link")
+    audit_descriptor = os.open(
+        audit_path,
+        os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
+        0o600,
+    )
+    try:
+        if hasattr(os, "fchmod"):
+            os.fchmod(audit_descriptor, 0o600)
+        os.write(
+            audit_descriptor,
+            (
+                json.dumps(
+                    {
+                        "event": event,
+                        "evaluation_run_id": evaluation_run_id,
+                        "dataset_version": version_path.name,
+                        "held_out_sha256": digest_value,
+                        "timestamp": utc_timestamp(),
+                    },
+                    sort_keys=True,
+                )
+                + "\n"
+            ).encode("utf-8"),
+        )
+        os.fsync(audit_descriptor)
+    finally:
+        os.close(audit_descriptor)
+    return digest_value
 
 
 def read_training_split(
