@@ -13,7 +13,6 @@ from ipad_llm.cross_split_audit import (
 from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError, SQLiteDuplicateIndex
 from ipad_llm.windows_security import WindowsSecurityError, secure_private_path
 
-
 def fingerprint(record_id, split, digest, signature, shingles):
     return {
         "record_id": record_id,
@@ -23,7 +22,6 @@ def fingerprint(record_id, split, digest, signature, shingles):
         "dedup_signature": signature,
         "dedup_shingles": shingles,
     }
-
 
 class CrossSplitFingerprintAuditTests(unittest.TestCase):
     def test_exact_match_reports_only_hashed_identifiers(self):
@@ -223,7 +221,6 @@ class WindowsAclTests(unittest.TestCase):
             with patch("ipad_llm.windows_security.os.name", "nt"):
                 with self.assertRaises(WindowsSecurityError):
                     secure_private_path(link, directory=True)
-
 
 class NearDuplicateRecallTests(unittest.TestCase):
     def test_one_token_mutation_with_six_bit_signature_distance_is_detected(self):
