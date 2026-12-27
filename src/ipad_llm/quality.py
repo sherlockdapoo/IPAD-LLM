@@ -37,6 +37,10 @@ class QualityResult:
     indicators: dict[str, float | int | bool] = field(default_factory=dict)
 
 
+class DuplicateIndexCapacityError(RuntimeError):
+    """Raised rather than silently skipping near-duplicate candidates."""
+
+
 class DuplicateIndex:
     """Exact SHA-256 plus banded SimHash and shingle verification.
 
@@ -154,30 +158,29 @@ class DuplicateIndex:
             )
         signature = self.signature(normalised)
         shingles = self._shingle_set(normalised)
-        if self._count < self._max_candidates:
-            candidates: set[int] = set()
-            for index, bucket in enumerate(self._buckets):
-                candidates.update(bucket.get(self._band(signature, index), ()))
-            for candidate in candidates:
-                if (signature ^ candidate).bit_count() > max_hamming_distance:
-                    continue
-                for previous, previous_split in self._shingles.get(candidate, ()):
-                    union = shingles | previous
-                    similarity = len(shingles & previous) / len(union) if union else 1.0
-                    if similarity >= self._similarity_threshold:
-                        if (
-                            split is not None
-                            and previous_split is not None
-                            and previous_split != split
-                        ):
-                            return "conflicting_split_duplicate"
-                        return "near_duplicate"
-            for index, bucket in enumerate(self._buckets):
-                bucket.setdefault(self._band(signature, index), set()).add(signature)
-            self._shingles.setdefault(signature, []).append((shingles, split))
-            self._count += 1
-            if self._transaction_undo is not None:
-                self._transaction_undo.append(("shingle", signature))
+        candidates: set[int] = set()
+        for index, bucket in enumerate(self._buckets):
+            candidates.update(bucket.get(self._band(signature, index), ()))
+        if len(candidates) > self._max_candidates:
+            raise DuplicateIndexCapacityError(
+                "Near-duplicate candidate limit exceeded; refusing an incomplete comparison"
+            )
+        for candidate in candidates:
+            if (signature ^ candidate).bit_count() > max_hamming_distance:
+                continue
+            for previous, previous_split in self._shingles.get(candidate, ()):
+                union = shingles | previous
+                similarity = len(shingles & previous) / len(union) if union else 1.0
+                if similarity >= self._similarity_threshold:
+                    if split is not None and previous_split is not None and previous_split != split:
+                        return "conflicting_split_duplicate"
+                    return "near_duplicate"
+        for index, bucket in enumerate(self._buckets):
+            bucket.setdefault(self._band(signature, index), set()).add(signature)
+        self._shingles.setdefault(signature, []).append((shingles, split))
+        self._count += 1
+        if self._transaction_undo is not None:
+            self._transaction_undo.append(("shingle", signature))
         self._exact[digest] = split
         if self._transaction_undo is not None:
             self._transaction_undo.append(("exact", digest))
@@ -393,13 +396,19 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             parameters = [
                 value
                 for index, band_value in band_values
-                for value in (index, band_value, self._max_candidates)
+                for value in (index, band_value, self._max_candidates + 1)
             ]
             query += " ORDER BY 1, 2"
             rows = self._connection.execute(query, parameters)
             self.candidate_query_count += 1
+            bucket_counts = [0] * len(band_values)
             for row in rows:
                 self.candidate_rows_returned += 1
+                bucket_counts[row[0]] += 1
+                if bucket_counts[row[0]] > self._max_candidates:
+                    raise DuplicateIndexCapacityError(
+                        "SQLite LSH bucket candidate limit exceeded; refusing an incomplete comparison"
+                    )
                 candidates.setdefault(row[1], (row[2], row[3], row[4]))
 
         for row in candidates.values():
