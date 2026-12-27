@@ -45,7 +45,7 @@ The 64-bit signature is partitioned into four 16-bit bands. For a Hamming radius
 
 ## CI and benchmark methodology
 
-The Tests workflow now runs the full unit/integration suite on:
+The Tests workflow runs the full unit/integration suite on:
 - Ubuntu and Windows.
 - Python 3.11, 3.12 and 3.13.
 
@@ -53,7 +53,60 @@ Python 3.12 jobs also run the synthetic 10,000/100,000-record dataset-engine pro
 
 The dataset benchmark records the workflow's PR-head commit SHA, Python version, OS/platform, SQLite version, records and tokens processed, duplicate rate, elapsed time, records/s, tokens/s, Python `tracemalloc` peak, process peak RSS where the platform exposes it, SQLite/storage metrics and recovery replay throughput. Linux and Windows results must be reported separately; they are not directly comparable unless the hardware and storage environment are controlled.
 
-No real datasets are downloaded or processed. No model training occurs.
+### Verified Python 3.12 CI measurements
+
+Workflow: [Tests run 52139385829](https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/52139385829)  
+Benchmark source SHA: `e22ce1d8d7fdd3f3a4d2f5733ed620261a9642ff`  
+Benchmark settings: synthetic JSONL corpus, 1% controlled near-duplicate rate, 512 candidate ceiling per LSH band, 10,000 and 100,000 requested records. The measured processing time includes JSONL writing, tokenisation, quality checks, deduplication and publication; it is not just the deduplication phase.
+
+#### Dataset engine throughput and memory
+
+| Platform / records | Elapsed | Records/s | Tokens/s | Python peak | Process peak RSS | Recovery replay |
+|---|---:|---:|---:|---:|---:|---:|
+| Ubuntu / 10k | 52.309 s | 191.172 | 6,882.179 | 3.40 MB | 34.34 MB | 0.467 s; 21,007 records/s |
+| Windows / 10k | 57.273 s | 174.602 | 6,285.666 | 3.42 MB | 34.62 MB | 1.094 s; 8,967 records/s |
+| Ubuntu / 100k | 678.572 s | 147.368 | 5,305.261 | 15.19 MB | 59.89 MB | 8.005 s; 12,234 records/s |
+| Windows / 100k | 794.220 s | 125.910 | 4,532.748 | 15.21 MB | 38.30 MB | 18.597 s; 5,266 records/s |
+
+Memory values are bytes converted to decimal MB. Python peak is measured by `tracemalloc`; process peak RSS is the platform process high-water mark and includes native allocations. These two measurements are not interchangeable. RSS is not a reliable cross-OS comparison of equivalent memory pressure because runner environments and measurement APIs differ.
+
+#### SQLite and deduplication profile
+
+| Platform / records | SQLite | SQLite transaction time | Dedup-only time | Dedup records/s | SQLite DB size |
+|---|---:|---:|---:|---:|---:|
+| Ubuntu / 10k | 3.46.1 | 3.909 s | 3.914 s | 2,555.126 | 23.38 MB |
+| Windows / 10k | 3.49.1 | 6.002 s | 6.046 s | 1,653.914 | 23.38 MB |
+| Ubuntu / 100k | 3.46.1 | 121.088 s | 121.119 s | 825.631 | 235.13 MB |
+| Windows / 100k | 3.49.1 | 207.418 s | 207.502 s | 481.923 | 235.13 MB |
+
+SQLite transaction time covers the benchmark's deduplication write transaction; it is not a standalone database microbenchmark. The SQLite versions differ between hosted runners. The 100k profile also returns about 10 million LSH candidate rows, so candidate verification and SQLite query work dominate this synthetic workload. The results show a measurable Windows slowdown in this runner configuration, especially in SQLite/deduplication and recovery. They do not establish an OS-only cause: runner hardware, storage, Python patch version (Ubuntu 3.12.16; Windows 3.12.10), SQLite version, filesystem and hosted-runner contention differ.
+
+The 10k profile processed 360,000 tokens; the 100k profile processed 3,600,000 tokens on each platform. All requested records were accepted. The benchmark reports the configured 512 candidate ceiling per band. A dense bucket that exceeds the ceiling aborts the operation rather than silently dropping candidates. The separate precision/recall microbenchmark uses a larger 10,000 candidate ceiling so the small controlled test set does not trigger that resource guard.
+
+#### Synthetic precision/recall
+
+| Metric | Ubuntu | Windows |
+|---|---:|---:|
+| True positives | 100 | 100 |
+| False positives | 0 | 0 |
+| False negatives | 0 | 0 |
+| True negatives | 100 | 100 |
+| Precision | 1.000 | 1.000 |
+| Recall | 1.000 | 1.000 |
+| F1 | 1.000 | 1.000 |
+| False-positive rate | 0.000 | 0.000 |
+| Queries/s | 866.490 | 908.621 |
+| Elapsed | 0.231 s | 0.220 s |
+
+The deterministic generator uses seed `20261227`, 100 positive pairs and 100 negative pairs, 128 tokens per record, exactly one token mutation per positive, and a 50% known-duplicate query rate. This is a deliberately controlled synthetic test, not a representative corpus or a statistically meaningful production recall estimate. The measured F1 is calculated from the reported precision and recall.
+
+Candidate overflow is a fail-closed condition, not a false-negative result: the implementation raises `DuplicateIndexCapacityError` when the per-band candidate limit is exceeded. Unit/integration regression tests exercise this behaviour for the in-memory and SQLite paths. The recall microbenchmark's `candidate_limit=10000` is separate from the dataset-engine profile's 512-per-band setting.
+
+#### Reproducibility and interpretation
+
+Both platform runs used the same PR head SHA, benchmark scripts, random seed, record counts, duplicate rate and candidate settings. Their unit/integration suites passed, and both benchmark scripts exited successfully. This establishes repeatability of the benchmark procedure and matching synthetic outcomes across these two CI executions; it does not establish bit-for-bit timing reproducibility or generalise to other machines. Hardware, storage, runner contention, Python patch versions and SQLite versions differ.
+
+The 100k profile is substantially slower than the 10k profile on both systems, and the number of returned candidate rows grows sharply. This is a scalability warning for the current synthetic distribution, not a correctness regression: all records were accepted, benchmark jobs succeeded, and candidate overflow remains fail-closed. Before real corpus ingestion, profile representative data, evaluate sharding/index strategies, and qualify the workload on the target laptop and filesystem. Cross-split audit fingerprint materialisation remains O(N) memory and is a separate known scaling limit.
 
 ## Main branch protection
 
