@@ -60,7 +60,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
                         f"distinct identifier {index * 7919} and repeatable benchmark content."
                     ),
                 }
-                stream.write(json.dumps(row, separators=(",", ":")) + "\\n")
+                stream.write(json.dumps(row, separators=(",", ":")) + "\n")
         config = ProcessingConfig(
             min_characters=12,
             min_unique_token_ratio=0.01,
