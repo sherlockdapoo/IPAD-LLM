@@ -431,6 +431,19 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                 path = root / f"{split}.jsonl"
                 if not path.exists():
                     continue
+                if split == "final_held_out":
+                    file_metadata = manifest.get("files", {}).get(path.name)
+                    if (
+                        not isinstance(file_metadata, dict)
+                        or file_metadata.get("size_bytes") != path.stat().st_size
+                    ):
+                        raise ValueError("Held-out artifact metadata is missing or invalid")
+                    held_out_digest = hashlib.sha256()
+                    with path.open("rb") as binary_stream:
+                        for chunk in iter(lambda: binary_stream.read(1024 * 1024), b""):
+                            held_out_digest.update(chunk)
+                    if held_out_digest.hexdigest() != file_metadata.get("sha256"):
+                        raise ValueError("Held-out artifact failed integrity verification")
                 with path.open("r", encoding="utf-8") as stream:
                     for line in stream:
                         if not line.strip():
