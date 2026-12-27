@@ -133,6 +133,11 @@ class DatasetPrimitiveTests(unittest.TestCase):
             SourceSpec(**values).validate()
         values["fixed_split"] = DatasetSplit.DEVELOPMENT
         SourceSpec(**values).validate()
+        values["fixed_split"] = DatasetSplit.HELD_OUT
+        with self.assertRaises(DatasetPolicyError):
+            SourceSpec(**values).validate()
+        values["evaluation_only"] = True
+        SourceSpec(**values).validate()
 
     def test_source_requires_explicit_approval(self):
         source = approved_source()
