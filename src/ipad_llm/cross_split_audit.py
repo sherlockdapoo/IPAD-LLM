@@ -115,7 +115,9 @@ def _open_regular_file(path: Path, *, binary: bool):
     if not stat.S_ISREG(os.fstat(descriptor).st_mode):
         os.close(descriptor)
         raise CrossSplitAuditError("Audit input must be a regular file")
-    return os.fdopen(descriptor, "rb" if binary else "r", encoding=None if binary else "utf-8")
+    if binary:
+        return os.fdopen(descriptor, "rb")
+    return os.fdopen(descriptor, "r", encoding="utf-8")
 
 def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
     if path.is_symlink() or not path.is_file():
@@ -268,6 +270,12 @@ def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) 
         secure_private_path(audit_path, directory=False)
 
 
+def _reject_symlink_components(path: Path) -> None:
+    candidate = Path(os.path.abspath(path))
+    for component in (candidate, *candidate.parents):
+        if component.is_symlink():
+            raise CrossSplitAuditError("Dataset version paths cannot contain symlink components")
+
 def audit_published_version(
     version_dir: str | Path,
     *,
@@ -290,6 +298,8 @@ def audit_published_version(
     root = Path(version_dir)
     if root.is_symlink() or not root.is_dir():
         raise CrossSplitAuditError("Dataset version directory is unsafe")
+    if os.name != "nt":
+        _reject_symlink_components(root)
     manifest_path = root / "dataset-manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise CrossSplitAuditError("Dataset manifest is missing or unsafe")
