@@ -110,7 +110,7 @@ def _process_peak_rss_bytes() -> int | None:
         return None
 
 
-def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, object]:
+def run_workload(record_count: int, *, near_candidates: int = 512) -> dict[str, object]:
     if record_count < 1 or near_candidates < 1:
         raise ValueError("record_count and near_candidates must be positive")
     with tempfile.TemporaryDirectory(prefix="ipad-llm-benchmark-") as temporary:
@@ -250,7 +250,7 @@ def main() -> None:
         default=[10_000],
         help="synthetic workload sizes (for example 10000 100000 1000000)",
     )
-    parser.add_argument("--near-candidates", type=int, default=128)
+    parser.add_argument("--near-candidates", type=int, default=512)
     args = parser.parse_args()
     results = [run_workload(count, near_candidates=args.near_candidates) for count in args.records]
     print(json.dumps(results, indent=2, sort_keys=True))
