@@ -29,9 +29,7 @@ def run_benchmark(*, pairs: int = 100, seed: int = 20261227) -> dict[str, object
         changed = list(words)
         changed[64] = f"topic{seed}_{pair}_mutation64"
         positives.append(" ".join(changed))
-        negatives.append(
-            " ".join(f"unrelated{seed}_{pair}_term{number}" for number in range(128))
-        )
+        negatives.append(" ".join(f"unrelated{seed}_{pair}_term{number}" for number in range(128)))
 
     started = time.perf_counter()
     for text in references:
@@ -49,14 +47,10 @@ def run_benchmark(*, pairs: int = 100, seed: int = 20261227) -> dict[str, object
             true_negative += 1
     elapsed = time.perf_counter() - started
     precision = (
-        true_positive / (true_positive + false_positive)
-        if true_positive + false_positive
-        else 1.0
+        true_positive / (true_positive + false_positive) if true_positive + false_positive else 1.0
     )
     recall = (
-        true_positive / (true_positive + false_negative)
-        if true_positive + false_negative
-        else 1.0
+        true_positive / (true_positive + false_negative) if true_positive + false_negative else 1.0
     )
     return {
         "git_commit_sha": _git_sha(),
