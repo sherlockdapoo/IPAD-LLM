@@ -121,7 +121,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
         config = ProcessingConfig(
             min_characters=12,
             min_unique_token_ratio=0.01,
-            near_duplicate_hamming_distance=3,
+            near_duplicate_hamming_distance=6,
             tokenizer_revision="synthetic-whitespace-v1",
         )
         database = root / "dedup.sqlite"
