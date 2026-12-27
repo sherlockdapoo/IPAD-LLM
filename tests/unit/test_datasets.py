@@ -134,6 +134,7 @@ class DatasetPrimitiveTests(unittest.TestCase):
         values["fixed_split"] = DatasetSplit.DEVELOPMENT
         SourceSpec(**values).validate()
         values["fixed_split"] = DatasetSplit.HELD_OUT
+        values["evaluation_only"] = False
         with self.assertRaises(DatasetPolicyError):
             SourceSpec(**values).validate()
         values["evaluation_only"] = True
@@ -388,12 +389,17 @@ class DatasetPipelineTests(unittest.TestCase):
             root = Path(temporary)
             source_file = root / "source.jsonl"
             self.write_source(source_file, count=20, duplicate=True)
+            source_values = {
+                field: getattr(approved_source(), field)
+                for field in approved_source().__dataclass_fields__
+            }
+            source_values["fixed_split"] = DatasetSplit.TRAIN
             version = self.processor.process_jsonl(
-                approved_source(), source_file, root / "processed", version="v1"
+                SourceSpec(**source_values), source_file, root / "processed", version="v1"
             )
             manifest = json.loads((version / "dataset-manifest.json").read_text())
             self.assertEqual(manifest["statistics"]["duplicate_records"], 1)
-            self.assertIn("conflicting_split_duplicate", (version / "rejected.jsonl").read_text())
+            self.assertIn("exact_duplicate", (version / "rejected.jsonl").read_text())
 
     def test_existing_version_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary:
