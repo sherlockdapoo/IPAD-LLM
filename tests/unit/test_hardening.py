@@ -144,9 +144,10 @@ class CrossSplitFingerprintAuditTests(unittest.TestCase):
                 path = version / filename
                 payload = json.dumps(row) + "\n"
                 path.write_text(payload, encoding="utf-8")
+                file_bytes = path.read_bytes()
                 inventory[filename] = {
-                    "sha256": hashlib.sha256(payload.encode()).hexdigest(),
-                    "size_bytes": len(payload.encode()),
+                    "sha256": hashlib.sha256(file_bytes).hexdigest(),
+                    "size_bytes": len(file_bytes),
                 }
             (version / "final_held_out.jsonl").chmod(0o600)
             (version / "dataset-manifest.json").write_text(
