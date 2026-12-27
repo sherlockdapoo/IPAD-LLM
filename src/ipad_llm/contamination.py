@@ -40,10 +40,13 @@ class BenchmarkExample:
     question: str
     answer: str = ""
     passages: tuple[str, ...] = ()
+    split: str = "development_benchmarks"
 
     def __post_init__(self) -> None:
         if not self.benchmark_id.strip() or not self.question.strip():
             raise ContaminationError("Benchmark ID and question are required")
+        if self.split != "development_benchmarks":
+            raise ContaminationError("Only development benchmarks may be indexed; final held-out is prohibited")
         if not isinstance(self.passages, tuple) or any(not item.strip() for item in self.passages):
             raise ContaminationError("Benchmark passages must be a tuple of non-empty strings")
 
@@ -102,6 +105,7 @@ class SemanticContaminationDetector:
         self._inverted: dict[str, list[tuple[_BenchmarkField, int]]] = defaultdict(list)
         self._ids: set[str] = set()
         self._fields: list[_BenchmarkField] = []
+        self._first_field: dict[str, _BenchmarkField] = {}
         for benchmark in benchmarks:
             if benchmark.benchmark_id in self._ids:
                 raise ContaminationError(f"Duplicate benchmark ID: {benchmark.benchmark_id}")
@@ -119,6 +123,7 @@ class SemanticContaminationDetector:
                     _ngrams(normalised.split(), ngram_size),
                 )
                 self._fields.append(field)
+                self._first_field.setdefault(field.benchmark_id, field)
                 self._exact[_digest(normalised)].append(field)
                 for shingle in field.shingles:
                     self._inverted[shingle].append((field, len(field.shingles)))
@@ -141,10 +146,6 @@ class SemanticContaminationDetector:
                     evidence.setdefault(benchmark_id, {})["known_benchmark_id"] = 1.0
             for field in self._exact.get(_digest(normalised), ()):
                 evidence.setdefault(field.benchmark_id, {})["exact_text"] = 1.0
-            candidate_set = set(tokens)
-            for field in self._fields:
-                if field.field_type == "passage" and field.normalised in normalised:
-                    evidence.setdefault(field.benchmark_id, {})["shared_passage"] = 1.0
             overlaps: dict[tuple[str, str], tuple[int, _BenchmarkField, int]] = {}
             for shingle in candidate_shingles:
                 for field, field_size in self._inverted.get(shingle, ()):
@@ -161,7 +162,7 @@ class SemanticContaminationDetector:
                     method = f"{field_type}_ngram_overlap"
                     evidence.setdefault(benchmark_id, {})[method] = score
             for benchmark_id, methods in evidence.items():
-                field = next(item for item in self._fields if item.benchmark_id == benchmark_id)
+                field = self._first_field[benchmark_id]
                 scores = [value for value in methods.values() if isinstance(value, float)]
                 score = max(scores, default=1.0)
                 preview = candidate.text[:160].replace("\\n", " ")
