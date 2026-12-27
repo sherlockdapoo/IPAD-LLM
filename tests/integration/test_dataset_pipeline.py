@@ -580,6 +580,17 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
                         duplicate_index=shared_index,
                         held_out_duplicate_index=shared_index,
                     )
+            with (
+                SQLiteDuplicateIndex(training_db) as training_index,
+                SQLiteDuplicateIndex(training_db) as heldout_index,
+            ):
+                with self.assertRaises(ValueError):
+                    DatasetProcessor(
+                        ProcessingConfig(min_characters=10),
+                        IntegrationTokenizer(),
+                        duplicate_index=training_index,
+                        held_out_duplicate_index=heldout_index,
+                    )
 
 \nclass HeldOutIsolationTests(unittest.TestCase):
     def test_evaluation_reads_are_audited_and_training_rejects_symlinks(self):
