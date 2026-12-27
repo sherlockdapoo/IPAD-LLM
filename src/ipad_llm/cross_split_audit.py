@@ -104,10 +104,23 @@ def _fingerprints(
 
 
 
+def _open_regular_file(path: Path, *, binary: bool):
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    if os.name == "nt":
+        flags |= getattr(os, "O_BINARY", 0)
+    try:
+        descriptor = os.open(path, flags)
+    except OSError as error:
+        raise CrossSplitAuditError("Audit input cannot be opened safely") from error
+    if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+        os.close(descriptor)
+        raise CrossSplitAuditError("Audit input must be a regular file")
+    return os.fdopen(descriptor, "rb" if binary else "r", encoding=None if binary else "utf-8")
+
 def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
     if path.is_symlink() or not path.is_file():
         raise CrossSplitAuditError("Audit input must be a regular, non-symlink file")
-    with path.open("r", encoding="utf-8") as stream:
+    with _open_regular_file(path, binary=False) as stream:
         for line in stream:
             if line.strip():
                 value = json.loads(line)
@@ -122,8 +135,6 @@ def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
                     if value.get("split") not in allowed:
                         raise CrossSplitAuditError("Audit JSONL row has an unexpected split")
                     yield value
-
-
 
 def audit_cross_split_fingerprints(
     training_records: Iterable[Mapping[str, Any]],
@@ -223,7 +234,7 @@ def audit_cross_split_fingerprints(
 def _sha256(path: Path) -> tuple[str, int]:
     digest = hashlib.sha256()
     size = 0
-    with path.open("rb") as stream:
+    with _open_regular_file(path, binary=True) as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
             size += len(chunk)
