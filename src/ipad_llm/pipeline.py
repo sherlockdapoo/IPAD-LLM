@@ -301,9 +301,12 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         published = False
         index_committed = False
         transaction_started = False
+        held_out_transaction_started = False
         try:
             self.duplicates.begin_transaction()
             transaction_started = True
+            self.held_out_duplicates.begin_transaction()
+            held_out_transaction_started = True
             split_paths = {
                 split: (staging / f"{split.value}.jsonl").open("w", encoding="utf-8")
                 for split in DatasetSplit
@@ -343,7 +346,12 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         split = source.fixed_split or assign_split(
                             record.group_id, self.config.split
                         )
-                        duplicate_reason = self.duplicates.check_and_add(
+                        active_duplicate_index = (
+                            self.held_out_duplicates
+                            if split is DatasetSplit.HELD_OUT
+                            else self.duplicates
+                        )
+                        duplicate_reason = active_duplicate_index.check_and_add(
                             record.text,
                             self.config.near_duplicate_hamming_distance,
                             split=split.value,
@@ -376,11 +384,11 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                                 "dedup_digest": stable_hash(" ".join(record.text.casefold().split()))
                                 if chunk_index == 0
                                 else None,
-                                "dedup_signature": f"{self.duplicates.signature(' '.join(record.text.casefold().split())):016x}"
+                                "dedup_signature": f"{active_duplicate_index.signature(' '.join(record.text.casefold().split())):016x}"
                                 if chunk_index == 0
                                 else None,
                                 "dedup_shingles": sorted(
-                                    self.duplicates._shingle_set(
+                                    active_duplicate_index._shingle_set(
                                         " ".join(record.text.casefold().split())
                                     )
                                 )
@@ -516,6 +524,8 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                 )
             self.duplicates.commit_transaction()
             transaction_started = False
+            self.held_out_duplicates.commit_transaction()
+            held_out_transaction_started = False
             index_committed = True
             journal_path.unlink(missing_ok=True)
             _fsync_directory(destination.parent)
@@ -523,6 +533,8 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         except Exception:
             if transaction_started:
                 self.duplicates.rollback_transaction()
+            if held_out_transaction_started:
+                self.held_out_duplicates.rollback_transaction()
             # Once a journaled version has been promoted, keep it and the journal
             # for recovery if the SQLite commit or journal cleanup is uncertain.
             if published and not journal_path.exists() and not index_committed:
