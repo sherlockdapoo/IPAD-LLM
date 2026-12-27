@@ -95,10 +95,7 @@ class SemanticContaminationTests(unittest.TestCase):
             ]
         )
         self.assertTrue(
-            any(
-                "exact_text" in item.methods or "shared_passage" in item.methods
-                for item in result
-            )
+            any("exact_text" in item.methods or "shared_passage" in item.methods for item in result)
         )
 
     def test_held_out_candidates_are_rejected_before_scanning(self):
