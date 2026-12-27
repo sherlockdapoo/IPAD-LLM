@@ -382,6 +382,7 @@ class DatasetProcessor:
                             )
                             stats["duplicate_records"] += 1
                             continue
+                        normalised_record_text = " ".join(record.text.casefold().split())
                         stride = self.config.max_sequence_length - self.config.sequence_overlap
                         for chunk_index, start in enumerate(range(0, len(token_ids), stride)):
                             chunk = token_ids[start : start + self.config.max_sequence_length]
@@ -400,20 +401,14 @@ class DatasetProcessor:
                                 ),
                                 "group_id_hash": stable_hash(record.group_id),
                                 "tokenizer_revision": self.config.tokenizer_revision,
-                                "dedup_digest": (
-                                    stable_hash(" ".join(record.text.casefold().split()))
-                                )
+                                "dedup_digest": stable_hash(normalised_record_text)
                                 if chunk_index == 0
                                 else None,
-                                "dedup_signature": (
-                                    f"{active_duplicate_index.signature(\n                                        ' '.join(record.text.casefold().split())\n                                    ):016x}"
-                                )
+                                "dedup_signature": f"{active_duplicate_index.signature(normalised_record_text):016x}"
                                 if chunk_index == 0
                                 else None,
                                 "dedup_shingles": sorted(
-                                    active_duplicate_index._shingle_set(
-                                        " ".join(record.text.casefold().split())
-                                    )
+                                    active_duplicate_index._shingle_set(normalised_record_text)
                                 )
                                 if chunk_index == 0
                                 else None,
