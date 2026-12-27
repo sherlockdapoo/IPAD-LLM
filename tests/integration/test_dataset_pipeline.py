@@ -17,7 +17,7 @@ from ipad_llm.datasets import (
     SplitConfig,
 )
 from ipad_llm.pipeline import DatasetProcessor
-from ipad_llm.quality import SQLiteDuplicateIndex
+from ipad_llm.quality import DuplicateIndexCapacityError, SQLiteDuplicateIndex
 
 
 class IntegrationTokenizer:
