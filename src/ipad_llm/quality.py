@@ -428,7 +428,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             )
             parameters.extend((band_index, *probe_values))
         query = (
-            "SELECT bands.band_index, records.digest, records.signature, records.shingles, records.split "
+            "SELECT bands.band_index, records.digest, records.signature, "
+            "records.shingles, records.split "
             "FROM bands JOIN records ON records.digest = bands.digest WHERE "
             + " OR ".join(clauses)
             + " ORDER BY bands.band_index, records.digest LIMIT ?"
