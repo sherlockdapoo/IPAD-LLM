@@ -248,6 +248,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         self._connection = sqlite3.connect(path)
         self._connection.execute("PRAGMA foreign_keys = ON")
         self._connection.execute("PRAGMA journal_mode = WAL")
+        self._connection.execute("PRAGMA synchronous = FULL")
+        self._connection.execute("PRAGMA busy_timeout = 30000")
         self._connection.execute(
             """
             CREATE TABLE IF NOT EXISTS records (
