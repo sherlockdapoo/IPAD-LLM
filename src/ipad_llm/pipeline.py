@@ -312,8 +312,6 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
         try:
             self.duplicates.begin_transaction()
             transaction_started = True
-            self.held_out_duplicates.begin_transaction()
-            held_out_transaction_started = True
             split_paths = {
                 split: (staging / f"{split.value}.jsonl").open("w", encoding="utf-8")
                 for split in DatasetSplit
@@ -353,6 +351,12 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         split = source.fixed_split or assign_split(
                             record.group_id, self.config.split
                         )
+                        if (
+                            split is DatasetSplit.HELD_OUT
+                            and not held_out_transaction_started
+                        ):
+                            self.held_out_duplicates.begin_transaction()
+                            held_out_transaction_started = True
                         active_duplicate_index = (
                             self.held_out_duplicates
                             if split is DatasetSplit.HELD_OUT
@@ -535,8 +539,9 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                 )
             self.duplicates.commit_transaction()
             transaction_started = False
-            self.held_out_duplicates.commit_transaction()
-            held_out_transaction_started = False
+            if held_out_transaction_started:
+                self.held_out_duplicates.commit_transaction()
+                held_out_transaction_started = False
             index_committed = True
             journal_path.unlink(missing_ok=True)
             _fsync_directory(destination.parent)
