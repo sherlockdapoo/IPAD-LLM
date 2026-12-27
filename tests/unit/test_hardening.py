@@ -58,9 +58,7 @@ class CrossSplitFingerprintAuditTests(unittest.TestCase):
             fingerprint("v", "training_validation", "b" * 64, "0" * 16, []),
             fingerprint("d", "development_benchmarks", "c" * 64, "0" * 16, []),
         ]
-        held_out = [
-            fingerprint("h", "final_held_out", "b" * 64, "0" * 16, [])
-        ]
+        held_out = [fingerprint("h", "final_held_out", "b" * 64, "0" * 16, [])]
         report = audit_cross_split_fingerprints(training, held_out)
         self.assertEqual(report.training_fingerprints, 3)
         self.assertEqual(report.exact_matches, 1)
@@ -84,9 +82,7 @@ class CrossSplitFingerprintAuditTests(unittest.TestCase):
                 ["alpha beta gamma", "beta gamma epsilon"],
             )
         ]
-        report = audit_cross_split_fingerprints(
-            training, held_out, minimum_jaccard=0.3
-        )
+        report = audit_cross_split_fingerprints(training, held_out, minimum_jaccard=0.3)
         self.assertEqual(report.near_matches, 1)
         self.assertEqual(report.findings[0].method, "near")
 
