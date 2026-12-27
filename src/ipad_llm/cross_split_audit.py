@@ -134,8 +134,8 @@ def audit_cross_split_fingerprints(
     bands: dict[tuple[int, int], list[int]] = {}
     for index, item in enumerate(training):
         exact.setdefault(item.digest, []).append(item)
-        for band_index in range(8):
-            value = (item.signature >> (band_index * 8)) & 0xFF
+        for band_index in range(4):
+            value = (item.signature >> (band_index * 16)) & 0xFFFF
             bands.setdefault((band_index, value), []).append(index)
     findings: list[CrossSplitFinding] = []
     exact_count = 0
@@ -154,8 +154,8 @@ def audit_cross_split_fingerprints(
                 raise CrossSplitAuditError("Finding limit exceeded; audit is incomplete")
             continue
         candidate_indexes: set[int] = set()
-        for band_index in range(8):
-            value = (protected.signature >> (band_index * 8)) & 0xFF
+        for band_index in range(4):
+            value = (protected.signature >> (band_index * 16)) & 0xFFFF
             bucket = bands.get((band_index, value), ())
             if len(bucket) > max_candidates_per_band:
                 raise CrossSplitAuditError(
