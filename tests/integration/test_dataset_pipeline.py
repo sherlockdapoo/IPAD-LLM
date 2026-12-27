@@ -499,6 +499,12 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
                 )
                 self.assertEqual(training_index.database_metrics()["records"], 0)
                 self.assertEqual(heldout_index.database_metrics()["records"], 1)
+                audit = (
+                    root / "processed" / "fixture__heldout-recovery" / ".evaluation-access.jsonl"
+                )
+                self.assertTrue(audit.is_file())
+                audit_event = json.loads(audit.read_text(encoding="utf-8").splitlines()[0])
+                self.assertEqual(audit_event["event"], "held_out_dedup_recovery")
                 self.assertEqual(
                     heldout_index.check_and_add(
                         text,
