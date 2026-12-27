@@ -36,5 +36,8 @@ jobs:
         run: uv run --locked python -m unittest discover -s tests/unit -v
       - name: Run integration tests
         run: uv run --locked python -m unittest discover -s tests/integration -v
+      - name: Run synthetic scalability profiles (Python 3.12 only)
+        if: matrix.python-version == '3.12'
+        run: uv run --locked python scripts/benchmark_dataset_engine.py --records 10000 100000 --near-candidates 8
       - name: Check runtime environment
         run: uv run --locked python scripts/check_environment.py
