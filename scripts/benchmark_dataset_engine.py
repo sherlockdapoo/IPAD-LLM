@@ -78,6 +78,12 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             metrics = index.database_metrics()
         _, peak_memory = tracemalloc.get_traced_memory()
         tracemalloc.stop()
+        recovery_database = root / "recovery.sqlite"
+        recovery_started = time.perf_counter()
+        with SQLiteDuplicateIndex(recovery_database, max_candidate_checks=near_candidates) as recovery_index:
+            recovered_records = recovery_index.recover_published_version(version)
+            recovery_metrics = recovery_index.database_metrics()
+        recovery_elapsed = time.perf_counter() - recovery_started
         manifest = json.loads((version / "dataset-manifest.json").read_text(encoding="utf-8"))
         output_bytes = sum(path.stat().st_size for path in version.iterdir() if path.is_file())
         database_bytes = sum(
@@ -98,6 +104,12 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             "peak_python_tracemalloc_bytes": peak_memory,
             "near_duplicate_candidate_limit_per_band": near_candidates,
             "sqlite": metrics,
+            "recovery_replay_seconds": round(recovery_elapsed, 6),
+            "recovery_records_replayed": recovered_records,
+            "recovery_records_per_second": (
+                round(recovered_records / recovery_elapsed, 3) if recovery_elapsed else None
+            ),
+            "recovery_sqlite": recovery_metrics,
             "dataset_storage_bytes": output_bytes,
             "sqlite_storage_bytes_including_wal": database_bytes,
             "total_storage_bytes": output_bytes + database_bytes,
