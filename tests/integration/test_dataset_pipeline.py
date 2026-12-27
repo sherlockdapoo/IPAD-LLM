@@ -113,7 +113,10 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                 + "\n",
                 encoding="utf-8",
             )
-            config = ProcessingConfig(min_characters=20, near_duplicate_hamming_distance=0)
+            config = ProcessingConfig(
+                min_characters=20,
+                near_duplicate_hamming_distance=0,
+            )
             destination = root / "processed" / "fixture__source-hash" / "v1"
             original_hash = pipeline_module._sha256_file
             calls = 0
