@@ -291,6 +291,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         self._transaction_started_at: float | None = None
         self.last_transaction_duration_seconds: float | None = None
         self.last_transaction_lock_wait_seconds: float | None = None
+        self.candidate_query_count = 0
+        self.candidate_rows_returned = 0
 
     def begin_transaction(self) -> None:
         if self._transaction_active:
@@ -371,27 +373,27 @@ class SQLiteDuplicateIndex(DuplicateIndex):
 
         signature = self.signature(normalised)
         shingles = self._shingle_set(normalised)
-        candidates: set[str] = set()
+        candidates: dict[str, tuple[str, str, str | None]] = {}
         if self._max_candidates:
             for index in range(8):
                 band_value = self._band(signature, index)
                 rows = self._connection.execute(
                     """
-                    SELECT digest FROM bands
-                    WHERE band_index = ? AND band_value = ?
+                    SELECT records.digest, records.signature, records.shingles, records.split
+                    FROM bands
+                    JOIN records ON records.digest = bands.digest
+                    WHERE bands.band_index = ? AND bands.band_value = ?
+                    ORDER BY bands.digest
                     LIMIT ?
                     """,
                     (index, band_value, self._max_candidates),
                 )
-                candidates.update(row[0] for row in rows)
+                self.candidate_query_count += 1
+                for row in rows:
+                    self.candidate_rows_returned += 1
+                    candidates.setdefault(row[0], (row[1], row[2], row[3]))
 
-        for candidate_digest in candidates:
-            row = self._connection.execute(
-                "SELECT signature, shingles, split FROM records WHERE digest = ?",
-                (candidate_digest,),
-            ).fetchone()
-            if row is None:
-                continue
+        for candidate_digest, row in candidates.items():
             candidate_signature = int(row[0], 16)
             if (signature ^ candidate_signature).bit_count() > max_hamming_distance:
                 continue
@@ -561,6 +563,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             "database_bytes": page_count * page_size,
             "transaction_duration_seconds": self.last_transaction_duration_seconds,
             "transaction_lock_wait_seconds": self.last_transaction_lock_wait_seconds,
+            "candidate_query_count": self.candidate_query_count,
+            "candidate_rows_returned": self.candidate_rows_returned,
         }
 
     def close(self) -> None:
