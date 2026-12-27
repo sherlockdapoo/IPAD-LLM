@@ -27,7 +27,10 @@ def _ngrams(tokens: list[str], size: int) -> frozenset[str]:
         return frozenset()
     if len(tokens) < size:
         return frozenset({" ".join(tokens)})
-    return frozenset(" ".join(tokens[index:index + size]) for index in range(len(tokens) - size + 1))
+    return frozenset(
+        " ".join(tokens[index : index + size])
+        for index in range(len(tokens) - size + 1)
+    )
 
 
 def _digest(value: str) -> str:
@@ -36,8 +39,18 @@ def _digest(value: str) -> str:
 
 def _review_preview(value: str) -> str:
     preview = value[:160].replace("\n", " ")
-    preview = re.sub(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", "[redacted-email]", preview, flags=re.I)
-    preview = re.sub(r"\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*\S+", "[redacted-secret]", preview, flags=re.I)
+    preview = re.sub(
+        r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}",
+        "[redacted-email]",
+        preview,
+        flags=re.I,
+    )
+    preview = re.sub(
+        r"\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*\S+",
+        "[redacted-secret]",
+        preview,
+        flags=re.I,
+    )
     preview = re.sub(r"(?<!\w)\+?\d[\d .()/-]{7,}\d(?!\w)", "[redacted-number]", preview)
     return preview
 
@@ -59,7 +72,9 @@ class BenchmarkExample:
         ):
             raise ContaminationError("Benchmark ID and question are required")
         if self.split != "development_benchmarks":
-            raise ContaminationError("Only development benchmarks may be indexed; final held-out is prohibited")
+            raise ContaminationError(
+                "Only development benchmarks may be indexed; final held-out is prohibited"
+            )
         if not isinstance(self.passages, tuple) or any(
             not isinstance(item, str) or not item.strip() for item in self.passages
         ):
@@ -189,7 +204,11 @@ class SemanticContaminationDetector:
                         overlaps[key] = (1, field, field_size)
                     else:
                         overlaps[key] = (previous[0] + 1, field, field_size)
-            for (benchmark_id, field_type, _), (intersection, field, field_size) in overlaps.items():
+            for (benchmark_id, field_type, _), (
+                intersection,
+                field,
+                field_size,
+            ) in overlaps.items():
                 union = len(candidate_shingles) + field_size - intersection
                 score = intersection / union if union else 0.0
                 if score >= self.minimum_jaccard:
