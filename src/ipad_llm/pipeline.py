@@ -228,10 +228,21 @@ class DatasetProcessor:
             raise DatasetError("Tokenizer must provide encode(text)")
         self.config = config
         self.tokenizer = tokenizer
-        self.duplicates = duplicate_index if duplicate_index is not None else DuplicateIndex()
-        self.held_out_duplicates = (
-            held_out_duplicate_index if held_out_duplicate_index is not None else DuplicateIndex()
+        self.duplicates = (
+            duplicate_index
+            if duplicate_index is not None
+            else DuplicateIndex(max_near_candidates=config.max_duplicate_candidates_per_band)
         )
+        self.held_out_duplicates = (
+            held_out_duplicate_index
+            if held_out_duplicate_index is not None
+            else DuplicateIndex(max_near_candidates=config.max_duplicate_candidates_per_band)
+        )
+        for index in (self.duplicates, self.held_out_duplicates):
+            if index.candidate_limit != config.max_duplicate_candidates_per_band:
+                raise DatasetError(
+                    "Duplicate index candidate limit must match ProcessingConfig"
+                )
         if self.duplicates is self.held_out_duplicates:
             raise DatasetError("Training and final held-out duplicate indexes must be separate")
         training_database = getattr(self.duplicates, "database_path", None)
