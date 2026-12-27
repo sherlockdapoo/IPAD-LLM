@@ -38,19 +38,20 @@ def _run(arguments: list[str]) -> str:
         raise WindowsSecurityError("Windows ACL operation failed") from error
     return result.stdout + result.stderr
 
-def _current_user_sid() -> str:
+def _current_user_identity() -> tuple[str, str]:
     output = _run(["whoami", "/user", "/fo", "csv", "/nh"])
     try:
         fields = next(csv.reader([line for line in output.splitlines() if line.strip()]))
     except (StopIteration, csv.Error) as error:
-        raise WindowsSecurityError("Could not identify the current Windows user SID") from error
+        raise WindowsSecurityError("Could not identify the current Windows user") from error
+    account_name = fields[0].strip() if fields else ""
     sid = next(
         (field.strip() for field in fields if re.fullmatch(r"S-1-\d+(?:-\d+)+", field.strip())),
         None,
     )
-    if sid is None:
-        raise WindowsSecurityError("Could not verify the current Windows user SID")
-    return sid
+    if not account_name or sid is None:
+        raise WindowsSecurityError("Could not verify the current Windows user identity")
+    return account_name, sid
 
 def _reject_reparse_path(path: Path) -> None:
     candidate = Path(os.path.abspath(path))
@@ -83,18 +84,29 @@ def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
     if not directory and getattr(info, "st_nlink", 1) != 1:
         raise WindowsSecurityError("Hard-linked protected files are not supported")
 
-    sid = _current_user_sid()
+    account_name, sid = _current_user_identity()
     _run(["icacls", str(target), "/L", "/reset"])
     _run(["icacls", str(target), "/L", "/inheritance:r"])
     grant = f"*{sid}:(OI)(CI)F" if directory else f"*{sid}:F"
     _run(["icacls", str(target), "/L", "/grant:r", grant])
     verified = _run(["icacls", str(target), "/L"])
     _reject_reparse_path(target)
-    found_sids = set(re.findall(r"S-1-\d+(?:-\d+)+", verified))
-    if found_sids != {sid} or "(I)" in verified or "(F)" not in verified:
-        raise WindowsSecurityError(
-            f"The resulting Windows DACL is not the expected private ACL: {verified!r}"
-        )
+    ace_text = " ".join(
+        line[len(str(target)) :].strip()
+        if line.startswith(str(target))
+        else line.strip()
+        for line in verified.splitlines()
+        if line.strip() and (line.startswith(str(target)) or ":" in line)
+    )
+    principal = ace_text.split(":", 1)[0].strip().lstrip("*").casefold()
+    allowed_principals = {sid.casefold(), account_name.casefold()}
+    if (
+        ace_text.count(":") != 1
+        or principal not in allowed_principals
+        or "(I)" in verified
+        or "(F)" not in verified
+    ):
+        raise WindowsSecurityError("The resulting Windows DACL is not the expected private ACL")
     if directory and ("(OI)" not in verified or "(CI)" not in verified):
         raise WindowsSecurityError("The directory ACL does not protect child files and directories")
     _run(["icacls", str(target), "/L", "/verify"])
