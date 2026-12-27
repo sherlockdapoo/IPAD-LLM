@@ -341,15 +341,15 @@ class HeldOutIsolationTests(unittest.TestCase):
             self.assertEqual(event["evaluation_run_id"], "audit-test-001")
             self.assertEqual(event["event"], "final_held_out_read")
             train_path = version / "training.jsonl"
-            link = version / "training-link.jsonl"
+            train_path.unlink()
             try:
-                link.symlink_to(heldout_path)
+                train_path.symlink_to(heldout_path)
             except (OSError, NotImplementedError):
                 self.skipTest("Symbolic links are unavailable on this platform")
             from ipad_llm.pipeline import read_training_split
 
             with self.assertRaises(ValueError):
-                list(read_training_split(version, "training-link"))
+                list(read_training_split(version, "training"))
 
 
 if __name__ == "__main__":
