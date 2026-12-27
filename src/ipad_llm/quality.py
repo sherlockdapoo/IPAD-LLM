@@ -54,7 +54,7 @@ class DuplicateIndex:
         max_near_candidates: int = 200_000,
         near_similarity_threshold: float = 0.85,
     ) -> None:
-        if max_near_candidates < 0 or not 0 < near_similarity_threshold <= 1:
+        if max_near_candidates < 1 or not 0 < near_similarity_threshold <= 1:
             raise ValueError("Invalid duplicate-index limits")
         self._exact: dict[str, str | None] = {}
         self._groups: dict[str, str] = {}
@@ -251,7 +251,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         max_candidate_checks: int = 2048,
         near_similarity_threshold: float = 0.85,
     ) -> None:
-        if max_candidate_checks < 0:
+        if max_candidate_checks < 1:
             raise ValueError("max_candidate_checks cannot be negative")
         super().__init__(
             max_near_candidates=max_candidate_checks,
@@ -415,30 +415,41 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         signature = self.signature(normalised)
         shingles = self._shingle_set(normalised)
         candidates: dict[str, tuple[str, str, str | None]] = {}
-        if self._max_candidates:
-            probe_radius = 1 if max_hamming_distance > 3 else 0
-            for band_index in range(4):
-                probe_values = self._band_probe_values(
-                    signature, band_index, radius=probe_radius
+        probe_radius = 1 if max_hamming_distance > 3 else 0
+        clauses: list[str] = []
+        parameters: list[int] = []
+        for band_index in range(4):
+            probe_values = self._band_probe_values(
+                signature, band_index, radius=probe_radius
+            )
+            placeholders = ", ".join("?" for _ in probe_values)
+            clauses.append(
+                f"(bands.band_index = ? AND bands.band_value IN ({placeholders}))"
+            )
+            parameters.extend((band_index, *probe_values))
+        query = (
+            "SELECT bands.band_index, records.digest, records.signature, records.shingles, records.split "
+            "FROM bands JOIN records ON records.digest = bands.digest WHERE "
+            + " OR ".join(clauses)
+            + " ORDER BY bands.band_index, records.digest LIMIT ?"
+        )
+        rows = self._connection.execute(
+            query, (*parameters, (self._max_candidates * 4) + 1)
+        ).fetchall()
+        self.candidate_query_count += 1
+        self.candidate_rows_returned += len(rows)
+        if len(rows) > self._max_candidates * 4:
+            raise DuplicateIndexCapacityError(
+                "SQLite LSH candidate limit exceeded; refusing an incomplete comparison"
+            )
+        band_counts = [0] * 4
+        for row in rows:
+            band_counts[row[0]] += 1
+            if band_counts[row[0]] > self._max_candidates:
+                raise DuplicateIndexCapacityError(
+                    "SQLite LSH candidate limit exceeded; refusing an incomplete comparison"
                 )
-                placeholders = ", ".join("?" for _ in probe_values)
-                query = (
-                    "SELECT records.digest, records.signature, records.shingles, records.split "
-                    "FROM bands JOIN records ON records.digest = bands.digest "
-                    f"WHERE bands.band_index = ? AND bands.band_value IN ({placeholders}) "
-                    "ORDER BY records.digest LIMIT ?"
-                )
-                rows = self._connection.execute(
-                    query, (band_index, *probe_values, self._max_candidates + 1)
-                ).fetchall()
-                self.candidate_query_count += 1
-                self.candidate_rows_returned += len(rows)
-                if len(rows) > self._max_candidates:
-                    raise DuplicateIndexCapacityError(
-                        "SQLite LSH candidate limit exceeded; refusing an incomplete comparison"
-                    )
-                for row in rows:
-                    candidates.setdefault(row[0], (row[1], row[2], row[3]))
+            candidates.setdefault(row[1], (row[2], row[3], row[4]))
         for row in candidates.values():
             candidate_signature = int(row[0], 16)
             if (signature ^ candidate_signature).bit_count() > max_hamming_distance:
