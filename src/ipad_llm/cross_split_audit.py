@@ -26,6 +26,7 @@ class CrossSplitAuditError(ValueError):
     """Raised when fingerprint inputs violate the audit boundary."""
 
 
+
 def _hash(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
@@ -62,6 +63,7 @@ class CrossSplitAuditReport:
     held_out_content_emitted: bool = False
     training_data_modified: bool = False
     curriculum_modified: bool = False
+
 
 
 def _fingerprints(
@@ -101,6 +103,7 @@ def _fingerprints(
         )
 
 
+
 def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
     if path.is_symlink() or not path.is_file():
         raise CrossSplitAuditError("Audit input must be a regular, non-symlink file")
@@ -119,6 +122,7 @@ def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
                     if value.get("split") not in allowed:
                         raise CrossSplitAuditError("Audit JSONL row has an unexpected split")
                     yield value
+
 
 
 def audit_cross_split_fingerprints(
@@ -215,6 +219,7 @@ def audit_cross_split_fingerprints(
         findings=tuple(findings),
     )
 
+
 def _sha256(path: Path) -> tuple[str, int]:
     digest = hashlib.sha256()
     size = 0
@@ -223,6 +228,7 @@ def _sha256(path: Path) -> tuple[str, int]:
             digest.update(chunk)
             size += len(chunk)
     return digest.hexdigest(), size
+
 
 def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) -> None:
     audit_path = version_dir.parent / ".evaluation-access.jsonl"
@@ -249,6 +255,7 @@ def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) 
         os.close(descriptor)
     if os.name == "nt":
         secure_private_path(audit_path, directory=False)
+
 
 def audit_published_version(
     version_dir: str | Path,
@@ -318,6 +325,7 @@ def audit_published_version(
         max_findings=max_findings,
         max_candidates_per_band=max_candidates_per_band,
     )
+
 
 
 def write_audit_report(
