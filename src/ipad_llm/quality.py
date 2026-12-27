@@ -463,7 +463,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             if inserted.rowcount:
                 self._connection.executemany(
                     "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
-                    [(index, self._band(signature, index), digest) for index in range(8)],
+                    [(index, self._band(signature, index), digest) for index in range(4)],
                 )
 
         if self._transaction_active:
@@ -576,7 +576,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                                 """,
                                 [
                                     (index, self._band(signature, index), digest)
-                                    for index in range(8)
+                                    for index in range(4)
                                 ],
                             )
                             inserted_count += 1
