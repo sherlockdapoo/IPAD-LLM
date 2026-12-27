@@ -168,3 +168,7 @@ Curriculum sampling now accepts an iterable rather than requiring a fully materi
 
 
 The processor rejects using the same duplicate-index object or SQLite database for training and final held-out records. This prevents a training deduplication query from being influenced by protected evaluation examples. The default in-memory held-out index is not durable across process restarts; configure a separate SQLite database when persistent held-out duplicate tracking is required. The evaluation process must not pass its held-out index to the training process.
+
+## PR #4 cross-platform hardening
+
+See [PR #4 hardening](pr4-hardening.md) for the Windows ACL model, write-through publication semantics, cross-split fingerprint audit, near-duplicate candidate overflow policy, benchmark methodology and remaining platform limitations. Windows ACL enforcement is fail-closed and is not described as protection from local administrators or compromise of the current account. Windows directory durability is not claimed to be POSIX-equivalent; critical renames use write-through Win32 operations and publication journals remain replayable.
