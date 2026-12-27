@@ -81,15 +81,16 @@ def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
         raise WindowsSecurityError("Hard-linked protected files are not supported")
 
     sid = _current_user_sid()
-    _run(["icacls", str(target), "/reset"])
-    _run(["icacls", str(target), "/inheritance:r"])
+    _run(["icacls", str(target), "/L", "/reset"])
+    _run(["icacls", str(target), "/L", "/inheritance:r"])
     grant = f"*{sid}:(OI)(CI)F" if directory else f"*{sid}:F"
-    _run(["icacls", str(target), "/grant:r", grant])
-    verified = _run(["icacls", str(target)])
+    _run(["icacls", str(target), "/L", "/grant:r", grant])
+    verified = _run(["icacls", str(target), "/L"])
+    _reject_reparse_path(target)
     found_sids = set(re.findall(r"S-1-\\d+(?:-\\d+)+", verified))
     if found_sids != {sid} or "(I)" in verified or "(F)" not in verified:
         raise WindowsSecurityError("The resulting Windows DACL is not the expected private ACL")
     if directory and ("(OI)" not in verified or "(CI)" not in verified):
         raise WindowsSecurityError("The directory ACL does not protect child files and directories")
-    _run(["icacls", str(target), "/verify"])
+    _run(["icacls", str(target), "/L", "/verify"])
     return {"path": str(target), "user_sid": sid, "acl": "explicit-current-user-full-control"}
