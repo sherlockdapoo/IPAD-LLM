@@ -91,7 +91,7 @@ def _fingerprints(records: Iterable[Mapping[str, Any]], expected_split: str) -> 
         yield Fingerprint(
             record_id_hash=_hash(record_id),
             source_id_hash=_hash(source_id),
-            split=expected_split,
+            split=item["split"],
             digest=digest,
             signature=int(signature, 16),
             shingles=frozenset(_hash(value) for value in shingles),
@@ -212,7 +212,7 @@ def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) 
             "held_out_sha256": digest,
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
-        os.write(descriptor, (json.dumps(event, sort_keys=True) + "\\n").encode("utf-8"))
+        os.write(descriptor, (json.dumps(event, sort_keys=True) + "\n").encode("utf-8"))
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
@@ -289,11 +289,20 @@ def audit_published_version(
         max_findings=max_findings,
         max_candidates_per_band=max_candidates_per_band,
     )
-def write_audit_report(report: CrossSplitAuditReport, destination: str | Path) -> Path:
-    """Write a content-free report atomically without raw dataset material."""
-    target = Path(destination)
-    if target.exists() or target.is_symlink():
+def write_audit_report(
+    report: CrossSplitAuditReport,
+    destination: str | Path,
+    *,
+    version_dir: str | Path,
+) -> Path:
+    """Write a content-free report atomically outside the protected dataset version."""
+    requested = Path(destination)
+    if requested.exists() or requested.is_symlink():
         raise CrossSplitAuditError("Audit report destination must not already exist")
+    root = Path(version_dir).resolve()
+    target = requested.resolve()
+    if target.is_relative_to(root):
+        raise CrossSplitAuditError("Audit reports must be stored outside the dataset version")
     payload = asdict(report)
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_name(f".{target.name}.tmp")
@@ -301,9 +310,8 @@ def write_audit_report(report: CrossSplitAuditReport, destination: str | Path) -
         raise CrossSplitAuditError("Audit temporary path already exists")
     with temporary.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, sort_keys=True, indent=2)
-        stream.write("\n")
+        stream.write("\\n")
         stream.flush()
-        import os
         os.fsync(stream.fileno())
     temporary.replace(target)
     return target
