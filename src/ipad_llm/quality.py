@@ -58,7 +58,7 @@ class DuplicateIndex:
             raise ValueError("Invalid duplicate-index limits")
         self._exact: dict[str, str | None] = {}
         self._groups: dict[str, str] = {}
-        self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(8)]
+        self._buckets: list[dict[int, set[int]]] = [dict() for _ in range(4)]
         self._shingles: dict[int, list[tuple[frozenset[str], str | None]]] = {}
         self._count = 0
         self._transaction_undo: list[tuple[str, str | int]] | None = None
@@ -91,7 +91,7 @@ class DuplicateIndex:
 
     @staticmethod
     def _band(signature: int, index: int) -> int:
-        return (signature >> (index * 8)) & 0xFF
+        return (signature >> (index * 16)) & 0xFFFF
 
     def begin_transaction(self) -> None:
         if self._transaction_undo is not None:
@@ -288,6 +288,34 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         if "split" not in columns:
             self._connection.execute("ALTER TABLE records ADD COLUMN split TEXT")
         self._connection.execute(
+            "CREATE TABLE IF NOT EXISTS index_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+        )
+        layout = self._connection.execute(
+            "SELECT value FROM index_metadata WHERE key = 'simhash_band_layout'"
+        ).fetchone()
+        if layout is None:
+            # Older Phase 3 development indexes used eight 8-bit bands. Rebuild
+            # from stored signatures before using the new four 16-bit layout.
+            self._connection.execute("DELETE FROM bands")
+            existing_records = self._connection.execute(
+                "SELECT digest, signature FROM records"
+            ).fetchall()
+            for digest, signature_text in existing_records:
+                signature = int(signature_text, 16)
+                self._connection.executemany(
+                    "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
+                    [
+                        (index, self._band(signature, index), digest)
+                        for index in range(4)
+                    ],
+                )
+            self._connection.execute(
+                "INSERT INTO index_metadata(key, value) VALUES (?, ?)",
+                ("simhash_band_layout", "simhash64-4x16-v1"),
+            )
+        elif layout[0] != "simhash64-4x16-v1":
+            raise ValueError("SQLite duplicate index uses an unsupported SimHash band layout")
+        self._connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_bands_lookup ON bands(band_index, band_value)"
         )
         self._connection.commit()
@@ -379,7 +407,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         shingles = self._shingle_set(normalised)
         candidates: dict[str, tuple[str, str, str | None]] = {}
         if self._max_candidates:
-            band_values = [(index, self._band(signature, index)) for index in range(8)]
+            band_values = [(index, self._band(signature, index)) for index in range(4)]
             lookup = """
                 SELECT
                     bands.band_index,
