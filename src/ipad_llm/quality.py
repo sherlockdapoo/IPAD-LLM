@@ -313,10 +313,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                 signature = int(signature_text, 16)
                 self._connection.executemany(
                     "INSERT INTO bands(band_index, band_value, digest) VALUES (?, ?, ?)",
-                    [
-                        (index, self._band(signature, index), digest)
-                        for index in range(4)
-                    ],
+                    [(index, self._band(signature, index), digest) for index in range(4)],
                 )
             self._connection.execute(
                 "INSERT INTO index_metadata(key, value) VALUES (?, ?)",
@@ -419,13 +416,9 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         clauses: list[str] = []
         parameters: list[int] = []
         for band_index in range(4):
-            probe_values = self._band_probe_values(
-                signature, band_index, radius=probe_radius
-            )
+            probe_values = self._band_probe_values(signature, band_index, radius=probe_radius)
             placeholders = ", ".join("?" for _ in probe_values)
-            clauses.append(
-                f"(bands.band_index = ? AND bands.band_value IN ({placeholders}))"
-            )
+            clauses.append(f"(bands.band_index = ? AND bands.band_value IN ({placeholders}))")
             parameters.extend((band_index, *probe_values))
         query = (
             "SELECT bands.band_index, records.digest, records.signature, "
