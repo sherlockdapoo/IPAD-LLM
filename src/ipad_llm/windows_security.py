@@ -97,9 +97,7 @@ def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
     verified = _run(["icacls", str(target), "/L"])
     _reject_reparse_path(target)
     ace_text = " ".join(
-        line[len(str(target)) :].strip()
-        if line.startswith(str(target))
-        else line.strip()
+        line[len(str(target)) :].strip() if line.startswith(str(target)) else line.strip()
         for line in verified.splitlines()
         if line.strip() and (line.startswith(str(target)) or ":" in line)
     )
