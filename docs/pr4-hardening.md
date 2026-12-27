@@ -1,0 +1,77 @@
+# PR #4 hardening and cross-platform validation
+
+## Scope
+
+This work hardens the existing Phase 3 dataset branch. It does not change the model, tokenizer, inference path, checkpoints, training configuration, or training state. All benchmarks and tests use synthetic data only.
+
+## Windows security
+
+On Windows, dataset staging directories and final held-out files are secured with an explicit DACL for the current user SID. The helper uses `whoami` to obtain the SID and `icacls` to reset inherited ACL state, disable inheritance, grant the current SID full control, and verify the resulting ACE set. It uses the `/L` option and rejects symlinks/reparse points in the inspected path. If the ACL cannot be established and verified, processing fails closed before writing dataset records.
+
+The staging directory is secured before split files are created. The final held-out file receives a separately verified explicit ACL before publication. The implementation does not claim protection against local administrators, SYSTEM, backup operators, offline disk access, compromise of the current account, or malicious filesystem races outside the application process. NTFS ACLs are not equivalent to POSIX mode bits; the code verifies the DACL it requested rather than describing it as universally owner-only access.
+
+On POSIX, the existing private staging directory and held-out file modes remain in place. The Windows ACL path does not weaken Linux permissions.
+
+## Windows publication and durability
+
+Windows file contents are flushed with the existing file-handle `fsync` calls. Critical file replacement and directory promotion use Win32 `MoveFileExW` with `MOVEFILE_WRITE_THROUGH`; no-replace publication omits `MOVEFILE_REPLACE_EXISTING`. A collision therefore fails instead of replacing an existing dataset version.
+
+Windows does not expose a portable Python equivalent of POSIX directory `fsync`. The implementation does not claim identical directory-fsync semantics. It relies on write-through rename operations for critical moves and keeps publication journals recoverable. A stale journal left by an interrupted cleanup is safe to reconcile because replay is idempotent. Filesystem, storage-controller, network-share, and power-loss behaviour still require validation on the actual target volume; GitHub-hosted Windows CI is not a substitute for laptop/storage qualification.
+
+## Cross-split fingerprint audit
+
+`ipad_llm.cross_split_audit` provides a separate, explicit audit operation. It requires an evaluation-run identifier and an isolation acknowledgement. It verifies the published manifest and both input-file hashes, checks the held-out storage boundary before reading the protected file, and appends an access-audit event.
+
+The audit compares only fingerprints already recorded in chunk-zero dataset records:
+- SHA-256 of normalised text for exact matches.
+- 64-bit SimHash bands for candidate retrieval.
+- Hamming distance and hashed 3-word shingles for near-match verification.
+
+The audit output contains hashed record/source identifiers, match method, similarity and Hamming distance. It never emits held-out text, answers, or raw shingle values. It does not modify dataset records, curriculum plans, training parameters, or model state. Findings are a separate audit artefact and must not be fed into curriculum selection or model tuning.
+
+The audit is deterministic fingerprint screening, not semantic deduplication. Deep paraphrases and conceptually equivalent content can be missed. Dense LSH buckets above the configured candidate limit abort the audit instead of returning an incomplete result. The current implementation materialises fingerprint metadata in memory; it is intended for controlled corpora and requires a disk-backed/sharded audit index before very large corpora.
+
+## Near-duplicate candidate limits and recall
+
+The in-memory index now applies its candidate bound to the number of candidate records examined for a query, rather than stopping indexing after a global record count. SQLite applies its bound independently to each of the eight 8-bit LSH bands and fetches one row beyond the configured limit to detect overflow.
+
+If any candidate bound is exceeded, `DuplicateIndexCapacityError` aborts the comparison. The engine does not silently truncate candidates and continue as if deduplication were complete. The setting is therefore a resource ceiling with fail-closed behaviour, not a recall-preserving sampling setting.
+
+For the configured maximum Hamming distance of three, an 8-band partition of a 64-bit signature has at least one unchanged band by the pigeonhole principle. This supports candidate retrieval only when the matching bucket is not over the configured limit; shingle Jaccard remains a heuristic verification stage. It does not provide semantic recall guarantees.
+
+`scripts/benchmark_dedup_recall.py` evaluates a deterministic synthetic set of one-token mutations and unrelated negative examples. It reports precision, recall, false-positive rate, confusion counts, elapsed time, Python/OS/SQLite versions and the source commit SHA. Results are synthetic and should not be treated as production recall.
+
+## CI and benchmark methodology
+
+The Tests workflow now runs the full unit/integration suite on:
+- Ubuntu and Windows.
+- Python 3.11, 3.12 and 3.13.
+
+Python 3.12 jobs also run the synthetic 10,000/100,000-record dataset-engine profile and the synthetic deduplication precision/recall profile on both operating systems.
+
+The dataset benchmark records the workflow's PR-head commit SHA, Python version, OS/platform, SQLite version, records and tokens processed, duplicate rate, elapsed time, records/s, tokens/s, Python `tracemalloc` peak, process peak RSS where the platform exposes it, SQLite/storage metrics and recovery replay throughput. Linux and Windows results must be reported separately; they are not directly comparable unless the hardware and storage environment are controlled.
+
+No real datasets are downloaded or processed. No model training occurs.
+
+## Main branch protection
+
+The repository's main branch was observed without branch protection or required status checks during the hardening preflight. The recommended policy is:
+- Require a pull request before merging.
+- Require CI quality/build checks for Python 3.11, 3.12 and 3.13.
+- Require Tests checks for Python 3.11, 3.12 and 3.13 on both Ubuntu and Windows.
+- Require the branch to be up to date.
+- Block force pushes and branch deletion.
+- Include administrators in the policy and avoid routine bypass.
+
+The available GitHub connection in this session exposes repository protection reads but not the administrative write operation needed to configure branch protection. Therefore no repository settings were changed. An owner/admin must apply the policy in GitHub repository settings or through an appropriately authorised administration interface.
+
+## Remaining limitations
+
+- Windows ACL and filesystem behaviour must pass the new Windows CI matrix and still needs validation on the user's actual NTFS volume.
+- Windows does not receive POSIX-equivalent directory-fsync semantics; write-through rename and replayable journals are the documented alternative.
+- Local administrators/SYSTEM and same-account compromise remain outside the held-out isolation boundary.
+- Cross-split fingerprint auditing currently uses in-memory fingerprint collections; very large audits need a disk-backed implementation.
+- LSH candidate overflow fails closed; operators may need to adjust the documented cap or shard the audit/index after profiling.
+- Fingerprint matching is not semantic contamination detection.
+- Synthetic benchmark measurements do not establish real-corpus throughput or model quality.
+- No real dataset, training, Phase 4 work, paid infrastructure or deployment is authorised by this PR.
