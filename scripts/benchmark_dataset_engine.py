@@ -80,12 +80,15 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
         tracemalloc.stop()
         dedup_database = root / "dedup-only.sqlite"
         dedup_started = time.perf_counter()
-        with SQLiteDuplicateIndex(dedup_database, max_candidate_checks=near_candidates) as dedup_index:
+        with SQLiteDuplicateIndex(
+            dedup_database, max_candidate_checks=near_candidates
+        ) as dedup_index:
             dedup_index.begin_transaction()
             for index_value in range(record_count):
                 text = (
                     f"Synthetic record {index_value} explains topic {index_value % 997} "
-                    f"with distinct identifier {index_value * 7919} and repeatable benchmark content."
+                    f"with distinct identifier {index_value * 7919} "
+                    "and repeatable benchmark content."
                 )
                 dedup_index.check_and_add(
                     text,
@@ -98,7 +101,9 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
         dedup_elapsed = time.perf_counter() - dedup_started
         recovery_database = root / "recovery.sqlite"
         recovery_started = time.perf_counter()
-        with SQLiteDuplicateIndex(recovery_database, max_candidate_checks=near_candidates) as recovery_index:
+        with SQLiteDuplicateIndex(
+            recovery_database, max_candidate_checks=near_candidates
+        ) as recovery_index:
             recovered_records = recovery_index.recover_published_version(version)
             recovery_metrics = recovery_index.database_metrics()
         recovery_elapsed = time.perf_counter() - recovery_started
@@ -161,7 +166,8 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             "measurements_are_synthetic": True,
             "limitations": [
                 "tracemalloc excludes native SQLite allocations and process RSS",
-                "timing includes JSONL writing, tokenisation, quality checks, deduplication and publication",
+                "timing includes JSONL writing, tokenisation, quality checks, "
+                "deduplication and publication",
                 "near-duplicate candidate retrieval is bounded by the configured per-band limit",
                 "results depend on host hardware, filesystem, Python and SQLite versions",
             ],
