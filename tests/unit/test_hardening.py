@@ -206,7 +206,7 @@ class WindowsAclTests(unittest.TestCase):
                 f"{path} *{sid}:(OI)(CI)(F) *{other}:(I)(F)",
             ]
             with (
-                patch("ipad_llm.windows_security.os.name", "nt"),
+                patch("ipad_llm.windows_security._is_windows", return_value=True),
                 patch("ipad_llm.windows_security._run", side_effect=responses),
             ):
                 with self.assertRaises(WindowsSecurityError):
@@ -219,7 +219,7 @@ class WindowsAclTests(unittest.TestCase):
             target.mkdir()
             link = root / "link"
             link.symlink_to(target, target_is_directory=True)
-            with patch("ipad_llm.windows_security.os.name", "nt"):
+            with patch("ipad_llm.windows_security._is_windows", return_value=True):
                 with self.assertRaises(WindowsSecurityError):
                     secure_private_path(link, directory=True)
 
