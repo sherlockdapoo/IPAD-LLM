@@ -12,7 +12,7 @@ import json
 import os
 import re
 import stat
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -229,7 +229,7 @@ def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) 
             "evaluation_run_id": evaluation_run_id,
             "dataset_version": version_dir.name,
             "held_out_sha256": digest,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
         }
         payload = (json.dumps(event, sort_keys=True) + "\n").encode("utf-8")
         offset = 0
