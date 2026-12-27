@@ -598,5 +598,6 @@ class DuplicateCandidateConfigurationTests(unittest.TestCase):
         with self.assertRaises(DatasetError):
             ProcessingConfig(max_duplicate_candidates_per_band=0)
 
+
 if __name__ == "__main__":
     unittest.main()
