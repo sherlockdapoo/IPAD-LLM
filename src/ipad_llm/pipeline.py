@@ -808,6 +808,19 @@ def read_final_held_out_for_evaluation(
     for chunk in iter(lambda: held_out_stream.read(1024 * 1024), b""):
         digest.update(chunk)
     held_out_stream.seek(0)
+    manifest_path = version_path / "dataset-manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        held_out_stream.close()
+        raise DatasetError("Held-out evaluation manifest is missing or unsafe")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    file_metadata = manifest.get("files", {}).get(path.name) if isinstance(manifest, dict) else None
+    if (
+        not isinstance(file_metadata, dict)
+        or file_metadata.get("sha256") != digest.hexdigest()
+        or file_metadata.get("size_bytes") != os.fstat(held_out_descriptor).st_size
+    ):
+        held_out_stream.close()
+        raise DatasetError("Held-out evaluation artifact failed manifest integrity verification")
     audit = {
         "event": "final_held_out_read",
         "evaluation_run_id": evaluation_run_id,
