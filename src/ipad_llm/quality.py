@@ -376,42 +376,33 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         candidates: dict[str, tuple[str, str, str | None]] = {}
         if self._max_candidates:
             band_values = [(index, self._band(signature, index)) for index in range(8)]
-            value_rows = ", ".join("(?, ?)" for _ in band_values)
-            parameters = [value for band in band_values for value in band]
-            parameters.append(self._max_candidates)
-            rows = self._connection.execute(
-                f"""
-                WITH target_bands(band_index, band_value) AS (
-                    VALUES {value_rows}
-                ),
-                ranked_candidates AS (
-                    SELECT
-                        bands.band_index,
-                        records.digest,
-                        records.signature,
-                        records.shingles,
-                        records.split,
-                        ROW_NUMBER() OVER (
-                            PARTITION BY bands.band_index
-                            ORDER BY bands.digest
-                        ) AS candidate_rank
-                    FROM target_bands
-                    JOIN bands
-                      ON bands.band_index = target_bands.band_index
-                     AND bands.band_value = target_bands.band_value
-                    JOIN records ON records.digest = bands.digest
-                )
-                SELECT digest, signature, shingles, split
-                FROM ranked_candidates
-                WHERE candidate_rank <= ?
-                ORDER BY digest
-                """,
-                parameters,
+            lookup = """
+                SELECT
+                    bands.band_index,
+                    records.digest,
+                    records.signature,
+                    records.shingles,
+                    records.split
+                FROM bands
+                JOIN records ON records.digest = bands.digest
+                WHERE bands.band_index = ? AND bands.band_value = ?
+                ORDER BY bands.digest
+                LIMIT ?
+            """
+            query = " UNION ALL ".join(
+                f"SELECT * FROM ({lookup})" for _ in band_values
             )
+            parameters = [
+                value
+                for index, band_value in band_values
+                for value in (index, band_value, self._max_candidates)
+            ]
+            query += " ORDER BY 1, 2"
+            rows = self._connection.execute(query, parameters)
             self.candidate_query_count += 1
             for row in rows:
                 self.candidate_rows_returned += 1
-                candidates.setdefault(row[0], (row[1], row[2], row[3]))
+                candidates.setdefault(row[1], (row[2], row[3], row[4]))
 
         for row in candidates.values():
             candidate_signature = int(row[0], 16)
