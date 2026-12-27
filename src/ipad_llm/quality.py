@@ -377,11 +377,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         if self._max_candidates:
             band_values = [(index, self._band(signature, index)) for index in range(8)]
             value_rows = ", ".join("(?, ?)" for _ in band_values)
-            parameters = [
-                value
-                for band in band_values
-                for value in band
-            ]
+            parameters = [value for band in band_values for value in band]
             parameters.append(self._max_candidates)
             rows = self._connection.execute(
                 f"""
