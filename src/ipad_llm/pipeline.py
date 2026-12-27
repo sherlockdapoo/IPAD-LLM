@@ -406,7 +406,7 @@ class DatasetProcessor:
                                 if chunk_index == 0
                                 else None,
                                 "dedup_signature": (
-                                    f"{active_duplicate_index.signature(' '.join(record.text.casefold().split())):016x}"
+                                    f"{active_duplicate_index.signature(\n                                        ' '.join(record.text.casefold().split())\n                                    ):016x}"
                                 )
                                 if chunk_index == 0
                                 else None,
@@ -641,7 +641,9 @@ class DatasetProcessor:
                 if not destination.is_relative_to(root) or not staging.is_relative_to(root):
                     raise DatasetError("Publication journal path escapes the dataset root")
                 if destination.parent != journal_path.parent.resolve():
-                    raise DatasetError("Publication journal destination does not match its location")
+                    raise DatasetError(
+                        "Publication journal destination does not match its location"
+                    )
                 if destination.exists():
                     manifest = _verify_published_version(destination)
                     if manifest.get("operation_id") != journal.get("operation_id"):
@@ -682,7 +684,8 @@ class DatasetProcessor:
                 else:
                     if journal.get("state") == "published":
                         raise DatasetError(
-                            "Published journal points to a missing version; duplicate-index state is uncertain"
+                            "Published journal points to a missing version; "
+                            "duplicate-index state is uncertain"
                         )
                     discarded += 1
                 if staging.exists():
