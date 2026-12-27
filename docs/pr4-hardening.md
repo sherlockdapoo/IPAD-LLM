@@ -24,7 +24,7 @@ Windows does not expose a portable Python equivalent of POSIX directory `fsync`.
 
 The audit compares only fingerprints already recorded in chunk-zero dataset records:
 - SHA-256 of normalised text for exact matches.
-- 64-bit SimHash bands for candidate retrieval.
+- four 16-bit SimHash bands with one-bit multi-probe retrieval for candidate generation.
 - Hamming distance and hashed 3-word shingles for near-match verification.
 
 The audit output contains hashed record/source identifiers, match method, similarity and Hamming distance. It never emits held-out text, answers, or raw shingle values. It does not modify dataset records, curriculum plans, training parameters, or model state. Findings are a separate audit artefact and must not be fed into curriculum selection or model tuning.
@@ -37,7 +37,7 @@ The in-memory index now applies its candidate bound to the number of candidate r
 
 If any candidate bound is exceeded, `DuplicateIndexCapacityError` aborts the comparison. The engine does not silently truncate candidates and continue as if deduplication were complete. The setting is therefore a resource ceiling with fail-closed behaviour, not a recall-preserving sampling setting.
 
-For the configured maximum Hamming distance of three, an 8-band partition of a 64-bit signature has at least one unchanged band by the pigeonhole principle. This supports candidate retrieval only when the matching bucket is not over the configured limit; shingle Jaccard remains a heuristic verification stage. It does not provide semantic recall guarantees.
+The 64-bit signature is partitioned into four 16-bit bands. For a Hamming radius up to six, at least one band differs by at most one bit, so exact and one-bit-neighbour probes provide a candidate-retrieval guarantee for that signature radius. Candidate buckets above the configured limit abort the audit; shingle Jaccard remains a heuristic verification stage. It does not provide semantic recall guarantees.
 
 `scripts/benchmark_dedup_recall.py` evaluates a deterministic synthetic set of one-token mutations and unrelated negative examples. It reports precision, recall, false-positive rate, confusion counts, elapsed time, Python/OS/SQLite versions and the source commit SHA. Results are synthetic and should not be treated as production recall.
 
