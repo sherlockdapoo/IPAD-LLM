@@ -81,10 +81,16 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                     config, IntegrationTokenizer(), duplicate_index=shared_index
                 )
                 first = processor.process_jsonl(
-                    source("fixture/first", fixed_split=DatasetSplit.TRAIN), first_file, root / "processed", version="v1"
+                    source("fixture/first", fixed_split=DatasetSplit.TRAIN),
+                    first_file,
+                    root / "processed",
+                    version="v1",
                 )
                 second = processor.process_jsonl(
-                    source("fixture/second", fixed_split=DatasetSplit.TRAIN), second_file, root / "processed", version="v1"
+                    source("fixture/second", fixed_split=DatasetSplit.TRAIN),
+                    second_file,
+                    root / "processed",
+                    version="v1",
                 )
                 first_manifest = json.loads((first / "dataset-manifest.json").read_text())
                 second_manifest = json.loads((second / "dataset-manifest.json").read_text())
@@ -224,7 +230,11 @@ class PublicationRecoveryTests(unittest.TestCase):
             source_file, text = self._write_source(root)
             with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
                 processor = self._processor(index)
-                with patch.object(index, "commit_transaction", side_effect=SystemExit("simulated crash")):
+                with patch.object(
+                    index,
+                    "commit_transaction",
+                    side_effect=SystemExit("simulated crash"),
+                ):
                     with self.assertRaises(SystemExit):
                         processor.process_jsonl(
                             source("fixture/recovery", fixed_split=DatasetSplit.TRAIN),
@@ -256,7 +266,11 @@ class PublicationRecoveryTests(unittest.TestCase):
             source_file, text = self._write_source(root)
             with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
                 processor = self._processor(index)
-                with patch.object(index, "commit_transaction", side_effect=OSError("commit outcome uncertain")):
+                with patch.object(
+                    index,
+                    "commit_transaction",
+                    side_effect=OSError("commit outcome uncertain"),
+                ):
                     with self.assertRaisesRegex(OSError, "commit outcome uncertain"):
                         processor.process_jsonl(
                             source("fixture/commit-error", fixed_split=DatasetSplit.TRAIN),
@@ -323,7 +337,10 @@ class PublicationRecoveryTests(unittest.TestCase):
             source_file, _ = self._write_source(root)
             with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
                 processor = self._processor(index)
-                with patch("ipad_llm.pipeline._promote_no_replace", side_effect=SystemExit("simulated crash")):
+                with patch(
+                    "ipad_llm.pipeline._promote_no_replace",
+                    side_effect=SystemExit("simulated crash"),
+                ):
                     with self.assertRaises(SystemExit):
                         processor.process_jsonl(
                             source("fixture/pre-promotion", fixed_split=DatasetSplit.TRAIN),
@@ -354,7 +371,10 @@ class PublicationRecoveryTests(unittest.TestCase):
             source_file, _ = self._write_source(root)
             with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
                 processor = self._processor(index)
-                with patch("ipad_llm.pipeline.write_jsonl", side_effect=SystemExit("simulated crash")):
+                with patch(
+                    "ipad_llm.pipeline.write_jsonl",
+                    side_effect=SystemExit("simulated crash"),
+                ):
                     with self.assertRaises(SystemExit):
                         processor.process_jsonl(
                             source("fixture/during-processing", fixed_split=DatasetSplit.TRAIN),
@@ -703,7 +723,10 @@ class HeldOutIsolationTests(unittest.TestCase):
                 json.dumps(
                     {
                         "id": "heldout-1",
-                        "text": "A protected benchmark record contains enough distinct words for testing.",
+                        "text": (
+                            "A protected benchmark record contains enough distinct words "
+                            "for testing."
+                        ),
                     }
                 )
                 + "\n",
