@@ -717,12 +717,11 @@ def _append_held_out_access_audit(
     audit_path = version_path.parent / ".evaluation-access.jsonl"
     if audit_path.is_symlink():
         raise ProtectedEvaluationError("Evaluation audit log cannot be a symbolic link")
-    try:
-        audit_descriptor = os.open(
-            audit_path,
-            os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
-            0o600,
-        )
+    audit_descriptor = os.open(
+        audit_path,
+        os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
+        0o600,
+    )
     try:
         if hasattr(os, "fchmod"):
             os.fchmod(audit_descriptor, 0o600)
