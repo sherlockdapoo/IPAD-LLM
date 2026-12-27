@@ -723,9 +723,6 @@ def _append_held_out_access_audit(
             os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
             0o600,
         )
-    except Exception:
-        held_out_stream.close()
-        raise
     try:
         if hasattr(os, "fchmod"):
             os.fchmod(audit_descriptor, 0o600)
@@ -841,11 +838,15 @@ def read_final_held_out_for_evaluation(
         "held_out_sha256": digest.hexdigest(),
         "timestamp": utc_timestamp(),
     }
-    audit_descriptor = os.open(
-        audit_path,
-        os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
-        0o600,
-    )
+    try:
+        audit_descriptor = os.open(
+            audit_path,
+            os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
+            0o600,
+        )
+    except Exception:
+        held_out_stream.close()
+        raise
     try:
         if hasattr(os, "fchmod"):
             os.fchmod(audit_descriptor, 0o600)
