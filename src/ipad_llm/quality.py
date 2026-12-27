@@ -422,33 +422,38 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             raise ValueError("Recovery requires an explicit set of supported dataset splits")
         root = Path(version_dir)
         manifest_path = root / "dataset-manifest.json"
+        if root.is_symlink() or manifest_path.is_symlink() or not manifest_path.is_file():
+            raise ValueError("Cannot recover an unsafe or incomplete dataset directory")
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if manifest.get("status") != "complete":
+        if not isinstance(manifest, dict) or manifest.get("status") != "complete":
             raise ValueError("Cannot recover an incomplete dataset version")
+        file_inventory = manifest.get("files")
+        if not isinstance(file_inventory, dict):
+            raise ValueError("Published dataset has no valid file inventory")
         inserted_count = 0
         with self._connection:
             for split in splits:
                 path = root / f"{split}.jsonl"
-                if not path.exists():
-                    continue
-                if split == "final_held_out":
-                    file_metadata = manifest.get("files", {}).get(path.name)
-                    if (
-                        not isinstance(file_metadata, dict)
-                        or file_metadata.get("size_bytes") != path.stat().st_size
-                    ):
-                        raise ValueError("Held-out artifact metadata is missing or invalid")
-                    held_out_digest = hashlib.sha256()
-                    with path.open("rb") as binary_stream:
-                        for chunk in iter(lambda: binary_stream.read(1024 * 1024), b""):
-                            held_out_digest.update(chunk)
-                    if held_out_digest.hexdigest() != file_metadata.get("sha256"):
-                        raise ValueError("Held-out artifact failed integrity verification")
-                with path.open("r", encoding="utf-8") as stream:
-                    for line in stream:
-                        if not line.strip():
+                metadata = file_inventory.get(path.name)
+                if (
+                    path.is_symlink()
+                    or not path.is_file()
+                    or not isinstance(metadata, dict)
+                    or not isinstance(metadata.get("sha256"), str)
+                    or not isinstance(metadata.get("size_bytes"), int)
+                ):
+                    raise ValueError(f"Published split is missing or unsafe: {split}")
+                digest_builder = hashlib.sha256()
+                byte_count = 0
+                with path.open("rb") as binary_stream:
+                    for raw_line in binary_stream:
+                        digest_builder.update(raw_line)
+                        byte_count += len(raw_line)
+                        if not raw_line.strip():
                             continue
-                        item = json.loads(line)
+                        item = json.loads(raw_line.decode("utf-8"))
+                        if not isinstance(item, dict):
+                            raise ValueError("Published dataset record must be an object")
                         if item.get("chunk_index") != 0:
                             continue
                         digest = item.get("dedup_digest")
@@ -458,13 +463,18 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                         assigned_split = item.get("split")
                         if (
                             not isinstance(digest, str)
+                            or not re.fullmatch(r"[0-9a-f]{64}", digest)
                             or not isinstance(signature_text, str)
+                            or not re.fullmatch(r"[0-9a-f]{16}", signature_text)
                             or not isinstance(shingles, list)
                             or not all(isinstance(value, str) for value in shingles)
                             or not isinstance(group_hash, str)
+                            or not re.fullmatch(r"[0-9a-f]{64}", group_hash)
                             or assigned_split != split
                         ):
-                            raise ValueError("Published record lacks valid deduplication recovery metadata")
+                            raise ValueError(
+                                "Published record lacks valid deduplication recovery metadata"
+                            )
                         self._connection.execute(
                             "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",
                             (group_hash, assigned_split),
@@ -497,6 +507,11 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                             ).fetchone()
                             if existing is None or existing[0] != assigned_split:
                                 raise ValueError("Recovered duplicate has a conflicting split assignment")
+                if (
+                    byte_count != metadata.get("size_bytes")
+                    or digest_builder.hexdigest() != metadata.get("sha256")
+                ):
+                    raise ValueError(f"Published split failed integrity verification: {split}")
         return inserted_count
 
     def database_metrics(self) -> dict[str, int]:
