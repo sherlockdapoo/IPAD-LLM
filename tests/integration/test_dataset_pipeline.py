@@ -360,9 +360,7 @@ class PublicationRecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             source_file, text = self._write_source(root)
-            journal_path = (
-                root / "processed" / "fixture__post-commit" / ".v1.transaction.json"
-            )
+            journal_path = root / "processed" / "fixture__post-commit" / ".v1.transaction.json"
             original_unlink = Path.unlink
 
             def interrupt_journal_cleanup(path, *args, **kwargs):
