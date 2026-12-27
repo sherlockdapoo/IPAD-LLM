@@ -34,6 +34,7 @@ from ipad_llm.datasets import (
     write_jsonl,
 )
 from ipad_llm.quality import DuplicateIndex, assess_quality
+from ipad_llm.windows_security import secure_private_path
 
 
 class ProtectedEvaluationError(DatasetPolicyError):
@@ -281,6 +282,8 @@ class DatasetProcessor:
                     },
                 )
                 staging.mkdir(mode=0o700)
+                if os.name == "nt":
+                    secure_private_path(staging, directory=True)
             except Exception:
                 journal_path.unlink(missing_ok=True)
                 lock_path.unlink(missing_ok=True)
@@ -290,6 +293,8 @@ class DatasetProcessor:
                 staging = Path(
                     tempfile.mkdtemp(prefix=f".{version}.staging-", dir=destination.parent)
                 )
+                if os.name == "nt":
+                    secure_private_path(staging, directory=True)
             except Exception:
                 lock_path.unlink(missing_ok=True)
                 raise
@@ -426,6 +431,8 @@ class DatasetProcessor:
             held_out_path = staging / f"{DatasetSplit.HELD_OUT.value}.jsonl"
             if held_out_path.exists():
                 os.chmod(held_out_path, 0o600)
+                if os.name == "nt":
+                    secure_private_path(held_out_path, directory=False)
             file_hashes = {}
             for path in sorted(staging.glob("*.jsonl")):
                 file_hashes[path.name] = {
