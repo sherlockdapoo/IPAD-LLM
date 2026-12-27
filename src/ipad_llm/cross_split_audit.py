@@ -318,7 +318,7 @@ def write_audit_report(
         raise CrossSplitAuditError("Audit temporary path already exists")
     with temporary.open("x", encoding="utf-8") as stream:
         json.dump(payload, stream, sort_keys=True, indent=2)
-        stream.write("\\n")
+        stream.write("\n")
         stream.flush()
         os.fsync(stream.fileno())
     temporary.replace(target)
