@@ -197,3 +197,98 @@ class RealTokenizerIntegrationTests(unittest.TestCase):
                 ByteBPETokenizer.from_pretrained(
                     temporary, expected_revision="incompatible-revision"
                 )
+
+
+class PublicationRecoveryTests(unittest.TestCase):
+    def _write_source(self, root):
+        path = root / "recover.jsonl"
+        text = (
+            "A distinctive educational record describes reliable dataset recovery "
+            "and persistent duplicate index consistency across process interruptions."
+        )
+        path.write_text(json.dumps({"id": "recover-1", "text": text}) + "\\n", encoding="utf-8")
+        return path, text
+
+    def _processor(self, index):
+        config = ProcessingConfig(min_characters=20, near_duplicate_hamming_distance=0)
+        return DatasetProcessor(config, IntegrationTokenizer(), duplicate_index=index)
+
+    def test_crash_after_publication_before_sqlite_commit_is_reconciled_idempotently(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, text = self._write_source(root)
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = self._processor(index)
+                with patch.object(index, "commit_transaction", side_effect=SystemExit("simulated crash")):
+                    with self.assertRaises(SystemExit):
+                        processor.process_jsonl(
+                            source("fixture/recovery"),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+            version = root / "processed" / "fixture__recovery" / "v1"
+            self.assertTrue((version / "dataset-manifest.json").is_file())
+            self.assertTrue((version.parent / ".v1.transaction.json").is_file())
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as recovered_index:
+                processor = self._processor(recovered_index)
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 1, "discarded": 0},
+                )
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 0, "discarded": 0},
+                )
+                self.assertEqual(
+                    recovered_index.check_and_add(text, split="training", group_id="recover-1"),
+                    "exact_duplicate",
+                )
+
+    def test_crash_before_promotion_discards_staging_and_allows_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, _ = self._write_source(root)
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as index:
+                processor = self._processor(index)
+                with patch("ipad_llm.pipeline._promote_no_replace", side_effect=SystemExit("simulated crash")):
+                    with self.assertRaises(SystemExit):
+                        processor.process_jsonl(
+                            source("fixture/pre-promotion"),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+            with SQLiteDuplicateIndex(root / "dedup.sqlite") as recovered_index:
+                processor = self._processor(recovered_index)
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 0, "discarded": 1},
+                )
+                version = processor.process_jsonl(
+                    source("fixture/pre-promotion"),
+                    source_file,
+                    root / "processed",
+                    version="v1",
+                )
+                self.assertTrue((version / "dataset-manifest.json").is_file())
+
+
+class InMemoryDuplicateTransactionTests(unittest.TestCase):
+    def test_rollback_uses_mutation_log_and_restores_index(self):
+        from ipad_llm.quality import DuplicateIndex
+
+        index = DuplicateIndex()
+        text = "A distinct text record for validating mutation-log rollback behaviour."
+        index.begin_transaction()
+        self.assertIsNone(index.check_and_add(text))
+        self.assertGreater(len(index._transaction_undo), 0)
+        index.rollback_transaction()
+        self.assertEqual(index._count, 0)
+        self.assertEqual(index._exact, {})
+        self.assertEqual(index._shingles, {})
+        self.assertIsNone(index.check_and_add(text))
+
+
+if __name__ == "__main__":
+    unittest.main()
