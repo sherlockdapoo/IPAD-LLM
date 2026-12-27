@@ -47,7 +47,7 @@ Incomplete staging output is not published as a completed version. For SQLite-ba
 
 ## Analytics
 
-read_analytics reads only completed manifests, verifies the exact JSONL inventory and SHA-256/byte size of each listed artifact, then exposes source/accepted/rejected/duplicate counts, tokens, per-category tokens, split counts, rejection reasons, average sequence length and storage bytes. It never fabricates processing metrics. No actual corpus has been processed in this phase.
+`read_analytics` reads only completed manifests, verifies the exact JSONL inventory and hashes of non-held-out artifacts, and checks the held-out file's size without opening its contents. It exposes source/accepted/rejected/duplicate counts, tokens, per-category tokens, split counts, rejection reasons, average sequence length and storage bytes. The dedicated evaluation reader verifies the held-out hash and audits access. No actual corpus has been processed in this phase.
 
 ## Future scaling
 
@@ -65,10 +65,10 @@ read_analytics reads only completed manifests, verifies the exact JSONL inventor
 - Corpus metadata uses a strict allowlist (language, license_id, subset, dataset_name); arbitrary source fields, conversation payloads and unrecognised metadata are discarded. Values are length/character constrained and common email, phone and credential patterns are rejected. This is minimisation, not comprehensive privacy detection.
 - Rejected-record output stores identifiers, rejection reasons and a content hash only. Raw rejected records cannot be enabled through configuration.
 - An approved source now requires an official licence reference, evidence reference, written commercial-use assessment, reviewer, ISO-8601 approval timestamp and reviewer notes. An optional SHA-256 digest can pin locally retained licence text. These fields are human attestations, not automated legal verification.
-- Duplicate indexes support processing transactions. The processor stages index mutations, publishes the immutable dataset version, and commits the index only after successful publication; exceptions roll back staged mutations. SQLite uses an explicit write transaction, while in-memory indexes record per-transaction mutations for rollback.
-- Exact duplicate records retain split provenance. Reuse of the same content across different split groups is recorded as a conflicting split duplicate and rejected. This reduces split leakage but does not replace semantic benchmark-contamination analysis.
-- Curriculum plans now bind dataset version identifiers, token budget, sequence length and seed. Sampling is deterministic for a fixed record order, weights and seed. Curriculum performance has not been experimentally evaluated.
-- Fine-grained restart from a durable byte-offset checkpoint is not yet implemented. Failed processing restarts from the pinned source; partial staging is discarded and the duplicate-index transaction rolls back.
+- Duplicate indexes support processing transactions. Training/validation/development records and final-held-out records use separate indexes. SQLite-backed publication uses a durable sidecar journal and idempotent recovery; SQLite uses explicit write transactions, while in-memory indexes record per-transaction mutations for rollback.
+- Non-held-out exact duplicate records retain split provenance. Reuse of the same content across non-held-out split groups is recorded as a conflicting split duplicate and rejected. Held-out data is deliberately excluded from the training index; this reduces evaluation leakage but does not replace semantic benchmark-contamination analysis.
+- Curriculum plans bind dataset version identifiers, token budget, sequence length and seed. Sampling accepts iterables and uses deterministic per-category reservoirs bounded by allocated token budgets. It is reproducible for a fixed record order, weights and seed; curriculum quality has not been experimentally evaluated.
+- Fine-grained restart from a durable byte-offset checkpoint is not yet implemented. Failed pre-publication processing restarts from the pinned source; partial staging is discarded and the duplicate-index transaction rolls back.
 - Held-out file permissions and audit logging reduce accidental access, but they do not protect against another process running as the same OS identity. Use separate filesystem ownership and permissions before real evaluation.
 
 
@@ -94,7 +94,7 @@ Group assignments are stable across sources and persisted as SHA-256 group ident
 
 Sources marked evaluation-only must be explicitly pinned to development benchmarks or final held-out evaluation; they cannot be assigned to training or training-validation. This is a metadata guard and depends on the source reviewer correctly marking benchmark/evaluation sources.
 
-The analytics reader now rejects unexpected files, symbolic links, unsafe inventory paths and malformed file-integrity metadata before returning corpus statistics.
+The analytics reader rejects unexpected files, symbolic links, unsafe inventory paths and malformed file-integrity metadata. It does not open final held-out content; its integrity hash is checked only by the dedicated evaluation reader or a separately configured held-out-index recovery operation.
 
 
 ## Targeted reliability and scalability improvements
