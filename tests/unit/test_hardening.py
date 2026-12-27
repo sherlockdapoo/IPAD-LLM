@@ -1,4 +1,5 @@
 import hashlib
+import os
 import json
 import tempfile
 import unittest
@@ -229,6 +230,11 @@ class WindowsAclTests(unittest.TestCase):
                 with self.assertRaises(WindowsSecurityError):
                     secure_private_path(link, directory=True)
 
+    def test_process_liveness_check_does_not_signal_the_process(self):
+        from ipad_llm.pipeline import _process_is_alive
+
+        self.assertTrue(_process_is_alive(os.getpid()))
+        self.assertFalse(_process_is_alive(1_000_000_000))
 
 class NearDuplicateRecallTests(unittest.TestCase):
     def test_one_token_mutation_with_seven_bit_signature_distance_is_detected(self):
