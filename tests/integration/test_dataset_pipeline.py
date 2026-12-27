@@ -278,6 +278,45 @@ class PublicationRecoveryTests(unittest.TestCase):
                     "exact_duplicate",
                 )
 
+    def test_missing_published_version_fails_closed_without_erasing_index(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file, _ = self._write_source(root)
+            database = root / "dedup.sqlite"
+            with SQLiteDuplicateIndex(database) as index:
+                processor = self._processor(index)
+                version = processor.process_jsonl(
+                    source("fixture/missing-published", fixed_split=DatasetSplit.TRAIN),
+                    source_file,
+                    root / "processed",
+                    version="v1",
+                )
+                manifest = json.loads((version / "dataset-manifest.json").read_text())
+                journal_path = version.parent / ".v1.transaction.json"
+                journal_path.write_text(
+                    json.dumps(
+                        {
+                            "journal_version": 1,
+                            "operation_id": manifest["operation_id"],
+                            "state": "published",
+                            "destination": str(version.resolve()),
+                            "staging": str((version.parent / ".v1.staging-abandoned").resolve()),
+                            "source_sha256": manifest["source"]["raw_file_sha256"],
+                            "config_fingerprint": manifest["processing"]["config_fingerprint"],
+                            "duplicate_index_path": str(database.resolve()),
+                            "held_out_duplicate_index_path": None,
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                import shutil
+
+                shutil.rmtree(version)
+                with self.assertRaisesRegex(ValueError, "missing version"):
+                    processor.recover_publications(root / "processed")
+                self.assertTrue(journal_path.is_file())
+                self.assertGreater(index.database_metrics()["records"], 0)
+
     def test_crash_before_promotion_discards_staging_and_allows_retry(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
