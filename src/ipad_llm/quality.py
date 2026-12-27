@@ -389,9 +389,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                 ORDER BY bands.digest
                 LIMIT ?
             """
-            query = " UNION ALL ".join(
-                f"SELECT * FROM ({lookup})" for _ in band_values
-            )
+            query = " UNION ALL ".join(f"SELECT * FROM ({lookup})" for _ in band_values)
             parameters = [
                 value
                 for index, band_value in band_values
