@@ -265,7 +265,7 @@ class ProcessingConfig:
         ):
             raise DatasetError("Invalid sequence length or overlap")
         if not 0 <= self.near_duplicate_hamming_distance <= 6:
-            raise DatasetError("Near-duplicate distance must be between 0 and 3")
+            raise DatasetError("Near-duplicate distance must be between 0 and 6")
         if self.min_characters < 0 or not 0 <= self.min_unique_token_ratio <= 1:
             raise DatasetError("Invalid quality thresholds")
         if not 0 <= self.max_repeated_line_ratio <= 1:
