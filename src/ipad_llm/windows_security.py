@@ -15,6 +15,10 @@ from pathlib import Path
 
 _REPARSE_POINT = 0x0400
 
+def _is_windows() -> bool:
+    return os.name == "nt"
+
+
 class WindowsSecurityError(RuntimeError):
     """Raised when a protected Windows path cannot be secured."""
 
@@ -64,7 +68,7 @@ def secure_private_path(path: str | Path, *, directory: bool) -> dict[str, str]:
     This is an application-level DACL restriction, not protection against local
     administrators, SYSTEM, offline access, or compromise of the owning account.
     """
-    if os.name != "nt":
+    if not _is_windows():
         raise WindowsSecurityError("Windows ACL enforcement was requested on a non-Windows OS")
     target = Path(path)
     _reject_reparse_path(target)
