@@ -16,7 +16,7 @@ from ipad_llm.quality import SQLiteDuplicateIndex
 
 
 class SyntheticTokenizer:
-    revision = "byte-bpe-v1"
+    revision = "synthetic-whitespace-v1"
     vocab_size = 8192
 
     def encode(self, text: str) -> list[int]:
@@ -75,6 +75,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             min_characters=12,
             min_unique_token_ratio=0.01,
             near_duplicate_hamming_distance=3,
+            tokenizer_revision="synthetic-whitespace-v1",
         )
         database = root / "dedup.sqlite"
         tracemalloc.start()
@@ -170,6 +171,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
                 output_bytes + database_bytes + dedup_storage_bytes + recovery_storage_bytes
             ),
             "measurements_are_synthetic": True,
+            "controlled_near_duplicate_rate": 0.01,
             "limitations": [
                 "tracemalloc excludes native SQLite allocations and process RSS",
                 "timing includes JSONL writing, tokenisation, quality checks, "
