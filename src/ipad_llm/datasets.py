@@ -92,6 +92,10 @@ class SourceSpec:
             raise DatasetError("fixed_split must be a supported DatasetSplit value")
         if not isinstance(self.evaluation_only, bool):
             raise DatasetError("evaluation_only must be boolean")
+        if self.fixed_split is DatasetSplit.HELD_OUT and not self.evaluation_only:
+            raise DatasetPolicyError(
+                "Final held-out sources must be explicitly marked evaluation-only"
+            )
         if self.evaluation_only and self.fixed_split not in {
             DatasetSplit.DEVELOPMENT,
             DatasetSplit.HELD_OUT,
