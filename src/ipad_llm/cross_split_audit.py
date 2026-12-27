@@ -65,7 +65,12 @@ class CrossSplitAuditReport:
 
 def _fingerprints(records: Iterable[Mapping[str, Any]], expected_split: str) -> Iterator[Fingerprint]:
     for item in records:
-        if not isinstance(item, Mapping) or item.get("split") != expected_split:
+        allowed_splits = (
+            {"training", "training_validation", "development_benchmarks"}
+            if expected_split == "non_held_out"
+            else {expected_split}
+        )
+        if not isinstance(item, Mapping) or item.get("split") not in allowed_splits:
             raise CrossSplitAuditError("Fingerprint record has an unexpected split")
         record_id = item.get("record_id")
         source_id = item.get("source_id")
@@ -123,7 +128,7 @@ def audit_cross_split_fingerprints(
         or max_candidates_per_band < 1
     ):
         raise CrossSplitAuditError("Invalid cross-split audit limits")
-    training = list(_fingerprints(training_records, "training"))
+    training = list(_fingerprints(training_records, "non_held_out"))
     held_out = list(_fingerprints(held_out_records, "final_held_out"))
     exact: dict[str, list[Fingerprint]] = {}
     bands: dict[tuple[int, int], list[int]] = {}
@@ -246,7 +251,11 @@ def audit_published_version(
     files = manifest.get("files")
     if not isinstance(files, dict):
         raise CrossSplitAuditError("Dataset manifest file inventory is invalid")
-    training_path = root / "training.jsonl"
+    training_paths = (
+        root / "training.jsonl",
+        root / "training_validation.jsonl",
+        root / "development_benchmarks.jsonl",
+    )
     held_out_path = root / "final_held_out.jsonl"
     if os.name == "nt":
         secure_private_path(root, directory=True)
@@ -258,7 +267,7 @@ def audit_published_version(
             raise CrossSplitAuditError("Held-out audit input is missing or unsafe")
         if stat.S_IMODE(held_out_path.stat().st_mode) & 0o077:
             raise CrossSplitAuditError("Held-out file permissions are not private")
-    for path in (training_path, held_out_path):
+    for path in (*training_paths, held_out_path):
         metadata = files.get(path.name)
         if path.is_symlink() or not path.is_file() or not isinstance(metadata, dict):
             raise CrossSplitAuditError("Audit input is missing or unsafe")
@@ -269,7 +278,11 @@ def audit_published_version(
             held_out_digest = digest
     _append_audit_event(root, evaluation_run_id, held_out_digest)
     return audit_cross_split_fingerprints(
-        _read_jsonl(training_path, "training"),
+        (
+            record
+            for path in training_paths
+            for record in _read_jsonl(path, "non_held_out")
+        ),
         _read_jsonl(held_out_path, "final_held_out"),
         max_hamming_distance=max_hamming_distance,
         minimum_jaccard=minimum_jaccard,
@@ -277,7 +290,7 @@ def audit_published_version(
         max_candidates_per_band=max_candidates_per_band,
     )
 def write_audit_report(report: CrossSplitAuditReport, destination: str | Path) -> Path:
-    """Write a content-free report atomically; destination must be outside the version."""
+    """Write a content-free report atomically without raw dataset material."""
     target = Path(destination)
     if target.exists() or target.is_symlink():
         raise CrossSplitAuditError("Audit report destination must not already exist")
