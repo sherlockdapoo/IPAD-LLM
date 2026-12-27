@@ -95,3 +95,56 @@ Group assignments are stable across sources and persisted as SHA-256 group ident
 Sources marked evaluation-only must be explicitly pinned to development benchmarks or final held-out evaluation; they cannot be assigned to training or training-validation. This is a metadata guard and depends on the source reviewer correctly marking benchmark/evaluation sources.
 
 The analytics reader now rejects unexpected files, symbolic links, unsafe inventory paths and malformed file-integrity metadata before returning corpus statistics.
+
+
+## Targeted reliability and scalability improvements
+
+### Durable publication journal (SQLite-backed imports)
+
+When the configured duplicate index is a `SQLiteDuplicateIndex`, publication now uses a durable sidecar transaction journal in the source/version directory:
+
+1. Process records into a sibling staging directory while the SQLite deduplication transaction is active.
+2. Close output streams, hash every staged JSONL file, verify the source has not changed, and fsync staged files and the staging directory.
+3. Atomically write and fsync a `prepared` journal containing the operation identity, destination, staging path, source hash and processing-configuration fingerprint.
+4. Promote the completed staging directory with the existing no-replace rename, fsync the parent directory, and atomically advance the journal to `published`.
+5. Commit the SQLite transaction with `synchronous=FULL`, then remove the journal and fsync its parent directory.
+
+The journal is deliberately separate from SQLite: a filesystem rename and a database commit are not one atomic transaction. The journal makes the cross-resource boundary recoverable instead of pretending it is atomic.
+
+Before the next SQLite-backed import, recovery scans transaction journals. If a complete destination exists, recovery verifies its exact inventory, file sizes and SHA-256 hashes, operation ID, source hash and configuration fingerprint, then idempotently replays per-record exact hashes, SimHash signatures, shingle sets and group/split assignments into SQLite. If the destination does not exist, recovery discards the abandoned staging directory and journal. Replaying after an already completed SQLite commit is safe because the index uses unique keys and insert-if-absent semantics.
+
+This covers process termination before promotion, after promotion but before SQLite commit, and after SQLite commit but before journal cleanup, provided the same dataset root and SQLite index are available for recovery. An invalid or ambiguous journal fails closed and requires operator investigation; recovery does not delete a published version whose integrity check fails. In-memory indexes are process-local and cannot provide cross-process recovery; use the persistent SQLite index when deduplication state must survive process restarts.
+
+### Processing checkpoints
+
+This round does **not** add byte-offset resume checkpoints. Recovery reconciles publication and deduplication state, but an interrupted import that never published still restarts processing from the beginning of the pinned source. JSONL.GZ and arbitrary adapter resume boundaries remain unsupported. The source hash and configuration fingerprint are journalled so recovery cannot silently attach an unrelated operation to a published version.
+
+### Held-out handling and audit
+
+The final held-out JSONL file is created with owner-only file permissions (`0600`) inside a private staging directory, and the training reader rejects symbolic-link split files and symbolic-link version directories. The explicit evaluation reader appends and fsyncs a separate access event containing the evaluation-run ID, dataset version, held-out file hash and timestamp before yielding records.
+
+These controls reduce accidental exposure and provide an audit trail, but they are **not a security boundary against another process running as the same operating-system user**. The application still stores split files in one version directory. Before real held-out evaluation, place the final evaluation data in separately permissioned storage owned by a dedicated OS identity or service, and give the training process no read permission. The application does not claim to enforce that deployment boundary itself.
+
+### Deduplication memory and SQLite behaviour
+
+The in-memory index now records only per-transaction mutations for rollback rather than copying its complete exact, group, LSH and shingle structures at transaction start. Rollback cost and temporary memory therefore scale with the current import's mutations rather than the entire pre-existing index.
+
+SQLite continues to use WAL mode, explicit write transactions, full synchronous commit durability and a 30-second busy timeout. Its writer transaction still spans an import, so concurrent writers are serialised for the duration of processing. The new `database_metrics()` method reports row counts, page count, page size and database bytes. It does not replace host-level I/O or RSS profiling, and no concurrency throughput improvement is claimed.
+
+### Benchmark contamination interface
+
+`ipad_llm.contamination` provides a deterministic, dependency-free screening interface. It indexes explicitly supplied development-benchmark questions, answers and passages; it can flag known benchmark identifiers, normalised exact matches and high-overlap token n-grams. Matches include method labels, overlap score, hashes and a bounded candidate preview so reviewers can adjudicate likely false positives.
+
+The detector refuses benchmark references not marked as development benchmarks and refuses corpus candidates marked `final_held_out`. It does not load final held-out answers. It does not understand meaning: token n-gram overlap can catch some lightly reworded questions, answers and passages, but cannot reliably identify deep paraphrases or conceptually equivalent content. It is a review queue generator, not proof of contamination or independence. No embedding model, external service or model download is used.
+
+### Synthetic performance measurement
+
+Run the opt-in synthetic benchmark from the repository root:
+
+```bash
+uv run python scripts/benchmark_dataset_engine.py --records 10000 100000 1000000
+```
+
+The script generates local synthetic JSONL only and reports elapsed time, records/s, tokens/s, Python `tracemalloc` peak, SQLite row/page metrics, dataset storage and SQLite/WAL storage. Use `--near-candidates` to change the bounded LSH candidate limit. Timing includes source generation only outside the measured processing interval; processing timing includes quality checks, tokenisation, deduplication, JSONL writes, hashing and publication.
+
+The reported Python allocation peak excludes native SQLite allocations and process RSS. Results are hardware/filesystem/Python/SQLite dependent. The script does not impose arbitrary pass/fail throughput targets. One-million-record runs are opt-in and may require substantial time, disk space and memory. No benchmark result should be quoted until the command has actually run on a named environment; projections must be labelled separately.
