@@ -344,7 +344,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
     def candidate_limit(self) -> int:
         return self._max_candidates
 
-    def begin_transaction(self) -> None:        if self._transaction_active:
+    def begin_transaction(self) -> None:
+        if self._transaction_active:
             raise RuntimeError("SQLite duplicate-index transaction already active")
         requested_at = time.perf_counter()
         self._connection.execute("BEGIN IMMEDIATE")
