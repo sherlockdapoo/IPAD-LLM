@@ -252,7 +252,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         near_similarity_threshold: float = 0.85,
     ) -> None:
         if max_candidate_checks < 1:
-            raise ValueError("max_candidate_checks cannot be negative")
+            raise ValueError("max_candidate_checks must be positive")
         super().__init__(
             max_near_candidates=max_candidate_checks,
             near_similarity_threshold=near_similarity_threshold,
@@ -373,13 +373,13 @@ class SQLiteDuplicateIndex(DuplicateIndex):
     def check_and_add(
         self,
         text: str,
-        max_hamming_distance: int = 3,
+        max_hamming_distance: int = 6,
         *,
         split: str | None = None,
         group_id: str | None = None,
     ) -> str | None:
-        if not 0 <= max_hamming_distance <= 3:
-            raise ValueError("max_hamming_distance must be between 0 and 3")
+        if not 0 <= max_hamming_distance <= 6:
+            raise ValueError("max_hamming_distance must be between 0 and 6")
         normalised = " ".join(text.casefold().split())
         digest = stable_hash(normalised)
         group_digest = stable_hash(group_id) if group_id else None
