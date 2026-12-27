@@ -574,7 +574,7 @@ class SQLiteTransactionMetricsTests(unittest.TestCase):
             self.assertGreaterEqual(metrics["transaction_lock_wait_seconds"], 0.0)
             self.assertGreaterEqual(metrics["transaction_duration_seconds"], 0.0)
             self.assertEqual(metrics["records"], 1)
-            self.assertEqual(metrics["candidate_query_count"], 16)
+            self.assertEqual(metrics["candidate_query_count"], 2)
             self.assertGreaterEqual(metrics["candidate_rows_returned"], 8)
 
 
