@@ -9,11 +9,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import stat
+from datetime import datetime, timezone
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
+
+from ipad_llm.windows_security import secure_private_path
 
 
 class CrossSplitAuditError(ValueError):
@@ -108,32 +113,52 @@ def audit_cross_split_fingerprints(
     max_hamming_distance: int = 3,
     minimum_jaccard: float = 0.85,
     max_findings: int = 100_000,
+    max_candidates_per_band: int = 50_000,
 ) -> CrossSplitAuditReport:
-    """Compare training and held-out fingerprints without changing either corpus."""
-    if not 0 <= max_hamming_distance <= 3 or not 0 < minimum_jaccard <= 1 or max_findings < 1:
+    """Compare non-content fingerprints; overflow aborts rather than hiding matches."""
+    if (
+        not 0 <= max_hamming_distance <= 3
+        or not 0 < minimum_jaccard <= 1
+        or max_findings < 1
+        or max_candidates_per_band < 1
+    ):
         raise CrossSplitAuditError("Invalid cross-split audit limits")
     training = list(_fingerprints(training_records, "training"))
     held_out = list(_fingerprints(held_out_records, "final_held_out"))
     exact: dict[str, list[Fingerprint]] = {}
-    for item in training:
+    bands: dict[tuple[int, int], list[int]] = {}
+    for index, item in enumerate(training):
         exact.setdefault(item.digest, []).append(item)
+        for band_index in range(8):
+            value = (item.signature >> (band_index * 8)) & 0xFF
+            bands.setdefault((band_index, value), []).append(index)
     findings: list[CrossSplitFinding] = []
     exact_count = 0
     near_count = 0
     for protected in held_out:
-        candidates = exact.get(protected.digest, ())
-        for candidate in candidates:
+        exact_candidates = exact.get(protected.digest, ())
+        for candidate in exact_candidates:
             exact_count += 1
             findings.append(CrossSplitFinding(
                 candidate.record_id_hash, protected.record_id_hash,
                 candidate.source_id_hash, protected.source_id_hash,
                 "exact", 1.0, 0,
             ))
-        if candidates:
+        if exact_candidates:
             if len(findings) >= max_findings:
                 raise CrossSplitAuditError("Finding limit exceeded; audit is incomplete")
             continue
-        for candidate in training:
+        candidate_indexes: set[int] = set()
+        for band_index in range(8):
+            value = (protected.signature >> (band_index * 8)) & 0xFF
+            bucket = bands.get((band_index, value), ())
+            if len(bucket) > max_candidates_per_band:
+                raise CrossSplitAuditError(
+                    "Cross-split LSH bucket limit exceeded; audit is incomplete"
+                )
+            candidate_indexes.update(bucket)
+        for candidate_index in candidate_indexes:
+            candidate = training[candidate_index]
             distance = (candidate.signature ^ protected.signature).bit_count()
             if distance > max_hamming_distance:
                 continue
@@ -157,28 +182,98 @@ def audit_cross_split_fingerprints(
         findings=tuple(findings),
     )
 
+def _sha256(path: Path) -> tuple[str, int]:
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+            size += len(chunk)
+    return digest.hexdigest(), size
+
+def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) -> None:
+    audit_path = version_dir.parent / ".evaluation-access.jsonl"
+    if audit_path.is_symlink():
+        raise CrossSplitAuditError("Evaluation audit log cannot be a symlink")
+    flags = os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(audit_path, flags, 0o600)
+    try:
+        if hasattr(os, "fchmod"):
+            os.fchmod(descriptor, 0o600)
+        event = {
+            "event": "cross_split_fingerprint_audit",
+            "evaluation_run_id": evaluation_run_id,
+            "dataset_version": version_dir.name,
+            "held_out_sha256": digest,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+        os.write(descriptor, (json.dumps(event, sort_keys=True) + "\\n").encode("utf-8"))
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+    if os.name == "nt":
+        secure_private_path(audit_path, directory=False)
 
 def audit_published_version(
     version_dir: str | Path,
     *,
+    evaluation_run_id: str,
+    acknowledge_isolation: bool,
     max_hamming_distance: int = 3,
     minimum_jaccard: float = 0.85,
     max_findings: int = 100_000,
+    max_candidates_per_band: int = 50_000,
 ) -> CrossSplitAuditReport:
-    """Run a controlled audit over a published version; never emits raw content."""
+    """Audit a published version only in an explicitly named evaluation context."""
+    if (
+        not acknowledge_isolation
+        or not isinstance(evaluation_run_id, str)
+        or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}", evaluation_run_id)
+    ):
+        raise CrossSplitAuditError("Explicit evaluation identity and isolation acknowledgement are required")
     root = Path(version_dir)
     if root.is_symlink() or not root.is_dir():
         raise CrossSplitAuditError("Dataset version directory is unsafe")
-    training = _read_jsonl(root / "training.jsonl", "training")
-    held_out = _read_jsonl(root / "final_held_out.jsonl", "final_held_out")
+    manifest_path = root / "dataset-manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise CrossSplitAuditError("Dataset manifest is missing or unsafe")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise CrossSplitAuditError("Dataset manifest cannot be read") from error
+    if not isinstance(manifest, dict) or manifest.get("status") != "complete":
+        raise CrossSplitAuditError("Only complete dataset versions can be audited")
+    files = manifest.get("files")
+    if not isinstance(files, dict):
+        raise CrossSplitAuditError("Dataset manifest file inventory is invalid")
+    training_path = root / "training.jsonl"
+    held_out_path = root / "final_held_out.jsonl"
+    for path in (training_path, held_out_path):
+        metadata = files.get(path.name)
+        if path.is_symlink() or not path.is_file() or not isinstance(metadata, dict):
+            raise CrossSplitAuditError("Audit input is missing or unsafe")
+        digest, size = _sha256(path)
+        if digest != metadata.get("sha256") or size != metadata.get("size_bytes"):
+            raise CrossSplitAuditError("Audit input failed manifest integrity verification")
+        if path == held_out_path:
+            if os.name == "nt":
+                secure_private_path(path, directory=False)
+            elif stat.S_IMODE(path.stat().st_mode) & 0o077:
+                raise CrossSplitAuditError("Held-out file permissions are not private")
+            held_out_digest = digest
+    if os.name == "nt":
+        secure_private_path(root, directory=True)
+    elif stat.S_IMODE(root.stat().st_mode) & 0o077:
+        raise CrossSplitAuditError("Dataset version directory permissions are not private")
+    _append_audit_event(root, evaluation_run_id, held_out_digest)
     return audit_cross_split_fingerprints(
-        training, held_out,
+        _read_jsonl(training_path, "training"),
+        _read_jsonl(held_out_path, "final_held_out"),
         max_hamming_distance=max_hamming_distance,
         minimum_jaccard=minimum_jaccard,
         max_findings=max_findings,
+        max_candidates_per_band=max_candidates_per_band,
     )
-
-
 def write_audit_report(report: CrossSplitAuditReport, destination: str | Path) -> Path:
     """Write a content-free report atomically; destination must be outside the version."""
     target = Path(destination)
