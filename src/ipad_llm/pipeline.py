@@ -125,7 +125,8 @@ def _atomic_write_json(path: Path, value: Mapping[str, Any]) -> None:
 def _fsync_staging_tree(staging: Path) -> None:
     for path in staging.iterdir():
         if path.is_file() and not path.is_symlink():
-            with path.open("rb") as stream:
+            with path.open("r+b") as stream:
+                stream.flush()
                 os.fsync(stream.fileno())
     _fsync_directory(staging)
 
