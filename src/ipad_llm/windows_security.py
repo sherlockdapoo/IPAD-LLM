@@ -42,7 +42,7 @@ def _current_user_sid() -> str:
         fields = next(csv.reader([line for line in output.splitlines() if line.strip()]))
     except (StopIteration, csv.Error) as error:
         raise WindowsSecurityError("Could not identify the current Windows user SID") from error
-    sid = next((field.strip() for field in fields if re.fullmatch(r"S-1-\\d+(?:-\\d+)+", field.strip())), None)
+    sid = next((field.strip() for field in fields if re.fullmatch(r"S-1-\d+(?:-\d+)+", field.strip())), None)
     if sid is None:
         raise WindowsSecurityError("Could not verify the current Windows user SID")
     return sid
