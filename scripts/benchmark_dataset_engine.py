@@ -105,8 +105,8 @@ def _process_peak_rss_bytes() -> int | None:
 
 
 def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, object]:
-    if record_count < 1 or near_candidates < 0:
-        raise ValueError("record_count must be positive and near_candidates non-negative")
+    if record_count < 1 or near_candidates < 1:
+        raise ValueError("record_count and near_candidates must be positive")
     with tempfile.TemporaryDirectory(prefix="ipad-llm-benchmark-") as temporary:
         root = Path(temporary)
         source_file = root / "synthetic.jsonl"
@@ -146,7 +146,7 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
                 text = synthetic_text(index_value)
                 dedup_index.check_and_add(
                     text,
-                    max_hamming_distance=3,
+                    max_hamming_distance=6,
                     split="training",
                     group_id=f"group-{index_value:09d}",
                 )
