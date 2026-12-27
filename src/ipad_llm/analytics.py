@@ -81,6 +81,12 @@ def read_analytics(version_dir: str | Path) -> CorpusAnalytics:
         path = root / name
         if path.is_symlink() or not path.is_file():
             raise DatasetError(f"Dataset artifact is missing or unsafe: {name}")
+        if name == "final_held_out.jsonl":
+            if path.stat().st_size != record.get("size_bytes"):
+                raise DatasetError("Protected held-out artifact size does not match its manifest")
+            # General analytics must not read final evaluation content. The
+            # dedicated evaluation reader verifies its hash and records access.
+            continue
         digest_builder = hashlib.sha256()
         with path.open("rb") as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b""):
