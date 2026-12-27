@@ -113,6 +113,11 @@ def _fsync_staging_tree(staging: Path) -> None:
     _fsync_directory(staging)
 
 
+def _index_identity(index: Any) -> str | None:
+    database_path = getattr(index, "database_path", None)
+    return str(Path(database_path).resolve()) if database_path is not None else None
+
+
 def _verify_published_version(directory: Path) -> dict[str, Any]:
     manifest_path = directory / "dataset-manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
@@ -269,6 +274,8 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         "staging": str(staging.resolve()),
                         "source_sha256": expected_source_hash,
                         "config_fingerprint": self.config.fingerprint(),
+                        "duplicate_index_path": _index_identity(self.duplicates),
+                        "held_out_duplicate_index_path": _index_identity(self.held_out_duplicates),
                         "created_at": utc_timestamp(),
                     },
                 )
@@ -502,6 +509,8 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         "staging": str(staging.resolve()),
                         "source_sha256": expected_source_hash,
                         "config_fingerprint": self.config.fingerprint(),
+                        "duplicate_index_path": _index_identity(self.duplicates),
+                        "held_out_duplicate_index_path": _index_identity(self.held_out_duplicates),
                         "created_at": utc_timestamp(),
                     },
                 )
@@ -519,6 +528,8 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         "staging": str(staging.resolve()),
                         "source_sha256": expected_source_hash,
                         "config_fingerprint": self.config.fingerprint(),
+                        "duplicate_index_path": _index_identity(self.duplicates),
+                        "held_out_duplicate_index_path": _index_identity(self.held_out_duplicates),
                         "created_at": utc_timestamp(),
                     },
                 )
@@ -548,14 +559,12 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
             lock_path.unlink(missing_ok=True)
 
     def recover_publications(self, output_root: str | Path) -> dict[str, int]:
-        """Reconcile durable publication journals with the persistent SQLite index.
-
-        A valid promoted version is authoritative: its deduplication rows are
-        replayed idempotently. A journal without a promoted version is an
-        abandoned pre-publication operation and its staging directory is removed.
-        """
-        recover = getattr(self.duplicates, "recover_published_version", None)
-        if not callable(recover):
+        """Reconcile journals against separately scoped persistent dedup indexes."""
+        training_recover = getattr(self.duplicates, "recover_published_version", None)
+        held_out_recover = getattr(
+            self.held_out_duplicates, "recover_published_version", None
+        )
+        if not callable(training_recover) and not callable(held_out_recover):
             return {"recovered": 0, "discarded": 0}
         root = Path(output_root).resolve()
         if not root.exists():
@@ -579,7 +588,7 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         raise DatasetError(
                             "A journal is locked by another host; recovery is deferred"
                         )
-                    if not isinstance(owner_pid, int):
+                    if type(owner_pid) is not int or owner_pid < 1:
                         raise DatasetError("Processing lock has no valid process ID")
                     try:
                         os.kill(owner_pid, 0)
@@ -600,6 +609,12 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                     or journal.get("state") not in {"processing", "prepared", "published"}
                 ):
                     raise DatasetError("Malformed publication journal")
+                if journal.get("duplicate_index_path") != _index_identity(self.duplicates):
+                    raise DatasetError("Publication journal refers to a different training duplicate index")
+                if journal.get("held_out_duplicate_index_path") != _index_identity(
+                    self.held_out_duplicates
+                ):
+                    raise DatasetError("Publication journal refers to a different held-out duplicate index")
                 destination = Path(journal["destination"]).resolve()
                 staging = Path(journal["staging"]).resolve()
                 if not destination.is_relative_to(root) or not staging.is_relative_to(root):
@@ -618,7 +633,20 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         "config_fingerprint"
                     ):
                         raise DatasetError("Published version configuration does not match journal")
-                    recover(destination)
+                    if callable(training_recover):
+                        training_recover(
+                            destination,
+                            splits=(
+                                "training",
+                                "training_validation",
+                                "development_benchmarks",
+                            ),
+                        )
+                    if callable(held_out_recover):
+                        held_out_recover(
+                            destination,
+                            splits=("final_held_out",),
+                        )
                     recovered += 1
                 else:
                     discarded += 1
@@ -627,9 +655,6 @@ def _verify_published_version(directory: Path) -> dict[str, Any]:
                         raise DatasetError("Unsafe abandoned staging directory")
                     shutil.rmtree(staging)
                 journal_path.unlink()
-                lock_path = journal_path.with_name(
-                    journal_path.name.removesuffix(".transaction.json") + ".processing.lock"
-                )
                 lock_path.unlink(missing_ok=True)
                 _fsync_directory(journal_path.parent)
             except (KeyError, OSError, TypeError, json.JSONDecodeError) as error:
