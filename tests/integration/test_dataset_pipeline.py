@@ -122,13 +122,14 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
             )
             destination = root / "processed" / "fixture__source-hash" / "v1"
             original_hash = pipeline_module._sha256_file
-            calls = 0
+            source_hash_calls = 0
 
             def mutate_after_initial_hash(path):
-                nonlocal calls
+                nonlocal source_hash_calls
                 digest = original_hash(path)
-                calls += 1
-                if calls == 1:
+                if Path(path) == source_file:
+                    source_hash_calls += 1
+                if source_hash_calls == 1 and Path(path) == source_file:
                     source_file.write_text(
                         json.dumps(
                             {
@@ -157,7 +158,7 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                             root / "processed",
                             version="v1",
                         )
-                self.assertEqual(calls, 2)
+                self.assertEqual(source_hash_calls, 2)
                 self.assertEqual(index.database_metrics()["records"], 0)
                 self.assertFalse(destination.exists())
 
