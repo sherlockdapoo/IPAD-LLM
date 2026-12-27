@@ -78,6 +78,24 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             metrics = index.database_metrics()
         _, peak_memory = tracemalloc.get_traced_memory()
         tracemalloc.stop()
+        dedup_database = root / "dedup-only.sqlite"
+        dedup_started = time.perf_counter()
+        with SQLiteDuplicateIndex(dedup_database, max_candidate_checks=near_candidates) as dedup_index:
+            dedup_index.begin_transaction()
+            for index_value in range(record_count):
+                text = (
+                    f"Synthetic record {index_value} explains topic {index_value % 997} "
+                    f"with distinct identifier {index_value * 7919} and repeatable benchmark content."
+                )
+                dedup_index.check_and_add(
+                    text,
+                    max_hamming_distance=3,
+                    split="training",
+                    group_id=f"group-{index_value:09d}",
+                )
+            dedup_index.commit_transaction()
+            dedup_metrics = dedup_index.database_metrics()
+        dedup_elapsed = time.perf_counter() - dedup_started
         recovery_database = root / "recovery.sqlite"
         recovery_started = time.perf_counter()
         with SQLiteDuplicateIndex(recovery_database, max_candidate_checks=near_candidates) as recovery_index:
@@ -104,6 +122,11 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             "peak_python_tracemalloc_bytes": peak_memory,
             "near_duplicate_candidate_limit_per_band": near_candidates,
             "sqlite": metrics,
+            "dedup_only_seconds": round(dedup_elapsed, 6),
+            "dedup_records_per_second": (
+                round(record_count / dedup_elapsed, 3) if dedup_elapsed else None
+            ),
+            "dedup_only_sqlite": dedup_metrics,
             "recovery_replay_seconds": round(recovery_elapsed, 6),
             "recovery_records_replayed": recovered_records,
             "recovery_records_per_second": (
@@ -112,6 +135,24 @@ def run_workload(record_count: int, *, near_candidates: int = 128) -> dict[str, 
             "recovery_sqlite": recovery_metrics,
             "dataset_storage_bytes": output_bytes,
             "sqlite_storage_bytes_including_wal": database_bytes,
+            "dedup_only_storage_bytes": sum(
+                path.stat().st_size
+                for path in (
+                    dedup_database,
+                    Path(f"{dedup_database}-wal"),
+                    Path(f"{dedup_database}-shm"),
+                )
+                if path.exists()
+            ),
+            "recovery_storage_bytes": sum(
+                path.stat().st_size
+                for path in (
+                    recovery_database,
+                    Path(f"{recovery_database}-wal"),
+                    Path(f"{recovery_database}-shm"),
+                )
+                if path.exists()
+            ),
             "total_storage_bytes": output_bytes + database_bytes,
             "measurements_are_synthetic": True,
             "limitations": [
