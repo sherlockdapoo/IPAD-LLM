@@ -1,4 +1,5 @@
 """Synthetic, opt-in dataset-engine benchmark; never downloads external data."""
+
 from __future__ import annotations
 
 import argparse
@@ -185,10 +186,7 @@ def main() -> None:
     )
     parser.add_argument("--near-candidates", type=int, default=128)
     args = parser.parse_args()
-    results = [
-        run_workload(count, near_candidates=args.near_candidates)
-        for count in args.records
-    ]
+    results = [run_workload(count, near_candidates=args.near_candidates) for count in args.records]
     print(json.dumps(results, indent=2, sort_keys=True))
 
 
