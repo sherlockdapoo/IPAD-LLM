@@ -107,7 +107,10 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                 json.dumps(
                     {
                         "id": "original",
-                        "text": "An original scientific explanation with enough words for quality checks.",
+                        "text": (
+                            "An original scientific explanation with enough words "
+                            "for quality checks."
+                        ),
                     }
                 )
                 + "\n",
@@ -130,7 +133,10 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                         json.dumps(
                             {
                                 "id": "mutated",
-                                "text": "A different scientific explanation with enough words for quality checks.",
+                                "text": (
+                                    "A different scientific explanation with enough words "
+                                    "for quality checks."
+                                ),
                             }
                         )
                         + "\n",
