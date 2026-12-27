@@ -221,7 +221,7 @@ class SemanticContaminationDetector:
                 field = evidence_fields.get(benchmark_id, self._first_field[benchmark_id])
                 scores = [value for value in methods.values() if isinstance(value, float)]
                 score = max(scores, default=1.0)
-                preview = candidate.text[:160].replace("\n", " ")
+                preview = _review_preview(candidate.text)
                 matches.append(
                     ContaminationMatch(
                         record_id=candidate.record_id,
