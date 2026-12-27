@@ -236,6 +236,7 @@ class WindowsAclTests(unittest.TestCase):
         self.assertTrue(_process_is_alive(os.getpid()))
         self.assertFalse(_process_is_alive(1_000_000_000))
 
+
 class NearDuplicateRecallTests(unittest.TestCase):
     def test_one_token_mutation_with_seven_bit_signature_distance_is_detected(self):
         original = " ".join(f"token{number}" for number in range(128))
