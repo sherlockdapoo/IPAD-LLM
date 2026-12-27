@@ -530,6 +530,7 @@ class PublicationRecoveryTests(unittest.TestCase):
             self.assertFalse(worker.is_alive())
             self.assertEqual(errors, [])
 
+
 class InMemoryDuplicateTransactionTests(unittest.TestCase):
     def test_rollback_uses_mutation_log_and_restores_index(self):
         from ipad_llm.quality import DuplicateIndex
@@ -544,12 +545,6 @@ class InMemoryDuplicateTransactionTests(unittest.TestCase):
         self.assertEqual(index._exact, {})
         self.assertEqual(index._shingles, {})
         self.assertIsNone(index.check_and_add(text))
-
-
-
-
-
-
 
 
 class SQLiteTransactionMetricsTests(unittest.TestCase):
@@ -567,6 +562,7 @@ class SQLiteTransactionMetricsTests(unittest.TestCase):
             self.assertGreaterEqual(metrics["transaction_lock_wait_seconds"], 0.0)
             self.assertGreaterEqual(metrics["transaction_duration_seconds"], 0.0)
             self.assertEqual(metrics["records"], 1)
+
 
 class HeldOutIndexSeparationTests(unittest.TestCase):
     def test_crash_recovery_replays_held_out_only_into_its_separate_index(self):
