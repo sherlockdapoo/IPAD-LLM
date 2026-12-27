@@ -516,10 +516,9 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                                 raise ValueError(
                                     "Recovered duplicate has a conflicting split assignment"
                                 )
-                if (
-                    byte_count != metadata.get("size_bytes")
-                    or digest_builder.hexdigest() != metadata.get("sha256")
-                ):
+                if byte_count != metadata.get(
+                    "size_bytes"
+                ) or digest_builder.hexdigest() != metadata.get("sha256"):
                     raise ValueError(f"Published split failed integrity verification: {split}")
         return inserted_count
 
