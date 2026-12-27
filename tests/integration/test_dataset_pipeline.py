@@ -292,3 +292,65 @@ class InMemoryDuplicateTransactionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HeldOutIsolationTests(unittest.TestCase):
+    def test_evaluation_reads_are_audited_and_training_rejects_symlinks(self):
+        import os
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "heldout.jsonl"
+            source_file.write_text(
+                json.dumps(
+                    {
+                        "id": "heldout-1",
+                        "text": "A protected benchmark record contains enough distinct words for testing.",
+                    }
+                )
+                + "\\n",
+                encoding="utf-8",
+            )
+            values = {
+                field: getattr(source("fixture/heldout"), field)
+                for field in source("fixture/heldout").__dataclass_fields__
+            }
+            from ipad_llm.datasets import DatasetSplit
+
+            values["fixed_split"] = DatasetSplit.HELD_OUT
+            values["evaluation_only"] = True
+            approved = SourceSpec(**values)
+            processor = DatasetProcessor(
+                ProcessingConfig(min_characters=10), IntegrationTokenizer()
+            )
+            version = processor.process_jsonl(
+                approved, source_file, root / "processed", version="v1"
+            )
+            heldout_path = version / "final_held_out.jsonl"
+            if os.name != "nt":
+                self.assertEqual(heldout_path.stat().st_mode & 0o777, 0o600)
+            list(
+                __import__("ipad_llm.pipeline", fromlist=["read_final_held_out_for_evaluation"])
+                .read_final_held_out_for_evaluation(
+                    version, evaluation_run_id="audit-test-001", acknowledge_isolation=True
+                )
+            )
+            audit = version.parent / ".evaluation-access.jsonl"
+            self.assertTrue(audit.is_file())
+            event = json.loads(audit.read_text(encoding="utf-8").splitlines()[0])
+            self.assertEqual(event["evaluation_run_id"], "audit-test-001")
+            self.assertEqual(event["event"], "final_held_out_read")
+            train_path = version / "training.jsonl"
+            link = version / "training-link.jsonl"
+            try:
+                link.symlink_to(heldout_path)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symbolic links are unavailable on this platform")
+            from ipad_llm.pipeline import read_training_split
+
+            with self.assertRaises(ValueError):
+                list(read_training_split(version, "training-link"))
+
+
+if __name__ == "__main__":
+    unittest.main()
