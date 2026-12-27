@@ -420,6 +420,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         }
         if not splits or any(split not in allowed_splits for split in splits):
             raise ValueError("Recovery requires an explicit set of supported dataset splits")
+        if self._transaction_active:
+            raise RuntimeError("Cannot recover a published version inside an active index transaction")
         root = Path(version_dir)
         manifest_path = root / "dataset-manifest.json"
         if root.is_symlink() or manifest_path.is_symlink() or not manifest_path.is_file():
