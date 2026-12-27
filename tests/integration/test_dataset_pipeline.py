@@ -110,7 +110,7 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                         "text": "An original scientific explanation with enough words for quality checks.",
                     }
                 )
-                + "\\n",
+                + "\n",
                 encoding="utf-8",
             )
             config = ProcessingConfig(min_characters=20, near_duplicate_hamming_distance=0)
@@ -130,7 +130,7 @@ class DatasetEngineIntegrationTests(unittest.TestCase):
                                 "text": "A different scientific explanation with enough words for quality checks.",
                             }
                         )
-                        + "\\n",
+                        + "\n",
                         encoding="utf-8",
                     )
                 return digest
