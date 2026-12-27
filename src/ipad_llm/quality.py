@@ -288,6 +288,9 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         )
         self._connection.commit()
         self._transaction_active = False
+        self._transaction_started_at: float | None = None
+        self.last_transaction_duration_seconds: float | None = None
+        self.last_transaction_lock_wait_seconds: float | None = None
 
     def begin_transaction(self) -> None:
         if self._transaction_active:
