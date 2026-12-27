@@ -446,6 +446,68 @@ if __name__ == "__main__":
 
 
 class HeldOutIndexSeparationTests(unittest.TestCase):
+    def test_crash_recovery_replays_held_out_only_into_its_separate_index(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "heldout.jsonl"
+            text = "A protected evaluation record remains in its isolated persistent index."
+            source_file.write_text(
+                json.dumps({"id": "heldout-recovery", "text": text}) + "\n",
+                encoding="utf-8",
+            )
+            training_db = root / "training.sqlite"
+            heldout_db = root / "evaluation.sqlite"
+            with (
+                SQLiteDuplicateIndex(training_db) as training_index,
+                SQLiteDuplicateIndex(heldout_db) as heldout_index,
+            ):
+                processor = DatasetProcessor(
+                    ProcessingConfig(min_characters=10),
+                    IntegrationTokenizer(),
+                    duplicate_index=training_index,
+                    held_out_duplicate_index=heldout_index,
+                )
+                with patch.object(
+                    training_index,
+                    "commit_transaction",
+                    side_effect=SystemExit("crash between index commits"),
+                ):
+                    with self.assertRaises(SystemExit):
+                        processor.process_jsonl(
+                            source(
+                                "fixture/heldout-recovery",
+                                fixed_split=DatasetSplit.HELD_OUT,
+                                evaluation_only=True,
+                            ),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+            with (
+                SQLiteDuplicateIndex(training_db) as training_index,
+                SQLiteDuplicateIndex(heldout_db) as heldout_index,
+            ):
+                processor = DatasetProcessor(
+                    ProcessingConfig(min_characters=10),
+                    IntegrationTokenizer(),
+                    duplicate_index=training_index,
+                    held_out_duplicate_index=heldout_index,
+                )
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 1, "discarded": 0},
+                )
+                self.assertEqual(training_index.database_metrics()["records"], 0)
+                self.assertEqual(heldout_index.database_metrics()["records"], 1)
+                self.assertEqual(
+                    heldout_index.check_and_add(
+                        text,
+                        split=DatasetSplit.HELD_OUT.value,
+                        group_id="heldout-recovery",
+                    ),
+                    "exact_duplicate",
+                )
+
     def test_held_out_records_never_enter_training_duplicate_index(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
