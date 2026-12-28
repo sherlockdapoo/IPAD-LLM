@@ -9,16 +9,19 @@ training-parameter selection, or model tuning.
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import re
 import stat
+from contextlib import ExitStack
 from datetime import UTC, datetime
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
+from ipad_llm.snapshots import SnapshotIntegrityError, verified_snapshot
 from ipad_llm.windows_security import secure_private_path
 
 
@@ -101,29 +104,16 @@ def _fingerprints(
         )
 
 
-def _open_regular_file(path: Path, *, binary: bool):
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-    if os.name == "nt":
-        flags |= getattr(os, "O_BINARY", 0)
+def _read_jsonl(snapshot: BinaryIO, expected_split: str) -> Iterator[dict[str, Any]]:
+    snapshot.seek(0)
+    wrapper = io.TextIOWrapper(snapshot, encoding="utf-8")
     try:
-        descriptor = os.open(path, flags)
-    except OSError as error:
-        raise CrossSplitAuditError("Audit input cannot be opened safely") from error
-    if not stat.S_ISREG(os.fstat(descriptor).st_mode):
-        os.close(descriptor)
-        raise CrossSplitAuditError("Audit input must be a regular file")
-    if binary:
-        return os.fdopen(descriptor, "rb")
-    return os.fdopen(descriptor, "r", encoding="utf-8")
-
-
-def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
-    if path.is_symlink() or not path.is_file():
-        raise CrossSplitAuditError("Audit input must be a regular, non-symlink file")
-    with _open_regular_file(path, binary=False) as stream:
-        for line in stream:
+        for line in wrapper:
             if line.strip():
-                value = json.loads(line)
+                try:
+                    value = json.loads(line)
+                except json.JSONDecodeError as error:
+                    raise CrossSplitAuditError("Audit input contains invalid JSONL") from error
                 if not isinstance(value, dict):
                     raise CrossSplitAuditError("Audit JSONL rows must be objects")
                 if value.get("chunk_index") == 0:
@@ -135,6 +125,10 @@ def _read_jsonl(path: Path, expected_split: str) -> Iterator[dict[str, Any]]:
                     if value.get("split") not in allowed:
                         raise CrossSplitAuditError("Audit JSONL row has an unexpected split")
                     yield value
+    except UnicodeError as error:
+        raise CrossSplitAuditError("Audit input is not valid UTF-8 JSONL") from error
+    finally:
+        wrapper.detach()
 
 
 def audit_cross_split_fingerprints(
@@ -232,16 +226,6 @@ def audit_cross_split_fingerprints(
     )
 
 
-def _sha256(path: Path) -> tuple[str, int]:
-    digest = hashlib.sha256()
-    size = 0
-    with _open_regular_file(path, binary=True) as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-            size += len(chunk)
-    return digest.hexdigest(), size
-
-
 def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) -> None:
     audit_path = version_dir.parent / ".evaluation-access.jsonl"
     if audit_path.is_symlink():
@@ -303,6 +287,8 @@ def audit_published_version(
     manifest_path = root / "dataset-manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise CrossSplitAuditError("Dataset manifest is missing or unsafe")
+    if os.name == "nt":
+        secure_private_path(manifest_path, directory=False)
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
@@ -320,7 +306,6 @@ def audit_published_version(
     held_out_path = root / "final_held_out.jsonl"
     if os.name == "nt":
         secure_private_path(root, directory=True)
-        secure_private_path(held_out_path, directory=False)
     else:
         if stat.S_IMODE(root.stat().st_mode) & 0o077:
             raise CrossSplitAuditError("Dataset version directory permissions are not private")
@@ -328,24 +313,42 @@ def audit_published_version(
             raise CrossSplitAuditError("Held-out audit input is missing or unsafe")
         if stat.S_IMODE(held_out_path.stat().st_mode) & 0o077:
             raise CrossSplitAuditError("Held-out file permissions are not private")
-    for path in (*training_paths, held_out_path):
-        metadata = files.get(path.name)
-        if path.is_symlink() or not path.is_file() or not isinstance(metadata, dict):
-            raise CrossSplitAuditError("Audit input is missing or unsafe")
-        digest, size = _sha256(path)
-        if digest != metadata.get("sha256") or size != metadata.get("size_bytes"):
-            raise CrossSplitAuditError("Audit input failed manifest integrity verification")
-        if path == held_out_path:
-            held_out_digest = digest
-    _append_audit_event(root, evaluation_run_id, held_out_digest)
-    return audit_cross_split_fingerprints(
-        (record for path in training_paths for record in _read_jsonl(path, "non_held_out")),
-        _read_jsonl(held_out_path, "final_held_out"),
-        max_hamming_distance=max_hamming_distance,
-        minimum_jaccard=minimum_jaccard,
-        max_findings=max_findings,
-        max_candidates_per_band=max_candidates_per_band,
-    )
+    with ExitStack() as snapshots:
+        verified_files = {}
+        for path in (*training_paths, held_out_path):
+            metadata = files.get(path.name)
+            if path.is_symlink() or not path.is_file() or not isinstance(metadata, dict):
+                raise CrossSplitAuditError("Audit input is missing or unsafe")
+            digest = metadata.get("sha256")
+            size = metadata.get("size_bytes")
+            if (
+                not isinstance(digest, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", digest)
+                or type(size) is not int
+                or size < 0
+            ):
+                raise CrossSplitAuditError("Audit input manifest metadata is invalid")
+            try:
+                verified_files[path.name] = snapshots.enter_context(
+                    verified_snapshot(path, digest, size)
+                )
+            except SnapshotIntegrityError as error:
+                raise CrossSplitAuditError(
+                    "Audit input failed manifest integrity verification"
+                ) from error
+        _append_audit_event(root, evaluation_run_id, files[held_out_path.name]["sha256"])
+        return audit_cross_split_fingerprints(
+            (
+                record
+                for path in training_paths
+                for record in _read_jsonl(verified_files[path.name], "non_held_out")
+            ),
+            _read_jsonl(verified_files[held_out_path.name], "final_held_out"),
+            max_hamming_distance=max_hamming_distance,
+            minimum_jaccard=minimum_jaccard,
+            max_findings=max_findings,
+            max_candidates_per_band=max_candidates_per_band,
+        )
 
 
 def write_audit_report(

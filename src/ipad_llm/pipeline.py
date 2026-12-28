@@ -34,6 +34,7 @@ from ipad_llm.datasets import (
     write_jsonl,
 )
 from ipad_llm.quality import DuplicateIndex, GroupAssignmentRegistry, assess_quality
+from ipad_llm.snapshots import SnapshotIntegrityError, verified_snapshot
 from ipad_llm.windows_security import secure_private_path
 
 
@@ -1067,6 +1068,8 @@ def read_final_held_out_for_evaluation(
     version_path = Path(version_dir)
     if version_path.is_symlink():
         raise ProtectedEvaluationError("Dataset version directories cannot be symbolic links")
+    if os.name == "nt":
+        secure_private_path(version_path, directory=True)
     path = version_path / f"{DatasetSplit.HELD_OUT.value}.jsonl"
     if path.is_symlink():
         raise ProtectedEvaluationError("Evaluation reader refuses symbolic-link held-out files")
@@ -1075,24 +1078,19 @@ def read_final_held_out_for_evaluation(
     audit_path = version_path.parent / ".evaluation-access.jsonl"
     if audit_path.is_symlink():
         raise ProtectedEvaluationError("Evaluation audit log cannot be a symbolic link")
-    held_out_descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
-    held_out_stream = os.fdopen(held_out_descriptor, "rb")
-    if not stat.S_ISREG(os.fstat(held_out_descriptor).st_mode):
-        held_out_stream.close()
-        raise ProtectedEvaluationError("Held-out evaluation artifact must be a regular file")
-    digest = hashlib.sha256()
-    for chunk in iter(lambda: held_out_stream.read(1024 * 1024), b""):
-        digest.update(chunk)
-    held_out_stream.seek(0)
     manifest_path = version_path / "dataset-manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
-        held_out_stream.close()
         raise DatasetError("Held-out evaluation manifest is missing or unsafe")
+    if os.name == "nt":
+        secure_private_path(manifest_path, directory=False)
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except Exception:
-        held_out_stream.close()
-        raise
+        manifest_descriptor = os.open(manifest_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+        with os.fdopen(manifest_descriptor, "r", encoding="utf-8") as manifest_stream:
+            if not stat.S_ISREG(os.fstat(manifest_descriptor).st_mode):
+                raise DatasetError("Held-out evaluation manifest must be a regular file")
+            manifest = json.load(manifest_stream)
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise DatasetError("Held-out evaluation manifest is unreadable") from error
     file_inventory = manifest.get("files") if isinstance(manifest, dict) else None
     file_metadata = file_inventory.get(path.name) if isinstance(file_inventory, dict) else None
     if (
@@ -1100,42 +1098,68 @@ def read_final_held_out_for_evaluation(
         or manifest.get("status") != "complete"
         or not isinstance(file_metadata, dict)
         or not isinstance(file_metadata.get("sha256"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", file_metadata["sha256"])
         or type(file_metadata.get("size_bytes")) is not int
-        or file_metadata.get("sha256") != digest.hexdigest()
-        or file_metadata.get("size_bytes") != os.fstat(held_out_descriptor).st_size
+        or file_metadata.get("size_bytes") < 0
     ):
-        held_out_stream.close()
-        raise DatasetError("Held-out evaluation artifact failed manifest integrity verification")
-    audit = {
-        "event": "final_held_out_read",
-        "evaluation_run_id": evaluation_run_id,
-        "dataset_version": version_path.name,
-        "held_out_sha256": digest.hexdigest(),
-        "timestamp": utc_timestamp(),
-    }
+        raise DatasetError("Held-out evaluation manifest metadata is invalid")
+
     try:
-        audit_descriptor = os.open(
-            audit_path,
-            os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
-            0o600,
+        snapshot_context = verified_snapshot(
+            path, file_metadata["sha256"], file_metadata["size_bytes"]
         )
-    except Exception:
-        held_out_stream.close()
-        raise
-    try:
-        if hasattr(os, "fchmod"):
-            os.fchmod(audit_descriptor, 0o600)
-        os.write(
-            audit_descriptor,
-            (json.dumps(audit, sort_keys=True) + "\n").encode("utf-8"),
-        )
-        os.fsync(audit_descriptor)
-    except Exception:
-        held_out_stream.close()
-        raise
-    finally:
-        os.close(audit_descriptor)
-    with io.TextIOWrapper(held_out_stream, encoding="utf-8") as stream:
-        for line in stream:
-            if line.strip():
-                yield json.loads(line)
+        with snapshot_context as snapshot:
+            audit = {
+                "event": "final_held_out_read",
+                "evaluation_run_id": evaluation_run_id,
+                "dataset_version": version_path.name,
+                "held_out_sha256": file_metadata["sha256"],
+                "timestamp": utc_timestamp(),
+            }
+            audit_descriptor = os.open(
+                audit_path,
+                os.O_CREAT | os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0),
+                0o600,
+            )
+            try:
+                if hasattr(os, "fchmod"):
+                    os.fchmod(audit_descriptor, 0o600)
+                os.write(
+                    audit_descriptor,
+                    (json.dumps(audit, sort_keys=True) + "\n").encode("utf-8"),
+                )
+                os.fsync(audit_descriptor)
+            finally:
+                os.close(audit_descriptor)
+
+            with io.TextIOWrapper(snapshot, encoding="utf-8") as stream:
+                try:
+                    for line_number, line in enumerate(stream, start=1):
+                        if not line.strip():
+                            continue
+                        try:
+                            record = json.loads(line)
+                        except json.JSONDecodeError as error:
+                            raise DatasetError(
+                                f"Held-out evaluation artifact contains invalid JSON "
+                                f"on line {line_number}"
+                            ) from error
+                        if not isinstance(record, dict):
+                            raise DatasetError(
+                                f"Held-out evaluation artifact row must be an object "
+                                f"on line {line_number}"
+                            )
+                        if record.get("split") != DatasetSplit.HELD_OUT.value:
+                            raise DatasetError(
+                                f"Held-out evaluation artifact contains a record assigned "
+                                f"to another split on line {line_number}"
+                            )
+                        yield record
+                except UnicodeError as error:
+                    raise DatasetError(
+                        "Held-out evaluation artifact is not valid UTF-8 JSONL"
+                    ) from error
+    except SnapshotIntegrityError as error:
+        raise DatasetError(
+            "Held-out evaluation artifact failed manifest integrity verification"
+        ) from error

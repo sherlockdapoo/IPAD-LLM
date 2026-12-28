@@ -13,6 +13,7 @@ from ipad_llm.cross_split_audit import (
     write_audit_report,
 )
 from ipad_llm.quality import DuplicateIndex, DuplicateIndexCapacityError, SQLiteDuplicateIndex
+from ipad_llm.snapshots import SnapshotIntegrityError, verified_snapshot
 from ipad_llm.windows_security import WindowsSecurityError, secure_private_path
 
 
@@ -27,7 +28,145 @@ def fingerprint(record_id, split, digest, signature, shingles):
     }
 
 
+class VerifiedSnapshotTests(unittest.TestCase):
+    def test_manifest_mismatch_rejects_snapshot_and_cleans_temporary_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source.jsonl"
+            payload = b'{"split":"final_held_out"}\n'
+            source.write_bytes(payload)
+            real_temporary_directory = tempfile.TemporaryDirectory
+            directories = []
+
+            def track_directory(*args, **kwargs):
+                directory = real_temporary_directory(*args, **kwargs)
+                directories.append(Path(directory.name))
+                return directory
+
+            with patch(
+                "ipad_llm.snapshots.tempfile.TemporaryDirectory",
+                side_effect=track_directory,
+            ):
+                with self.assertRaises(SnapshotIntegrityError):
+                    with verified_snapshot(source, "0" * 64, len(payload)):
+                        self.fail("a mismatched snapshot must not be yielded")
+            self.assertEqual(len(directories), 1)
+            self.assertFalse(directories[0].exists())
+
+
 class CrossSplitFingerprintAuditTests(unittest.TestCase):
+    def _write_published_version(self, root):
+        version = root / "version-snapshot"
+        version.mkdir(mode=0o700)
+        rows = {
+            "training.jsonl": fingerprint(
+                "train-id", "training", "a" * 64, "0" * 16, ["alpha beta gamma"]
+            ),
+            "training_validation.jsonl": fingerprint(
+                "validation-id", "training_validation", "b" * 64, "1" * 16, []
+            ),
+            "development_benchmarks.jsonl": fingerprint(
+                "dev-id", "development_benchmarks", "c" * 64, "2" * 16, []
+            ),
+            "final_held_out.jsonl": fingerprint(
+                "heldout-id", "final_held_out", "a" * 64, "0" * 16, ["alpha beta gamma"]
+            ),
+        }
+        files = {}
+        for name, row in rows.items():
+            row["chunk_index"] = 0
+            payload = (json.dumps(row) + "\n").encode("utf-8")
+            artifact = version / name
+            artifact.write_bytes(payload)
+            files[name] = {
+                "sha256": hashlib.sha256(payload).hexdigest(),
+                "size_bytes": len(payload),
+            }
+        if os.name != "nt":
+            (version / "final_held_out.jsonl").chmod(0o600)
+        (version / "dataset-manifest.json").write_text(
+            json.dumps({"status": "complete", "files": files}), encoding="utf-8"
+        )
+        return version
+
+    def test_published_audit_compares_verified_snapshots_after_source_replacement(self):
+        import ipad_llm.cross_split_audit as audit_module
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version = self._write_published_version(root)
+            held_out = version / "final_held_out.jsonl"
+            original_bytes = held_out.read_bytes()
+            replacement_bytes = original_bytes.replace(b"heldout-id", b"heldout-xx")
+            self.assertEqual(len(original_bytes), len(replacement_bytes))
+            original_read_jsonl = audit_module._read_jsonl
+            changed = False
+
+            def replace_source_after_snapshots(snapshot, expected_split):
+                nonlocal changed
+                if not changed:
+                    held_out.write_bytes(replacement_bytes)
+                    changed = True
+                yield from original_read_jsonl(snapshot, expected_split)
+
+            real_temporary_directory = tempfile.TemporaryDirectory
+            directories = []
+
+            def track_directory(*args, **kwargs):
+                directory = real_temporary_directory(*args, **kwargs)
+                directories.append(Path(directory.name))
+                return directory
+
+            with (
+                patch.object(
+                    audit_module, "_read_jsonl", side_effect=replace_source_after_snapshots
+                ),
+                patch(
+                    "ipad_llm.snapshots.tempfile.TemporaryDirectory",
+                    side_effect=track_directory,
+                ),
+            ):
+                report = audit_published_version(
+                    version,
+                    evaluation_run_id="snapshot-audit-1",
+                    acknowledge_isolation=True,
+                )
+            self.assertEqual(report.exact_matches, 1)
+            self.assertTrue(changed)
+            self.assertEqual(len(directories), 4)
+            self.assertTrue(all(not directory.exists() for directory in directories))
+
+    def test_published_audit_cleans_snapshots_after_comparison_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version = self._write_published_version(root)
+            real_temporary_directory = tempfile.TemporaryDirectory
+            directories = []
+
+            def track_directory(*args, **kwargs):
+                directory = real_temporary_directory(*args, **kwargs)
+                directories.append(Path(directory.name))
+                return directory
+
+            with (
+                patch(
+                    "ipad_llm.snapshots.tempfile.TemporaryDirectory",
+                    side_effect=track_directory,
+                ),
+                patch(
+                    "ipad_llm.cross_split_audit.audit_cross_split_fingerprints",
+                    side_effect=CrossSplitAuditError("synthetic comparison failure"),
+                ),
+            ):
+                with self.assertRaisesRegex(CrossSplitAuditError, "synthetic comparison"):
+                    audit_published_version(
+                        version,
+                        evaluation_run_id="snapshot-audit-error",
+                        acknowledge_isolation=True,
+                    )
+            self.assertEqual(len(directories), 4)
+            self.assertTrue(all(not directory.exists() for directory in directories))
+
     def test_exact_match_reports_only_hashed_identifiers(self):
         digest = "a" * 64
         training = [

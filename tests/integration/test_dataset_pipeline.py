@@ -1,4 +1,6 @@
+import hashlib
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -1077,6 +1079,137 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
 
 
 class HeldOutIsolationTests(unittest.TestCase):
+    def _write_evaluation_version(self, root, payload):
+        version = root / "version-verified"
+        version.mkdir(mode=0o700)
+        held_out = version / "final_held_out.jsonl"
+        held_out.write_bytes(payload)
+        if os.name != "nt":
+            held_out.chmod(0o600)
+        manifest = {
+            "status": "complete",
+            "files": {
+                held_out.name: {
+                    "sha256": hashlib.sha256(payload).hexdigest(),
+                    "size_bytes": len(payload),
+                }
+            },
+        }
+        (version / "dataset-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        return version, held_out
+
+    def test_evaluation_uses_verified_snapshot_after_same_length_source_replacement(self):
+        from contextlib import contextmanager
+
+        from ipad_llm.pipeline import read_final_held_out_for_evaluation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original = b'{"id":"old","split":"final_held_out"}\n'
+            replacement = b'{"id":"new","split":"final_held_out"}\n'
+            self.assertEqual(len(original), len(replacement))
+            version, held_out = self._write_evaluation_version(root, original)
+            make_snapshot = pipeline_module.verified_snapshot
+
+            @contextmanager
+            def snapshot_then_replace(path, expected_sha256, expected_size):
+                with make_snapshot(path, expected_sha256, expected_size) as snapshot:
+                    held_out.write_bytes(replacement)
+                    yield snapshot
+
+            with patch("ipad_llm.pipeline.verified_snapshot", side_effect=snapshot_then_replace):
+                records = list(
+                    read_final_held_out_for_evaluation(
+                        version,
+                        evaluation_run_id="snapshot-test-1",
+                        acknowledge_isolation=True,
+                    )
+                )
+            self.assertEqual(records[0]["id"], "old")
+            self.assertEqual(held_out.read_bytes(), replacement)
+
+    def test_evaluation_reader_validates_every_row_before_yielding_it(self):
+        from ipad_llm.pipeline import read_final_held_out_for_evaluation
+
+        invalid_rows = [
+            b'{"id":"bad","split":"training"}\n',
+            b'{"id":"bad","split":"training_validation"}\n',
+            b'{"id":"bad","split":"development"}\n',
+            b"[]\n",
+            b"{invalid json\n",
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version, _ = self._write_evaluation_version(
+                root, b'{"id":"good","split":"final_held_out"}\n'
+            )
+            accepted = list(
+                read_final_held_out_for_evaluation(
+                    version,
+                    evaluation_run_id="row-validation-good",
+                    acknowledge_isolation=True,
+                )
+            )
+            self.assertEqual(accepted, [{"id": "good", "split": "final_held_out"}])
+
+            held_out = version / "final_held_out.jsonl"
+            for index, invalid in enumerate(invalid_rows):
+                with self.subTest(invalid=invalid):
+                    payload = b'{"id":"good","split":"final_held_out"}\n' + invalid
+                    held_out.write_bytes(payload)
+                    if os.name != "nt":
+                        held_out.chmod(0o600)
+                    manifest = {
+                        "status": "complete",
+                        "files": {
+                            held_out.name: {
+                                "sha256": hashlib.sha256(payload).hexdigest(),
+                                "size_bytes": len(payload),
+                            }
+                        },
+                    }
+                    (version / "dataset-manifest.json").write_text(
+                        json.dumps(manifest), encoding="utf-8"
+                    )
+                    iterator = read_final_held_out_for_evaluation(
+                        version,
+                        evaluation_run_id=f"row-validation-{index}",
+                        acknowledge_isolation=True,
+                    )
+                    self.assertEqual(next(iterator), {"id": "good", "split": "final_held_out"})
+                    with self.assertRaises(DatasetError):
+                        next(iterator)
+                    iterator.close()
+
+    def test_early_evaluation_iterator_close_cleans_up_snapshot(self):
+        from ipad_llm.pipeline import read_final_held_out_for_evaluation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payload = b'{"id":"first","split":"final_held_out"}\n'
+            version, _ = self._write_evaluation_version(root, payload)
+            real_temporary_directory = tempfile.TemporaryDirectory
+            directories = []
+
+            def track_directory(*args, **kwargs):
+                directory = real_temporary_directory(*args, **kwargs)
+                directories.append(Path(directory.name))
+                return directory
+
+            with patch(
+                "ipad_llm.snapshots.tempfile.TemporaryDirectory",
+                side_effect=track_directory,
+            ):
+                iterator = read_final_held_out_for_evaluation(
+                    version,
+                    evaluation_run_id="snapshot-cleanup-1",
+                    acknowledge_isolation=True,
+                )
+                self.assertEqual(next(iterator)["id"], "first")
+                iterator.close()
+            self.assertEqual(len(directories), 1)
+            self.assertFalse(directories[0].exists())
+
     def test_evaluation_reads_are_audited_and_training_rejects_symlinks(self):
         import os
 
