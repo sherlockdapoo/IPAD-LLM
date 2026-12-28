@@ -139,6 +139,21 @@ class DuplicateIndex:
                                     bucket.pop(band_value, None)
         self._transaction_undo = None
 
+    def group_assignment(self, group_id: str) -> str | None:
+        """Return the known split for a group without changing text-dedup state."""
+        return self._groups.get(stable_hash(group_id))
+
+    def register_group_assignment(self, group_id: str, split: str) -> None:
+        """Persist a group assignment independently from text deduplication."""
+        digest = stable_hash(group_id)
+        previous = self._groups.get(digest)
+        if previous is not None and previous != split:
+            raise ValueError("Group already belongs to a different split")
+        if previous is None:
+            self._groups[digest] = split
+            if self._transaction_undo is not None:
+                self._transaction_undo.append(("group", digest))
+
     def check_and_add(
         self,
         text: str,
@@ -379,6 +394,36 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             self._transaction_active = False
             self._transaction_started_at = None
 
+    def group_assignment(self, group_id: str) -> str | None:
+        """Return the known split for a group without changing text-dedup state."""
+        row = self._connection.execute(
+            "SELECT split FROM groups WHERE group_hash = ?", (stable_hash(group_id),)
+        ).fetchone()
+        return row[0] if row else None
+
+    def register_group_assignment(self, group_id: str, split: str) -> None:
+        """Persist a group assignment independently from text deduplication."""
+        digest = stable_hash(group_id)
+        if self._transaction_active:
+            self._connection.execute(
+                "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",
+                (digest, split),
+            )
+            row = self._connection.execute(
+                "SELECT split FROM groups WHERE group_hash = ?", (digest,)
+            ).fetchone()
+        else:
+            with self._connection:
+                self._connection.execute(
+                    "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",
+                    (digest, split),
+                )
+                row = self._connection.execute(
+                    "SELECT split FROM groups WHERE group_hash = ?", (digest,)
+                ).fetchone()
+        if row is None or row[0] != split:
+            raise ValueError("Group already belongs to a different split")
+
     def check_and_add(
         self,
         text: str,
@@ -498,6 +543,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
             "training_validation",
             "development_benchmarks",
         ),
+        group_splits: tuple[str, ...] | None = None,
     ) -> int:
         """Idempotently reconcile only the explicitly selected dataset splits."""
         allowed_splits = {
@@ -522,9 +568,13 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         file_inventory = manifest.get("files")
         if not isinstance(file_inventory, dict):
             raise ValueError("Published dataset has no valid file inventory")
+        selected_group_splits = group_splits if group_splits is not None else splits
+        if not selected_group_splits or any(split not in allowed_splits for split in selected_group_splits):
+            raise ValueError("Recovery requires supported group split assignments")
         inserted_count = 0
         with self._connection:
-            for split in splits:
+            for split in dict.fromkeys((*selected_group_splits, *splits)):
+                recover_records = split in splits
                 path = root / f"{split}.jsonl"
                 metadata = file_inventory.get(path.name)
                 if (
@@ -576,6 +626,8 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                         ).fetchone()
                         if group_row is None or group_row[0] != assigned_split:
                             raise ValueError("Recovered group has a conflicting split assignment")
+                        if not recover_records:
+                            continue
                         cursor = self._connection.execute(
                             """
                             INSERT OR IGNORE INTO records(digest, signature, shingles, split)
