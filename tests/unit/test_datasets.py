@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -520,6 +521,69 @@ class DatasetPipelineTests(unittest.TestCase):
                         version, evaluation_run_id="eval", acknowledge_isolation=False
                     )
                 )
+
+
+    def test_training_reader_rejects_artifact_hash_mismatch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=12)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+
+            training_file = version / "training.jsonl"
+            training_file.write_text(
+                training_file.read_text(encoding="utf-8") + "{}\\n",
+                encoding="utf-8",
+            )
+
+            with self.assertRaises(DatasetError):
+                list(read_training_split(version, DatasetSplit.TRAIN))
+
+    def test_training_reader_rejects_records_from_another_split(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=12)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+
+            training_file = version / "training.jsonl"
+            record = {
+                "record_id": "injected-held-out-record",
+                "split": DatasetSplit.HELD_OUT.value,
+            }
+            payload = json.dumps(record) + "\\n"
+            training_file.write_text(payload, encoding="utf-8")
+
+            manifest_path = version / "dataset-manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["files"]["training.jsonl"]["sha256"] = hashlib.sha256(
+                payload.encode("utf-8")
+            ).hexdigest()
+            manifest["files"]["training.jsonl"]["size_bytes"] = len(
+                payload.encode("utf-8")
+            )
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            with self.assertRaises(DatasetError):
+                list(read_training_split(version, DatasetSplit.TRAIN))
+
+    def test_training_reader_rejects_missing_manifest(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "source.jsonl"
+            self.write_source(source_file, count=12)
+            version = self.processor.process_jsonl(
+                approved_source(), source_file, root / "processed", version="v1"
+            )
+
+            (version / "dataset-manifest.json").unlink()
+
+            with self.assertRaises(DatasetError):
+                list(read_training_split(version, DatasetSplit.TRAIN))
 
 
 class CurriculumTests(unittest.TestCase):
