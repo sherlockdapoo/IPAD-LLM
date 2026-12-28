@@ -817,7 +817,7 @@ def _append_held_out_access_audit(
 def read_training_split(
     version_dir: str | Path, split: DatasetSplit | str
 ) -> Iterator[dict[str, Any]]:
-    """Stream a non-held-out split; training callers cannot request the protected split."""
+    """Stream a manifest-verified non-held-out split from a stable snapshot."""
     try:
         selected_split = DatasetSplit(split)
     except (TypeError, ValueError) as error:
@@ -826,20 +826,88 @@ def read_training_split(
         raise ProtectedEvaluationError(
             "Final held-out data is unavailable to training or general-purpose readers"
         )
+
     version_path = Path(version_dir)
-    if version_path.is_symlink():
-        raise ProtectedEvaluationError("Dataset version directories cannot be symbolic links")
+    if version_path.is_symlink() or not version_path.is_dir():
+        raise ProtectedEvaluationError("Dataset version directory must be a real directory")
+
+    manifest_path = version_path / "dataset-manifest.json"
+    if manifest_path.is_symlink():
+        raise DatasetError("Training reader refuses a symbolic-link manifest")
+    try:
+        manifest_descriptor = os.open(
+            manifest_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+        )
+    except FileNotFoundError as error:
+        raise DatasetError("Training reader requires a dataset manifest") from error
+    with os.fdopen(manifest_descriptor, "r", encoding="utf-8") as manifest_stream:
+        if not stat.S_ISREG(os.fstat(manifest_descriptor).st_mode):
+            raise DatasetError("Training manifest must be a regular file")
+        try:
+            manifest = json.load(manifest_stream)
+        except (OSError, UnicodeError, json.JSONDecodeError) as error:
+            raise DatasetError("Training dataset manifest is unreadable") from error
+
+    files = manifest.get("files") if isinstance(manifest, dict) else None
+    metadata = files.get(f"{selected_split.value}.jsonl") if isinstance(files, dict) else None
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("status") != "complete"
+        or not isinstance(metadata, dict)
+        or not isinstance(metadata.get("sha256"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", metadata["sha256"])
+        or type(metadata.get("size_bytes")) is not int
+        or metadata["size_bytes"] < 0
+    ):
+        raise DatasetError("Training split is absent from a valid complete manifest")
+
     path = version_path / f"{selected_split.value}.jsonl"
     if path.is_symlink():
         raise ProtectedEvaluationError("Training readers refuse symbolic-link split files")
-    if not path.is_file():
-        raise FileNotFoundError(path)
-    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
-    with os.fdopen(descriptor, "r", encoding="utf-8") as stream:
-        for line in stream:
-            if line.strip():
-                yield json.loads(line)
+    try:
+        descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    except FileNotFoundError as error:
+        raise DatasetError("Manifest-listed training artifact is missing") from error
 
+    # Copy to a private temporary snapshot while hashing. Consumers never receive
+    # records until the complete source artifact has passed integrity checks.
+    with os.fdopen(descriptor, "rb") as source_stream, tempfile.TemporaryFile(mode="w+b") as snapshot:
+        initial_stat = os.fstat(descriptor)
+        if not stat.S_ISREG(initial_stat.st_mode):
+            raise DatasetError("Training split artifact must be a regular file")
+        digest = hashlib.sha256()
+        size = 0
+        for chunk in iter(lambda: source_stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+            size += len(chunk)
+            snapshot.write(chunk)
+        final_stat = os.fstat(descriptor)
+        if (
+            digest.hexdigest() != metadata["sha256"]
+            or size != metadata["size_bytes"]
+            or initial_stat.st_size != final_stat.st_size
+            or initial_stat.st_mtime_ns != final_stat.st_mtime_ns
+            or initial_stat.st_ino != final_stat.st_ino
+        ):
+            raise DatasetError("Training split artifact failed manifest integrity verification")
+
+        snapshot.seek(0)
+        with io.TextIOWrapper(snapshot, encoding="utf-8") as stream:
+            for line_number, line in enumerate(stream, start=1):
+                if not line.strip():
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError as error:
+                    raise DatasetError(
+                        f"Training split contains invalid JSON on line {line_number}"
+                    ) from error
+                if not isinstance(record, dict) or record.get("split") != selected_split.value:
+                    raise DatasetError(
+                        f"Training split contains a record assigned to another split "
+                        f"on line {line_number}"
+                    )
+                yield record
 
 def read_final_held_out_for_evaluation(
     version_dir: str | Path, *, evaluation_run_id: str, acknowledge_isolation: bool
