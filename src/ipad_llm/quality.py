@@ -569,7 +569,9 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         if not isinstance(file_inventory, dict):
             raise ValueError("Published dataset has no valid file inventory")
         selected_group_splits = group_splits if group_splits is not None else splits
-        if not selected_group_splits or any(split not in allowed_splits for split in selected_group_splits):
+        if not selected_group_splits or any(
+            split not in allowed_splits for split in selected_group_splits
+        ):
             raise ValueError("Recovery requires supported group split assignments")
         inserted_count = 0
         with self._connection:
