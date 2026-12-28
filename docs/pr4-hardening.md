@@ -14,6 +14,8 @@ The authoritative group-assignment registry lives in a dedicated private directo
 
 On POSIX, the existing private staging directory and held-out file modes remain in place. The Windows ACL path does not weaken Linux permissions.
 
+Before final held-out evaluation, POSIX readers and cross-split audits reject symlinked path components, require a private version directory and held-out source file, and recheck the opened held-out file's mode before copying it. This detects permission drift in published artifacts. The path walk is not anchored to directory descriptors, so a hostile same-user process could still race a parent-directory replacement between validation and file open. Snapshot hashing ensures consumed bytes match the manifest; the permission checks are not protection against hostile same-user filesystem races.
+
 The Windows lock-owner liveness check uses `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)` and `GetExitCodeProcess`; it does not call `os.kill(pid, 0)`, because Windows defines signal value zero as `CTRL_C_EVENT`. POSIX retains the conventional `os.kill(pid, 0)` existence check. Access-denied Windows process queries are treated as active/unknown, so recovery fails closed.
 
 ## Windows publication and durability

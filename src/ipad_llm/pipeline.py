@@ -34,7 +34,12 @@ from ipad_llm.datasets import (
     write_jsonl,
 )
 from ipad_llm.quality import DuplicateIndex, GroupAssignmentRegistry, assess_quality
-from ipad_llm.snapshots import SnapshotIntegrityError, verified_snapshot
+from ipad_llm.snapshots import (
+    SnapshotIntegrityError,
+    verified_snapshot,
+    verify_private_directory,
+    verify_private_file,
+)
 from ipad_llm.windows_security import secure_private_path
 
 
@@ -1066,15 +1071,22 @@ def read_final_held_out_for_evaluation(
             "Explicit evaluation-run identity and isolation acknowledgement are required"
         )
     version_path = Path(version_dir)
-    if version_path.is_symlink():
-        raise ProtectedEvaluationError("Dataset version directories cannot be symbolic links")
-    if os.name == "nt":
-        secure_private_path(version_path, directory=True)
+    try:
+        verify_private_directory(version_path)
+    except SnapshotIntegrityError as error:
+        raise ProtectedEvaluationError(
+            "Dataset version directory must be private and contain no symlinks or unsafe paths"
+        ) from error
     path = version_path / f"{DatasetSplit.HELD_OUT.value}.jsonl"
     if path.is_symlink():
         raise ProtectedEvaluationError("Evaluation reader refuses symbolic-link held-out files")
     if not path.is_file():
         raise FileNotFoundError(path)
+    if os.name != "nt":
+        try:
+            verify_private_file(path)
+        except SnapshotIntegrityError as error:
+            raise DatasetError("Held-out source file must be private and regular") from error
     audit_path = version_path.parent / ".evaluation-access.jsonl"
     if audit_path.is_symlink():
         raise ProtectedEvaluationError("Evaluation audit log cannot be a symbolic link")
@@ -1106,7 +1118,10 @@ def read_final_held_out_for_evaluation(
 
     try:
         snapshot_context = verified_snapshot(
-            path, file_metadata["sha256"], file_metadata["size_bytes"]
+            path,
+            file_metadata["sha256"],
+            file_metadata["size_bytes"],
+            require_private_source=True,
         )
         with snapshot_context as snapshot:
             audit = {

@@ -18,9 +18,68 @@ class SnapshotIntegrityError(ValueError):
     """Raised when copied file bytes do not match their manifest metadata."""
 
 
+def _reject_symlink_components(path: Path) -> None:
+    candidate = Path(os.path.abspath(path))
+    for component in (candidate, *candidate.parents):
+        try:
+            info = os.lstat(component)
+        except OSError as error:
+            raise SnapshotIntegrityError(
+                "Could not inspect every protected path component"
+            ) from error
+        if component.is_symlink() or getattr(info, "st_file_attributes", 0) & 0x0400:
+            raise SnapshotIntegrityError(
+                "Protected paths cannot contain symlinks or reparse points"
+            )
+
+
+def verify_private_directory(path: str | Path) -> None:
+    """Verify a private directory and reject unsafe path components."""
+    path = Path(path)
+    if os.name == "nt":
+        try:
+            secure_private_path(path, directory=True)
+        except OSError as error:
+            raise SnapshotIntegrityError(
+                "Could not inspect protected directory permissions"
+            ) from error
+        return
+
+    _reject_symlink_components(path)
+    try:
+        info = os.lstat(path)
+    except OSError as error:
+        raise SnapshotIntegrityError("Could not inspect protected directory permissions") from error
+    if not stat.S_ISDIR(info.st_mode) or stat.S_IMODE(info.st_mode) & 0o077:
+        raise SnapshotIntegrityError("Published dataset directory permissions are not private")
+
+
+def verify_private_file(path: str | Path) -> None:
+    """Verify a private regular file and reject unsafe path components."""
+    path = Path(path)
+    if os.name == "nt":
+        try:
+            secure_private_path(path, directory=False)
+        except OSError as error:
+            raise SnapshotIntegrityError("Could not inspect protected file permissions") from error
+        return
+
+    _reject_symlink_components(path)
+    try:
+        info = os.lstat(path)
+    except OSError as error:
+        raise SnapshotIntegrityError("Could not inspect protected file permissions") from error
+    if not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) & 0o077:
+        raise SnapshotIntegrityError("Held-out source file permissions are not private")
+
+
 @contextmanager
 def verified_snapshot(
-    source_path: str | Path, expected_sha256: str, expected_size: int
+    source_path: str | Path,
+    expected_sha256: str,
+    expected_size: int,
+    *,
+    require_private_source: bool = False,
 ) -> Iterator[BinaryIO]:
     """Yield a private temporary copy only after validating the copied bytes."""
     source_path = Path(source_path)
@@ -57,6 +116,8 @@ def verified_snapshot(
                 raise SnapshotIntegrityError("Integrity snapshot source cannot be a symlink")
             if os.name == "nt":
                 secure_private_path(source_path, directory=False)
+            else:
+                _reject_symlink_components(source_path)
             source_flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
             try:
                 source_descriptor = os.open(source_path, source_flags)
@@ -69,6 +130,12 @@ def verified_snapshot(
                 initial_stat = os.fstat(source_descriptor)
                 if not stat.S_ISREG(initial_stat.st_mode):
                     raise SnapshotIntegrityError("Integrity snapshot source must be a regular file")
+                if (
+                    require_private_source
+                    and os.name != "nt"
+                    and stat.S_IMODE(initial_stat.st_mode) & 0o077
+                ):
+                    raise SnapshotIntegrityError("Held-out source file permissions are not private")
                 digest = hashlib.sha256()
                 size = 0
                 for chunk in iter(lambda: source.read(1024 * 1024), b""):
@@ -83,6 +150,11 @@ def verified_snapshot(
                 or initial_stat.st_size != final_stat.st_size
                 or initial_stat.st_mtime_ns != final_stat.st_mtime_ns
                 or initial_stat.st_ino != final_stat.st_ino
+                or (
+                    require_private_source
+                    and os.name != "nt"
+                    and stat.S_IMODE(final_stat.st_mode) & 0o077
+                )
             ):
                 raise SnapshotIntegrityError(
                     "Copied dataset artifact failed manifest integrity verification"

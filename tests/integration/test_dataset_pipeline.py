@@ -1112,8 +1112,15 @@ class HeldOutIsolationTests(unittest.TestCase):
             make_snapshot = pipeline_module.verified_snapshot
 
             @contextmanager
-            def snapshot_then_replace(path, expected_sha256, expected_size):
-                with make_snapshot(path, expected_sha256, expected_size) as snapshot:
+            def snapshot_then_replace(
+                path, expected_sha256, expected_size, *, require_private_source=False
+            ):
+                with make_snapshot(
+                    path,
+                    expected_sha256,
+                    expected_size,
+                    require_private_source=require_private_source,
+                ) as snapshot:
                     held_out.write_bytes(replacement)
                     yield snapshot
 
@@ -1209,6 +1216,91 @@ class HeldOutIsolationTests(unittest.TestCase):
                 iterator.close()
             self.assertEqual(len(directories), 1)
             self.assertFalse(directories[0].exists())
+
+    @unittest.skipIf(os.name == "nt", "POSIX permission bits are not Windows ACLs")
+    def test_evaluation_rejects_permissive_version_directory(self):
+        from ipad_llm.pipeline import read_final_held_out_for_evaluation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version, _ = self._write_evaluation_version(
+                root, b'{"id":"held","split":"final_held_out"}\n'
+            )
+            version.chmod(0o755)
+            with self.assertRaisesRegex(DatasetError, "private"):
+                list(
+                    read_final_held_out_for_evaluation(
+                        version,
+                        evaluation_run_id="unsafe-directory",
+                        acknowledge_isolation=True,
+                    )
+                )
+
+    @unittest.skipIf(os.name == "nt", "POSIX permission bits are not Windows ACLs")
+    def test_evaluation_rejects_permissive_held_out_source_file(self):
+        from ipad_llm.pipeline import read_final_held_out_for_evaluation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version, held_out = self._write_evaluation_version(
+                root, b'{"id":"held","split":"final_held_out"}\n'
+            )
+            held_out.chmod(0o644)
+            with self.assertRaisesRegex(DatasetError, "private"):
+                list(
+                    read_final_held_out_for_evaluation(
+                        version,
+                        evaluation_run_id="unsafe-source-mode",
+                        acknowledge_isolation=True,
+                    )
+                )
+
+    @unittest.skipIf(os.name == "nt", "POSIX symlink path test")
+    def test_evaluation_rejects_symlinked_parent_component(self):
+        from ipad_llm.pipeline import read_final_held_out_for_evaluation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target_parent = root / "actual"
+            target_parent.mkdir(mode=0o700)
+            version, _ = self._write_evaluation_version(
+                target_parent, b'{"id":"held","split":"final_held_out"}\n'
+            )
+            linked_parent = root / "linked"
+            try:
+                linked_parent.symlink_to(target_parent, target_is_directory=True)
+            except (OSError, NotImplementedError) as error:
+                self.skipTest(f"Directory symlink creation is unavailable: {error}")
+            with self.assertRaisesRegex(DatasetError, "symlink|symbolic"):
+                list(
+                    read_final_held_out_for_evaluation(
+                        linked_parent / version.name,
+                        evaluation_run_id="symlink-parent",
+                        acknowledge_isolation=True,
+                    )
+                )
+
+    @unittest.skipIf(os.name == "nt", "POSIX permission inspection test")
+    def test_evaluation_fails_closed_when_permission_inspection_fails(self):
+        from ipad_llm.pipeline import read_final_held_out_for_evaluation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            version, _ = self._write_evaluation_version(
+                root, b'{"id":"held","split":"final_held_out"}\n'
+            )
+            with patch(
+                "ipad_llm.snapshots.os.lstat",
+                side_effect=PermissionError("synthetic permission inspection failure"),
+            ):
+                with self.assertRaises(DatasetError):
+                    list(
+                        read_final_held_out_for_evaluation(
+                            version,
+                            evaluation_run_id="permission-inspection-failure",
+                            acknowledge_isolation=True,
+                        )
+                    )
 
     def test_evaluation_reads_are_audited_and_training_rejects_symlinks(self):
         import os

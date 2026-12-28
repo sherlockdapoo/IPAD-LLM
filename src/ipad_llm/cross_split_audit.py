@@ -13,7 +13,6 @@ import io
 import json
 import os
 import re
-import stat
 from contextlib import ExitStack
 from datetime import UTC, datetime
 from collections.abc import Iterable, Iterator, Mapping
@@ -21,7 +20,12 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, BinaryIO
 
-from ipad_llm.snapshots import SnapshotIntegrityError, verified_snapshot
+from ipad_llm.snapshots import (
+    SnapshotIntegrityError,
+    verified_snapshot,
+    verify_private_directory,
+    verify_private_file,
+)
 from ipad_llm.windows_security import secure_private_path
 
 
@@ -253,13 +257,6 @@ def _append_audit_event(version_dir: Path, evaluation_run_id: str, digest: str) 
         secure_private_path(audit_path, directory=False)
 
 
-def _reject_symlink_components(path: Path) -> None:
-    candidate = Path(os.path.abspath(path))
-    for component in (candidate, *candidate.parents):
-        if component.is_symlink():
-            raise CrossSplitAuditError("Dataset version paths cannot contain symlink components")
-
-
 def audit_published_version(
     version_dir: str | Path,
     *,
@@ -282,8 +279,12 @@ def audit_published_version(
     root = Path(version_dir)
     if root.is_symlink() or not root.is_dir():
         raise CrossSplitAuditError("Dataset version directory is unsafe")
-    if os.name != "nt":
-        _reject_symlink_components(root)
+    try:
+        verify_private_directory(root)
+    except SnapshotIntegrityError as error:
+        raise CrossSplitAuditError(
+            "Dataset version directory must be private and contain no symlinks or unsafe paths"
+        ) from error
     manifest_path = root / "dataset-manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise CrossSplitAuditError("Dataset manifest is missing or unsafe")
@@ -304,15 +305,13 @@ def audit_published_version(
         root / "development_benchmarks.jsonl",
     )
     held_out_path = root / "final_held_out.jsonl"
-    if os.name == "nt":
-        secure_private_path(root, directory=True)
-    else:
-        if stat.S_IMODE(root.stat().st_mode) & 0o077:
-            raise CrossSplitAuditError("Dataset version directory permissions are not private")
-        if held_out_path.is_symlink() or not held_out_path.is_file():
-            raise CrossSplitAuditError("Held-out audit input is missing or unsafe")
-        if stat.S_IMODE(held_out_path.stat().st_mode) & 0o077:
-            raise CrossSplitAuditError("Held-out file permissions are not private")
+    if held_out_path.is_symlink() or not held_out_path.is_file():
+        raise CrossSplitAuditError("Held-out audit input is missing or unsafe")
+    if os.name != "nt":
+        try:
+            verify_private_file(held_out_path)
+        except SnapshotIntegrityError as error:
+            raise CrossSplitAuditError("Held-out file permissions or path are unsafe") from error
     with ExitStack() as snapshots:
         verified_files = {}
         for path in (*training_paths, held_out_path):
@@ -330,7 +329,12 @@ def audit_published_version(
                 raise CrossSplitAuditError("Audit input manifest metadata is invalid")
             try:
                 verified_files[path.name] = snapshots.enter_context(
-                    verified_snapshot(path, digest, size)
+                    verified_snapshot(
+                        path,
+                        digest,
+                        size,
+                        require_private_source=path == held_out_path,
+                    )
                 )
             except SnapshotIntegrityError as error:
                 raise CrossSplitAuditError(
