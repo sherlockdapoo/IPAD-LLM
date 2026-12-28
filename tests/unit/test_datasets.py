@@ -375,7 +375,7 @@ class DatasetPipelineTests(unittest.TestCase):
                     "group_id": shared_group,
                     "category": "general_language",
                     "text": "A training conversation with distinct content and enough words.",
-                }) + "\\n",
+                }) + "\n",
                 encoding="utf-8",
             )
             held_out_source_file.write_text(
@@ -384,7 +384,7 @@ class DatasetPipelineTests(unittest.TestCase):
                     "group_id": shared_group,
                     "category": "general_language",
                     "text": "A separate held out conversation with entirely different wording.",
-                }) + "\\n",
+                }) + "\n",
                 encoding="utf-8",
             )
 
