@@ -375,21 +375,27 @@ class DatasetPipelineTests(unittest.TestCase):
             held_out_source_file = root / "held-out-source.jsonl"
             shared_group = "conversation-shared-across-sources"
             training_source_file.write_text(
-                json.dumps({
-                    "id": "training-record",
-                    "group_id": shared_group,
-                    "category": "general_language",
-                    "text": "A training conversation with distinct content and enough words.",
-                }) + "\n",
+                json.dumps(
+                    {
+                        "id": "training-record",
+                        "group_id": shared_group,
+                        "category": "general_language",
+                        "text": "A training conversation with distinct content and enough words.",
+                    }
+                )
+                + "\n",
                 encoding="utf-8",
             )
             held_out_source_file.write_text(
-                json.dumps({
-                    "id": "held-out-record",
-                    "group_id": shared_group,
-                    "category": "general_language",
-                    "text": "A separate held out conversation with entirely different wording.",
-                }) + "\n",
+                json.dumps(
+                    {
+                        "id": "held-out-record",
+                        "group_id": shared_group,
+                        "category": "general_language",
+                        "text": "A separate held out conversation with entirely different wording.",
+                    }
+                )
+                + "\n",
                 encoding="utf-8",
             )
 
@@ -432,21 +438,27 @@ class DatasetPipelineTests(unittest.TestCase):
             held_out_file = root / "held-out.jsonl"
             shared_group = "persistent-shared-conversation-group"
             training_file.write_text(
-                json.dumps({
-                    "id": "persistent-training-record",
-                    "group_id": shared_group,
-                    "category": "general_language",
-                    "text": "Training source contains distinct and sufficiently long content.",
-                }) + "\n",
+                json.dumps(
+                    {
+                        "id": "persistent-training-record",
+                        "group_id": shared_group,
+                        "category": "general_language",
+                        "text": "Training source contains distinct and sufficiently long content.",
+                    }
+                )
+                + "\n",
                 encoding="utf-8",
             )
             held_out_file.write_text(
-                json.dumps({
-                    "id": "persistent-held-out-record",
-                    "group_id": shared_group,
-                    "category": "general_language",
-                    "text": "Held out source contains different and sufficiently long content.",
-                }) + "\n",
+                json.dumps(
+                    {
+                        "id": "persistent-held-out-record",
+                        "group_id": shared_group,
+                        "category": "general_language",
+                        "text": "Held out source contains different and sufficiently long content.",
+                    }
+                )
+                + "\n",
                 encoding="utf-8",
             )
             training_values = {
@@ -467,9 +479,10 @@ class DatasetPipelineTests(unittest.TestCase):
             )
             training_db = root / "training-index.sqlite"
             held_out_db = root / "held-out-index.sqlite"
-            with SQLiteDuplicateIndex(training_db) as training_index, SQLiteDuplicateIndex(
-                held_out_db
-            ) as held_out_index:
+            with (
+                SQLiteDuplicateIndex(training_db) as training_index,
+                SQLiteDuplicateIndex(held_out_db) as held_out_index,
+            ):
                 processor = DatasetProcessor(
                     self.config,
                     FakeTokenizer(),
@@ -480,9 +493,10 @@ class DatasetPipelineTests(unittest.TestCase):
                     SourceSpec(**training_values), training_file, root / "processed", version="v1"
                 )
 
-            with SQLiteDuplicateIndex(training_db) as training_index, SQLiteDuplicateIndex(
-                held_out_db
-            ) as held_out_index:
+            with (
+                SQLiteDuplicateIndex(training_db) as training_index,
+                SQLiteDuplicateIndex(held_out_db) as held_out_index,
+            ):
                 processor = DatasetProcessor(
                     self.config,
                     FakeTokenizer(),
@@ -498,9 +512,10 @@ class DatasetPipelineTests(unittest.TestCase):
 
             manifest = json.loads((held_out_version / "dataset-manifest.json").read_text())
             self.assertEqual(manifest["statistics"]["accepted_records"], 0)
-            self.assertEqual(manifest["statistics"]["rejections_by_reason"], {
-                "conflicting_group_split_assignment": 1
-            })
+            self.assertEqual(
+                manifest["statistics"]["rejections_by_reason"],
+                {"conflicting_group_split_assignment": 1},
+            )
 
     def test_fixed_source_split_prevents_benchmark_records_entering_training(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -661,7 +676,6 @@ class DatasetPipelineTests(unittest.TestCase):
                     )
                 )
 
-
     def test_training_reader_rejects_artifact_hash_mismatch(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -702,9 +716,7 @@ class DatasetPipelineTests(unittest.TestCase):
             manifest["files"]["training.jsonl"]["sha256"] = hashlib.sha256(
                 payload.encode("utf-8")
             ).hexdigest()
-            manifest["files"]["training.jsonl"]["size_bytes"] = len(
-                payload.encode("utf-8")
-            )
+            manifest["files"]["training.jsonl"]["size_bytes"] = len(payload.encode("utf-8"))
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
             with self.assertRaises(DatasetError):
@@ -816,9 +828,7 @@ class GroupAssignmentRegistryTests(unittest.TestCase):
                 self.assertEqual(registry.migrate_from_indexes(training, held_out), 2)
                 self.assertEqual(registry.migrate_from_indexes(training, held_out), 0)
                 self.assertEqual(registry.group_assignment("legacy-training"), "training")
-                self.assertEqual(
-                    registry.group_assignment("legacy-held-out"), "final_held_out"
-                )
+                self.assertEqual(registry.group_assignment("legacy-held-out"), "final_held_out")
                 self.assertEqual(training.group_assignment("legacy-training"), "training")
                 self.assertEqual(held_out.group_assignment("legacy-held-out"), "final_held_out")
 
@@ -834,9 +844,7 @@ class GroupAssignmentRegistryTests(unittest.TestCase):
                 row = registry._connection.execute(
                     "SELECT group_hash, split FROM group_assignments"
                 ).fetchone()
-                self.assertEqual(
-                    row, (hashlib.sha256(group_id.encode()).hexdigest(), "training")
-                )
+                self.assertEqual(row, (hashlib.sha256(group_id.encode()).hexdigest(), "training"))
                 self.assertNotIn(group_id, row[0])
             with GroupAssignmentRegistry(database) as reopened:
                 self.assertEqual(reopened.group_assignment(group_id), DatasetSplit.TRAIN.value)

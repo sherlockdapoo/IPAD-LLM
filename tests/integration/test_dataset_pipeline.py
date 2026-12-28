@@ -1047,9 +1047,7 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
                 self.assertEqual(heldout_index.database_metrics()["records"], 1)
                 self.assertIsNone(training_index.group_assignment("training-1"))
                 self.assertIsNone(heldout_index.group_assignment("training-1"))
-                self.assertEqual(
-                    registry.group_assignment("training-1"), DatasetSplit.TRAIN.value
-                )
+                self.assertEqual(registry.group_assignment("training-1"), DatasetSplit.TRAIN.value)
                 self.assertEqual(
                     training_index.check_and_add(training_text, split="training"),
                     "exact_duplicate",

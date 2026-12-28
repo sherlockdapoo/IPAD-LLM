@@ -434,9 +434,7 @@ class DatasetProcessor:
                 for split in DatasetSplit
             }
             rejected_path = (staging / "rejected.jsonl").open("w", encoding="utf-8")
-            assignments_path = (staging / "group-assignments.jsonl").open(
-                "w", encoding="utf-8"
-            )
+            assignments_path = (staging / "group-assignments.jsonl").open("w", encoding="utf-8")
             try:
                 for raw in selected_adapter.iter_records(source_path):
                     stats["source_records"] += 1
@@ -735,15 +733,11 @@ class DatasetProcessor:
             raise DatasetError("Group-assignment registry is unavailable")
         root = Path(output_root).resolve()
         if not root.exists():
-            self.group_assignments.migrate_from_indexes(
-                self.duplicates, self.held_out_duplicates
-            )
+            self.group_assignments.migrate_from_indexes(self.duplicates, self.held_out_duplicates)
             return {"recovered": 0, "discarded": 0}
         journal_paths = sorted(root.rglob(".*.transaction.json"))
         if not journal_paths:
-            self.group_assignments.migrate_from_indexes(
-                self.duplicates, self.held_out_duplicates
-            )
+            self.group_assignments.migrate_from_indexes(self.duplicates, self.held_out_duplicates)
             return {"recovered": 0, "discarded": 0}
         recovered = 0
         discarded = 0
@@ -956,9 +950,7 @@ def read_training_split(
     if manifest_path.is_symlink():
         raise DatasetError("Training reader refuses a symbolic-link manifest")
     try:
-        manifest_descriptor = os.open(
-            manifest_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-        )
+        manifest_descriptor = os.open(manifest_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
     except FileNotFoundError as error:
         raise DatasetError("Training reader requires a dataset manifest") from error
     with os.fdopen(manifest_descriptor, "r", encoding="utf-8") as manifest_stream:
@@ -1032,6 +1024,7 @@ def read_training_split(
                         f"on line {line_number}"
                     )
                 yield record
+
 
 def read_final_held_out_for_evaluation(
     version_dir: str | Path, *, evaluation_run_id: str, acknowledge_isolation: bool
