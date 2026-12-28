@@ -385,6 +385,8 @@ class DatasetProcessor:
         try:
             self.duplicates.begin_transaction()
             transaction_started = True
+            self.held_out_duplicates.begin_transaction()
+            held_out_transaction_started = True
             split_paths = {
                 split: (staging / f"{split.value}.jsonl").open("w", encoding="utf-8")
                 for split in DatasetSplit
@@ -421,9 +423,26 @@ class DatasetProcessor:
                         split = source.fixed_split or assign_split(
                             record.group_id, self.config.split
                         )
-                        if split is DatasetSplit.HELD_OUT and not held_out_transaction_started:
-                            self.held_out_duplicates.begin_transaction()
-                            held_out_transaction_started = True
+                        group_indexes = (self.duplicates, self.held_out_duplicates)
+                        known_assignments = [
+                            index.group_assignment(record.group_id) for index in group_indexes
+                        ]
+                        if any(
+                            assignment is not None and assignment != split.value
+                            for assignment in known_assignments
+                        ):
+                            self._reject(
+                                rejected_path,
+                                raw,
+                                record.record_id,
+                                ("conflicting_group_split_assignment",),
+                                stats,
+                            )
+                            stats["duplicate_records"] += 1
+                            continue
+                        for index, assignment in zip(group_indexes, known_assignments):
+                            if assignment is None:
+                                index.register_group_assignment(record.group_id, split.value)
                         active_duplicate_index = (
                             self.held_out_duplicates
                             if split is DatasetSplit.HELD_OUT
@@ -704,6 +723,12 @@ class DatasetProcessor:
                         "config_fingerprint"
                     ):
                         raise DatasetError("Published version configuration does not match journal")
+                    all_group_splits = (
+                        "training",
+                        "training_validation",
+                        "development_benchmarks",
+                        "final_held_out",
+                    )
                     if callable(training_recover):
                         training_recover(
                             destination,
@@ -712,6 +737,7 @@ class DatasetProcessor:
                                 "training_validation",
                                 "development_benchmarks",
                             ),
+                            group_splits=all_group_splits,
                         )
                     if callable(held_out_recover):
                         _append_held_out_access_audit(
@@ -725,6 +751,7 @@ class DatasetProcessor:
                         held_out_recover(
                             destination,
                             splits=("final_held_out",),
+                            group_splits=all_group_splits,
                         )
                     recovered += 1
                 else:
