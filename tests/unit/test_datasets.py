@@ -420,6 +420,83 @@ class DatasetPipelineTests(unittest.TestCase):
                 {"conflicting_group_split_assignment": 1},
             )
 
+    def test_group_split_assignments_persist_across_sqlite_processor_restart(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            training_file = root / "training.jsonl"
+            held_out_file = root / "held-out.jsonl"
+            shared_group = "persistent-shared-conversation-group"
+            training_file.write_text(
+                json.dumps({
+                    "id": "persistent-training-record",
+                    "group_id": shared_group,
+                    "category": "general_language",
+                    "text": "Training source contains distinct and sufficiently long content.",
+                }) + "\\n",
+                encoding="utf-8",
+            )
+            held_out_file.write_text(
+                json.dumps({
+                    "id": "persistent-held-out-record",
+                    "group_id": shared_group,
+                    "category": "general_language",
+                    "text": "Held out source contains different and sufficiently long content.",
+                }) + "\\n",
+                encoding="utf-8",
+            )
+            training_values = {
+                field: getattr(approved_source(), field)
+                for field in approved_source().__dataclass_fields__
+            }
+            training_values.update(
+                source_id="example/persistent-training", fixed_split=DatasetSplit.TRAIN
+            )
+            held_out_values = {
+                field: getattr(approved_source(), field)
+                for field in approved_source().__dataclass_fields__
+            }
+            held_out_values.update(
+                source_id="example/persistent-held-out",
+                fixed_split=DatasetSplit.HELD_OUT,
+                evaluation_only=True,
+            )
+            training_db = root / "training-index.sqlite"
+            held_out_db = root / "held-out-index.sqlite"
+            with SQLiteDuplicateIndex(training_db) as training_index, SQLiteDuplicateIndex(
+                held_out_db
+            ) as held_out_index:
+                processor = DatasetProcessor(
+                    self.config,
+                    FakeTokenizer(),
+                    duplicate_index=training_index,
+                    held_out_duplicate_index=held_out_index,
+                )
+                processor.process_jsonl(
+                    SourceSpec(**training_values), training_file, root / "processed", version="v1"
+                )
+
+            with SQLiteDuplicateIndex(training_db) as training_index, SQLiteDuplicateIndex(
+                held_out_db
+            ) as held_out_index:
+                processor = DatasetProcessor(
+                    self.config,
+                    FakeTokenizer(),
+                    duplicate_index=training_index,
+                    held_out_duplicate_index=held_out_index,
+                )
+                held_out_version = processor.process_jsonl(
+                    SourceSpec(**held_out_values),
+                    held_out_file,
+                    root / "processed",
+                    version="v1",
+                )
+
+            manifest = json.loads((held_out_version / "dataset-manifest.json").read_text())
+            self.assertEqual(manifest["statistics"]["accepted_records"], 0)
+            self.assertEqual(manifest["statistics"]["rejections_by_reason"], {
+                "conflicting_group_split_assignment": 1
+            })
+
     def test_fixed_source_split_prevents_benchmark_records_entering_training(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
