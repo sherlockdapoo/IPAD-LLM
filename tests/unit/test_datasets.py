@@ -432,7 +432,7 @@ class DatasetPipelineTests(unittest.TestCase):
                     "group_id": shared_group,
                     "category": "general_language",
                     "text": "Training source contains distinct and sufficiently long content.",
-                }) + "\\n",
+                }) + "\n",
                 encoding="utf-8",
             )
             held_out_file.write_text(
@@ -441,7 +441,7 @@ class DatasetPipelineTests(unittest.TestCase):
                     "group_id": shared_group,
                     "category": "general_language",
                     "text": "Held out source contains different and sufficiently long content.",
-                }) + "\\n",
+                }) + "\n",
                 encoding="utf-8",
             )
             training_values = {
