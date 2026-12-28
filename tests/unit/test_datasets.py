@@ -363,6 +363,63 @@ class DatasetPipelineTests(unittest.TestCase):
                 manifest["statistics"]["records_by_split"][DatasetSplit.HELD_OUT.value],
             )
 
+    def test_group_identity_cannot_cross_fixed_splits_across_sources(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            training_source_file = root / "training-source.jsonl"
+            held_out_source_file = root / "held-out-source.jsonl"
+            shared_group = "conversation-shared-across-sources"
+            training_source_file.write_text(
+                json.dumps({
+                    "id": "training-record",
+                    "group_id": shared_group,
+                    "category": "general_language",
+                    "text": "A training conversation with distinct content and enough words.",
+                }) + "\\n",
+                encoding="utf-8",
+            )
+            held_out_source_file.write_text(
+                json.dumps({
+                    "id": "held-out-record",
+                    "group_id": shared_group,
+                    "category": "general_language",
+                    "text": "A separate held out conversation with entirely different wording.",
+                }) + "\\n",
+                encoding="utf-8",
+            )
+
+            training_values = {
+                field: getattr(approved_source(), field)
+                for field in approved_source().__dataclass_fields__
+            }
+            training_values["source_id"] = "example/training-source"
+            training_values["fixed_split"] = DatasetSplit.TRAIN
+            training_source = SourceSpec(**training_values)
+
+            held_out_values = {
+                field: getattr(approved_source(), field)
+                for field in approved_source().__dataclass_fields__
+            }
+            held_out_values["source_id"] = "example/held-out-source"
+            held_out_values["fixed_split"] = DatasetSplit.HELD_OUT
+            held_out_values["evaluation_only"] = True
+            held_out_source = SourceSpec(**held_out_values)
+
+            self.processor.process_jsonl(
+                training_source, training_source_file, root / "processed", version="v1"
+            )
+            held_out_version = self.processor.process_jsonl(
+                held_out_source, held_out_source_file, root / "processed", version="v1"
+            )
+
+            manifest = json.loads((held_out_version / "dataset-manifest.json").read_text())
+            self.assertEqual(manifest["statistics"]["accepted_records"], 0)
+            self.assertEqual(manifest["statistics"]["rejected_records"], 1)
+            self.assertEqual(
+                manifest["statistics"]["rejections_by_reason"],
+                {"conflicting_group_split_assignment": 1},
+            )
+
     def test_fixed_source_split_prevents_benchmark_records_entering_training(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
