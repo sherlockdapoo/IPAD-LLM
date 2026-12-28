@@ -569,9 +569,7 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         if not isinstance(file_inventory, dict):
             raise ValueError("Published dataset has no valid file inventory")
         selected_group_splits = group_splits if group_splits is not None else splits
-        if not selected_group_splits or any(
-            split not in allowed_splits for split in selected_group_splits
-        ):
+        if any(split not in allowed_splits for split in selected_group_splits):
             raise ValueError("Recovery requires supported group split assignments")
         inserted_count = 0
         with self._connection:
@@ -619,15 +617,18 @@ class SQLiteDuplicateIndex(DuplicateIndex):
                             raise ValueError(
                                 "Published record lacks valid deduplication recovery metadata"
                             )
-                        self._connection.execute(
-                            "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",
-                            (group_hash, assigned_split),
-                        )
-                        group_row = self._connection.execute(
-                            "SELECT split FROM groups WHERE group_hash = ?", (group_hash,)
-                        ).fetchone()
-                        if group_row is None or group_row[0] != assigned_split:
-                            raise ValueError("Recovered group has a conflicting split assignment")
+                        if split in selected_group_splits:
+                            self._connection.execute(
+                                "INSERT OR IGNORE INTO groups(group_hash, split) VALUES (?, ?)",
+                                (group_hash, assigned_split),
+                            )
+                            group_row = self._connection.execute(
+                                "SELECT split FROM groups WHERE group_hash = ?", (group_hash,)
+                            ).fetchone()
+                            if group_row is None or group_row[0] != assigned_split:
+                                raise ValueError(
+                                    "Recovered group has a conflicting split assignment"
+                                )
                         if not recover_records:
                             continue
                         cursor = self._connection.execute(
@@ -689,6 +690,281 @@ class SQLiteDuplicateIndex(DuplicateIndex):
         self._connection.close()
 
     def __enter__(self) -> SQLiteDuplicateIndex:
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback) -> None:
+        self.close()
+
+
+class GroupAssignmentRegistry:
+    """Persistent, authoritative mapping from hashed groups to dataset splits."""
+
+    _SPLITS = frozenset(
+        {
+            "training",
+            "training_validation",
+            "development_benchmarks",
+            "final_held_out",
+        }
+    )
+
+    def __init__(self, database_path: str | Path) -> None:
+        path = Path(database_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        database_exists = path.exists()
+        self.database_path = path.resolve()
+        self._connection = sqlite3.connect(self.database_path, timeout=30.0)
+        self._connection.execute("PRAGMA busy_timeout = 30000")
+        if not database_exists:
+            deadline = time.monotonic() + 30.0
+            while True:
+                try:
+                    self._connection.execute("PRAGMA journal_mode = WAL")
+                    break
+                except sqlite3.OperationalError as error:
+                    if "locked" not in str(error).lower() or time.monotonic() >= deadline:
+                        self._connection.close()
+                        raise
+                    time.sleep(0.05)
+        self._connection.execute("PRAGMA synchronous = FULL")
+        tables = {
+            row[0]
+            for row in self._connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+        if "group_assignments" not in tables or "registry_metadata" not in tables:
+            with self._connection:
+                self._connection.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS group_assignments (
+                        group_hash TEXT PRIMARY KEY,
+                        split TEXT NOT NULL CHECK (
+                            split IN (
+                                'training', 'training_validation',
+                                'development_benchmarks', 'final_held_out'
+                            )
+                        )
+                    )
+                    """
+                )
+                self._connection.execute(
+                    "CREATE TABLE IF NOT EXISTS registry_metadata "
+                    "(key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+                )
+        self._connection.commit()
+        self._transaction_active = False
+
+    def begin_transaction(self) -> None:
+        if self._transaction_active:
+            raise RuntimeError("Group-assignment transaction already active")
+        self._connection.execute("BEGIN IMMEDIATE")
+        self._transaction_active = True
+
+    def commit_transaction(self) -> None:
+        if self._transaction_active:
+            self._connection.commit()
+            self._transaction_active = False
+
+    def rollback_transaction(self) -> None:
+        if self._transaction_active:
+            self._connection.rollback()
+            self._transaction_active = False
+
+    def group_assignment(self, group_id: str) -> str | None:
+        row = self._connection.execute(
+            "SELECT split FROM group_assignments WHERE group_hash = ?",
+            (stable_hash(group_id),),
+        ).fetchone()
+        return row[0] if row else None
+
+    def register_group_assignment(self, group_id: str, split: str) -> None:
+        if split not in self._SPLITS:
+            raise ValueError("Unsupported group-assignment split")
+        group_hash = stable_hash(group_id)
+        if self._transaction_active:
+            self._register_hash(group_hash, split)
+        else:
+            with self._connection:
+                self._register_hash(group_hash, split)
+
+    def _register_hash(self, group_hash: str, split: str) -> None:
+        self._connection.execute(
+            "INSERT INTO group_assignments(group_hash, split) VALUES (?, ?) "
+            "ON CONFLICT(group_hash) DO NOTHING",
+            (group_hash, split),
+        )
+        row = self._connection.execute(
+            "SELECT split FROM group_assignments WHERE group_hash = ?", (group_hash,)
+        ).fetchone()
+        if row is None or row[0] != split:
+            raise ValueError("Group already belongs to a different split")
+
+    def migrate_from_indexes(self, *indexes: DuplicateIndex) -> int:
+        """Import compatible legacy assignments atomically without mutating source indexes."""
+        source_identities = []
+        for position, index in enumerate(indexes):
+            database_path = getattr(index, "database_path", None)
+            if database_path is not None:
+                source_identities.append(str(Path(database_path).resolve()))
+            else:
+                source_identities.append(
+                    f"memory:{position}:{type(index).__module__}.{type(index).__qualname__}"
+                )
+        migration_identity = json.dumps(sorted(source_identities), separators=(",", ":"))
+        existing_migration = self._connection.execute(
+            "SELECT value FROM registry_metadata WHERE key = 'legacy_migration_v1'"
+        ).fetchone()
+        if existing_migration and existing_migration[0] == migration_identity:
+            return 0
+        assignments: set[tuple[str, str]] = set()
+        for index in indexes:
+            if isinstance(index, SQLiteDuplicateIndex):
+                rows = index._connection.execute(
+                    "SELECT group_hash, split FROM groups ORDER BY group_hash"
+                )
+                source_assignments = rows.fetchall()
+            else:
+                source_assignments = list(getattr(index, "_groups", {}).items())
+            for group_hash, split in source_assignments:
+                if (
+                    not isinstance(group_hash, str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", group_hash)
+                    or split not in self._SPLITS
+                ):
+                    raise ValueError("Legacy group assignment cannot be reconciled safely")
+                assignments.add((group_hash, split))
+        by_group: dict[str, str] = {}
+        for group_hash, split in assignments:
+            previous = by_group.setdefault(group_hash, split)
+            if previous != split:
+                raise ValueError("Legacy indexes contain conflicting group assignments")
+        if self._transaction_active:
+            raise RuntimeError("Cannot migrate legacy assignments inside an active transaction")
+        self.begin_transaction()
+        try:
+            existing_migration = self._connection.execute(
+                "SELECT value FROM registry_metadata WHERE key = 'legacy_migration_v1'"
+            ).fetchone()
+            if existing_migration and existing_migration[0] == migration_identity:
+                self.commit_transaction()
+                return 0
+            for group_hash, split in sorted(assignments):
+                self._register_hash(group_hash, split)
+            self._connection.execute(
+                "INSERT INTO registry_metadata(key, value) VALUES ('legacy_migration_v1', ?) "
+                "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                (migration_identity,),
+            )
+            self.commit_transaction()
+        except Exception:
+            self.rollback_transaction()
+            raise
+        return len(assignments)
+
+    def recover_published_version(self, version_dir: str | Path) -> int:
+        """Idempotently restore group assignments from a verified published version."""
+        if self._transaction_active:
+            raise RuntimeError("Cannot recover assignments inside an active transaction")
+        root = Path(version_dir)
+        manifest_path = root / "dataset-manifest.json"
+        if root.is_symlink() or manifest_path.is_symlink() or not manifest_path.is_file():
+            raise ValueError("Cannot recover assignments from an unsafe dataset directory")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        files = manifest.get("files") if isinstance(manifest, dict) else None
+        if (
+            not isinstance(manifest, dict)
+            or manifest.get("status") != "complete"
+            or not isinstance(files, dict)
+        ):
+            raise ValueError("Cannot recover assignments from an incomplete dataset version")
+        assignments: list[tuple[str, str]] = []
+        assignment_path = root / "group-assignments.jsonl"
+        assignment_metadata = files.get(assignment_path.name)
+        if (
+            assignment_path.is_symlink()
+            or not assignment_path.is_file()
+            or not isinstance(assignment_metadata, dict)
+            or not isinstance(assignment_metadata.get("sha256"), str)
+            or not isinstance(assignment_metadata.get("size_bytes"), int)
+        ):
+            raise ValueError("Published version lacks a safe group-assignment ledger")
+        assignment_digest = hashlib.sha256()
+        assignment_size = 0
+        with assignment_path.open("rb") as stream:
+            for raw_line in stream:
+                assignment_digest.update(raw_line)
+                assignment_size += len(raw_line)
+                if not raw_line.strip():
+                    continue
+                item = json.loads(raw_line.decode("utf-8"))
+                group_hash = item.get("group_id_hash") if isinstance(item, dict) else None
+                split = item.get("split") if isinstance(item, dict) else None
+                if (
+                    not isinstance(group_hash, str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", group_hash)
+                    or split not in self._SPLITS
+                ):
+                    raise ValueError("Published group-assignment ledger is malformed")
+                assignments.append((group_hash, split))
+        if (
+            assignment_size != assignment_metadata["size_bytes"]
+            or assignment_digest.hexdigest() != assignment_metadata["sha256"]
+        ):
+            raise ValueError("Published group-assignment ledger failed integrity verification")
+        for split in sorted(self._SPLITS):
+            path = root / f"{split}.jsonl"
+            metadata = files.get(path.name)
+            if (
+                path.is_symlink()
+                or not path.is_file()
+                or not isinstance(metadata, dict)
+                or not isinstance(metadata.get("sha256"), str)
+                or not isinstance(metadata.get("size_bytes"), int)
+            ):
+                raise ValueError(f"Published split is missing or unsafe: {split}")
+            digest_builder = hashlib.sha256()
+            byte_count = 0
+            with path.open("rb") as stream:
+                for raw_line in stream:
+                    digest_builder.update(raw_line)
+                    byte_count += len(raw_line)
+                    if not raw_line.strip():
+                        continue
+                    item = json.loads(raw_line.decode("utf-8"))
+                    if not isinstance(item, dict) or item.get("chunk_index") != 0:
+                        continue
+                    group_hash = item.get("group_id_hash")
+                    if (
+                        not isinstance(group_hash, str)
+                        or not re.fullmatch(r"[0-9a-f]{64}", group_hash)
+                        or item.get("split") != split
+                    ):
+                        raise ValueError("Published record lacks valid group-assignment metadata")
+                    assignments.append((group_hash, split))
+            if (
+                byte_count != metadata["size_bytes"]
+                or digest_builder.hexdigest() != metadata["sha256"]
+            ):
+                raise ValueError(f"Published split failed integrity verification: {split}")
+        self.begin_transaction()
+        inserted = 0
+        try:
+            for group_hash, split in assignments:
+                before = self._connection.total_changes
+                self._register_hash(group_hash, split)
+                inserted += self._connection.total_changes - before
+            self.commit_transaction()
+        except Exception:
+            self.rollback_transaction()
+            raise
+        return inserted
+
+    def close(self) -> None:
+        self.rollback_transaction()
+        self._connection.close()
+
+    def __enter__(self) -> GroupAssignmentRegistry:
         return self
 
     def __exit__(self, exc_type, exc_value, traceback) -> None:

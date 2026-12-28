@@ -33,7 +33,7 @@ from ipad_llm.datasets import (
     utc_timestamp,
     write_jsonl,
 )
-from ipad_llm.quality import DuplicateIndex, assess_quality
+from ipad_llm.quality import DuplicateIndex, GroupAssignmentRegistry, assess_quality
 from ipad_llm.windows_security import secure_private_path
 
 
@@ -219,6 +219,7 @@ class DatasetProcessor:
         *,
         duplicate_index: DuplicateIndex | None = None,
         held_out_duplicate_index: DuplicateIndex | None = None,
+        group_assignment_registry: GroupAssignmentRegistry | None = None,
     ) -> None:
         if getattr(tokenizer, "revision", None) != config.tokenizer_revision:
             raise DatasetError("Tokenizer revision does not match processing configuration")
@@ -228,6 +229,7 @@ class DatasetProcessor:
             raise DatasetError("Tokenizer must provide encode(text)")
         self.config = config
         self.tokenizer = tokenizer
+        self.group_assignments = group_assignment_registry
         self.duplicates = (
             duplicate_index
             if duplicate_index is not None
@@ -254,6 +256,12 @@ class DatasetProcessor:
             and Path(training_database).resolve() == Path(held_out_database).resolve()
         ):
             raise DatasetError("Training and final held-out indexes cannot share a SQLite database")
+        registry_database = getattr(self.group_assignments, "database_path", None)
+        if registry_database is not None and any(
+            database is not None and Path(database).resolve() == Path(registry_database).resolve()
+            for database in (training_database, held_out_database)
+        ):
+            raise DatasetError("Group assignments must use a separate SQLite database")
 
     def process_jsonl(
         self,
@@ -265,11 +273,43 @@ class DatasetProcessor:
         adapter: DatasetAdapter | None = None,
     ) -> Path:
         source.validate(allow_noncommercial=self.config.allow_noncommercial)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
+            raise DatasetError("Version must be a path-safe identifier of at most 128 characters")
+        if not Path(input_path).is_file():
+            raise FileNotFoundError(input_path)
+        owns_registry = self.group_assignments is None
+        if owns_registry:
+            registry_path = Path(output_root).resolve() / ".group-assignment-registry.sqlite"
+            if any(
+                database is not None and Path(database).resolve() == registry_path
+                for database in (
+                    getattr(self.duplicates, "database_path", None),
+                    getattr(self.held_out_duplicates, "database_path", None),
+                )
+            ):
+                raise DatasetError("Group assignments must use a separate SQLite database")
+            self.group_assignments = GroupAssignmentRegistry(registry_path)
+        try:
+            return self._process_jsonl(
+                source, input_path, output_root, version=version, adapter=adapter
+            )
+        finally:
+            if owns_registry:
+                self.group_assignments.close()
+                self.group_assignments = None
+
+    def _process_jsonl(
+        self,
+        source: SourceSpec,
+        input_path: str | Path,
+        output_root: str | Path,
+        *,
+        version: str,
+        adapter: DatasetAdapter | None = None,
+    ) -> Path:
+        source.validate(allow_noncommercial=self.config.allow_noncommercial)
         output_base = Path(output_root)
-        if callable(getattr(self.duplicates, "recover_published_version", None)) or callable(
-            getattr(self.held_out_duplicates, "recover_published_version", None)
-        ):
-            self.recover_publications(output_base)
+        self.recover_publications(output_base)
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", version):
             raise DatasetError("Version must be a path-safe identifier of at most 128 characters")
         source_path = Path(input_path)
@@ -281,9 +321,7 @@ class DatasetProcessor:
         destination.parent.mkdir(parents=True, exist_ok=True)
         lock_path = destination.parent / f".{version}.processing.lock"
         journal_path = destination.parent / f".{version}.transaction.json"
-        persistent_recovery = callable(
-            getattr(self.duplicates, "recover_published_version", None)
-        ) or callable(getattr(self.held_out_duplicates, "recover_published_version", None))
+        persistent_recovery = True
         operation_id = stable_hash(
             f"{source.source_id}:{source.revision}:{version}:"
             f"{self.config.fingerprint()}:{expected_source_hash}:{selected_adapter.name}"
@@ -342,6 +380,7 @@ class DatasetProcessor:
                         "config_fingerprint": self.config.fingerprint(),
                         "duplicate_index_path": _index_identity(self.duplicates),
                         "held_out_duplicate_index_path": _index_identity(self.held_out_duplicates),
+                        "group_assignment_registry_path": _index_identity(self.group_assignments),
                         "created_at": utc_timestamp(),
                     },
                 )
@@ -382,7 +421,10 @@ class DatasetProcessor:
         index_committed = False
         transaction_started = False
         held_out_transaction_started = False
+        registry_transaction_started = False
         try:
+            self.group_assignments.begin_transaction()
+            registry_transaction_started = True
             self.duplicates.begin_transaction()
             transaction_started = True
             self.held_out_duplicates.begin_transaction()
@@ -392,6 +434,9 @@ class DatasetProcessor:
                 for split in DatasetSplit
             }
             rejected_path = (staging / "rejected.jsonl").open("w", encoding="utf-8")
+            assignments_path = (staging / "group-assignments.jsonl").open(
+                "w", encoding="utf-8"
+            )
             try:
                 for raw in selected_adapter.iter_records(source_path):
                     stats["source_records"] += 1
@@ -423,14 +468,8 @@ class DatasetProcessor:
                         split = source.fixed_split or assign_split(
                             record.group_id, self.config.split
                         )
-                        group_indexes = (self.duplicates, self.held_out_duplicates)
-                        known_assignments = [
-                            index.group_assignment(record.group_id) for index in group_indexes
-                        ]
-                        if any(
-                            assignment is not None and assignment != split.value
-                            for assignment in known_assignments
-                        ):
+                        known_assignment = self.group_assignments.group_assignment(record.group_id)
+                        if known_assignment is not None and known_assignment != split.value:
                             self._reject(
                                 rejected_path,
                                 raw,
@@ -440,9 +479,17 @@ class DatasetProcessor:
                             )
                             stats["duplicate_records"] += 1
                             continue
-                        for index, assignment in zip(group_indexes, known_assignments):
-                            if assignment is None:
-                                index.register_group_assignment(record.group_id, split.value)
+                        if known_assignment is None:
+                            self.group_assignments.register_group_assignment(
+                                record.group_id, split.value
+                            )
+                            write_jsonl(
+                                assignments_path,
+                                {
+                                    "group_id_hash": stable_hash(record.group_id),
+                                    "split": split.value,
+                                },
+                            )
                         active_duplicate_index = (
                             self.held_out_duplicates
                             if split is DatasetSplit.HELD_OUT
@@ -452,7 +499,6 @@ class DatasetProcessor:
                             record.text,
                             self.config.near_duplicate_hamming_distance,
                             split=split.value,
-                            group_id=record.group_id,
                         )
                         if duplicate_reason:
                             self._reject(
@@ -514,12 +560,17 @@ class DatasetProcessor:
                 for stream in split_paths.values():
                     stream.close()
                 rejected_path.close()
+                assignments_path.close()
 
             held_out_path = staging / f"{DatasetSplit.HELD_OUT.value}.jsonl"
             if held_out_path.exists():
                 os.chmod(held_out_path, 0o600)
                 if os.name == "nt":
                     secure_private_path(held_out_path, directory=False)
+            assignments_path = staging / "group-assignments.jsonl"
+            os.chmod(assignments_path, 0o600)
+            if os.name == "nt":
+                secure_private_path(assignments_path, directory=False)
             file_hashes = {}
             for path in sorted(staging.glob("*.jsonl")):
                 file_hashes[path.name] = {
@@ -601,6 +652,7 @@ class DatasetProcessor:
                         "config_fingerprint": self.config.fingerprint(),
                         "duplicate_index_path": _index_identity(self.duplicates),
                         "held_out_duplicate_index_path": _index_identity(self.held_out_duplicates),
+                        "group_assignment_registry_path": _index_identity(self.group_assignments),
                         "created_at": utc_timestamp(),
                     },
                 )
@@ -620,6 +672,7 @@ class DatasetProcessor:
                         "config_fingerprint": self.config.fingerprint(),
                         "duplicate_index_path": _index_identity(self.duplicates),
                         "held_out_duplicate_index_path": _index_identity(self.held_out_duplicates),
+                        "group_assignment_registry_path": _index_identity(self.group_assignments),
                         "created_at": utc_timestamp(),
                     },
                 )
@@ -628,6 +681,9 @@ class DatasetProcessor:
             if held_out_transaction_started:
                 self.held_out_duplicates.commit_transaction()
                 held_out_transaction_started = False
+            if registry_transaction_started:
+                self.group_assignments.commit_transaction()
+                registry_transaction_started = False
             index_committed = True
             journal_path.unlink(missing_ok=True)
             _fsync_directory(destination.parent)
@@ -637,6 +693,8 @@ class DatasetProcessor:
                 self.duplicates.rollback_transaction()
             if held_out_transaction_started:
                 self.held_out_duplicates.rollback_transaction()
+            if registry_transaction_started:
+                self.group_assignments.rollback_transaction()
             # Once a journaled version has been promoted, keep it and the journal
             # for recovery if the SQLite commit or journal cleanup is uncertain.
             if published and not journal_path.exists() and not index_committed:
@@ -650,17 +708,46 @@ class DatasetProcessor:
             lock_path.unlink(missing_ok=True)
 
     def recover_publications(self, output_root: str | Path) -> dict[str, int]:
+        owns_registry = self.group_assignments is None
+        if owns_registry:
+            registry_path = Path(output_root).resolve() / ".group-assignment-registry.sqlite"
+            if any(
+                database is not None and Path(database).resolve() == registry_path
+                for database in (
+                    getattr(self.duplicates, "database_path", None),
+                    getattr(self.held_out_duplicates, "database_path", None),
+                )
+            ):
+                raise DatasetError("Group assignments must use a separate SQLite database")
+            self.group_assignments = GroupAssignmentRegistry(registry_path)
+        try:
+            return self._recover_publications(output_root)
+        finally:
+            if owns_registry:
+                self.group_assignments.close()
+                self.group_assignments = None
+
+    def _recover_publications(self, output_root: str | Path) -> dict[str, int]:
         """Reconcile journals against separately scoped persistent dedup indexes."""
         training_recover = getattr(self.duplicates, "recover_published_version", None)
         held_out_recover = getattr(self.held_out_duplicates, "recover_published_version", None)
-        if not callable(training_recover) and not callable(held_out_recover):
-            return {"recovered": 0, "discarded": 0}
+        if self.group_assignments is None:
+            raise DatasetError("Group-assignment registry is unavailable")
         root = Path(output_root).resolve()
         if not root.exists():
+            self.group_assignments.migrate_from_indexes(
+                self.duplicates, self.held_out_duplicates
+            )
+            return {"recovered": 0, "discarded": 0}
+        journal_paths = sorted(root.rglob(".*.transaction.json"))
+        if not journal_paths:
+            self.group_assignments.migrate_from_indexes(
+                self.duplicates, self.held_out_duplicates
+            )
             return {"recovered": 0, "discarded": 0}
         recovered = 0
         discarded = 0
-        for journal_path in sorted(root.rglob(".*.transaction.json")):
+        for journal_path in journal_paths:
             if journal_path.is_symlink() or not journal_path.is_file():
                 raise DatasetError("Unsafe publication journal encountered")
             lock_path = journal_path.with_name(
@@ -701,6 +788,12 @@ class DatasetProcessor:
                     raise DatasetError(
                         "Publication journal refers to a different held-out duplicate index"
                     )
+                if journal.get(
+                    "group_assignment_registry_path", _index_identity(self.group_assignments)
+                ) != _index_identity(self.group_assignments):
+                    raise DatasetError(
+                        "Publication journal refers to a different group-assignment registry"
+                    )
                 destination = Path(journal["destination"]).resolve()
                 staging = Path(journal["staging"]).resolve()
                 if not destination.is_relative_to(root) or not staging.is_relative_to(root):
@@ -723,11 +816,8 @@ class DatasetProcessor:
                         "config_fingerprint"
                     ):
                         raise DatasetError("Published version configuration does not match journal")
-                    all_group_splits = (
-                        "training",
-                        "training_validation",
-                        "development_benchmarks",
-                        "final_held_out",
+                    self.group_assignments.migrate_from_indexes(
+                        self.duplicates, self.held_out_duplicates
                     )
                     if callable(training_recover):
                         training_recover(
@@ -737,7 +827,7 @@ class DatasetProcessor:
                                 "training_validation",
                                 "development_benchmarks",
                             ),
-                            group_splits=all_group_splits,
+                            group_splits=(),
                         )
                     if callable(held_out_recover):
                         _append_held_out_access_audit(
@@ -751,8 +841,9 @@ class DatasetProcessor:
                         held_out_recover(
                             destination,
                             splits=("final_held_out",),
-                            group_splits=all_group_splits,
+                            group_splits=(),
                         )
+                    self.group_assignments.recover_published_version(destination)
                     recovered += 1
                 else:
                     if journal.get("state") == "published":
@@ -760,6 +851,9 @@ class DatasetProcessor:
                             "Published journal points to a missing version; "
                             "duplicate-index state is uncertain"
                         )
+                    self.group_assignments.migrate_from_indexes(
+                        self.duplicates, self.held_out_duplicates
+                    )
                     discarded += 1
                 if staging.exists():
                     if staging.is_symlink() or staging.parent != destination.parent:
@@ -898,7 +992,10 @@ def read_training_split(
 
     # Copy to a private temporary snapshot while hashing. Consumers never receive
     # records until the complete source artifact has passed integrity checks.
-    with os.fdopen(descriptor, "rb") as source_stream, tempfile.TemporaryFile(mode="w+b") as snapshot:
+    with (
+        os.fdopen(descriptor, "rb") as source_stream,
+        tempfile.TemporaryFile(mode="w+b") as snapshot,
+    ):
         initial_stat = os.fstat(descriptor)
         if not stat.S_ISREG(initial_stat.st_mode):
             raise DatasetError("Training split artifact must be a regular file")

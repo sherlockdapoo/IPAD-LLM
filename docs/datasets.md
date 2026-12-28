@@ -41,7 +41,7 @@ The dataset engine validates the existing byte-level BPE tokenizer revision and 
 
 ## Recovery and reproducibility
 
-Processing occurs in a staging directory under an exclusive lock. The source file is hashed, each output file is hashed, and a complete manifest is written before atomic no-replace publication. An interrupted publication is reconciled through a durable journal and the matching SQLite index. Recovery is idempotent and validates the published manifest and non-held-out artifacts before replaying index state. Fine-grained processing resume is not yet implemented; interrupted pre-publication imports restart from the immutable pinned source and configuration. Inspect stale locks and staging directories before operator cleanup.
+Processing occurs in a staging directory under an exclusive lock. The source file is hashed, each output file is hashed, and a complete manifest is written before atomic no-replace publication. A persistent SQLite group-assignment registry stores hashed group IDs separately from the training and held-out content indexes. An interrupted publication is reconciled through a durable journal; recovery replays each content split only into its matching index and group assignments only into the registry. Recovery is idempotent across partial commits and validates the published manifest and artifacts before replay. Legacy assignment migration leaves original indexes intact and fails closed on conflicts. Fine-grained processing resume is not yet implemented; interrupted pre-publication imports restart from the immutable pinned source and configuration. Inspect stale locks and staging directories before operator cleanup.
 
 ## Licensing boundary
 

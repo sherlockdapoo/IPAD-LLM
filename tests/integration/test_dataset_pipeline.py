@@ -17,7 +17,11 @@ from ipad_llm.datasets import (
     SplitConfig,
 )
 from ipad_llm.pipeline import DatasetProcessor
-from ipad_llm.quality import DuplicateIndexCapacityError, SQLiteDuplicateIndex
+from ipad_llm.quality import (
+    DuplicateIndexCapacityError,
+    GroupAssignmentRegistry,
+    SQLiteDuplicateIndex,
+)
 
 
 class IntegrationTokenizer:
@@ -716,6 +720,173 @@ class SQLiteTransactionMetricsTests(unittest.TestCase):
 
 
 class HeldOutIndexSeparationTests(unittest.TestCase):
+    def test_recovery_restores_assignment_for_duplicate_rejected_group(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source_file = root / "training.jsonl"
+            text = "Two group records share this exact content and only one is published."
+            source_file.write_text(
+                "\n".join(
+                    json.dumps({"id": record_id, "text": text})
+                    for record_id in ("accepted-group", "duplicate-group")
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            training_path = root / "training.sqlite"
+            held_out_path = root / "held-out.sqlite"
+            registry_path = root / "registry.sqlite"
+            with (
+                SQLiteDuplicateIndex(training_path) as training,
+                SQLiteDuplicateIndex(held_out_path) as held_out,
+                GroupAssignmentRegistry(registry_path) as registry,
+            ):
+                processor = DatasetProcessor(
+                    ProcessingConfig(min_characters=10, near_duplicate_hamming_distance=0),
+                    IntegrationTokenizer(),
+                    duplicate_index=training,
+                    held_out_duplicate_index=held_out,
+                    group_assignment_registry=registry,
+                )
+                commit_calls = 0
+                original_commit = registry.commit_transaction
+
+                def interrupt_registry_commit():
+                    nonlocal commit_calls
+                    commit_calls += 1
+                    if commit_calls == 2:
+                        raise OSError("interrupt registry commit")
+                    original_commit()
+
+                with patch.object(
+                    registry,
+                    "commit_transaction",
+                    side_effect=interrupt_registry_commit,
+                ):
+                    with self.assertRaisesRegex(OSError, "interrupt registry"):
+                        processor.process_jsonl(
+                            source("fixture/duplicate-groups", fixed_split=DatasetSplit.TRAIN),
+                            source_file,
+                            root / "processed",
+                            version="v1",
+                        )
+            with (
+                SQLiteDuplicateIndex(training_path) as training,
+                SQLiteDuplicateIndex(held_out_path) as held_out,
+                GroupAssignmentRegistry(registry_path) as registry,
+            ):
+                processor = DatasetProcessor(
+                    ProcessingConfig(min_characters=10, near_duplicate_hamming_distance=0),
+                    IntegrationTokenizer(),
+                    duplicate_index=training,
+                    held_out_duplicate_index=held_out,
+                    group_assignment_registry=registry,
+                )
+                self.assertEqual(
+                    processor.recover_publications(root / "processed"),
+                    {"recovered": 1, "discarded": 0},
+                )
+                self.assertEqual(
+                    registry.group_assignment("accepted-group"), DatasetSplit.TRAIN.value
+                )
+                self.assertEqual(
+                    registry.group_assignment("duplicate-group"), DatasetSplit.TRAIN.value
+                )
+
+    def test_recovery_replays_every_partial_database_commit_prefix(self):
+        for failed_commit in ("training", "held_out", "registry"):
+            with (
+                self.subTest(failed_commit=failed_commit),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
+                root = Path(temporary)
+                source_file = root / "heldout.jsonl"
+                text = (
+                    f"A unique held out record recovers after {failed_commit} commit interruption."
+                )
+                source_file.write_text(
+                    json.dumps({"id": "partial-commit-group", "text": text}) + "\n",
+                    encoding="utf-8",
+                )
+                training_path = root / "training.sqlite"
+                held_out_path = root / "held-out.sqlite"
+                registry_path = root / "registry.sqlite"
+                with (
+                    SQLiteDuplicateIndex(training_path) as training,
+                    SQLiteDuplicateIndex(held_out_path) as held_out,
+                    GroupAssignmentRegistry(registry_path) as registry,
+                ):
+                    processor = DatasetProcessor(
+                        ProcessingConfig(min_characters=10),
+                        IntegrationTokenizer(),
+                        duplicate_index=training,
+                        held_out_duplicate_index=held_out,
+                        group_assignment_registry=registry,
+                    )
+                    commit_target = {
+                        "training": training,
+                        "held_out": held_out,
+                        "registry": registry,
+                    }[failed_commit]
+                    commit_calls = [0]
+                    original_commit = commit_target.commit_transaction
+
+                    def interrupt_commit(
+                        failed_commit=failed_commit,
+                        original_commit=original_commit,
+                        commit_calls=commit_calls,
+                    ):
+                        commit_calls[0] += 1
+                        if failed_commit != "registry" or commit_calls[0] == 2:
+                            raise OSError(f"interrupted {failed_commit} commit")
+                        original_commit()
+
+                    with patch.object(
+                        commit_target,
+                        "commit_transaction",
+                        side_effect=interrupt_commit,
+                    ):
+                        with self.assertRaisesRegex(OSError, "interrupted"):
+                            processor.process_jsonl(
+                                source(
+                                    f"fixture/partial-{failed_commit}",
+                                    fixed_split=DatasetSplit.HELD_OUT,
+                                    evaluation_only=True,
+                                ),
+                                source_file,
+                                root / "processed",
+                                version="v1",
+                            )
+
+                with (
+                    SQLiteDuplicateIndex(training_path) as training,
+                    SQLiteDuplicateIndex(held_out_path) as held_out,
+                    GroupAssignmentRegistry(registry_path) as registry,
+                ):
+                    processor = DatasetProcessor(
+                        ProcessingConfig(min_characters=10),
+                        IntegrationTokenizer(),
+                        duplicate_index=training,
+                        held_out_duplicate_index=held_out,
+                        group_assignment_registry=registry,
+                    )
+                    self.assertEqual(
+                        processor.recover_publications(root / "processed"),
+                        {"recovered": 1, "discarded": 0},
+                    )
+                    self.assertEqual(
+                        processor.recover_publications(root / "processed"),
+                        {"recovered": 0, "discarded": 0},
+                    )
+                    self.assertEqual(training.database_metrics()["records"], 0)
+                    self.assertEqual(held_out.database_metrics()["records"], 1)
+                    self.assertIsNone(training.group_assignment("partial-commit-group"))
+                    self.assertIsNone(held_out.group_assignment("partial-commit-group"))
+                    self.assertEqual(
+                        registry.group_assignment("partial-commit-group"),
+                        DatasetSplit.HELD_OUT.value,
+                    )
+
     def test_crash_recovery_replays_held_out_only_into_its_separate_index(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -727,15 +898,18 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
             )
             training_db = root / "training.sqlite"
             heldout_db = root / "evaluation.sqlite"
+            registry_db = root / "processed" / ".group-assignment-registry.sqlite"
             with (
                 SQLiteDuplicateIndex(training_db) as training_index,
                 SQLiteDuplicateIndex(heldout_db) as heldout_index,
+                GroupAssignmentRegistry(registry_db) as registry,
             ):
                 processor = DatasetProcessor(
                     ProcessingConfig(min_characters=10),
                     IntegrationTokenizer(),
                     duplicate_index=training_index,
                     held_out_duplicate_index=heldout_index,
+                    group_assignment_registry=registry,
                 )
                 with patch.object(
                     training_index,
@@ -756,12 +930,16 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
             with (
                 SQLiteDuplicateIndex(training_db) as training_index,
                 SQLiteDuplicateIndex(heldout_db) as heldout_index,
+                GroupAssignmentRegistry(
+                    root / "processed" / ".group-assignment-registry.sqlite"
+                ) as registry,
             ):
                 processor = DatasetProcessor(
                     ProcessingConfig(min_characters=10),
                     IntegrationTokenizer(),
                     duplicate_index=training_index,
                     held_out_duplicate_index=heldout_index,
+                    group_assignment_registry=registry,
                 )
                 self.assertEqual(
                     processor.recover_publications(root / "processed"),
@@ -769,6 +947,11 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
                 )
                 self.assertEqual(training_index.database_metrics()["records"], 0)
                 self.assertEqual(heldout_index.database_metrics()["records"], 1)
+                self.assertIsNone(training_index.group_assignment("heldout-recovery"))
+                self.assertIsNone(heldout_index.group_assignment("heldout-recovery"))
+                self.assertEqual(
+                    registry.group_assignment("heldout-recovery"), DatasetSplit.HELD_OUT.value
+                )
                 audit = (
                     root / "processed" / "fixture__heldout-recovery" / ".evaluation-access.jsonl"
                 )
@@ -798,15 +981,18 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
             )
             training_db = root / "training.sqlite"
             heldout_db = root / "evaluation.sqlite"
+            registry_db = root / "processed" / ".group-assignment-registry.sqlite"
             with (
                 SQLiteDuplicateIndex(training_db) as training_index,
                 SQLiteDuplicateIndex(heldout_db) as heldout_index,
+                GroupAssignmentRegistry(registry_db) as registry,
             ):
                 processor = DatasetProcessor(
                     ProcessingConfig(min_characters=10),
                     IntegrationTokenizer(),
                     duplicate_index=training_index,
                     held_out_duplicate_index=heldout_index,
+                    group_assignment_registry=registry,
                 )
                 version = processor.process_jsonl(
                     source(
@@ -820,10 +1006,10 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
                 )
                 self.assertEqual(training_index.database_metrics()["records"], 0)
                 self.assertEqual(heldout_index.database_metrics()["records"], 1)
-                self.assertIsNone(
-                    training_index.check_and_add(
-                        text, split=DatasetSplit.TRAIN.value, group_id="heldout-1"
-                    )
+                self.assertIsNone(training_index.group_assignment("heldout-1"))
+                self.assertIsNone(heldout_index.group_assignment("heldout-1"))
+                self.assertEqual(
+                    registry.group_assignment("heldout-1"), DatasetSplit.HELD_OUT.value
                 )
                 self.assertEqual(
                     heldout_index.check_and_add(
@@ -841,6 +1027,35 @@ class HeldOutIndexSeparationTests(unittest.TestCase):
                 with patch.object(Path, "open", guarded_open):
                     analytics = read_analytics(version)
                 self.assertEqual(analytics.processing_status, "complete")
+
+                training_file = root / "training.jsonl"
+                training_text = (
+                    "A private training record remains only in its training content index "
+                    "and never enters the held out benchmark index."
+                )
+                training_file.write_text(
+                    json.dumps({"id": "training-1", "text": training_text}) + "\n",
+                    encoding="utf-8",
+                )
+                training_version = processor.process_jsonl(
+                    source("fixture/training", fixed_split=DatasetSplit.TRAIN),
+                    training_file,
+                    root / "processed",
+                    version="v1",
+                )
+                self.assertEqual(training_index.database_metrics()["records"], 1)
+                self.assertEqual(heldout_index.database_metrics()["records"], 1)
+                self.assertIsNone(training_index.group_assignment("training-1"))
+                self.assertIsNone(heldout_index.group_assignment("training-1"))
+                self.assertEqual(
+                    registry.group_assignment("training-1"), DatasetSplit.TRAIN.value
+                )
+                self.assertEqual(
+                    training_index.check_and_add(training_text, split="training"),
+                    "exact_duplicate",
+                )
+                self.assertEqual(heldout_index.database_metrics()["records"], 1)
+                self.assertTrue((training_version / "dataset-manifest.json").is_file())
 
             with SQLiteDuplicateIndex(training_db) as shared_index:
                 with self.assertRaises(ValueError):

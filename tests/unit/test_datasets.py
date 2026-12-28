@@ -31,7 +31,12 @@ from ipad_llm.pipeline import (
     read_final_held_out_for_evaluation,
     read_training_split,
 )
-from ipad_llm.quality import DuplicateIndex, SQLiteDuplicateIndex, assess_quality
+from ipad_llm.quality import (
+    DuplicateIndex,
+    GroupAssignmentRegistry,
+    SQLiteDuplicateIndex,
+    assess_quality,
+)
 
 
 class FakeTokenizer:
@@ -795,6 +800,93 @@ class DuplicateCandidateConfigurationTests(unittest.TestCase):
     def test_candidate_limit_must_be_positive(self):
         with self.assertRaises(DatasetError):
             ProcessingConfig(max_duplicate_candidates_per_band=0)
+
+
+class GroupAssignmentRegistryTests(unittest.TestCase):
+    def test_legacy_migration_is_idempotent_and_keeps_source_assignments(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with (
+                SQLiteDuplicateIndex(root / "training.sqlite") as training,
+                SQLiteDuplicateIndex(root / "held-out.sqlite") as held_out,
+                GroupAssignmentRegistry(root / "registry.sqlite") as registry,
+            ):
+                training.register_group_assignment("legacy-training", "training")
+                held_out.register_group_assignment("legacy-held-out", "final_held_out")
+                self.assertEqual(registry.migrate_from_indexes(training, held_out), 2)
+                self.assertEqual(registry.migrate_from_indexes(training, held_out), 0)
+                self.assertEqual(registry.group_assignment("legacy-training"), "training")
+                self.assertEqual(
+                    registry.group_assignment("legacy-held-out"), "final_held_out"
+                )
+                self.assertEqual(training.group_assignment("legacy-training"), "training")
+                self.assertEqual(held_out.group_assignment("legacy-held-out"), "final_held_out")
+
+    def test_registry_persists_hashed_assignments_and_rejects_conflicts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "assignments.sqlite"
+            group_id = "registry-private-group"
+            with GroupAssignmentRegistry(database) as registry:
+                registry.register_group_assignment(group_id, DatasetSplit.TRAIN.value)
+                registry.register_group_assignment(group_id, DatasetSplit.TRAIN.value)
+                with self.assertRaises(ValueError):
+                    registry.register_group_assignment(group_id, DatasetSplit.HELD_OUT.value)
+                row = registry._connection.execute(
+                    "SELECT group_hash, split FROM group_assignments"
+                ).fetchone()
+                self.assertEqual(
+                    row, (hashlib.sha256(group_id.encode()).hexdigest(), "training")
+                )
+                self.assertNotIn(group_id, row[0])
+            with GroupAssignmentRegistry(database) as reopened:
+                self.assertEqual(reopened.group_assignment(group_id), DatasetSplit.TRAIN.value)
+
+    def test_two_connections_serialize_concurrent_conflicting_assignments(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "concurrent-assignments.sqlite"
+            barrier = Barrier(2)
+
+            def assign(split):
+                with GroupAssignmentRegistry(database) as registry:
+                    barrier.wait(timeout=5)
+                    try:
+                        registry.register_group_assignment("concurrent-group", split)
+                        return "assigned"
+                    except ValueError:
+                        return "conflict"
+
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                outcomes = list(
+                    executor.map(
+                        assign,
+                        (DatasetSplit.TRAIN.value, DatasetSplit.HELD_OUT.value),
+                    )
+                )
+            with GroupAssignmentRegistry(database) as registry:
+                self.assertCountEqual(outcomes, ["assigned", "conflict"])
+                self.assertIn(
+                    registry.group_assignment("concurrent-group"),
+                    (DatasetSplit.TRAIN.value, DatasetSplit.HELD_OUT.value),
+                )
+
+    def test_legacy_migration_is_atomic_and_preserves_source_indexes_on_conflict(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with (
+                SQLiteDuplicateIndex(root / "training.sqlite") as training,
+                SQLiteDuplicateIndex(root / "held-out.sqlite") as held_out,
+                GroupAssignmentRegistry(root / "registry.sqlite") as registry,
+            ):
+                training.register_group_assignment("legacy-conflict", "training")
+                held_out.register_group_assignment("legacy-conflict", "final_held_out")
+                with self.assertRaises(ValueError):
+                    registry.migrate_from_indexes(training, held_out)
+                self.assertIsNone(registry.group_assignment("legacy-conflict"))
+                self.assertEqual(training.group_assignment("legacy-conflict"), "training")
+                self.assertEqual(held_out.group_assignment("legacy-conflict"), "final_held_out")
 
 
 if __name__ == "__main__":
