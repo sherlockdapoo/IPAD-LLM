@@ -534,7 +534,7 @@ class DatasetPipelineTests(unittest.TestCase):
 
             training_file = version / "training.jsonl"
             training_file.write_text(
-                training_file.read_text(encoding="utf-8") + "{}\\n",
+                training_file.read_text(encoding="utf-8") + "{}\n",
                 encoding="utf-8",
             )
 
@@ -555,7 +555,7 @@ class DatasetPipelineTests(unittest.TestCase):
                 "record_id": "injected-held-out-record",
                 "split": DatasetSplit.HELD_OUT.value,
             }
-            payload = json.dumps(record) + "\\n"
+            payload = json.dumps(record) + "\n"
             training_file.write_text(payload, encoding="utf-8")
 
             manifest_path = version / "dataset-manifest.json"
