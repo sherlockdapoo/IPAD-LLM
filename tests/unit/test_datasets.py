@@ -886,6 +886,65 @@ class GroupAssignmentRegistryTests(unittest.TestCase):
                 self.assertIsNone(registry.group_assignment("retry-group"))
                 self.assertEqual(registry.migrate_from_indexes(training), 1)
 
+    def test_failed_nested_migration_rolls_back_only_its_savepoint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            database = root / "registry.sqlite"
+            with (
+                GroupAssignmentRegistry(database) as registry,
+                SQLiteDuplicateIndex(root / "legacy.sqlite") as legacy,
+            ):
+                new_group, conflicting_group = sorted(
+                    ("nested-new-group", "nested-conflicting-group"),
+                    key=lambda value: hashlib.sha256(value.encode()).hexdigest(),
+                )
+                registry.register_group_assignment(conflicting_group, "final_held_out")
+                legacy.begin_transaction()
+                legacy.register_group_assignment(new_group, "training")
+                legacy.register_group_assignment(conflicting_group, "training")
+
+                registry.begin_transaction()
+                registry.register_group_assignment("outer-before-migration", "training")
+                with self.assertRaisesRegex(ValueError, "different split"):
+                    registry.migrate_from_indexes(legacy)
+
+                self.assertTrue(registry._transaction_active)
+                self.assertIsNone(registry.group_assignment(new_group))
+                registry.register_group_assignment("outer-after-migration-error", "training")
+                registry.commit_transaction()
+
+                self.assertEqual(registry.group_assignment("outer-before-migration"), "training")
+                self.assertEqual(
+                    registry.group_assignment("outer-after-migration-error"), "training"
+                )
+                self.assertIsNone(registry.group_assignment(new_group))
+                self.assertEqual(registry.group_assignment(conflicting_group), "final_held_out")
+                legacy.commit_transaction()
+
+    def test_successful_nested_migration_waits_for_outer_commit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            database = root / "registry.sqlite"
+            with (
+                GroupAssignmentRegistry(database) as registry,
+                GroupAssignmentRegistry(database) as observer,
+                SQLiteDuplicateIndex(root / "legacy.sqlite") as legacy,
+            ):
+                legacy.begin_transaction()
+                legacy.register_group_assignment("nested-success-group", "training")
+
+                registry.begin_transaction()
+                registry.register_group_assignment("outer-success-write", "training")
+                self.assertEqual(registry.migrate_from_indexes(legacy), 1)
+                self.assertTrue(registry._transaction_active)
+                self.assertEqual(registry.group_assignment("nested-success-group"), "training")
+                self.assertIsNone(observer.group_assignment("nested-success-group"))
+
+                registry.commit_transaction()
+                self.assertEqual(observer.group_assignment("nested-success-group"), "training")
+                self.assertEqual(observer.group_assignment("outer-success-write"), "training")
+                legacy.commit_transaction()
+
     def test_previous_default_registry_is_preserved_and_imported(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

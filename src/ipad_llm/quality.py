@@ -952,7 +952,12 @@ class GroupAssignmentRegistry:
                 "Legacy SQLite indexes must be locked before an active registry transaction"
             )
         assignments: set[tuple[str, str]] = set()
+        savepoint_name = "group_assignment_migration"
+        savepoint_active = False
         try:
+            if not owns_transaction:
+                self._connection.execute(f"SAVEPOINT {savepoint_name}")
+                savepoint_active = True
             for index in sqlite_indexes:
                 if not index._transaction_active:
                     index.begin_transaction()
@@ -993,10 +998,17 @@ class GroupAssignmentRegistry:
             )
             if owns_transaction:
                 self.commit_transaction()
+            else:
+                self._connection.execute(f"RELEASE SAVEPOINT {savepoint_name}")
+                savepoint_active = False
             return newly_imported
-        except Exception:
+        except BaseException:
             if owns_transaction:
                 self.rollback_transaction()
+            elif savepoint_active:
+                self._connection.execute(f"ROLLBACK TO SAVEPOINT {savepoint_name}")
+                self._connection.execute(f"RELEASE SAVEPOINT {savepoint_name}")
+                savepoint_active = False
             raise
         finally:
             for index in reversed(locked_indexes):
