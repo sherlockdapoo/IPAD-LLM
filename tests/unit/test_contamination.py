@@ -37,6 +37,51 @@ class SemanticContaminationTests(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertIn("exact_text", result[0].methods)
 
+    def test_match_limit_does_not_hide_later_matches(self):
+        detector = SemanticContaminationDetector(
+            [BenchmarkExample("dev", "A distinctive phrase for matching")],
+            max_matches=1,
+        )
+        candidates = [
+            CorpusCandidate("one", "source", "A distinctive phrase for matching", "training"),
+            CorpusCandidate("two", "source", "A distinctive phrase for matching", "training"),
+        ]
+        with self.assertRaises(ContaminationError):
+            detector.scan(candidates)
+
+    def test_match_limit_at_end_of_input_returns_complete_result(self):
+        detector = SemanticContaminationDetector(
+            [BenchmarkExample("dev", "A distinctive phrase for matching")],
+            max_matches=1,
+        )
+        result = detector.scan(
+            [CorpusCandidate("one", "source", "A distinctive phrase for matching", "training")]
+        )
+        self.assertEqual(len(result), 1)
+
+    def test_match_limit_scans_remaining_nonmatching_candidates(self):
+        detector = SemanticContaminationDetector(
+            [BenchmarkExample("dev", "A distinctive phrase for matching")],
+            max_matches=1,
+        )
+        result = detector.scan(
+            [
+                CorpusCandidate("one", "source", "A distinctive phrase for matching", "training"),
+                CorpusCandidate("two", "source", "No overlap here at all", "training"),
+            ]
+        )
+        self.assertEqual(len(result), 1)
+
+    def test_no_matches_with_limit_returns_empty_complete_result(self):
+        detector = SemanticContaminationDetector(
+            [BenchmarkExample("dev", "A distinctive phrase for matching")],
+            max_matches=1,
+        )
+        self.assertEqual(
+            detector.scan([CorpusCandidate("none", "source", "unrelated words", "training")]),
+            [],
+        )
+
     def test_known_benchmark_identifier_is_flagged(self):
         result = self.detector.scan(
             [

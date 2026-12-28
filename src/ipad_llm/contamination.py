@@ -235,6 +235,8 @@ class SemanticContaminationDetector:
                         review_preview=preview,
                     )
                 )
-                if len(matches) >= self.max_matches:
-                    return matches
+                if len(matches) > self.max_matches:
+                    raise ContaminationError(
+                        "Contamination match limit exceeded; scan results would be incomplete"
+                    )
         return matches

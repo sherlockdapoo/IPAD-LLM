@@ -1,8 +1,10 @@
 import hashlib
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from ipad_llm.adapters import DatasetAdapterRegistry, MessagesJSONLAdapter, TextJSONLAdapter
 from ipad_llm.analytics import read_analytics
@@ -815,6 +817,120 @@ class DuplicateCandidateConfigurationTests(unittest.TestCase):
 
 
 class GroupAssignmentRegistryTests(unittest.TestCase):
+    def test_registry_rejects_symlink_database_and_parent(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / "target.sqlite"
+            target.touch()
+            link = root / "linked.sqlite"
+            parent_link = root / "linked-parent"
+            try:
+                link.symlink_to(target)
+                parent_link.symlink_to(root, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlink creation is unavailable")
+            with self.assertRaises(ValueError):
+                GroupAssignmentRegistry(link)
+            with self.assertRaises(ValueError):
+                GroupAssignmentRegistry(parent_link / "registry.sqlite")
+
+    @unittest.skipIf(os.name == "nt", "POSIX mode bits are not Windows ACLs")
+    def test_registry_rejects_existing_non_private_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "open-directory"
+            root.mkdir(mode=0o755)
+            root.chmod(0o755)
+            with self.assertRaises(ValueError):
+                GroupAssignmentRegistry(root / "registry.sqlite")
+
+    @unittest.skipUnless(os.name == "nt", "Windows ACL behavior is Windows-specific")
+    def test_windows_private_directory_acl_is_applied_and_verified(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "registry-dir"
+            root.mkdir()
+            with patch("ipad_llm.quality.secure_private_path") as secure:
+                with GroupAssignmentRegistry(root / "registry.sqlite"):
+                    pass
+            secure.assert_any_call(root, directory=True)
+
+    def test_migration_imports_assignments_added_after_an_empty_migration(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with (
+                SQLiteDuplicateIndex(root / "training.sqlite") as training,
+                GroupAssignmentRegistry(root / "registry.sqlite") as registry,
+            ):
+                self.assertEqual(registry.migrate_from_indexes(training), 0)
+                training.register_group_assignment("late-legacy-group", "training")
+                self.assertEqual(registry.migrate_from_indexes(training), 1)
+                self.assertEqual(registry.group_assignment("late-legacy-group"), "training")
+                self.assertEqual(registry.migrate_from_indexes(training), 0)
+
+    def test_interrupted_migration_rolls_back_and_can_be_retried(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with (
+                SQLiteDuplicateIndex(root / "training.sqlite") as training,
+                GroupAssignmentRegistry(root / "registry.sqlite") as registry,
+            ):
+                training.register_group_assignment("retry-group", "training")
+                original = registry._register_hash
+
+                def fail_once(group_hash, split):
+                    original(group_hash, split)
+                    raise RuntimeError("simulated interruption")
+
+                with patch.object(registry, "_register_hash", side_effect=fail_once):
+                    with self.assertRaises(RuntimeError):
+                        registry.migrate_from_indexes(training)
+                self.assertIsNone(registry.group_assignment("retry-group"))
+                self.assertEqual(registry.migrate_from_indexes(training), 1)
+
+    def test_previous_default_registry_is_preserved_and_imported(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            previous = root / ".group-assignment-registry.sqlite"
+            with GroupAssignmentRegistry(previous) as legacy:
+                legacy.register_group_assignment("previous-registry-group", "training")
+            with GroupAssignmentRegistry(root / "private" / "registry.sqlite") as current:
+                self.assertEqual(current.migrate_from_legacy_registry(previous), 1)
+                self.assertEqual(current.migrate_from_legacy_registry(previous), 0)
+                self.assertEqual(current.group_assignment("previous-registry-group"), "training")
+            with GroupAssignmentRegistry(previous) as legacy:
+                self.assertEqual(legacy.group_assignment("previous-registry-group"), "training")
+
+    def test_migration_waits_for_concurrent_legacy_writer_and_imports_commit(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+        from time import sleep
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            database = root / "training.sqlite"
+            registry_database = root / "registry.sqlite"
+            with SQLiteDuplicateIndex(database) as writer:
+                writer.begin_transaction()
+                writer.register_group_assignment("concurrent-legacy-group", "training")
+                started = Event()
+
+                def migrate():
+                    with (
+                        SQLiteDuplicateIndex(database) as reader,
+                        GroupAssignmentRegistry(registry_database) as registry,
+                    ):
+                        started.set()
+                        return registry.migrate_from_indexes(reader)
+
+                with ThreadPoolExecutor(max_workers=1) as executor:
+                    future = executor.submit(migrate)
+                    self.assertTrue(started.wait(timeout=5))
+                    sleep(0.1)
+                    self.assertFalse(future.done())
+                    writer.commit_transaction()
+                    self.assertEqual(future.result(timeout=10), 1)
+            with GroupAssignmentRegistry(registry_database) as registry:
+                self.assertEqual(registry.group_assignment("concurrent-legacy-group"), "training")
+
     def test_legacy_migration_is_idempotent_and_keeps_source_assignments(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

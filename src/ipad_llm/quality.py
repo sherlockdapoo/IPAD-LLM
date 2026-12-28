@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sqlite3
+import stat
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from ipad_llm.datasets import CorpusRecord, ProcessingConfig, stable_hash
+from ipad_llm.windows_security import secure_private_path
 
 
 _EMAIL = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
@@ -710,10 +713,45 @@ class GroupAssignmentRegistry:
 
     def __init__(self, database_path: str | Path) -> None:
         path = Path(database_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        database_exists = path.exists()
+        self._check_no_reparse_components(path.parent, allow_missing=True)
+        path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self._secure_parent_directory(path.parent)
+        if path.is_symlink():
+            raise ValueError("Group-assignment registry cannot use a symlink database path")
+        database_exists = os.path.lexists(path)
+        if database_exists:
+            try:
+                info = os.lstat(path)
+            except OSError as error:
+                raise ValueError("Cannot inspect group-assignment registry database") from error
+            if (
+                path.is_symlink()
+                or getattr(info, "st_file_attributes", 0) & 0x0400
+                or not path.is_file()
+                or getattr(info, "st_nlink", 1) != 1
+            ):
+                raise ValueError("Group-assignment registry must be a regular database file")
+            if os.name == "nt":
+                secure_private_path(path, directory=False)
+        for suffix in ("-wal", "-shm"):
+            sidecar = Path(f"{path}{suffix}")
+            if os.path.lexists(sidecar):
+                info = os.lstat(sidecar)
+                if (
+                    sidecar.is_symlink()
+                    or getattr(info, "st_file_attributes", 0) & 0x0400
+                    or not sidecar.is_file()
+                    or getattr(info, "st_nlink", 1) != 1
+                ):
+                    raise ValueError("Registry SQLite sidecars must be regular files")
+                if os.name == "nt":
+                    secure_private_path(sidecar, directory=False)
         self.database_path = path.resolve()
         self._connection = sqlite3.connect(self.database_path, timeout=30.0)
+        if os.name == "nt":
+            secure_private_path(self.database_path, directory=False)
+        else:
+            self.database_path.chmod(stat.S_IRUSR | stat.S_IWUSR)
         self._connection.execute("PRAGMA busy_timeout = 30000")
         if not database_exists:
             deadline = time.monotonic() + 30.0
@@ -754,6 +792,32 @@ class GroupAssignmentRegistry:
                 )
         self._connection.commit()
         self._transaction_active = False
+
+    @staticmethod
+    def _check_no_reparse_components(directory: Path, *, allow_missing: bool) -> None:
+        absolute = Path(os.path.abspath(directory))
+        for component in reversed((absolute, *absolute.parents)):
+            try:
+                info = os.lstat(component)
+            except FileNotFoundError:
+                if allow_missing:
+                    continue
+                raise ValueError("Cannot verify group-assignment registry path") from None
+            except OSError as error:
+                raise ValueError("Cannot verify group-assignment registry path") from error
+            if component.is_symlink() or (getattr(info, "st_file_attributes", 0) & 0x0400):
+                raise ValueError("Group-assignment registry path contains a reparse point")
+
+    @classmethod
+    def _secure_parent_directory(cls, directory: Path) -> None:
+        absolute = Path(os.path.abspath(directory))
+        cls._check_no_reparse_components(absolute, allow_missing=False)
+        if os.name == "nt":
+            secure_private_path(absolute, directory=True)
+            return
+        mode = stat.S_IMODE(os.stat(absolute).st_mode)
+        if mode & 0o077:
+            raise ValueError("Group-assignment registry directory must be private (mode 0700)")
 
     def begin_transaction(self) -> None:
         if self._transaction_active:
@@ -800,6 +864,71 @@ class GroupAssignmentRegistry:
         if row is None or row[0] != split:
             raise ValueError("Group already belongs to a different split")
 
+    def migrate_from_legacy_registry(self, database_path: str | Path) -> int:
+        """Import a prior default registry without changing its database."""
+        source = Path(database_path)
+        absolute = Path(os.path.abspath(source))
+        source_exists = True
+        for component in (absolute, *absolute.parents):
+            try:
+                info = os.lstat(component)
+            except FileNotFoundError:
+                if component == absolute:
+                    source_exists = False
+                continue
+            except OSError as error:
+                raise ValueError("Cannot verify legacy registry path") from error
+            if component.is_symlink() or getattr(info, "st_file_attributes", 0) & 0x0400:
+                raise ValueError("Legacy registry path contains a symlink or reparse point")
+        if not source_exists:
+            return 0
+        if not source.is_file():
+            raise ValueError("Legacy registry must be a regular database file")
+        connection = sqlite3.connect(f"{absolute.as_uri()}?mode=ro", uri=True, timeout=30)
+        try:
+            rows = connection.execute(
+                "SELECT group_hash, split FROM group_assignments ORDER BY group_hash"
+            ).fetchall()
+        except sqlite3.Error as error:
+            raise ValueError("Legacy registry assignments cannot be read safely") from error
+        finally:
+            connection.close()
+        return self._import_hashed_assignments(rows, "legacy_registry_v1")
+
+    def _import_hashed_assignments(self, rows: list[tuple[str, str]], migration_key: str) -> int:
+        assignments: dict[str, str] = {}
+        for group_hash, split in rows:
+            if (
+                not isinstance(group_hash, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", group_hash)
+                or split not in self._SPLITS
+            ):
+                raise ValueError("Legacy group assignment cannot be reconciled safely")
+            previous = assignments.setdefault(group_hash, split)
+            if previous != split:
+                raise ValueError("Legacy assignments contain conflicting group splits")
+        if self._transaction_active:
+            raise RuntimeError("Cannot migrate legacy assignments inside an active transaction")
+        self.begin_transaction()
+        imported = 0
+        try:
+            for group_hash, split in sorted(assignments.items()):
+                existing = self._connection.execute(
+                    "SELECT split FROM group_assignments WHERE group_hash = ?", (group_hash,)
+                ).fetchone()
+                self._register_hash(group_hash, split)
+                imported += int(existing is None)
+            self._connection.execute(
+                "INSERT INTO registry_metadata(key, value) VALUES (?, 'complete') "
+                "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                (migration_key,),
+            )
+            self.commit_transaction()
+        except Exception:
+            self.rollback_transaction()
+            raise
+        return imported
+
     def migrate_from_indexes(self, *indexes: DuplicateIndex) -> int:
         """Import compatible legacy assignments atomically without mutating source indexes."""
         source_identities = []
@@ -812,55 +941,68 @@ class GroupAssignmentRegistry:
                     f"memory:{position}:{type(index).__module__}.{type(index).__qualname__}"
                 )
         migration_identity = json.dumps(sorted(source_identities), separators=(",", ":"))
-        existing_migration = self._connection.execute(
-            "SELECT value FROM registry_metadata WHERE key = 'legacy_migration_v1'"
-        ).fetchone()
-        if existing_migration and existing_migration[0] == migration_identity:
-            return 0
+        owns_transaction = not self._transaction_active
+        locked_indexes: list[SQLiteDuplicateIndex] = []
+        sqlite_indexes = sorted(
+            (index for index in indexes if isinstance(index, SQLiteDuplicateIndex)),
+            key=lambda index: str(index.database_path),
+        )
+        if not owns_transaction and any(not index._transaction_active for index in sqlite_indexes):
+            raise RuntimeError(
+                "Legacy SQLite indexes must be locked before an active registry transaction"
+            )
         assignments: set[tuple[str, str]] = set()
-        for index in indexes:
-            if isinstance(index, SQLiteDuplicateIndex):
-                rows = index._connection.execute(
-                    "SELECT group_hash, split FROM groups ORDER BY group_hash"
-                )
-                source_assignments = rows.fetchall()
-            else:
-                source_assignments = list(getattr(index, "_groups", {}).items())
-            for group_hash, split in source_assignments:
-                if (
-                    not isinstance(group_hash, str)
-                    or not re.fullmatch(r"[0-9a-f]{64}", group_hash)
-                    or split not in self._SPLITS
-                ):
-                    raise ValueError("Legacy group assignment cannot be reconciled safely")
-                assignments.add((group_hash, split))
-        by_group: dict[str, str] = {}
-        for group_hash, split in assignments:
-            previous = by_group.setdefault(group_hash, split)
-            if previous != split:
-                raise ValueError("Legacy indexes contain conflicting group assignments")
-        if self._transaction_active:
-            raise RuntimeError("Cannot migrate legacy assignments inside an active transaction")
-        self.begin_transaction()
         try:
-            existing_migration = self._connection.execute(
-                "SELECT value FROM registry_metadata WHERE key = 'legacy_migration_v1'"
-            ).fetchone()
-            if existing_migration and existing_migration[0] == migration_identity:
-                self.commit_transaction()
-                return 0
+            for index in sqlite_indexes:
+                if not index._transaction_active:
+                    index.begin_transaction()
+                    locked_indexes.append(index)
+            for index in indexes:
+                if isinstance(index, SQLiteDuplicateIndex):
+                    source_assignments = index._connection.execute(
+                        "SELECT group_hash, split FROM groups ORDER BY group_hash"
+                    ).fetchall()
+                else:
+                    source_assignments = list(getattr(index, "_groups", {}).items())
+                for group_hash, split in source_assignments:
+                    if (
+                        not isinstance(group_hash, str)
+                        or not re.fullmatch(r"[0-9a-f]{64}", group_hash)
+                        or split not in self._SPLITS
+                    ):
+                        raise ValueError("Legacy group assignment cannot be reconciled safely")
+                    assignments.add((group_hash, split))
+            by_group: dict[str, str] = {}
+            for group_hash, split in assignments:
+                previous = by_group.setdefault(group_hash, split)
+                if previous != split:
+                    raise ValueError("Legacy indexes contain conflicting group assignments")
+            if owns_transaction:
+                self.begin_transaction()
+            newly_imported = 0
             for group_hash, split in sorted(assignments):
+                existing = self._connection.execute(
+                    "SELECT split FROM group_assignments WHERE group_hash = ?", (group_hash,)
+                ).fetchone()
                 self._register_hash(group_hash, split)
+                newly_imported += int(existing is None)
             self._connection.execute(
                 "INSERT INTO registry_metadata(key, value) VALUES ('legacy_migration_v1', ?) "
                 "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
                 (migration_identity,),
             )
-            self.commit_transaction()
+            if owns_transaction:
+                self.commit_transaction()
+            return newly_imported
         except Exception:
-            self.rollback_transaction()
+            if owns_transaction:
+                self.rollback_transaction()
             raise
-        return len(assignments)
+        finally:
+            for index in reversed(locked_indexes):
+                index._connection.rollback()
+                index._transaction_active = False
+                index._transaction_started_at = None
 
     def recover_published_version(self, version_dir: str | Path) -> int:
         """Idempotently restore group assignments from a verified published version."""

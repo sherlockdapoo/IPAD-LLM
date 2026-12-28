@@ -10,6 +10,8 @@ On Windows, dataset staging directories and final held-out files are secured wit
 
 The staging directory is secured before split files are created. The final held-out file receives a separately verified explicit ACL before publication. The implementation does not claim protection against local administrators, SYSTEM, backup operators, offline disk access, compromise of the current account, or malicious filesystem races outside the application process. NTFS ACLs are not equivalent to POSIX mode bits; the code verifies the DACL it requested rather than describing it as universally owner-only access.
 
+The authoritative group-assignment registry lives in a dedicated private directory under the dataset output root. Its directory rejects symlink/reparse-point path components and is restricted to the current user on Windows; SQLite database and sidecar files inherit that directory ACL. POSIX registry directories must have no group or other permissions, and the database file is mode `0600`. Legacy registry contents are copied into the new location transactionally and the original database is retained. Legacy duplicate-index assignments are re-read under SQLite write locks on every reconciliation, so the migration marker does not suppress later assignments. A conflicting assignment aborts reconciliation without altering a source index.
+
 On POSIX, the existing private staging directory and held-out file modes remain in place. The Windows ACL path does not weaken Linux permissions.
 
 The Windows lock-owner liveness check uses `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)` and `GetExitCodeProcess`; it does not call `os.kill(pid, 0)`, because Windows defines signal value zero as `CTRL_C_EVENT`. POSIX retains the conventional `os.kill(pid, 0)` existence check. Access-denied Windows process queries are treated as active/unknown, so recovery fails closed.
@@ -38,6 +40,8 @@ The audit is deterministic fingerprint screening, not semantic deduplication. De
 The in-memory index now applies its candidate bound to the number of candidate records examined for a query, rather than stopping indexing after a global record count. SQLite applies its bound independently to each of the four 16-bit LSH bands after one-bit multi-probe expansion and fetches one row beyond the configured limit to detect overflow.
 
 If any candidate bound is exceeded, `DuplicateIndexCapacityError` aborts the comparison. The engine does not silently truncate candidates and continue as if deduplication were complete. The setting is therefore a resource ceiling with fail-closed behaviour, not a recall-preserving sampling setting.
+
+The contamination scanner also treats `max_matches` as a result ceiling: it continues examining candidates after reaching the ceiling and raises `ContaminationError` if another match is found. A scan only returns normally when its full input has been examined and the returned matches are complete.
 
 The 64-bit signature is partitioned into four 16-bit bands. For a Hamming radius up to seven, at least one band differs by at most one bit, so exact and one-bit-neighbour probes provide a candidate-retrieval guarantee for that signature radius. The final Jaccard threshold can still produce false negatives for semantically related text whose shingle overlap is below threshold. Candidate buckets above the configured limit abort the audit; shingle Jaccard remains a heuristic verification stage. It does not provide semantic recall guarantees.
 

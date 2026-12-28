@@ -279,7 +279,11 @@ class DatasetProcessor:
             raise FileNotFoundError(input_path)
         owns_registry = self.group_assignments is None
         if owns_registry:
-            registry_path = Path(output_root).resolve() / ".group-assignment-registry.sqlite"
+            registry_path = (
+                Path(os.path.abspath(output_root))
+                / ".group-assignment-registry"
+                / "registry.sqlite"
+            )
             if any(
                 database is not None and Path(database).resolve() == registry_path
                 for database in (
@@ -423,12 +427,19 @@ class DatasetProcessor:
         held_out_transaction_started = False
         registry_transaction_started = False
         try:
+            ordered_indexes = sorted(
+                (self.duplicates, self.held_out_duplicates),
+                key=lambda index: _index_identity(index) or "",
+            )
+            for index in ordered_indexes:
+                index.begin_transaction()
+                if index is self.duplicates:
+                    transaction_started = True
+                else:
+                    held_out_transaction_started = True
             self.group_assignments.begin_transaction()
             registry_transaction_started = True
-            self.duplicates.begin_transaction()
-            transaction_started = True
-            self.held_out_duplicates.begin_transaction()
-            held_out_transaction_started = True
+            self.group_assignments.migrate_from_indexes(self.duplicates, self.held_out_duplicates)
             split_paths = {
                 split: (staging / f"{split.value}.jsonl").open("w", encoding="utf-8")
                 for split in DatasetSplit
@@ -708,7 +719,11 @@ class DatasetProcessor:
     def recover_publications(self, output_root: str | Path) -> dict[str, int]:
         owns_registry = self.group_assignments is None
         if owns_registry:
-            registry_path = Path(output_root).resolve() / ".group-assignment-registry.sqlite"
+            registry_path = (
+                Path(os.path.abspath(output_root))
+                / ".group-assignment-registry"
+                / "registry.sqlite"
+            )
             if any(
                 database is not None and Path(database).resolve() == registry_path
                 for database in (
@@ -732,6 +747,14 @@ class DatasetProcessor:
         if self.group_assignments is None:
             raise DatasetError("Group-assignment registry is unavailable")
         root = Path(output_root).resolve()
+        legacy_registry_path = (
+            Path(os.path.abspath(output_root)) / ".group-assignment-registry.sqlite"
+        )
+        legacy_registry_exists = os.path.lexists(legacy_registry_path)
+        self.group_assignments.migrate_from_legacy_registry(legacy_registry_path)
+        accepted_registry_identities = {_index_identity(self.group_assignments)}
+        if legacy_registry_exists:
+            accepted_registry_identities.add(str(legacy_registry_path.resolve()))
         if not root.exists():
             self.group_assignments.migrate_from_indexes(self.duplicates, self.held_out_duplicates)
             return {"recovered": 0, "discarded": 0}
@@ -782,9 +805,12 @@ class DatasetProcessor:
                     raise DatasetError(
                         "Publication journal refers to a different held-out duplicate index"
                     )
-                if journal.get(
-                    "group_assignment_registry_path", _index_identity(self.group_assignments)
-                ) != _index_identity(self.group_assignments):
+                if (
+                    journal.get(
+                        "group_assignment_registry_path", _index_identity(self.group_assignments)
+                    )
+                    not in accepted_registry_identities
+                ):
                     raise DatasetError(
                         "Publication journal refers to a different group-assignment registry"
                     )
