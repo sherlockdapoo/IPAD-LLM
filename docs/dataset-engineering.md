@@ -85,7 +85,7 @@ SQLite WAL recovery rolls back an uncommitted transaction after process terminat
 
 The processor re-hashes the input after streaming and refuses publication if the bytes changed during processing. Failed runs discard staging and can be retried from the same pinned input; resumable byte-offset checkpoints are not implemented.
 
-No representative real-corpus profile has been run. CI runs synthetic 10,000- and 100,000-record workloads and reports pipeline, isolated deduplication and index-replay throughput. The current SQLite write transaction serialises concurrent import writers for the duration of an import, favouring consistency over parallel ingestion. Benchmark on the target laptop/storage before changing that trade-off.
+No representative real-corpus profile has been run. The separate `Dataset scalability` GitHub Actions workflow runs synthetic 10,000- and 100,000-record workloads and reports pipeline, isolated deduplication and index-replay throughput. It runs manually on demand and automatically for pull requests or pushes that change the dataset engine, benchmark scripts, tests or the extended workflow. Routine unit/integration CI does not repeat these expensive profiles on every push. The current SQLite write transaction serialises concurrent import writers for the duration of an import, favouring consistency over parallel ingestion. Benchmark on the target laptop/storage before changing that trade-off.
 
 
 ## Split integrity and audit details
