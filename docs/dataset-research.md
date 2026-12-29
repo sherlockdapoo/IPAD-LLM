@@ -13,7 +13,7 @@ This catalogue records the exact Hugging Face Hub revision observed during resea
 | [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu) | Educational text, knowledge | ODC-BY-1.0 | 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9 | Not established in this query | Candidate: classifier-scored educational web text; review source rights and quality proxy |
 | [Cosmopedia v0.1](https://huggingface.co/datasets/HuggingFaceTB/cosmopedia) | Educational explanations, knowledge | Apache-2.0 (Hub card) | 0ae6ec63f91742bd2d1eaef4f02232c55d719385 | 31,064,744 rows; ~92.2 GB | Candidate: synthetic generated text; measure factuality, style and repetition |
 | [SmolLM-Corpus](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus) | Education, knowledge, code | ODC-BY-1.0 (Hub card) | 3ba9d605774198c5868892d7a8deda78031a781f | Not established in this query | Defer: composite; review each subset and upstream licence separately |
-| [OASST1](https://huggingface.co/datasets/OpenAssistant/oasst1) | Natural conversation, instruction following | Apache-2.0 | fdf72ae0827c1cda404aff25b6603abec9e3399b | 88,838 Hub rows; ~231.5 MB | Candidate: human-generated multilingual conversation; preserve tree structure and inspect moderation/privacy |
+| [OASST1](https://huggingface.co/datasets/OpenAssistant/oasst1) | Assistant-style conversation, instruction following | Apache-2.0 | fdf72ae0827c1cda404aff25b6603abec9e3399b | 88,838 Hub rows; ~231.5 MB | Exclude as released: Hub metadata identifies 35 languages; not human-to-human conversation. Any English-only extraction requires separate exact-subset and rights review |
 | [UltraChat 200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k) | Conversation, instruction following | MIT (Hub card) | 8049631c405ae6576f93f445c6b8166f76f5505a | 515,311 Hub rows; ~1.62 GB | Candidate: model-generated dialogue; inspect provenance, repetition and quality |
 | [Tulu 3 SFT mixture](https://huggingface.co/datasets/allenai/tulu-3-sft-mixture) | Instructions, reasoning, maths, code | ODC-BY-1.0 collection; mixed upstream terms | b14afda60f1bbebe55d5d2fa1e4df5042f97f8be | 939,343 Hub rows; ~1.41 GB | Do not ingest wholesale: includes non-commercial and heterogeneous subsets |
 | [No Robots](https://huggingface.co/datasets/HuggingFaceH4/no_robots) | Human-written instructions | CC-BY-NC-4.0 | e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b | 10,000 rows; ~22.1 MB | Exclude under default commercial-use policy |
@@ -33,9 +33,19 @@ This catalogue records the exact Hugging Face Hub revision observed during resea
 - A dataset card's licence tag is evidence to investigate, not a legal opinion or a substitute for reading the full licence and upstream terms.
 - The exact revision is pinned here for reproducibility. The selected subset and split are still unresolved for every candidate.
 
+## 2026-12-29 English-only audit addendum
+
+The detailed source-by-source decision ledger is now maintained in [dataset-source-register.md](dataset-source-register.md). Important corrections:
+
+- CEDD (Claire English Dialogue Dataset, CC-BY-SA subset) is monolingual English at pinned Hub revision `3704bf27bb314a8f89f3c476246f0bc8a0e79922`; its card reports 466,391 conversations and around 111M words. It is a mixed-source corpus, including 56M words of Europarl and 37M words of AirDialogue, and each source retains its own licence/conditions. Share-alike and component-level review are required.
+- DataHive English 100 Hours, Open Yap 1K and CANDOR v2.2 are promising natural-conversation leads, but their text/transcript rights, exact release identity, privacy controls and agreement terms still need review. Audio hours are not text-token counts.
+- FutureBeeAI's public sample terms limit samples to suitability evaluation and prohibit research/model training. Its standard purchased-data policy is not a substitute for a dataset-specific written agreement.
+- OASST1 and OASST2 are multilingual as released and are excluded from the English-only shortlist. They are assistant-style conversation trees, not natural human-to-human chat.
+- No new source is approved, acquired or processed by this addendum.
+
 ## Current selection status
 
-No source has APPROVED status. The first sources worth a focused legal and quality review are OASST1, UltraChat 200k, Cosmopedia, FineWeb-Edu, and selected OpenMathInstruct-2 subsets. This is a research shortlist, not permission to ingest them. Benchmark datasets should be managed separately from training corpora.
+No source has APPROVED status. This 2026-12-26 snapshot is superseded by the 2026-12-29 English-only source audit in [dataset-source-register.md](dataset-source-register.md). In particular, OASST1 and OASST2 are excluded as released because their Hub metadata identifies 35 languages; they are not human-to-human general conversation. The current conversation leads requiring focused review are DataHive English 100 Hours, Open Yap 1K, CANDOR v2.2 and CEDD. FutureBeeAI is a paid commercial enquiry lead only; its public samples are not licensed for research or model training. English-only text, exact source revisions, upstream rights and model distribution rights remain mandatory gates. Benchmark datasets must remain separate from training corpora.
 
 ## Token-budget planning
 
