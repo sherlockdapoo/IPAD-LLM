@@ -118,6 +118,7 @@ This register authorises research and documentation only. It does not authorise 
 - [CodeSearchNet original dataset README](https://github.com/github/CodeSearchNet) and [its per-language licence-file description](https://github.com/github/CodeSearchNet/blob/master/resources/README.md); these state that source-code licences are recorded per repository in the language-specific `_licenses.pkl` files.
 - [CodeSearchNet MIT-only filtered subset and datasheet](https://huggingface.co/datasets/PiotrSty/code-search-net-mit); its own sample metadata and stated limitations need reconciliation with its MIT-only summary.
 - [UK Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+- [The National Archives: OGL exceptions](https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/open-government-licence/exceptions-to-ogl/) and [GOV.UK commercialisation guidance](https://www.gov.uk/government/publications/knowledge-asset-commercialisation-guide/the-knowledge-asset-commercialisation-guide); personal data and third-party rights not controlled by the information provider are outside OGL permission.
 - [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 **Status at this snapshot:** discovery and preliminary desk review only. No source is approved, no real data has been downloaded or processed, and no training has occurred.
