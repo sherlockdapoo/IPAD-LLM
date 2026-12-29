@@ -86,7 +86,7 @@ The summaries below describe the general obligations associated with the observe
 Important source-specific conclusions:
 
 - FineWeb, FineWeb-Edu and the SmolLM-Corpus carry ODC-BY metadata, but the underlying web-source provenance, subset-level terms and privacy risks still require review.
-- Cosmopedia, OASST1 and the Tulu 3 mixture have Apache-2.0 or ODC-BY collection metadata respectively, but collection metadata does not clear every upstream record in a composite mixture.
+- Cosmopedia has Apache-2.0 collection metadata, but its synthetic content still requires quality review. OASST1 is excluded as released because it is multilingual and assistant-style; its Apache-2.0 collection metadata does not override the English-only project policy. The Tulu 3 mixture has ODC-BY collection metadata but includes non-commercial and heterogeneous upstream subsets, so it must not be ingested wholesale.
 - UltraChat 200k and GSM8K have MIT metadata; preserve the required copyright and permission notices and check the exact source card and revision.
 - AI2 ARC and OpenMathInstruct-2 have Creative Commons attribution/share-alike or attribution terms; benchmark overlap and redistribution obligations need separate review.
 - No Robots and SciQ are non-commercial and remain excluded under the default policy.
