@@ -1,0 +1,120 @@
+# Phase 3 dataset source register
+
+**Research snapshot:** 2026-12-29  
+**Project policy:** English-only; commercial training intended; text-only baseline model; no source approved for ingestion.  
+**Authority:** This register is a research and decision-control document, not legal advice or an acquisition instruction.
+
+## Decision vocabulary
+
+- **HOLD** — a material rights, privacy, provenance, or format question is unresolved. Do not ingest.
+- **CONDITIONAL** — potentially suitable after exact-subset review, written evidence, quality sampling, and explicit project approval.
+- **EXCLUDE** — incompatible with the current English-only or commercial-use policy as released.
+- **REVIEW** — promising candidate; further source-specific evidence is required.
+- **APPROVED** — not currently assigned to any source.
+
+A Hub card's licence field, public download availability, or a vendor's marketing statement is not by itself a legal clearance. A licence for a collection does not necessarily clear every upstream work, contributor, recording, transcript, or third-party component.
+
+## Current highest-priority conversation candidates
+
+| Source | Exact release / revision | Language and content | Rights evidence observed | Text readiness for this project | Decision and blockers |
+|---|---|---|---|---|---|
+| DataHive English 100 Hours | Full release: 356 conversations / 399 speakers / 100 hours; full-release immutable ID not publicly pinned in the inspected material. Public sample: 36 conversations / 5 hours. | North American English, unscripted two-speaker conversations. | Sample is labelled CC BY 4.0. Publisher says participants consented to recording, sharing and AI training; full release is available on request. | Transcript text is machine-generated, not hand-corrected. Publisher warns that PII masking may miss details and that short non-English fragments can occur. Audio hours are not text-token counts. | **CONDITIONAL.** Obtain exact full-release terms and revision; verify transcript text rights separately; filter language at segment level; test PII, diarisation and transcript error rates. |
+| Open Yap 1K | Full release v1.1 (publisher page); public sample is 8.92 hours / 16 conversations. Full archive revision/hash not yet recorded. | 1,602 natural English two-speaker conversations; publisher reports 1,000.245 hours and 239 speakers. | Full corpus is available on request under a Data Use Agreement. DUA permits training, evaluation, deployment and commercialisation of models, while restricting source-data redistribution, speaker identification and identifiable voice imitation. | Machine-generated transcripts are reported; confirm transcript inclusion, exact schema, language/PII controls and whether all transcript derivatives are covered by the DUA. | **HOLD pending adult/legal review.** DUA includes confidentiality, security, indemnity and deletion provisions. No agreement may be accepted by the minor user. |
+| CANDOR v2.2 | Corpus License v2.2, effective 2026-11-23; exact selected tabular release revision/hash not yet pinned. | 1,656 natural conversations, approximately 860 hours, English. | Publisher's v2.2 terms allow commercial research/development, with restrictions on redistribution, participant identification, biometric identifiers and synthetic media imitation; attribution, removal and downstream obligations apply. | Tabular release includes transcripts and metadata; use text only. Verify transcript-specific scope, text export and exact version. | **HOLD pending adult/legal review.** Separate the full CANDOR corpus from the 335-clip Full-Duplex-Bench evaluation subset. Review deletion, indemnity, model distribution and downstream clauses. |
+| CEDD — Claire English Dialogue Dataset, CC-BY-SA subset | Hugging Face commit `3704bf27bb314a8f89f3c476246f0bc8a0e79922`; config `default`; splits `train` and `test`. | Card declares monolingual English. 466,391 conversations, 6,399,027 turns, approximately 111M words. | Collection released under CC BY-SA 4.0. Card says non-commercial source components were removed, but each retained source keeps its listed licence and conditions. | Text-first, one conversation per paragraph; speaker labels and some PII/noise tags. The corpus is heterogeneous: Europarl accounts for 56M words and AirDialogue 37M; it is not 111M words of casual spontaneous conversation. | **CONDITIONAL.** Perform component-by-component licence and attribution review; inspect exact source metadata; retain train/test separation; evaluate source-type balance and speaker-name/PII exposure. Assess share-alike implications with qualified counsel. |
+
+### Conversation leads not yet cleared
+
+| Source | Publicly described material | Current rights / evidence status | Decision |
+|---|---|---|---|
+| FutureBeeAI English General Domain Chat | Publisher advertises 15,000+ English chat transcripts from 200 contributors. | Standard purchased-data policy permits internal AI/ML training and product development, prohibits dataset redistribution, and says derived models/products belong to buyer if they do not expose the source dataset. Public samples are evaluation-only; website terms prohibit research or training use of samples. Model-weight redistribution, hosted API rights, contributor consent evidence and exact product-specific contract remain unconfirmed. | **HOLD.** Paid contract required; no sample download or use. User is a minor and must not enter a dataset contract. |
+| PersonaChat | Human-written persona-based dialogues. | CC BY 4.0 is reported; source and participant context still need review. | **CONDITIONAL**, small specialist supplement; not spontaneous everyday chat. |
+| ReDial | Movie recommendation dialogues. | CC BY 4.0 is reported; check source record and upstream terms. | **CONDITIONAL**, narrow domain. |
+| Taskmaster-1 | Human-human Wizard-of-Oz task dialogues. | CC BY 4.0 is reported; inspect collection consent and exact release. | **CONDITIONAL**, task-oriented. |
+| MultiWOZ 2.1 / 2.2 | Human-human written task dialogues. | Apache-2.0 is reported for some releases; exact version and upstream provenance must be verified. | **CONDITIONAL**, task-oriented; not general conversation. |
+| MultiDoGO | Customer-service/task dialogues. | CDLA Permissive is reported; participant/privacy and exact source terms remain to be reviewed. | **CONDITIONAL**, domain-specific. |
+| YIELD | Human-human English information-elicitation dialogue. | Some source components are non-commercial; Oyez judicial material must be excluded. | **CONDITIONAL** only for independently verified commercial-compatible components. |
+| MaiChat | Natural English conversations. | CC BY-SA 4.0 reported; consent and downstream share-alike implications unresolved. | **HOLD** pending review. |
+
+## English knowledge and technical-text candidates
+
+| Source | Observed scale / licence evidence | Language and quality considerations | Decision |
+|---|---|---|---|
+| English Public Domain Books (PleIAs) | Publisher reports 736,214 titles; very large historical text collection. | English filtering, title-level public-domain status, OCR errors, editions, duplicates, and jurisdiction-specific rights need verification. | **CONDITIONAL**; process only verified titles after approval. |
+| EEBO-TCP Phase I / II | Early English printed works; TCP states public release and no restrictions on use. | Historical English spelling, OCR/transcription quality, item-level provenance and Phase I/II overlap require audit. | **REVIEW**; strong historical-language source. |
+| Elsevier OA CC-BY corpus | Publisher-linked open-access article collection; article-level CC BY evidence must be preserved. | English-only paper selection; inspect figures, tables, supplementary material, author manuscripts and third-party content. | **CONDITIONAL**; DOI-level licence audit required. |
+| UK Hansard / English Dynaword | English parliamentary proceedings; OGL v3 evidence reported for UK Hansard. | Formal parliamentary language, quoted third-party material and personal-data exclusions. | **CONDITIONAL**; source-specific licence and attribution audit. |
+| UK Legislation API | Public legislation with OGL v3 evidence. | Exclude third-party content and personal data; version and amendment history matter. | **CONDITIONAL**; specialist legal knowledge, not general prose. |
+| GOV.UK content | OGL v3 public-sector information is common. | Third-party material, personal data and Crown copyright notices require filtering. | **CONDITIONAL**; document-level provenance required. |
+| NASA Technical Reports Server | Public government technical material is available. | Contractor/grantee works and third-party content may carry separate rights; acknowledgements and item-level exclusions matter. | **HOLD** until item-level review. |
+| arXiv open-licence subset | CC BY / CC0 papers can be identified in some filtered collections. | Dataset metadata may be inaccurate; verify each paper and exclude non-compatible licences. | **CONDITIONAL**; item-level rights and English filtering. |
+| PMC Open Access subset | Article-level licences vary. | Filter CC0/CC BY only; apply strict sensitive/health personal-data screening. | **CONDITIONAL**; high privacy review burden. |
+| PressBooks / OER Commons | Some documents carry public-domain, CC BY or CC BY-SA metadata. | Collection-level metadata can be wrong or refer only to metadata; verify each document and source. | **HOLD** until document-level audit. |
+| Common Pile filtered subset | Public-domain-oriented filtered subset exists. | Provenance/licence metadata can be inaccurate; manual source-level audit required. | **HOLD** pending audit. |
+| FineWeb / FineWeb-Edu | Very large web-crawl corpora; ODC-BY collection metadata observed. | ODC-BY metadata does not itself clear copyright in crawled pages, privacy, terms or source-specific restrictions. | **EXCLUDE from current acquisition shortlist** pending a defensible rights basis. |
+
+## Mathematics, reasoning and programming
+
+| Source | Observed rights / content | Decision |
+|---|---|---|
+| GSM8K | MIT-labelled English math problems and human solutions; keep the final test split out of training and inspect source provenance. | **CONDITIONAL** for training-compatible splits only; benchmark contamination review required. |
+| AQuA-RAT / MathQA | Apache-labelled repository or dataset metadata, but underlying question-source rights need verification. | **HOLD** pending source rights review. |
+| SVAMP | MIT-labelled repository; original question provenance is not thereby cleared. | **HOLD** pending source rights review. |
+| OpenMathInstruct-2 | CC BY 4.0 reported; synthetic solutions and source-problem overlap require audit. | **CONDITIONAL**; decontaminate against all evaluation sets. |
+| DeepMind Mathematics Dataset | Apache-2.0 reported; generated examples. | **CONDITIONAL** synthetic supplement; assess repetitiveness and task distribution. |
+| Lean and Math Lessons – Machine Gradable | CC0 generated answers reported, but underlying problems/theorems retain their original licences. | **CONDITIONAL** only after row-level source/licence filtering. |
+| The Stack v2 | Gated access and per-repository original licences. | **EXCLUDE pending terms and source-level rights review**; do not request access or accept agreements. |
+| CodeParrot Clean | Exact applicable dataset/content licence not established in inspected metadata. | **EXCLUDE** until rights are clarified. |
+| OpenWebMath | Exact licence and underlying web rights not sufficiently established. | **EXCLUDE** until rights are clarified. |
+
+## Explicit exclusions and language policy
+
+- **OASST1 and OASST2:** exclude as released because Hub metadata identifies 35 languages. They are assistant-style, human-generated message trees, not human-to-human general conversation. A separately filtered English-only subset would need its own exact revision, source rights and quality review; it is not currently selected.
+- **Basis Conversations 1500 and Kled group conversations:** multilingual as released; exclude unless a publisher supplies and documents an English-only subset with applicable rights.
+- **DailyDialog, EmpatheticDialogues, No Robots and LIMA:** excluded under the current commercial-use policy because of non-commercial or incompatible licence terms.
+- **Fora Corpus and standard BNC2014 Spoken:** excluded under research-only/non-commercial terms.
+- **OpenStax:** exclude unless suitable written commercial AI-training permission is obtained.
+- **Royal Society Corpus 6.0:** hold because conflicting licence metadata has been observed.
+- **FineWeb and FineWeb-Edu:** do not treat crawl availability or ODC-BY collection metadata as proof that each underlying page is licensed for model training.
+- All non-English and multilingual sources remain excluded under the user's English-only requirement. Do not silently filter or mix them into the corpus.
+
+## Mandatory approval record for every source
+
+Before any source can change from HOLD / CONDITIONAL / REVIEW to APPROVED, record:
+
+1. Canonical publisher, source URL, rightsholder and immutable release/revision.
+2. Exact configuration, subset, split, source-file identifiers and file hashes.
+3. English-only verification method and measured language-filter error rate.
+4. Full licence text/version and upstream terms, not merely a Hub tag.
+5. Explicit rights for pretraining/fine-tuning, commercial use, model-weight distribution, hosted API use and downstream licensing.
+6. Participant consent, collection purpose, privacy notices, lawful basis, special-category-data controls and data-controller roles where relevant.
+7. PII, voice, biometric and sensitive-data handling; retention, withdrawal, deletion and model/checkpoint obligations.
+8. Attribution, notice, share-alike, redistribution, confidentiality, indemnity, governing law and termination obligations.
+9. Transcript availability, provenance, quality sampling, language composition and whether text is covered by the same grant as audio.
+10. Exact split assignment, benchmark contamination checks and protected held-out handling.
+11. Human review record, decision owner, approval date and unresolved risks.
+
+Unknown, contradictory or incomplete terms mean **HOLD**, not implied permission.
+
+## Text-only model implications
+
+The current IPAD LLM baseline is a text-only model. Audio duration is not a token count. For audio conversation sources, count only verified transcript text after the transcript's own rights, language, quality and privacy checks have passed. Preserve links between transcript records and their original audio/source provenance, but do not include audio in the text corpus.
+
+No corpus token totals are currently measured. Do not convert recording hours or dataset row counts into claimed usable-token counts.
+
+## Acquisition and legal boundary
+
+This register authorises research and documentation only. It does not authorise dataset downloads, purchases, DUA acceptance, processing or training. No sample may be used for training if its terms limit it to evaluation. Because the project owner is a minor, no dataset contract, DUA, paid licence or gated-access agreement may be accepted by the user; any later contractual route requires appropriate adult involvement and qualified legal review. Obtain review from a UK IP/data-protection solicitor before approving sources with material copyright, privacy or contract uncertainty.
+
+## Research references
+
+- [DataHive English conversations sample and full-release description](https://huggingface.co/datasets/datahiveai/en-us-conversations-sample)
+- [Open Yap 1K publisher release](https://theagenticdatacompany.com/open-yap-1k), [full-corpus DUA](https://theagenticdatacompany.com/open-yap-1k/license), [Hugging Face sample card](https://huggingface.co/datasets/TheAgenticDataCompany/open-yap-1k)
+- [CANDOR v2.2 corpus terms and tabular release references](https://huggingface.co/datasets/betterup/candor-raw)
+- [CEDD exact pinned revision](https://huggingface.co/datasets/OpenLLM-France/Claire-Dialogue-English-CC-BY-SA/tree/3704bf27bb314a8f89f3c476246f0bc8a0e79922)
+- [FutureBeeAI dataset page](https://www.futurebeeai.com/dataset/text-dataset/english-general-domain-conversation-text-dataset), [AI Data License Policy](https://www.futurebeeai.com/policies/ai-data-license-agreement), [Terms of Use](https://www.futurebeeai.com/policies/terms-of-use)
+- [EEBO-TCP FAQ](https://www.textcreationpartnership.org/tcp-eebo-faq/)
+- [UK Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+- [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+**Status at this snapshot:** discovery and preliminary desk review only. No source is approved, no real data has been downloaded or processed, and no training has occurred.
