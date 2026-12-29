@@ -115,6 +115,8 @@ This register authorises research and documentation only. It does not authorise 
 - [CEDD exact pinned revision](https://huggingface.co/datasets/OpenLLM-France/Claire-Dialogue-English-CC-BY-SA/tree/3704bf27bb314a8f89f3c476246f0bc8a0e79922)
 - [FutureBeeAI dataset page](https://www.futurebeeai.com/dataset/text-dataset/english-general-domain-conversation-text-dataset), [AI Data License Policy](https://www.futurebeeai.com/policies/ai-data-license-agreement), [Terms of Use](https://www.futurebeeai.com/policies/terms-of-use)
 - [EEBO-TCP FAQ](https://www.textcreationpartnership.org/tcp-eebo-faq/)
+- [CodeSearchNet original dataset README](https://github.com/github/CodeSearchNet) and [its per-language licence-file description](https://github.com/github/CodeSearchNet/blob/master/resources/README.md); these state that source-code licences are recorded per repository in the language-specific `_licenses.pkl` files.
+- [CodeSearchNet MIT-only filtered subset and datasheet](https://huggingface.co/datasets/PiotrSty/code-search-net-mit); its own sample metadata and stated limitations need reconciliation with its MIT-only summary.
 - [UK Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 - [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
