@@ -1,4 +1,5 @@
 """Acquire the approved EEBO-TCP Free XML release into a private data directory."""
+
 from __future__ import annotations
 
 import argparse
