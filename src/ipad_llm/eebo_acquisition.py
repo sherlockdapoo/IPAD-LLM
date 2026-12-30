@@ -1,9 +1,4 @@
-"""Controlled acquisition and integrity audit for the public EEBO-TCP XML release.
-
-Downloads only records marked Free in a pinned TCP catalogue snapshot. It never
-downloads ProQuest page images or the additional unedited bulk tranche.
-Acquisition does not grant training approval.
-"""
+"""Controlled acquisition and integrity audit for the public EEBO-TCP XML release."""
 from __future__ import annotations
 
 import csv
@@ -33,6 +28,7 @@ EXPECTED_FREE_COUNT = 32_853
 MAX_XML_BYTES = 128 * 1024 * 1024
 DEFAULT_TIMEOUT = 30
 DEFAULT_RETRIES = 4
+DEFAULT_CHECKPOINT_EVERY = 1000
 _ID_PATTERN = re.compile(r"^[A-Z][0-9]{5,8}$")
 _XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
@@ -56,12 +52,12 @@ class DownloadResult:
     error: str | None = None
 
 
-def _request_bytes(url: str, *, timeout: int = DEFAULT_TIMEOUT) -> tuple[bytes, dict[str, str]]:
+def _request_bytes(url: str, *, timeout: int = DEFAULT_TIMEOUT) -> bytes:
     request = urllib.request.Request(
         url, headers={"User-Agent": "IPAD-LLM-EEBO-TCP-acquisition/1.0"}
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        return response.read(), {key.lower(): value for key, value in response.headers.items()}
+        return response.read()
 
 
 def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
@@ -78,7 +74,7 @@ def load_free_catalog(
 ) -> tuple[list[EeboRecord], str]:
     """Load the immutable TCP.csv snapshot and fail closed on scope drift."""
     try:
-        raw, _ = _request_bytes(CATALOG_URL, timeout=timeout)
+        raw = _request_bytes(CATALOG_URL, timeout=timeout)
         reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig", errors="strict")))
         if not reader.fieldnames or not {"TCP", "Status"}.issubset(reader.fieldnames):
             raise DatasetError("Pinned TCP catalogue has an unexpected CSV schema")
@@ -93,14 +89,12 @@ def load_free_catalog(
             if tcp_id in seen:
                 raise DatasetError(f"Duplicate TCP identifier in catalogue: {tcp_id}")
             seen.add(tcp_id)
-            records.append(
-                EeboRecord(
-                    tcp_id,
-                    "https://raw.githubusercontent.com/"
-                    f"textcreationpartnership/{tcp_id}/master/{tcp_id}.xml",
-                )
-            )
-    except (OSError, UnicodeError, csv.Error, urllib.error.URLError) as error:
+            records.append(EeboRecord(
+                tcp_id,
+                "https://raw.githubusercontent.com/"
+                f"textcreationpartnership/{tcp_id}/master/{tcp_id}.xml",
+            ))
+    except (OSError, UnicodeError, csv.Error) as error:
         raise DatasetError(f"Could not load pinned EEBO-TCP catalogue: {error}") from error
     if len(records) != expected_count:
         raise DatasetError(
@@ -121,9 +115,7 @@ def _language_evidence(root: ET.Element) -> str | None:
                 values.add(ident.strip().casefold().split("-")[0])
     if not values:
         return None
-    if values.issubset({"eng", "en"}):
-        return "eng"
-    return "non_english"
+    return "eng" if values.issubset({"eng", "en"}) else "non_english"
 
 
 def validate_tei_xml(data: bytes) -> tuple[str, str | None]:
@@ -205,15 +197,18 @@ def _download_one(
             if error.code not in {408, 425, 429, 500, 502, 503, 504}:
                 break
             retry_after = error.headers.get("Retry-After")
-            delay = min(float(retry_after), 60.0) if retry_after and retry_after.isdigit() else 2**attempt
-        except (OSError, urllib.error.URLError, TimeoutError) as error:
+            delay = (
+                min(float(retry_after), 60.0)
+                if retry_after and retry_after.isdigit()
+                else 2**attempt
+            )
+        except OSError as error:
             last_error = str(error)
             delay = 2**attempt
-        except (DatasetError, ValueError) as error:
+        except ValueError as error:
             last_error = str(error)
             break
         finally:
-            temporary = destination.with_name(destination.name + ".part")
             if temporary.exists():
                 temporary.unlink()
         if attempt < retries:
@@ -230,7 +225,7 @@ def acquire_eebo_tcp(
     workers: int = 4,
     timeout: int = DEFAULT_TIMEOUT,
     retries: int = DEFAULT_RETRIES,
-    checkpoint_every: int = 25,
+    checkpoint_every: int = DEFAULT_CHECKPOINT_EVERY,
 ) -> dict[str, Any]:
     """Download and validate the pinned Free list; persist resumable audit state."""
     if not confirm_approved_source:
@@ -243,7 +238,11 @@ def acquire_eebo_tcp(
         raise DatasetError("timeout, retries and checkpoint interval must be positive")
     root = Path(data_root).expanduser().resolve()
     working_tree = Path.cwd().resolve()
-    if root == working_tree or working_tree in root.parents:
+    if (
+        root == working_tree
+        or working_tree in root.parents
+        or root in working_tree.parents
+    ):
         raise DatasetError("EEBO data root must be outside the Git working tree")
     records, catalog_sha256 = load_free_catalog(timeout=timeout)
     state_path = root / "eebo-tcp-acquisition.json"
