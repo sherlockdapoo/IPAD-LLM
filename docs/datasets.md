@@ -6,7 +6,7 @@ Copyright 2026 Sherlock
 
 Phase 3 implements model-independent dataset processing primitives and a research-only source catalogue. No external dataset has been approved, downloaded, processed or included in training. Research candidates are not inclusion approvals.
 
-See dataset-research.md for pinned candidate revisions, observed licence metadata, dataset sizes, decisions and token-budget scenarios. See dataset-engineering.md for processing, split and recovery boundaries.
+See [dataset-research.md](dataset-research.md) for the initial pinned candidate research, [dataset-source-register.md](dataset-source-register.md) for the current English-only source decisions and approval gates, and [dataset-engineering.md](dataset-engineering.md) for processing, split and recovery boundaries.
 
 ## Four isolated groups
 
