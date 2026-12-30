@@ -1,4 +1,5 @@
 """Controlled acquisition and integrity audit for the public EEBO-TCP XML release."""
+
 from __future__ import annotations
 
 import csv
@@ -21,8 +22,7 @@ from ipad_llm.datasets import DatasetError
 CATALOG_REPOSITORY = "textcreationpartnership/Texts"
 CATALOG_COMMIT = "c8ff5cf9a08a7b003032bf63f6b91cabec4254bb"
 CATALOG_URL = (
-    "https://raw.githubusercontent.com/textcreationpartnership/Texts/"
-    f"{CATALOG_COMMIT}/TCP.csv"
+    f"https://raw.githubusercontent.com/textcreationpartnership/Texts/{CATALOG_COMMIT}/TCP.csv"
 )
 EXPECTED_FREE_COUNT = 32_853
 MAX_XML_BYTES = 128 * 1024 * 1024
@@ -63,9 +63,7 @@ def _request_bytes(url: str, *, timeout: int = DEFAULT_TIMEOUT) -> bytes:
 def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(
-        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    temporary.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
@@ -89,11 +87,13 @@ def load_free_catalog(
             if tcp_id in seen:
                 raise DatasetError(f"Duplicate TCP identifier in catalogue: {tcp_id}")
             seen.add(tcp_id)
-            records.append(EeboRecord(
-                tcp_id,
-                "https://raw.githubusercontent.com/"
-                f"textcreationpartnership/{tcp_id}/master/{tcp_id}.xml",
-            ))
+            records.append(
+                EeboRecord(
+                    tcp_id,
+                    "https://raw.githubusercontent.com/"
+                    f"textcreationpartnership/{tcp_id}/master/{tcp_id}.xml",
+                )
+            )
     except (OSError, UnicodeError, csv.Error) as error:
         raise DatasetError(f"Could not load pinned EEBO-TCP catalogue: {error}") from error
     if len(records) != expected_count:
@@ -150,13 +150,25 @@ def _download_one(
         try:
             status, language = validate_tei_xml(existing)
             return DownloadResult(
-                record.tcp_id, status, str(destination), hashlib.sha256(existing).hexdigest(),
-                len(existing), language, None, None,
+                record.tcp_id,
+                status,
+                str(destination),
+                hashlib.sha256(existing).hexdigest(),
+                len(existing),
+                language,
+                None,
+                None,
             )
         except DatasetError:
             return DownloadResult(
-                record.tcp_id, "existing_file_invalid", str(destination),
-                hashlib.sha256(existing).hexdigest(), len(existing), None, None, None,
+                record.tcp_id,
+                "existing_file_invalid",
+                str(destination),
+                hashlib.sha256(existing).hexdigest(),
+                len(existing),
+                None,
+                None,
+                None,
                 "Existing file failed XML validation; preserve it and move it aside manually.",
             )
 
@@ -189,8 +201,14 @@ def _download_one(
                 temporary.replace(destination)
                 headers = {key.lower(): value for key, value in response.headers.items()}
                 return DownloadResult(
-                    record.tcp_id, status, str(destination), digest.hexdigest(), size,
-                    language, headers.get("etag"), headers.get("last-modified"),
+                    record.tcp_id,
+                    status,
+                    str(destination),
+                    digest.hexdigest(),
+                    size,
+                    language,
+                    headers.get("etag"),
+                    headers.get("last-modified"),
                 )
         except urllib.error.HTTPError as error:
             last_error = f"HTTP {error.code}"
@@ -238,11 +256,7 @@ def acquire_eebo_tcp(
         raise DatasetError("timeout, retries and checkpoint interval must be positive")
     root = Path(data_root).expanduser().resolve()
     working_tree = Path.cwd().resolve()
-    if (
-        root == working_tree
-        or working_tree in root.parents
-        or root in working_tree.parents
-    ):
+    if root == working_tree or working_tree in root.parents or root in working_tree.parents:
         raise DatasetError("EEBO data root must be outside the Git working tree")
     records, catalog_sha256 = load_free_catalog(timeout=timeout)
     state_path = root / "eebo-tcp-acquisition.json"
@@ -254,7 +268,8 @@ def acquire_eebo_tcp(
             if state.get("catalog_commit") != CATALOG_COMMIT:
                 raise DatasetError("Existing acquisition state uses a different catalogue pin")
             previous = {
-                item["tcp_id"]: item for item in state.get("results", [])
+                item["tcp_id"]: item
+                for item in state.get("results", [])
                 if isinstance(item, dict) and isinstance(item.get("tcp_id"), str)
             }
         except (OSError, json.JSONDecodeError, KeyError, TypeError) as error:
@@ -264,7 +279,9 @@ def acquire_eebo_tcp(
     for record in records:
         prior = previous.get(record.tcp_id)
         if prior and prior.get("status") in {
-            "valid_english", "language_hold", "language_unverified"
+            "valid_english",
+            "language_hold",
+            "language_unverified",
         }:
             path = root / "xml" / f"{record.tcp_id}.xml"
             actual_hash = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
@@ -276,25 +293,34 @@ def acquire_eebo_tcp(
     completed = 0
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = {
-            executor.submit(_download_one, record, root, timeout=timeout, retries=retries):
-            record.tcp_id for record in pending
+            executor.submit(
+                _download_one, record, root, timeout=timeout, retries=retries
+            ): record.tcp_id
+            for record in pending
         }
         for future in as_completed(futures):
             result = future.result()
             results[result.tcp_id] = asdict(result)
             completed += 1
             if completed % checkpoint_every == 0:
-                _atomic_json(state_path, {
-                    "format_version": 1, "source": CATALOG_REPOSITORY,
-                    "catalog_commit": CATALOG_COMMIT, "catalog_sha256": catalog_sha256,
-                    "expected_free_records": EXPECTED_FREE_COUNT,
-                    "updated_at": datetime.now(UTC).isoformat(),
-                    "results": [results[key] for key in sorted(results)],
-                })
+                _atomic_json(
+                    state_path,
+                    {
+                        "format_version": 1,
+                        "source": CATALOG_REPOSITORY,
+                        "catalog_commit": CATALOG_COMMIT,
+                        "catalog_sha256": catalog_sha256,
+                        "expected_free_records": EXPECTED_FREE_COUNT,
+                        "updated_at": datetime.now(UTC).isoformat(),
+                        "results": [results[key] for key in sorted(results)],
+                    },
+                )
 
     summary = {
-        "format_version": 1, "source": CATALOG_REPOSITORY,
-        "catalog_commit": CATALOG_COMMIT, "catalog_sha256": catalog_sha256,
+        "format_version": 1,
+        "source": CATALOG_REPOSITORY,
+        "catalog_commit": CATALOG_COMMIT,
+        "catalog_sha256": catalog_sha256,
         "expected_free_records": EXPECTED_FREE_COUNT,
         "updated_at": datetime.now(UTC).isoformat(),
         "results": [results[key] for key in sorted(results)],
