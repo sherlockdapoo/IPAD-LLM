@@ -16,5 +16,12 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install --disable-pip-version-check ruff==0.11.0
-      - name: Print formatter diff for review
-        run: ruff format --diff src/ipad_llm/eebo_acquisition.py scripts/acquire_eebo_tcp.py tests/unit/test_eebo_acquisition.py || true
+      - name: Format and print exact source files
+        run: |
+          ruff format src/ipad_llm/eebo_acquisition.py scripts/acquire_eebo_tcp.py tests/unit/test_eebo_acquisition.py
+          for file in src/ipad_llm/eebo_acquisition.py scripts/acquire_eebo_tcp.py tests/unit/test_eebo_acquisition.py; do
+            echo "FORMAT_FILE_BEGIN:$file"
+            base64 -w 0 "$file"
+            echo
+            echo "FORMAT_FILE_END:$file"
+          done
