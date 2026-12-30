@@ -1,6 +1,6 @@
 # Phase 3 dataset source register
 
-**Research snapshot:** 2026-12-29  
+**Research snapshot:** 2026-12-30  
 **Project policy:** English-only; commercial training intended; text-only baseline model; no source approved for ingestion.  
 **Authority:** This register is a research and decision-control document, not legal advice or an acquisition instruction.
 
@@ -48,7 +48,7 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 | GOV.UK content | OGL v3 public-sector information is common. | Third-party material, personal data and Crown copyright notices require filtering. | **CONDITIONAL**; document-level provenance required. |
 | NASA Technical Reports Server | Public government technical material is available. | Contractor/grantee works and third-party content may carry separate rights; acknowledgements and item-level exclusions matter. | **HOLD** until item-level review. |
 | arXiv open-licence subset | CC BY / CC0 papers can be identified in some filtered collections. | Dataset metadata may be inaccurate; verify each paper and exclude non-compatible licences. | **CONDITIONAL**; item-level rights and English filtering. |
-| PMC Open Access subset | Article-level licences vary. | Filter CC0/CC BY only; apply strict sensitive/health personal-data screening. | **CONDITIONAL**; high privacy review burden. |
+| PMC Open Access subset | PMC separates commercial-use groups (CC0, CC BY, CC BY-SA, CC BY-ND), non-commercial groups (CC BY-NC variants), and other/unlabelled/custom terms. | For a conservative shortlist, consider only exact English articles under CC0 or CC BY; keep BY-SA and BY-ND on HOLD pending counsel review of adaptation/model implications. Exclude NC and unlabelled/custom terms. Apply strict sensitive/health personal-data screening and use only PMC-authorised bulk retrieval services. | **CONDITIONAL** for verified CC0/CC BY items only; high privacy and per-article rights burden. |
 | PressBooks / OER Commons | Some documents carry public-domain, CC BY or CC BY-SA metadata. | Collection-level metadata can be wrong or refer only to metadata; verify each document and source. | **HOLD** until document-level audit. |
 | Common Pile filtered subset | Public-domain-oriented filtered subset exists. | Provenance/licence metadata can be inaccurate; manual source-level audit required. | **HOLD** pending audit. |
 | FineWeb / FineWeb-Edu | Very large web-crawl corpora; ODC-BY collection metadata observed. | ODC-BY metadata does not itself clear copyright in crawled pages, privacy, terms or source-specific restrictions. | **EXCLUDE from current acquisition shortlist** pending a defensible rights basis. |
@@ -122,3 +122,69 @@ This register authorises research and documentation only. It does not authorise 
 - [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 **Status at this snapshot:** discovery and preliminary desk review only. No source is approved, no real data has been downloaded or processed, and no training has occurred.
+
+
+## 2026-12-30 focused rights and source audit
+
+This addendum records additional official-source checks. It does not approve or acquire any source.
+
+### Natural conversation and spoken-English corpora
+
+| Source | Observed content | Rights and format findings | Decision |
+|---|---|---|---|
+| LANA-CASE (Lancaster–Northern Arizona Corpus of American Spoken English) | Publisher reports about 9 million tokens, 1,031 hours, 1,477 texts and 1,116 speakers; contemporary private American English conversation. | The user licence restricts use to non-commercial research or teaching and explicitly prohibits AI training. Access requires registration and agreement; the licence also restricts redistribution and cloud storage. | **EXCLUDE.** The express AI-training prohibition makes it incompatible with this project. |
+| Spoken BNC2014 | 11.5 million words, 1,251 informal British-English conversations and 672 speakers; friends/family in everyday settings. | Copyright is held by Cambridge University Press; the user licence permits non-commercial research/teaching only. | **EXCLUDE** under the commercial-training policy. |
+| Trinity Lancaster Corpus | More than 4.1 million words of spoken L2 English interaction. | Lancaster research record identifies CC BY-NC 4.0. | **EXCLUDE** under the commercial-training policy. |
+| Santa Barbara Corpus of Spoken American English (Parts 1–4) | Approximately 249,000 words of naturally occurring spoken interaction; transcripts and audio. | UCSB identifies CC BY-ND 3.0 US. The no-derivatives condition creates unresolved questions for preprocessing, training use and model outputs. | **HOLD / do not ingest** unless qualified counsel confirms the intended uses are permitted. |
+| Common Voice Spontaneous Speech 6.0 — English | Mozilla Data Collective lists an English spontaneous-response audio release (541.38 MB, MP3), CC0-1.0, with restrictions against speaker identification and voice cloning. | The listed release is audio/ASR-oriented; no separately usable transcript-text asset was verified in the release listing. Audio hours/bytes are not text tokens. | **NOT A TEXT-CORPUS CANDIDATE.** Revisit only for a separately approved speech/ASR project with verified transcript rights and privacy controls. |
+
+### General knowledge and Q&A
+
+| Source | Observed content | Rights and quality findings | Decision |
+|---|---|---|---|
+| WikiText-103 | Approximately 103.2 million tokens from verified Good and Featured English Wikipedia articles; established language-modelling corpus. | Dataset metadata identifies CC BY-SA and GFDL. Attribution and ShareAlike obligations apply to the source text; implications for processed corpora, model weights and distribution require qualified legal review. | **HOLD** pending legal review and a documented attribution/ShareAlike plan. Do not treat the dataset repository's code licence as the text licence. |
+| Stack Exchange / Stack Overflow public data dump | Structured questions, answers and comments; potential general knowledge and programming Q&A. | Public contributions are licensed by contribution/revision date: CC BY-SA 2.5 before 2011-04-08, CC BY-SA 3.0 until 2018-05-02, and CC BY-SA 4.0 thereafter. The data dump itself is licensed under CC BY-SA; current download/process terms and post-level licence metadata must be preserved. | **HOLD.** Require exact dump identity, per-post licence/version, attribution reconstruction, privacy/deleted-content review, and legal review of ShareAlike and model-training implications. No dump access or terms acceptance in this research pass. |
+
+### Mathematics and reasoning
+
+| Source | Observed content | Rights and quality findings | Decision |
+|---|---|---|---|
+| DeepMind Mathematics Dataset | Synthetic school-level arithmetic, algebra, calculus, probability and related question/answer examples. TensorFlow Datasets metadata reports 1,999,998 training examples and 10,000 test examples; no separate validation split is listed there. | The generator repository is Apache-2.0. The generator's code licence does not, by itself, settle every question about generated outputs. The data are synthetic and templated, so measure repetition, coverage and distribution before use. | **CONDITIONAL** synthetic supplement, subject to output-rights review and quality profiling. Keep the test split protected. |
+| GSM8K | English grade-school multi-step math problems; the Hub card lists 7,473 training and 1,319 test examples. | The dataset card identifies MIT licensing and says problems were created by contractors and scaled with Surge AI. It reports an estimated 1.7% disagreement rate after re-solving checks; some provenance and personal-information fields remain undocumented. | **CONDITIONAL** for the training split only after provenance, quality and privacy review. Keep the test split out of training and all tuning. |
+| MathQA | English multiple-choice maths questions; Hub card lists 29,837 train, 4,475 validation and 2,985 test examples. | The card identifies Apache-2.0 but explicitly says the questions/options/rationales originate from AQuA-RAT. A wrapper or dataset-card licence does not independently establish the rights to the underlying source questions. | **HOLD** until AQuA-RAT source rights and all upstream components are verified. |
+
+### Science and scholarly text
+
+| Source | Findings | Decision |
+|---|---|---|
+| PMC Open Access Subset | NCBI's current documentation divides items into commercial-use groups (CC0, CC BY, CC BY-SA, CC BY-ND), non-commercial groups (CC BY-NC variants), and other/unlabelled/custom terms. Bulk retrieval is restricted to PMC-authorised services; free-to-read does not mean reusable. | **CONDITIONAL** only for exact English CC0/CC BY articles after article-level licence, third-party-content and sensitive-health-data checks. Keep BY-SA/BY-ND on HOLD pending counsel; exclude NC and other/unlabelled records. |
+
+### Programming
+
+| Source | Findings | Decision |
+|---|---|---|
+| The Stack v2 | Official card requires agreement for bulk access, says model training must follow Software Heritage principles, preserves original repository licences and requires users to keep up with validated removal requests. The source spans 600+ programming languages. | **HOLD.** No gated access or agreement acceptance. A future subset would need immutable source snapshots, per-repository licence and notice evidence, English filtering for comments/docstrings, vendor/generated-file screening and removal handling. |
+| CodeSearchNet | The official card describes roughly two million comment/code pairs from GitHub repositories across six programming languages. Its schema includes repository names and source URLs, but does not provide a complete per-row licence grant in the dataset itself. | **HOLD**, consistent with the earlier MIT-only subset audit. A repository-level or dataset-level MIT label is insufficient without immutable per-repository licence evidence and notices. |
+
+### Updated selection guidance
+
+1. **Highest-priority public-text route remains EEBO-TCP**, restricted to released, edited text records and with all page images excluded.
+2. **Best lower-risk science route to investigate is a narrowly filtered PMC CC0/CC BY English subset**, subject to strict article-level privacy and third-party-rights screening.
+3. **Math supplements worth further desk review are DeepMind Mathematics Dataset and GSM8K train only**; MathQA remains on HOLD.
+4. **No newly reviewed natural-conversation corpus is cleared.** LANA-CASE and Spoken BNC2014 are explicitly incompatible; Open Yap, DataHive and CANDOR remain contract/rights holds.
+5. **No programming corpus is approved.** The Stack v2 and CodeSearchNet both require stronger per-source rights and provenance evidence.
+6. No candidate has been downloaded, sampled from a gated release, processed, or used for training.
+
+### Additional primary references
+
+- [LANA-CASE access and user licence](https://cass.lancs.ac.uk/lana-case/)
+- [Spoken BNC2014 licence](https://corpora.lancs.ac.uk/bnc2014/licence.php) and [corpus description](https://cass.lancs.ac.uk/the-spoken-bnc2014-is-now-available/)
+- [Trinity Lancaster Corpus record](https://research.lancaster-university.uk/en/publications/the-trinity-lancaster-corpus/)
+- [Santa Barbara Corpus description and licence](https://linguistics.ucsb.edu/research/santa-barbara-corpus-spoken-american-english)
+- [Mozilla Common Voice Spontaneous Speech 6.0 — English](https://mozilladatacollective.com/datasets/cmxnwwbq500f707o0fs87uskh)
+- [WikiText-103 dataset card](https://huggingface.co/datasets/Salesforce/wikitext) and [original dataset description](https://www.salesforce.com/blog/the-wikitext-long-term-dependency-language-modeling-dataset/)
+- [Stack Overflow content licensing](https://stackoverflow.com/help/licensing) and [Public Network Terms](https://stackoverflow.com/legal/terms-of-service/public)
+- [DeepMind Mathematics Dataset](https://github.com/google-deepmind/mathematics_dataset), [Apache-2.0 generator licence](https://github.com/google-deepmind/mathematics_dataset/blob/master/LICENSE), and [TensorFlow Datasets catalogue](https://www.tensorflow.org/datasets/catalog/math_dataset)
+- [GSM8K card](https://huggingface.co/datasets/openai/gsm8k) and [MathQA card](https://huggingface.co/datasets/allenai/math_qa)
+- [PMC Article Datasets and current retrieval rules](https://pmc.ncbi.nlm.nih.gov/tools/textmining)
+- [The Stack v2 card and terms](https://huggingface.co/datasets/bigcode/the-stack-v2)
