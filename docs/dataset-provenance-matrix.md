@@ -106,7 +106,7 @@ Required before approval:
 
 Primary references:
 - [AI2 ARC dataset card](https://huggingface.co/datasets/allenai/ai2_arc)
-- [AI2 ARC project repository](https://github.com/allenai/ ARC)
+- [AI2 ARC project repository](https://github.com/allenai/ARC)
 
 Required before approval:
 1. Pin configuration, split files, and checksums.
