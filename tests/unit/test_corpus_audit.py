@@ -35,6 +35,7 @@ class CorpusAuditTests(unittest.TestCase):
             "commercial_training": True,
             "approval_evidence": "docs/approved-source-review.md#source-a",
             "tokenizer_revision": "test-tokenizer-v1",
+            "serialization_revision": "record-text-v1",
             "add_bos": True,
             "add_eos": True,
             "files": [{

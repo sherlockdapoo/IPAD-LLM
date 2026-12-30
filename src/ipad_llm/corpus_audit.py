@@ -60,6 +60,9 @@ def load_manifest(path: str | Path) -> tuple[dict[str, Any], list[FileSpec]]:
     tokenizer_revision = payload.get("tokenizer_revision")
     if not isinstance(tokenizer_revision, str) or not tokenizer_revision.strip():
         raise DatasetError("Manifest must pin the tokenizer revision")
+    serialization_revision = payload.get("serialization_revision")
+    if not isinstance(serialization_revision, str) or not serialization_revision.strip():
+        raise DatasetError("Manifest must pin the text serialization revision")
     files_value = payload.get("files")
     if not isinstance(files_value, list) or not files_value:
         raise DatasetError("Manifest must contain at least one file")
@@ -89,7 +92,7 @@ def load_manifest(path: str | Path) -> tuple[dict[str, Any], list[FileSpec]]:
         seen_paths.add(relative)
         if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
             raise DatasetError(f"Invalid SHA-256 for {relative}")
-        if Path(relative).suffix not in {".jsonl", ".gz"}:
+        if not relative.endswith((".jsonl", ".jsonl.gz")):
             raise DatasetError(f"Only JSONL and JSONL.GZ files are supported: {relative}")
         try:
             split = DatasetSplit(split_value)
@@ -200,6 +203,7 @@ def audit_corpus(
     return {
         "format_version": 1,
         "tokenizer_revision": tokenizer.revision,
+        "serialization_revision": manifest["serialization_revision"],
         "manifest_sha256": sha256_file(Path(manifest_path)),
         "total_source_bytes": total_bytes,
         "splits": {key: dict(value) for key, value in sorted(metrics.items())},

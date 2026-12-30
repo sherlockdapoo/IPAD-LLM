@@ -88,7 +88,7 @@ For each retained record:
 3. Convert the record to the project's canonical serialized text format, retaining role boundaries and content needed by the model.
 4. Deduplicate exact normalized serialized text within a split.
 5. Fail if an identical text fingerprint or group/conversation ID appears in different splits.
-6. Encode using the pinned project tokenizer and the manifest's explicit BOS/EOS settings.
+6. Encode using the pinned project tokenizer and the manifest's explicit BOS/EOS settings. Pin a serialization revision as well; the eventual trainer must use the same serializer. Until the trainer is implemented, these are reproducible record-text counts, not measured optimiser input tokens.
 7. Count training, training-validation, development and final-held-out separately.
 8. Record raw/unique/duplicate records, file bytes, content tokens and serialized tokens by source and split.
 
@@ -107,6 +107,7 @@ The CLI expects a UTF-8 JSON manifest with this shape:
   "commercial_training": true,
   "approval_evidence": "docs/source-approval-record.md#source-id",
   "tokenizer_revision": "byte-bpe-v1",
+  "serialization_revision": "record-text-v1",
   "add_bos": false,
   "add_eos": false,
   "files": [
@@ -124,7 +125,7 @@ The CLI expects a UTF-8 JSON manifest with this shape:
 }
 ```
 
-BOS/EOS settings must match the actual training serializer; the example values are not a project-wide decision. The manifest itself and referenced approval evidence must be retained with the processing run. Keep raw corpus files, manifests containing sensitive identifiers, and reports with personal data out of Git.
+The example serialization revision describes the current record-to-text normalisation. BOS/EOS settings are not a project-wide decision. When the training serializer is implemented, it must share the same versioned serialization function; until then, reports are reproducible record-text token counts, not verified optimiser-input totals. The manifest itself and referenced approval evidence must be retained with the processing run. Keep raw corpus files, manifests containing sensitive identifiers, and reports with personal data out of Git.
 
 ## 6. Run the local audit
 
