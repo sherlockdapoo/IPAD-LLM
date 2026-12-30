@@ -143,3 +143,13 @@ Two further Hugging Face dataset cards were inspected through repository metadat
 - Common Pile Data Provenance Initiative filtered: pinned revision `8f5afcf585e4618ff12f5b6d49cb5242faf5afbd`, 3,508,518 documents and about 3 UTF-8 GB. It describes English or code supervised text with source/licence annotations and recognised public-domain sources, but its own card warns of incorrect licence assignments. Treat it as a heterogeneous discovery index, not an automatically cleared general-text corpus.
 
 Both remain HOLD. No data files were downloaded or processed.
+
+## 2026-12-30 programming-source audit
+
+A further review identified `kenhktsui/github-code-permissive-sample` at pinned revision `a7f9c80f47669b89ba4aa0bc03a95dfbec6d0f3b`. Its card reports 3,211,428 code rows (2,569,156 train / 642,272 test) and says it samples CodeParrot GitHub Code by five repository licence labels (MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause and CC0-1.0). It is described as a code-language-classifier dataset, not a code language-model corpus. Repository-level labels do not establish file-level rights, especially for vendored/generated content; exact language composition and PII/secrets screening are also unverified. **HOLD**.
+
+Software Heritage's official FAQ says it does not pre-screen repositories for licence declarations, derived licence metadata is not guaranteed correct, and missing licence data should be treated as no reuse permission. Its bulk-access terms prohibit significant extraction from the archive. Its code-LLM statement asks for open model licensing, precise training-data identifiers and author exclusion mechanisms. Treat Software Heritage as a provenance/identifier source, not an unrestricted bulk-code download route.
+
+Sources: [sample dataset card](https://huggingface.co/datasets/kenhktsui/github-code-permissive-sample), [CodeParrot parent card](https://huggingface.co/datasets/codeparrot/github-code), [Software Heritage FAQ](https://www.softwareheritage.org/software-heritage-faq/), [bulk-access terms](https://www.softwareheritage.org/legal/bulk-access-terms-of-use/), [code-LLM statement](https://www.softwareheritage.org/2023/10/19/swh-statement-on-llm-for-code/).
+
+No code files were downloaded or processed.
