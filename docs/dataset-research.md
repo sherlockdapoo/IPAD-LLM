@@ -121,3 +121,16 @@ The 2026-12-30 additions and decisions are recorded in the [Phase 3 dataset sour
 - Common Voice Spontaneous Speech 6.0 English is listed as CC0 audio/ASR data, but no standalone text transcript release was verified; it is not a text-only baseline corpus.
 
 No data was downloaded, accessed behind a gate, processed or used for training. No source is approved.
+
+
+## 2026-12-30 educational-text rights audit
+
+A further review of public educational text and public-domain book routes is recorded in [dataset-source-register.md](dataset-source-register.md). Key corrections and findings:
+
+- Common Pile OERCommons (9,339 docs / ~0.1 UTF-8 GB), LibreTexts (62,269 / ~5.3 GB), PressBooks raw (106,881 / ~1.5 GB) and PressBooks filtered (54,455 / ~0.6 GB) all expose per-document licence metadata, but their cards explicitly warn about licence laundering/inaccurate metadata. All remain HOLD until original documents and upstream components are verified.
+- Harvard's Public Domain Corpus reports about 220B machine-readable tokens and mentions LLM training, but its corpus access policy limits use to non-profit, educational and research uses and requires binding terms. It is excluded from the commercial-training shortlist absent compatible written permission.
+- Project Gutenberg's US public-domain status does not establish UK public-domain status; its own licence directs non-US users to check local law. Every title requires UK rights and ebook-notice review.
+- OpenStax's general textbook library is CC BY-NC-SA 4.0, but some individual legacy titles have book-level CC BY 4.0 notices. The general library remains excluded; only exact title-level CC BY 4.0 candidates may be reconsidered after third-party-content review.
+- WikiText-103 remains a rights hold: its Hub card records English content and CC BY-SA 3.0/GFDL metadata; reported 100M+ tokens are not an approval or a token count measured by IPAD LLM.
+
+All size figures above come from public dataset cards, not IPAD LLM processing. No data was downloaded or processed; no source is approved.
