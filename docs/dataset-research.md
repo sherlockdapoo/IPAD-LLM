@@ -153,3 +153,15 @@ Software Heritage's official FAQ says it does not pre-screen repositories for li
 Sources: [sample dataset card](https://huggingface.co/datasets/kenhktsui/github-code-permissive-sample), [CodeParrot parent card](https://huggingface.co/datasets/codeparrot/github-code), [Software Heritage FAQ](https://www.softwareheritage.org/software-heritage-faq/), [bulk-access terms](https://www.softwareheritage.org/legal/bulk-access-terms-of-use/), [code-LLM statement](https://www.softwareheritage.org/2023/10/19/swh-statement-on-llm-for-code/).
 
 No code files were downloaded or processed.
+
+## EEBO-TCP technical eligibility review
+
+The TCP FAQ, machine-readable release lists and original capture specification were reviewed. The source remains CONDITIONAL and the following controls are required:
+
+- Use the official released-title list, released-file MARC list and EEBOdat production log to reconcile TCP IDs and exclude pipeline/unreleased records. The raw bulk archive contains an approximately 4,080-file unedited/partly edited tranche without bibliographic headers; do not ingest it.
+- TCP's `LANG` tags are optional, applied only when editors are sure and only at the highest level where a language predominates. Mixed-language works can have English and Latin/French divisions; missing `LANG` does not imply English. Require language identification and manual review at document/section level.
+- The capture specification's 99.995% transcription accuracy is a target, not a measured guarantee for every file. Text is diplomatic, preserving historical spelling and original printer errors. Some mathematics, non-Latin alphabets, handwritten additions and text embedded in images are omitted or specially marked.
+- Prefer P4 XML as the immutable source because TCP recommends it and it contains UTF-8 and MARC-based headers. P5 conversion is described as largely but not completely lossless.
+- The 1.6B-word estimate is derived from a rough 6.89-bytes-per-word factor applied to file size from a sample of about 700 files; it is not a measured word or token count.
+
+Full eligibility checklist and primary sources are in [dataset-source-register.md](dataset-source-register.md). No files, release lists or images were downloaded; no acquisition or processing is authorized.
