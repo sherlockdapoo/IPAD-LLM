@@ -20,9 +20,7 @@ from ipad_llm.datasets import DatasetError, DatasetSplit, iter_jsonl, normalise_
 class Encoder(Protocol):
     revision: str
 
-    def encode(
-        self, text: str, add_bos: bool = False, add_eos: bool = False
-    ) -> list[int]: ...
+    def encode(self, text: str, add_bos: bool = False, add_eos: bool = False) -> list[int]: ...
 
 
 @dataclass(frozen=True, slots=True)
