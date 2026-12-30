@@ -214,5 +214,8 @@ def audit_corpus(
             )
             if split.value in metrics
         },
-        "note": "Counts are local JSONL records after exact-text deduplication; no source was downloaded.",
+        "note": (
+            "Counts are local JSONL records after exact-text deduplication; "
+            "no source was downloaded."
+        ),
     }

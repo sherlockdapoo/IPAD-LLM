@@ -61,7 +61,8 @@ class CorpusAuditTests(unittest.TestCase):
             self.assertEqual(train["raw_records"], 3)
             self.assertEqual(train["unique_records"], 2)
             self.assertEqual(train["duplicate_records"], 1)
-            self.assertEqual(train["serialized_tokens"], len("alpha beta") + 2 + len("gamma delta") + 2)
+            expected_tokens = len("alpha beta") + 2 + len("gamma delta") + 2
+            self.assertEqual(train["serialized_tokens"], expected_tokens)
             self.assertEqual(report["training_tokens"], train["serialized_tokens"])
 
     def test_rejects_unapproved_manifest(self):
