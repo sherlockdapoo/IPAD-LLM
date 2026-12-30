@@ -267,7 +267,8 @@ def acquire_eebo_tcp(
             "valid_english", "language_hold", "language_unverified"
         }:
             path = root / "xml" / f"{record.tcp_id}.xml"
-            if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == prior.get("sha256"):
+            actual_hash = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+            if actual_hash == prior.get("sha256"):
                 continue
         pending.append(record)
 
