@@ -1,0 +1,59 @@
+# EEBO-TCP public-release acquisition pipeline
+
+**Scope:** records marked Free in the pinned TCP catalogue.  
+**Catalogue repository:** textcreationpartnership/Texts  
+**Catalogue commit:** c8ff5cf9a08a7b003032bf63f6b91cabec4254bb  
+**Expected allowlist:** 32,853 unique TCP identifiers.  
+**Data destination:** a private directory outside the Git checkout.
+
+## Safety and rights boundary
+
+The tool reads TCP.csv from the immutable catalogue commit and accepts only rows whose Status is exactly Free (case-insensitive). It rejects duplicate or malformed identifiers and fails closed if the allowlist count is not exactly 32,853. It constructs only the per-text public XML URLs. It does not run cloneall.sh or graball.sh, retrieve ProQuest page images, include the additional 4,080 unedited/partly edited bulk files, or access restricted records.
+
+The TCP public-release statement applies to released transcriptions, not page images. The acquisition result is not a legal opinion or project training approval. The pipeline records integrity and language evidence; it does not decide copyright status, consent, privacy, model-distribution rights, or whether a text may enter training. Keep the source decision at CONDITIONAL until all project gates have been independently reviewed.
+
+## Storage and output
+
+Keep the corpus outside the repository, for example:
+
+    C:\IPAD-LLM-data\EEBO-TCP
+
+The tool refuses a data root inside the current Git working tree. It writes:
+
+- xml\<TCP-ID>.xml — downloaded TEI XML files;
+- eebo-tcp-acquisition.json — resumable state, per-file SHA-256, byte size, HTTP ETag/Last-Modified where available, validation status and errors;
+- temporary .part files during transfers, removed after failed attempts.
+
+Do not add corpus files, acquisition state, or reports to Git. The state file contains source IDs and integrity metadata; retain it privately with the corpus.
+
+## Validation and status semantics
+
+Each response is size-limited, streamed to a temporary file and atomically renamed only after validation. The downloader checks UTF-8, rejects DTD/entity declarations, parses XML, requires a TEI root, and looks for explicit xml:lang or TEI language/@ident evidence.
+
+- valid_english: explicit language evidence is English (eng or en).
+- language_hold: explicit evidence indicates another language or mixed language tags.
+- language_unverified: no explicit language evidence was found.
+- download_failed: retrieval failed after bounded retries.
+- existing_file_invalid: a pre-existing file failed validation; it is preserved for diagnosis and not silently overwritten.
+
+Only valid_english is a candidate for subsequent English-only review. It is not automatically approved for processing or training. The current audit is metadata-based and does not perform human review of language at section level, near-deduplication, or benchmark contamination checks.
+
+The XML URL uses the per-text repository's master ref because TCP publishes each text as a separate repository. The state records ETag/Last-Modified when supplied and always records the downloaded content SHA-256. These validators and hashes preserve the exact acquired bytes, but they are not a cryptographic upstream commit pin; if the upstream repository changes, reacquisition must be treated as a new snapshot and compared, never silently substituted.
+
+## Commands
+
+First, inspect only the pinned catalogue. This does not download XML files:
+
+    uv run python scripts/acquire_eebo_tcp.py --data-root C:\IPAD-LLM-data\EEBO-TCP --catalog-only
+
+The download command is deliberately explicit and requires a confirmation flag:
+
+    uv run python scripts/acquire_eebo_tcp.py --data-root C:\IPAD-LLM-data\EEBO-TCP --download --confirm-approved-source
+
+Optional controls: --workers (1–8, default 4), --timeout (seconds), and --retries. The tool checkpoints its state periodically and resumes only when the existing file hash matches the saved result. Failed files are retried on a later run. A pre-existing corrupt file is never overwritten automatically; move it aside manually only after preserving it for diagnosis.
+
+**Do not run the download command until the pull request has been reviewed and merged and the project owner separately confirms starting the local acquisition.** Preparing this pipeline is not permission to start the laptop download.
+
+## Testing
+
+Automated tests use small in-memory TEI fixtures and mocked networking. They do not contact TCP or download any corpus files. The existing Windows and Ubuntu CI matrix exercises Python 3.11, 3.12 and 3.13.
