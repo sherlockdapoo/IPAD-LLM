@@ -45,7 +45,7 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 | Project Gutenberg | Per-work eBook catalogue and text releases; no single corpus-wide rights grant for every item. | Gutenberg distinguishes works unrestricted under US law from works posted with rightsholder permission; permission to distribute a copyrighted book does not automatically extend to downstream users. It directs users outside the US to check local law. For this UK-based project, apply UK copyright term and transitional rules title-by-title, and inspect each ebook's own notice; do not infer UK public-domain status from US catalogue status. | **HOLD** until title-level UK rights review and source notice verification. |
 | Harvard Library Public Domain Corpus | Publisher reports approximately 1 million books and 220 billion machine-readable tokens across 230+ languages; access is by request. | Despite public-domain framing and explicit LLM-training examples, the current corpus use policy limits access to non-profit, educational and research uses and requires acceptance of binding Terms of Use. The metadata alone is CC0; that does not override the corpus access restriction. | **EXCLUDE from the commercial-training shortlist** unless Harvard provides a written permission route compatible with the intended use; no request or agreement accepted. |
 | English Public Domain Books (PleIAs) | Publisher reports 736,214 titles; very large historical text collection. | English filtering, title-level public-domain status, OCR errors, editions, duplicates, and jurisdiction-specific rights need verification. | **CONDITIONAL**; process only verified titles after approval. |
-| EEBO-TCP Phase I / II | Approximately 65,000 works across Phase I and II. TCP states that the text transcriptions are public domain and that TCP imposes no restrictions on their reuse. TCP gives a rough file-size-derived estimate of about 1.6 billion words for EEBO, but explicitly notes that this is approximate and definition-dependent; it is not a measured token count. | The core texts were manually keyed rather than OCR-generated, but historical spelling, editorial conventions and original printing errors remain. Bulk archives also contain some unedited or partially edited files, including an identified 4,080-file EEBO tranche; metadata distinguishes released, incomplete and unreleased records. TCP does not grant rights to the underlying commercial page images. | **CONDITIONAL — highest-priority public-text candidate.** Select only released, edited text records; exclude incomplete/unreleased files and all page images; retain TCP IDs and bibliographic metadata; audit English language, duplicates, document quality and source balance before approval. |
+| EEBO-TCP Phase I / II | Approximately 65,000 works: about 25,000 Phase I and nearly 40,000 Phase II. TCP states that the text transcriptions are public domain and imposes no restrictions on their reuse. Its rough 1.6-billion-word estimate is based on about 6.89 bytes per word sampled from roughly 700 files; it is not a measured word count or token count. | Text was manually keyed rather than OCR-generated. The published capture specification sets a 99.995% transcription-accuracy target, not a measured corpus-wide result. Original spelling and printer errors are intentionally preserved; some mathematical material, non-Latin alphabets, handwritten additions and text embedded in illustrations are omitted or specially marked. The bulk archive also contains approximately 4,080 never-edited or partly edited files without bibliographic headers. TCP production logs (EEBOdat) track selection, keying, proofreading, editing and online release; a separate MARC list identifies released files. Language tags (`LANG`) are optional and are supplied only when editors are sure; they can apply at text or division level, and mixed-language works may contain English and Latin/French sections. Missing `LANG` is therefore not proof of English. TCP recommends P4 XML (UTF-8, MARC-based headers); P5 conversion is described as largely but not completely lossless. Page images remain ProQuest property and are not included in the text grant. | **CONDITIONAL — highest-priority public-text candidate.** Use only records present in the official released-file list; reconcile TCP IDs with EEBOdat and production status; exclude the 4,080 unedited/partly edited tranche, pipeline/unreleased records and all images. Use P4 XML as the immutable source; retain IDs and MARC metadata. Enforce English-only with explicit language metadata plus automated language identification and manual review of mixed-language sections; do not treat absent `LANG` as English. Profile transcription quality, duplicates, document genres and source balance before approval. |
 | Elsevier OA CC-BY corpus | Publisher-linked open-access article collection; article-level CC BY evidence must be preserved. | English-only paper selection; inspect figures, tables, supplementary material, author manuscripts and third-party content. | **CONDITIONAL**; DOI-level licence audit required. |
 | UK Hansard / English Dynaword | English parliamentary proceedings; OGL v3 evidence reported for UK Hansard. | Formal parliamentary language, quoted third-party material and personal-data exclusions. | **CONDITIONAL**; source-specific licence and attribution audit. |
 | UK Legislation API | Public legislation with OGL v3 evidence. | Exclude third-party content and personal data; version and amendment history matter. | **CONDITIONAL**; specialist legal knowledge, not general prose. |
@@ -259,3 +259,47 @@ Software Heritage's public FAQ separately states that it does not pre-screen arc
 References: [permissive GitHub sample card](https://huggingface.co/datasets/kenhktsui/github-code-permissive-sample), [parent CodeParrot GitHub Code card](https://huggingface.co/datasets/codeparrot/github-code), [Software Heritage reuse FAQ](https://www.softwareheritage.org/software-heritage-faq/), [bulk-access terms](https://www.softwareheritage.org/legal/bulk-access-terms-of-use/), and [code-LLM statement](https://www.softwareheritage.org/2023/10/19/swh-statement-on-llm-for-code/).
 
 No code dataset is approved by this review; no code files were downloaded.
+
+## 2026-12-30 EEBO-TCP release, language and transcription audit
+
+Primary-source review of the TCP FAQ, release lists and capture specifications refines the existing EEBO-TCP CONDITIONAL decision.
+
+### Release and rights controls
+
+- TCP states that EEBO Phase I and II text transcriptions are public and reusable without TCP-imposed restrictions; Phase I was released in 2015 and Phase II in 2020. This applies to the text transcriptions, not ProQuest page images.
+- The raw bulk archive is not a clean release-only corpus: it includes never-edited or partly edited files, including a tranche of approximately 4,080 EEBO files without bibliographic headers. These are explicitly supplied as-is and are not all searchable online.
+- TCP publishes machine-readable lists of released titles and a separate EEBOdat production file. The production log records stages such as selection, keying, proofreading, editing and online placement. The released-file MARC list excludes unreleased pipeline records.
+- Therefore, candidate selection must be based on the official released-file list and the EEBOdat production status, not merely presence in the bulk archive or presence of a TCP ID.
+
+### English-only controls
+
+- TCP's capture specification permits `LANG` on a whole text or numbered division only when the bulk of that unit is in the indicated language and editors are sure of the language.
+- Language is assigned at the highest level where it applies; a mixed-language work can have separate English and Latin/French divisions. Multiple language codes are used for organized bilingual material. If the language is uncertain, the tag is omitted.
+- The specification uses `eng` for English without distinguishing Middle English as a separate code. The collection is predominantly English, but other languages occur.
+- Thus `LANG=eng` is a useful positive signal, but missing `LANG` is not an English signal. English-only processing must combine tags, language identification at document/section level and manual review. Mixed-language sections must be excluded or separated with provenance preserved.
+
+### Text quality and format controls
+
+- TCP's published vendor specification sets a transcription accuracy target of 99.995% or better. This is a project specification, not a measured accuracy result for every released record.
+- The transcriptions are diplomatic: original spellings and typographic irregularities are preserved rather than modernized. TCP notes that some apparent errors are original printer errors and should remain.
+- Some content is intentionally not captured as ordinary text, including most non-Latin alphabets, most mathematics, handwritten additions and text within illustrations. Illustrations and some other structures may be represented only by markers.
+- TCP recommends its P4 XML format, which uses UTF-8 and TEI bibliographic headers based on MARC. The P5 conversion is described as largely, but not completely, lossless. Preserve P4 XML as the source of record and parse its structure rather than flattening it blindly.
+- The 1.6-billion-word figure is a rough estimate derived from file size using approximately 6.89 bytes per word in a sample of about 700 EEBO files. It is not a measured word count and cannot be converted directly into model tokens.
+
+### Required pre-acquisition checklist
+
+1. Obtain the official release list, EEBOdat production log and released-file MARC list as metadata only; compare TCP IDs and reconcile statuses.
+2. Define an allowlist of released, completed/edited records; reject the unedited 4,080-file tranche and all pipeline/unreleased records.
+3. Parse P4 XML while retaining the original file, TCP ID, STC/Bib ID, MARC fields and document checksum.
+4. Build document- and division-level language decisions using `LANG`, language identification and human review; do not assume missing language tags mean English.
+5. Exclude images and image-derived assets; exclude or separately review mathematical and non-text structures.
+6. Sample transcription quality and markup extraction; report measured usable characters, words and tokenizer tokens only after approved acquisition and processing.
+
+**Decision remains CONDITIONAL.** No files, metadata lists or page images were downloaded in this desk review; no dataset acquisition or processing is authorized.
+
+### Official TCP references
+
+- [TCP FAQ: bulk downloads, released phases, text reuse and images](https://www.textpartnership.net/pages/faq.html)
+- [Machine-readable lists of released TCP titles](https://www.textpartnership.net/docs/filelists/release_lists.html)
+- [TCP capture/keying specifications, including language and accuracy requirements](https://www.textpartnership.net/docs/dox/instruct3.html)
+- [TCP mission/history and public reuse statement](https://www.textpartnership.net/pages/about-the-tcp.html)
