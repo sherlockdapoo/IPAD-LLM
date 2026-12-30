@@ -40,6 +40,8 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 
 | Source | Observed scale / licence evidence | Language and quality considerations | Decision |
 |---|---|---|---|
+| Project Gutenberg | Per-work eBook catalogue and text releases; no single corpus-wide rights grant for every item. | Gutenberg distinguishes works unrestricted under US law from works posted with rightsholder permission; permission to distribute a copyrighted book does not automatically extend to downstream users. It directs users outside the US to check local law. For this UK-based project, apply UK copyright term and transitional rules title-by-title, and inspect each ebook's own notice; do not infer UK public-domain status from US catalogue status. | **HOLD** until title-level UK rights review and source notice verification. |
+| Harvard Library Public Domain Corpus | Publisher reports approximately 1 million books and 220 billion machine-readable tokens across 230+ languages; access is by request. | Despite public-domain framing and explicit LLM-training examples, the current corpus use policy limits access to non-profit, educational and research uses and requires acceptance of binding Terms of Use. The metadata alone is CC0; that does not override the corpus access restriction. | **EXCLUDE from the commercial-training shortlist** unless Harvard provides a written permission route compatible with the intended use; no request or agreement accepted. |
 | English Public Domain Books (PleIAs) | Publisher reports 736,214 titles; very large historical text collection. | English filtering, title-level public-domain status, OCR errors, editions, duplicates, and jurisdiction-specific rights need verification. | **CONDITIONAL**; process only verified titles after approval. |
 | EEBO-TCP Phase I / II | Approximately 65,000 works across Phase I and II. TCP states that the text transcriptions are public domain and that TCP imposes no restrictions on their reuse. TCP gives a rough file-size-derived estimate of about 1.6 billion words for EEBO, but explicitly notes that this is approximate and definition-dependent; it is not a measured token count. | The core texts were manually keyed rather than OCR-generated, but historical spelling, editorial conventions and original printing errors remain. Bulk archives also contain some unedited or partially edited files, including an identified 4,080-file EEBO tranche; metadata distinguishes released, incomplete and unreleased records. TCP does not grant rights to the underlying commercial page images. | **CONDITIONAL — highest-priority public-text candidate.** Select only released, edited text records; exclude incomplete/unreleased files and all page images; retain TCP IDs and bibliographic metadata; audit English language, duplicates, document quality and source balance before approval. |
 | Elsevier OA CC-BY corpus | Publisher-linked open-access article collection; article-level CC BY evidence must be preserved. | English-only paper selection; inspect figures, tables, supplementary material, author manuscripts and third-party content. | **CONDITIONAL**; DOI-level licence audit required. |
@@ -49,7 +51,10 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 | NASA Technical Reports Server | Public government technical material is available. | Contractor/grantee works and third-party content may carry separate rights; acknowledgements and item-level exclusions matter. | **HOLD** until item-level review. |
 | arXiv open-licence subset | CC BY / CC0 papers can be identified in some filtered collections. | Dataset metadata may be inaccurate; verify each paper and exclude non-compatible licences. | **CONDITIONAL**; item-level rights and English filtering. |
 | PMC Open Access subset | PMC separates commercial-use groups (CC0, CC BY, CC BY-SA, CC BY-ND), non-commercial groups (CC BY-NC variants), and other/unlabelled/custom terms. | For a conservative shortlist, consider only exact English articles under CC0 or CC BY; keep BY-SA and BY-ND on HOLD pending counsel review of adaptation/model implications. Exclude NC and unlabelled/custom terms. Apply strict sensitive/health personal-data screening and use only PMC-authorised bulk retrieval services. | **CONDITIONAL** for verified CC0/CC BY items only; high privacy and per-article rights burden. |
-| PressBooks / OER Commons | Some documents carry public-domain, CC BY or CC BY-SA metadata. | Collection-level metadata can be wrong or refer only to metadata; verify each document and source. | **HOLD** until document-level audit. |
+| Common Pile OERCommons | Pinned Hub revision `9b3305165b01bec541b6a6baaba2b5b8566dfe29`; 9,339 documents / approximately 0.1 UTF-8 GB. Card says English and selects public-domain, CC BY and CC BY-SA items; per-document licence is in metadata. | Common Pile explicitly warns that licence laundering and inaccurate metadata can cause incorrect licence assignments. A visible sample record labelled Public Domain is not itself proof of the rightsholder's grant. Inspect each original page, author, embedded/linked files and exact licence. | **HOLD** pending source-by-source rights verification; do not ingest wholesale. |
+| Common Pile LibreTexts | Pinned Hub revision `d4ce4b1edf95888b24992db3bbb2ae8e2bf6c22f`; 62,269 documents / approximately 5.3 UTF-8 GB. Card says it checks section-level notices for public domain, CC BY, CC BY-SA or GFDL; per-document licence metadata is present. | Card carries the same explicit licence-laundering / inaccurate-metadata warning. A sample includes an Illustrative Mathematics / OpenUp attribution trail, showing that source-level rights may involve upstream organisations and content components. Audit the exact book and section, third-party figures, exercises and upstream terms. | **HOLD** pending section-level source and rights audit; do not ingest wholesale. |
+| Common Pile PressBooks (raw) | Pinned Hub revision `29fa162fc78277b160a7010f18086b5189ffb761`; 106,881 documents / approximately 1.5 UTF-8 GB. | Card says English books were selected from public-domain, CC BY or CC BY-SA catalogue listings, with per-document licence metadata. It warns that licence laundering and inaccurate metadata can cause incorrect assignments. | **HOLD** pending original-book and embedded-content verification. |
+| Common Pile PressBooks (filtered) | Pinned Hub revision `1a1d3b50d77f834370f8eb4c0d174668dd1676bb`; 54,455 documents / approximately 0.6 UTF-8 GB. | Filtered version is still based on catalogue metadata and retains the card's explicit licence-misclassification warning; filtering does not independently cure source-rights errors. | **HOLD** pending original-book and embedded-content verification. |
 | Common Pile filtered subset | Public-domain-oriented filtered subset exists. | Provenance/licence metadata can be inaccurate; manual source-level audit required. | **HOLD** pending audit. |
 | FineWeb / FineWeb-Edu | Very large web-crawl corpora; ODC-BY collection metadata observed. | ODC-BY metadata does not itself clear copyright in crawled pages, privacy, terms or source-specific restrictions. | **EXCLUDE from current acquisition shortlist** pending a defensible rights basis. |
 
@@ -74,7 +79,7 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 - **Basis Conversations 1500 and Kled group conversations:** multilingual as released; exclude unless a publisher supplies and documents an English-only subset with applicable rights.
 - **DailyDialog, EmpatheticDialogues, No Robots and LIMA:** excluded under the current commercial-use policy because of non-commercial or incompatible licence terms.
 - **Fora Corpus and standard BNC2014 Spoken:** excluded under research-only/non-commercial terms.
-- **OpenStax:** exclude unless suitable written commercial AI-training permission is obtained.
+- **OpenStax:** the general textbook library is CC BY-NC-SA 4.0 and incompatible with commercial training. Some individual legacy titles carry CC BY 4.0; only a specific title whose own current book-level notice confirms CC BY 4.0 may be reconsidered after third-party-content and attribution checks. Do not assume the entire library shares one licence.
 - **Royal Society Corpus 6.0:** hold because conflicting licence metadata has been observed.
 - **FineWeb and FineWeb-Edu:** do not treat crawl availability or ODC-BY collection metadata as proof that each underlying page is licensed for model training.
 - All non-English and multilingual sources remain excluded under the user's English-only requirement. Do not silently filter or mix them into the corpus.
@@ -188,3 +193,44 @@ This addendum records additional official-source checks. It does not approve or 
 - [GSM8K card](https://huggingface.co/datasets/openai/gsm8k) and [MathQA card](https://huggingface.co/datasets/allenai/math_qa)
 - [PMC Article Datasets and current retrieval rules](https://pmc.ncbi.nlm.nih.gov/tools/textmining)
 - [The Stack v2 card and terms](https://huggingface.co/datasets/bigcode/the-stack-v2)
+
+
+## 2026-12-30 public educational-text and public-domain rights audit
+
+This additional desk review distinguishes collection metadata from the rights in each underlying work. No dataset files or book contents were downloaded; only public documentation, metadata and dataset cards were inspected.
+
+| Source | New evidence | Updated decision |
+|---|---|---|
+| Common Pile OERCommons | English text dataset; card reports 9,339 documents and about 0.1 UTF-8 GB, with per-document licence metadata. The card explicitly warns that licence laundering and inaccurate metadata may assign incorrect licences. | **HOLD**. Verify original page, author/rightsholder, embedded/linked assets and exact licence for every retained document. |
+| Common Pile LibreTexts | English text dataset; card reports 62,269 documents and about 5.3 UTF-8 GB, with per-document licence metadata and a stated section-level licence check. The card repeats the licence-laundering warning. Sample provenance can include upstream content providers such as Illustrative Mathematics/OpenUp. | **HOLD**. Audit book/section-level rights, upstream provider terms, figures, exercises and third-party components. |
+| Common Pile PressBooks raw | Card reports 106,881 documents and about 1.5 UTF-8 GB. | **HOLD**. Catalogue labels and per-document metadata remain leads, not clearance; inspect each original book and embedded content. |
+| Common Pile PressBooks filtered | Card reports 54,455 documents and about 0.6 UTF-8 GB. | **HOLD**. Filtering does not remove the source card's warning about inaccurate licence assignments; independently verify original books. |
+| Harvard Library Public Domain Corpus | Harvard reports roughly one million books and 220 billion machine-readable tokens, including more than 230 languages, but access to the corpus is limited to non-profit, educational and research uses and requires binding terms. The associated metadata alone is CC0. | **EXCLUDE from commercial-training shortlist** unless a compatible written permission route is offered. No access request or agreement made. |
+| Project Gutenberg | Its licence distinguishes US-public-domain works from copyrighted works included with rightsholder permission; that permission does not automatically extend to downstream users. It expressly directs non-US users to check local law. | **HOLD** until each candidate title is checked under UK copyright rules and its own ebook notice. US catalogue status is not sufficient. |
+| OpenStax | The general library is described by OpenStax as CC BY-NC-SA 4.0. Some specific titles (for example, legacy titles) have book-level CC BY 4.0 notices. | **EXCLUDE** general-library CC BY-NC-SA content for commercial training. A named title may be reconsidered only if its own current book-level notice confirms CC BY 4.0 and third-party components are separately cleared. |
+
+### Reproducibility pins inspected through Hugging Face metadata
+
+- `common-pile/oercommons` — `9b3305165b01bec541b6a6baaba2b5b8566dfe29`.
+- `common-pile/libretexts` — `d4ce4b1edf95888b24992db3bbb2ae8e2bf6c22f`.
+- `common-pile/pressbooks` (raw) — `29fa162fc78277b160a7010f18086b5189ffb761`.
+- `common-pile/pressbooks_filtered` — `1a1d3b50d77f834370f8eb4c0d174668dd1676bb`.
+- `Salesforce/wikitext` — `b08601e04326c79dfdd32d625aee71d232d685c3` (English, CC BY-SA 3.0 / GFDL metadata; still HOLD for licence and attribution review).
+
+The UTF-8 GB figures are dataset-card storage-size descriptions, not token counts or measured usable corpus volume. Hub revision pins establish which metadata/cards were reviewed, not the rights of underlying source works.
+
+### Primary references
+
+- [Common Pile OERCommons card](https://huggingface.co/datasets/common-pile/oercommons)
+- [Common Pile LibreTexts card](https://huggingface.co/datasets/common-pile/libretexts)
+- [Common Pile PressBooks raw card](https://huggingface.co/datasets/common-pile/pressbooks)
+- [Common Pile PressBooks filtered card](https://huggingface.co/datasets/common-pile/pressbooks_filtered)
+- [Common Pile paper and licensing limitations](https://arxiv.org/abs/2506.05209)
+- [Harvard Library Public Domain Corpus and use policy](https://library.harvard.edu/services-tools/harvard-library-public-domain-corpus)
+- [Project Gutenberg licence](https://www.gutenberg.org/policy/license.html)
+- [UK National Archives copyright duration guidance](https://www.nationalarchives.gov.uk/terms-and-conditions/copyright/copyright-and-related-rights/)
+- [UK Copyright, Designs and Patents Act 1988, section 12](https://www.legislation.gov.uk/ukpga/1988/48/section/12)
+- [OpenStax textbook licensing](https://help.openstax.org/s/article/Openstax-textbook-licensing-and-customization)
+- [Example OpenStax title with CC BY 4.0 notice](https://openstax.org/books/introduction-business/pages/preface)
+
+No source is approved by this audit. No data was acquired, processed or used for training.
