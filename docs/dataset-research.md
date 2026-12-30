@@ -134,3 +134,12 @@ A further review of public educational text and public-domain book routes is rec
 - WikiText-103 remains a rights hold: its Hub card records English content and CC BY-SA 3.0/GFDL metadata; reported 100M+ tokens are not an approval or a token count measured by IPAD LLM.
 
 All size figures above come from public dataset cards, not IPAD LLM processing. No data was downloaded or processed; no source is approved.
+
+## Additional Common Pile source leads
+
+Two further Hugging Face dataset cards were inspected through repository metadata and README only:
+
+- Common Pile Project Gutenberg raw: pinned revision `01dc90a5002f8977c7fb03a372c14bca29c65cf1`, 71,810 documents and about 26.2 UTF-8 GB. It selects English works marked Public Domain in supplied metadata and includes PG19 books described as over 100 years old. The card warns about licence laundering; UK title-level rights review is still required.
+- Common Pile Data Provenance Initiative filtered: pinned revision `8f5afcf585e4618ff12f5b6d49cb5242faf5afbd`, 3,508,518 documents and about 3 UTF-8 GB. It describes English or code supervised text with source/licence annotations and recognised public-domain sources, but its own card warns of incorrect licence assignments. Treat it as a heterogeneous discovery index, not an automatically cleared general-text corpus.
+
+Both remain HOLD. No data files were downloaded or processed.
