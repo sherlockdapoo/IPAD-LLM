@@ -1,6 +1,6 @@
 # Phase 3 dataset source register
 
-**Research snapshot:** 2026-12-29  
+**Research snapshot:** 2026-12-30  
 **Project policy:** English-only; commercial training intended; text-only baseline model; no source approved for ingestion.  
 **Authority:** This register is a research and decision-control document, not legal advice or an acquisition instruction.
 
@@ -40,16 +40,23 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 
 | Source | Observed scale / licence evidence | Language and quality considerations | Decision |
 |---|---|---|---|
+| Common Pile Project Gutenberg (raw) | Pinned Hub revision `01dc90a5002f8977c7fb03a372c14bca29c65cf1`; 71,810 documents / approximately 26.2 UTF-8 GB. Card says it selects English books marked Public Domain in provided metadata and adds PG19 books over 100 years old. | The card itself warns that licence laundering and inaccurate metadata may cause incorrect assignments. Project Gutenberg's own policy requires non-US users to check local law; age of publication alone is not a substitute for author/death/publication and transitional-rule analysis under UK law. | **HOLD**. Review every title against its source notice and UK copyright status; do not rely on the dataset's Public Domain flag or PG19 age filter alone. |
+| Common Pile Data Provenance Initiative (filtered) | Pinned Hub revision `8f5afcf585e4618ff12f5b6d49cb5242faf5afbd`; 3,508,518 documents / approximately 3 UTF-8 GB. Card describes English or code data, non-model-generated text, dataset-level licence audits and recognised public-domain original sources; per-document licence metadata is present. | The card repeats the licence-laundering/inaccurate-metadata warning. It is a heterogeneous supervised-data collection, not a uniform general-prose corpus; review original source, task type, English-vs-code content, and exact row-level licence/provenance. | **HOLD** as a discovery/curation lead; independently verify each retained source and row before any split assignment. |
+| Project Gutenberg | Per-work eBook catalogue and text releases; no single corpus-wide rights grant for every item. | Gutenberg distinguishes works unrestricted under US law from works posted with rightsholder permission; permission to distribute a copyrighted book does not automatically extend to downstream users. It directs users outside the US to check local law. For this UK-based project, apply UK copyright term and transitional rules title-by-title, and inspect each ebook's own notice; do not infer UK public-domain status from US catalogue status. | **HOLD** until title-level UK rights review and source notice verification. |
+| Harvard Library Public Domain Corpus | Publisher reports approximately 1 million books and 220 billion machine-readable tokens across 230+ languages; access is by request. | Despite public-domain framing and explicit LLM-training examples, the current corpus use policy limits access to non-profit, educational and research uses and requires acceptance of binding Terms of Use. The metadata alone is CC0; that does not override the corpus access restriction. | **EXCLUDE from the commercial-training shortlist** unless Harvard provides a written permission route compatible with the intended use; no request or agreement accepted. |
 | English Public Domain Books (PleIAs) | Publisher reports 736,214 titles; very large historical text collection. | English filtering, title-level public-domain status, OCR errors, editions, duplicates, and jurisdiction-specific rights need verification. | **CONDITIONAL**; process only verified titles after approval. |
-| EEBO-TCP Phase I / II | Approximately 65,000 works across Phase I and II. TCP states that the text transcriptions are public domain and that TCP imposes no restrictions on their reuse. TCP gives a rough file-size-derived estimate of about 1.6 billion words for EEBO, but explicitly notes that this is approximate and definition-dependent; it is not a measured token count. | The core texts were manually keyed rather than OCR-generated, but historical spelling, editorial conventions and original printing errors remain. Bulk archives also contain some unedited or partially edited files, including an identified 4,080-file EEBO tranche; metadata distinguishes released, incomplete and unreleased records. TCP does not grant rights to the underlying commercial page images. | **CONDITIONAL — highest-priority public-text candidate.** Select only released, edited text records; exclude incomplete/unreleased files and all page images; retain TCP IDs and bibliographic metadata; audit English language, duplicates, document quality and source balance before approval. |
+| EEBO-TCP Phase I / II | Approximately 65,000 works: about 25,000 Phase I and nearly 40,000 Phase II. TCP states that the text transcriptions are public domain and imposes no restrictions on their reuse. Its rough 1.6-billion-word estimate is based on about 6.89 bytes per word sampled from roughly 700 files; it is not a measured word count or token count. | Text was manually keyed rather than OCR-generated. The published capture specification sets a 99.995% transcription-accuracy target, not a measured corpus-wide result. Original spelling and printer errors are intentionally preserved; some mathematical material, non-Latin alphabets, handwritten additions and text embedded in illustrations are omitted or specially marked. The bulk archive also contains approximately 4,080 never-edited or partly edited files without bibliographic headers. TCP production logs (EEBOdat) track selection, keying, proofreading, editing and online release; a separate MARC list identifies released files. Language tags (`LANG`) are optional and are supplied only when editors are sure; they can apply at text or division level, and mixed-language works may contain English and Latin/French sections. Missing `LANG` is therefore not proof of English. TCP recommends P4 XML (UTF-8, MARC-based headers); P5 conversion is described as largely but not completely lossless. Page images remain ProQuest property and are not included in the text grant. | **CONDITIONAL — highest-priority public-text candidate.** Use only records present in the official released-file list; reconcile TCP IDs with EEBOdat and production status; exclude the 4,080 unedited/partly edited tranche, pipeline/unreleased records and all images. Use P4 XML as the immutable source; retain IDs and MARC metadata. Enforce English-only with explicit language metadata plus automated language identification and manual review of mixed-language sections; do not treat absent `LANG` as English. Profile transcription quality, duplicates, document genres and source balance before approval. |
 | Elsevier OA CC-BY corpus | Publisher-linked open-access article collection; article-level CC BY evidence must be preserved. | English-only paper selection; inspect figures, tables, supplementary material, author manuscripts and third-party content. | **CONDITIONAL**; DOI-level licence audit required. |
 | UK Hansard / English Dynaword | English parliamentary proceedings; OGL v3 evidence reported for UK Hansard. | Formal parliamentary language, quoted third-party material and personal-data exclusions. | **CONDITIONAL**; source-specific licence and attribution audit. |
 | UK Legislation API | Public legislation with OGL v3 evidence. | Exclude third-party content and personal data; version and amendment history matter. | **CONDITIONAL**; specialist legal knowledge, not general prose. |
 | GOV.UK content | OGL v3 public-sector information is common. | Third-party material, personal data and Crown copyright notices require filtering. | **CONDITIONAL**; document-level provenance required. |
 | NASA Technical Reports Server | Public government technical material is available. | Contractor/grantee works and third-party content may carry separate rights; acknowledgements and item-level exclusions matter. | **HOLD** until item-level review. |
 | arXiv open-licence subset | CC BY / CC0 papers can be identified in some filtered collections. | Dataset metadata may be inaccurate; verify each paper and exclude non-compatible licences. | **CONDITIONAL**; item-level rights and English filtering. |
-| PMC Open Access subset | Article-level licences vary. | Filter CC0/CC BY only; apply strict sensitive/health personal-data screening. | **CONDITIONAL**; high privacy review burden. |
-| PressBooks / OER Commons | Some documents carry public-domain, CC BY or CC BY-SA metadata. | Collection-level metadata can be wrong or refer only to metadata; verify each document and source. | **HOLD** until document-level audit. |
+| PMC Open Access subset | PMC separates commercial-use groups (CC0, CC BY, CC BY-SA, CC BY-ND), non-commercial groups (CC BY-NC variants), and other/unlabelled/custom terms. | For a conservative shortlist, consider only exact English articles under CC0 or CC BY; keep BY-SA and BY-ND on HOLD pending counsel review of adaptation/model implications. Exclude NC and unlabelled/custom terms. Apply strict sensitive/health personal-data screening and use only PMC-authorised bulk retrieval services. | **CONDITIONAL** for verified CC0/CC BY items only; high privacy and per-article rights burden. |
+| Common Pile OERCommons | Pinned Hub revision `9b3305165b01bec541b6a6baaba2b5b8566dfe29`; 9,339 documents / approximately 0.1 UTF-8 GB. Card says English and selects public-domain, CC BY and CC BY-SA items; per-document licence is in metadata. | Common Pile explicitly warns that licence laundering and inaccurate metadata can cause incorrect licence assignments. A visible sample record labelled Public Domain is not itself proof of the rightsholder's grant. Inspect each original page, author, embedded/linked files and exact licence. | **HOLD** pending source-by-source rights verification; do not ingest wholesale. |
+| Common Pile LibreTexts | Pinned Hub revision `d4ce4b1edf95888b24992db3bbb2ae8e2bf6c22f`; 62,269 documents / approximately 5.3 UTF-8 GB. Card says it checks section-level notices for public domain, CC BY, CC BY-SA or GFDL; per-document licence metadata is present. | Card carries the same explicit licence-laundering / inaccurate-metadata warning. A sample includes an Illustrative Mathematics / OpenUp attribution trail, showing that source-level rights may involve upstream organisations and content components. Audit the exact book and section, third-party figures, exercises and upstream terms. | **HOLD** pending section-level source and rights audit; do not ingest wholesale. |
+| Common Pile PressBooks (raw) | Pinned Hub revision `29fa162fc78277b160a7010f18086b5189ffb761`; 106,881 documents / approximately 1.5 UTF-8 GB. | Card says English books were selected from public-domain, CC BY or CC BY-SA catalogue listings, with per-document licence metadata. It warns that licence laundering and inaccurate metadata can cause incorrect assignments. | **HOLD** pending original-book and embedded-content verification. |
+| Common Pile PressBooks (filtered) | Pinned Hub revision `1a1d3b50d77f834370f8eb4c0d174668dd1676bb`; 54,455 documents / approximately 0.6 UTF-8 GB. | Filtered version is still based on catalogue metadata and retains the card's explicit licence-misclassification warning; filtering does not independently cure source-rights errors. | **HOLD** pending original-book and embedded-content verification. |
 | Common Pile filtered subset | Public-domain-oriented filtered subset exists. | Provenance/licence metadata can be inaccurate; manual source-level audit required. | **HOLD** pending audit. |
 | FineWeb / FineWeb-Edu | Very large web-crawl corpora; ODC-BY collection metadata observed. | ODC-BY metadata does not itself clear copyright in crawled pages, privacy, terms or source-specific restrictions. | **EXCLUDE from current acquisition shortlist** pending a defensible rights basis. |
 
@@ -63,9 +70,9 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 | OpenMathInstruct-2 | CC BY 4.0 reported; synthetic solutions and source-problem overlap require audit. | **CONDITIONAL**; decontaminate against all evaluation sets. |
 | DeepMind Mathematics Dataset | Apache-2.0 reported; generated examples. | **CONDITIONAL** synthetic supplement; assess repetitiveness and task distribution. |
 | Lean and Math Lessons – Machine Gradable | CC0 generated answers reported, but underlying problems/theorems retain their original licences. | **CONDITIONAL** only after row-level source/licence filtering. |
-| The Stack v2 | Gated access and per-repository original licences. | **EXCLUDE pending terms and source-level rights review**; do not request access or accept agreements. |
+| The Stack v2 | Gated access; bulk download requires an agreement with Software Heritage and INRIA; records expose repository/source identifiers and detected licence metadata. | More than 600 programming languages; each source retains original licence terms, removal requests require updating to the latest permitted version, and code-model training must follow Software Heritage principles. Natural-language comments/docstrings are not guaranteed English. | **HOLD pending adult/legal review and exact source-level rights audit.** Do not request gated access or accept terms. |
 | CodeParrot Clean | Exact applicable dataset/content licence not established in inspected metadata. | **EXCLUDE** until rights are clarified. |
-| CodeSearchNet MIT-only union (PiotrSty) | Hub revision `e7b053345de5afdd7999699ba040ebf65f77ef9f`; card reports 311,005 rows across Java, Go, Ruby and Python, with 69.7M `cl100k_base` tokens. | Sampled rows label the licence basis as dataset-level and state that per-row source licence was absent, despite the datasheet's MIT-only repository-audit claim. `license_source` links to mutable `master` URLs; upstream notices are not bundled per repository; vendored/generated files and PII were not screened. The dataset's own datasheet acknowledges these limitations. | **HOLD.** Reconcile the row-level metadata against the claimed audit, pin immutable upstream licence evidence, preserve each repository's required notices, and perform source-file/PII review before reconsideration. Do not count its reported tokens as approved corpus volume. |
+| GitHub Code permissive sample (`kenhktsui/github-code-permissive-sample`) | Pinned Hub revision `a7f9c80f47669b89ba4aa0bc03a95dfbec6d0f3b`; 3,211,428 code rows (2,569,156 train / 642,272 test); card reports 7.53 GB download and 23.17 GB generated dataset size. It samples `codeparrot/github-code` rows tagged with repository licences MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause or CC0-1.0. | Dataset card says intended for code-language-classifier training, not language-model pretraining. Its licence field is inherited from the associated repository; it does not establish per-file rights or clear vendored/generated/third-party files. Exact programming-language composition, SPDX validation, immutable source evidence, PII/secrets screening and English-comment filtering remain unverified. Parent CodeParrot corpus is multilingual code and lists additional copyleft licences. | **HOLD** as a possible discovery lead only. Do not treat the five repository-level licence labels as file-level clearance; audit original repositories and files before reconsideration. |\n| CodeSearchNet MIT-only union (PiotrSty) | Hub revision `e7b053345de5afdd7999699ba040ebf65f77ef9f`; card reports 311,005 rows across Java, Go, Ruby and Python, with 69.7M `cl100k_base` tokens. | Sampled rows label the licence basis as dataset-level and state that per-row source licence was absent, despite the datasheet's MIT-only repository-audit claim. `license_source` links to mutable `master` URLs; upstream notices are not bundled per repository; vendored/generated files and PII were not screened. The dataset's own datasheet acknowledges these limitations. | **HOLD.** Reconcile the row-level metadata against the claimed audit, pin immutable upstream licence evidence, preserve each repository's required notices, and perform source-file/PII review before reconsideration. Do not count its reported tokens as approved corpus volume. |
 | OpenWebMath | Exact licence and underlying web rights not sufficiently established. | **EXCLUDE** until rights are clarified. |
 
 ## Explicit exclusions and language policy
@@ -74,7 +81,7 @@ A Hub card's licence field, public download availability, or a vendor's marketin
 - **Basis Conversations 1500 and Kled group conversations:** multilingual as released; exclude unless a publisher supplies and documents an English-only subset with applicable rights.
 - **DailyDialog, EmpatheticDialogues, No Robots and LIMA:** excluded under the current commercial-use policy because of non-commercial or incompatible licence terms.
 - **Fora Corpus and standard BNC2014 Spoken:** excluded under research-only/non-commercial terms.
-- **OpenStax:** exclude unless suitable written commercial AI-training permission is obtained.
+- **OpenStax:** the general textbook library is CC BY-NC-SA 4.0 and incompatible with commercial training. Some individual legacy titles carry CC BY 4.0; only a specific title whose own current book-level notice confirms CC BY 4.0 may be reconsidered after third-party-content and attribution checks. Do not assume the entire library shares one licence.
 - **Royal Society Corpus 6.0:** hold because conflicting licence metadata has been observed.
 - **FineWeb and FineWeb-Edu:** do not treat crawl availability or ODC-BY collection metadata as proof that each underlying page is licensed for model training.
 - All non-English and multilingual sources remain excluded under the user's English-only requirement. Do not silently filter or mix them into the corpus.
@@ -122,3 +129,177 @@ This register authorises research and documentation only. It does not authorise 
 - [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 **Status at this snapshot:** discovery and preliminary desk review only. No source is approved, no real data has been downloaded or processed, and no training has occurred.
+
+
+## 2026-12-30 focused rights and source audit
+
+This addendum records additional official-source checks. It does not approve or acquire any source.
+
+### Natural conversation and spoken-English corpora
+
+| Source | Observed content | Rights and format findings | Decision |
+|---|---|---|---|
+| LANA-CASE (Lancaster–Northern Arizona Corpus of American Spoken English) | Publisher reports about 9 million tokens, 1,031 hours, 1,477 texts and 1,116 speakers; contemporary private American English conversation. | The user licence restricts use to non-commercial research or teaching and explicitly prohibits AI training. Access requires registration and agreement; the licence also restricts redistribution and cloud storage. | **EXCLUDE.** The express AI-training prohibition makes it incompatible with this project. |
+| Spoken BNC2014 | 11.5 million words, 1,251 informal British-English conversations and 672 speakers; friends/family in everyday settings. | Copyright is held by Cambridge University Press; the user licence permits non-commercial research/teaching only. | **EXCLUDE** under the commercial-training policy. |
+| Trinity Lancaster Corpus | More than 4.1 million words of spoken L2 English interaction. | Lancaster research record identifies CC BY-NC 4.0. | **EXCLUDE** under the commercial-training policy. |
+| Santa Barbara Corpus of Spoken American English (Parts 1–4) | Approximately 249,000 words of naturally occurring spoken interaction; transcripts and audio. | UCSB identifies CC BY-ND 3.0 US. The no-derivatives condition creates unresolved questions for preprocessing, training use and model outputs. | **HOLD / do not ingest** unless qualified counsel confirms the intended uses are permitted. |
+| Common Voice Spontaneous Speech 6.0 — English | Mozilla Data Collective lists an English spontaneous-response audio release (541.38 MB, MP3), CC0-1.0, with restrictions against speaker identification and voice cloning. | The listed release is audio/ASR-oriented; no separately usable transcript-text asset was verified in the release listing. Audio hours/bytes are not text tokens. | **NOT A TEXT-CORPUS CANDIDATE.** Revisit only for a separately approved speech/ASR project with verified transcript rights and privacy controls. |
+
+### General knowledge and Q&A
+
+| Source | Observed content | Rights and quality findings | Decision |
+|---|---|---|---|
+| WikiText-103 | Approximately 103.2 million tokens from verified Good and Featured English Wikipedia articles; established language-modelling corpus. | Dataset metadata identifies CC BY-SA and GFDL. Attribution and ShareAlike obligations apply to the source text; implications for processed corpora, model weights and distribution require qualified legal review. | **HOLD** pending legal review and a documented attribution/ShareAlike plan. Do not treat the dataset repository's code licence as the text licence. |
+| Stack Exchange / Stack Overflow public data dump | Structured questions, answers and comments; potential general knowledge and programming Q&A. | Public contributions are licensed by contribution/revision date: CC BY-SA 2.5 before 2011-04-08, CC BY-SA 3.0 until 2018-05-02, and CC BY-SA 4.0 thereafter. The data dump itself is licensed under CC BY-SA; current download/process terms and post-level licence metadata must be preserved. | **HOLD.** Require exact dump identity, per-post licence/version, attribution reconstruction, privacy/deleted-content review, and legal review of ShareAlike and model-training implications. No dump access or terms acceptance in this research pass. |
+
+### Mathematics and reasoning
+
+| Source | Observed content | Rights and quality findings | Decision |
+|---|---|---|---|
+| DeepMind Mathematics Dataset | Synthetic school-level arithmetic, algebra, calculus, probability and related question/answer examples. TensorFlow Datasets metadata reports 1,999,998 training examples and 10,000 test examples; no separate validation split is listed there. | The generator repository is Apache-2.0. The generator's code licence does not, by itself, settle every question about generated outputs. The data are synthetic and templated, so measure repetition, coverage and distribution before use. | **CONDITIONAL** synthetic supplement, subject to output-rights review and quality profiling. Keep the test split protected. |
+| GSM8K | English grade-school multi-step math problems; the Hub card lists 7,473 training and 1,319 test examples. | The dataset card identifies MIT licensing and says problems were created by contractors and scaled with Surge AI. It reports an estimated 1.7% disagreement rate after re-solving checks; some provenance and personal-information fields remain undocumented. | **CONDITIONAL** for the training split only after provenance, quality and privacy review. Keep the test split out of training and all tuning. |
+| MathQA | English multiple-choice maths questions; Hub card lists 29,837 train, 4,475 validation and 2,985 test examples. | The card identifies Apache-2.0 but explicitly says the questions/options/rationales originate from AQuA-RAT. A wrapper or dataset-card licence does not independently establish the rights to the underlying source questions. | **HOLD** until AQuA-RAT source rights and all upstream components are verified. |
+
+### Science and scholarly text
+
+| Source | Findings | Decision |
+|---|---|---|
+| PMC Open Access Subset | NCBI's current documentation divides items into commercial-use groups (CC0, CC BY, CC BY-SA, CC BY-ND), non-commercial groups (CC BY-NC variants), and other/unlabelled/custom terms. Bulk retrieval is restricted to PMC-authorised services; free-to-read does not mean reusable. | **CONDITIONAL** only for exact English CC0/CC BY articles after article-level licence, third-party-content and sensitive-health-data checks. Keep BY-SA/BY-ND on HOLD pending counsel; exclude NC and other/unlabelled records. |
+
+### Programming
+
+| Source | Findings | Decision |
+|---|---|---|
+| The Stack v2 | Official card requires agreement for bulk access, says model training must follow Software Heritage principles, preserves original repository licences and requires users to keep up with validated removal requests. The source spans 600+ programming languages. | **HOLD.** No gated access or agreement acceptance. A future subset would need immutable source snapshots, per-repository licence and notice evidence, English filtering for comments/docstrings, vendor/generated-file screening and removal handling. |
+| CodeSearchNet | The official card describes roughly two million comment/code pairs from GitHub repositories across six programming languages. Its schema includes repository names and source URLs, but does not provide a complete per-row licence grant in the dataset itself. | **HOLD**, consistent with the earlier MIT-only subset audit. A repository-level or dataset-level MIT label is insufficient without immutable per-repository licence evidence and notices. |
+
+### Updated selection guidance
+
+1. **Highest-priority public-text route remains EEBO-TCP**, restricted to released, edited text records and with all page images excluded.
+2. **Best lower-risk science route to investigate is a narrowly filtered PMC CC0/CC BY English subset**, subject to strict article-level privacy and third-party-rights screening.
+3. **Math supplements worth further desk review are DeepMind Mathematics Dataset and GSM8K train only**; MathQA remains on HOLD.
+4. **No newly reviewed natural-conversation corpus is cleared.** LANA-CASE and Spoken BNC2014 are explicitly incompatible; Open Yap, DataHive and CANDOR remain contract/rights holds.
+5. **No programming corpus is approved.** The Stack v2 and CodeSearchNet both require stronger per-source rights and provenance evidence.
+6. No candidate has been downloaded, sampled from a gated release, processed, or used for training.
+
+### Additional primary references
+
+- [LANA-CASE access and user licence](https://cass.lancs.ac.uk/lana-case/)
+- [Spoken BNC2014 licence](https://corpora.lancs.ac.uk/bnc2014/licence.php) and [corpus description](https://cass.lancs.ac.uk/the-spoken-bnc2014-is-now-available/)
+- [Trinity Lancaster Corpus record](https://research.lancaster-university.uk/en/publications/the-trinity-lancaster-corpus/)
+- [Santa Barbara Corpus description and licence](https://linguistics.ucsb.edu/research/santa-barbara-corpus-spoken-american-english)
+- [Mozilla Common Voice Spontaneous Speech 6.0 — English](https://mozilladatacollective.com/datasets/cmxnwwbq500f707o0fs87uskh)
+- [WikiText-103 dataset card](https://huggingface.co/datasets/Salesforce/wikitext) and [original dataset description](https://www.salesforce.com/blog/the-wikitext-long-term-dependency-language-modeling-dataset/)
+- [Stack Overflow content licensing](https://stackoverflow.com/help/licensing) and [Public Network Terms](https://stackoverflow.com/legal/terms-of-service/public)
+- [DeepMind Mathematics Dataset](https://github.com/google-deepmind/mathematics_dataset), [Apache-2.0 generator licence](https://github.com/google-deepmind/mathematics_dataset/blob/master/LICENSE), and [TensorFlow Datasets catalogue](https://www.tensorflow.org/datasets/catalog/math_dataset)
+- [GSM8K card](https://huggingface.co/datasets/openai/gsm8k) and [MathQA card](https://huggingface.co/datasets/allenai/math_qa)
+- [PMC Article Datasets and current retrieval rules](https://pmc.ncbi.nlm.nih.gov/tools/textmining)
+- [The Stack v2 card and terms](https://huggingface.co/datasets/bigcode/the-stack-v2)
+
+
+## 2026-12-30 public educational-text and public-domain rights audit
+
+This additional desk review distinguishes collection metadata from the rights in each underlying work. No dataset files or book contents were downloaded; only public documentation, metadata and dataset cards were inspected.
+
+| Source | New evidence | Updated decision |
+|---|---|---|
+| Common Pile OERCommons | English text dataset; card reports 9,339 documents and about 0.1 UTF-8 GB, with per-document licence metadata. The card explicitly warns that licence laundering and inaccurate metadata may assign incorrect licences. | **HOLD**. Verify original page, author/rightsholder, embedded/linked assets and exact licence for every retained document. |
+| Common Pile LibreTexts | English text dataset; card reports 62,269 documents and about 5.3 UTF-8 GB, with per-document licence metadata and a stated section-level licence check. The card repeats the licence-laundering warning. Sample provenance can include upstream content providers such as Illustrative Mathematics/OpenUp. | **HOLD**. Audit book/section-level rights, upstream provider terms, figures, exercises and third-party components. |
+| Common Pile PressBooks raw | Card reports 106,881 documents and about 1.5 UTF-8 GB. | **HOLD**. Catalogue labels and per-document metadata remain leads, not clearance; inspect each original book and embedded content. |
+| Common Pile PressBooks filtered | Card reports 54,455 documents and about 0.6 UTF-8 GB. | **HOLD**. Filtering does not remove the source card's warning about inaccurate licence assignments; independently verify original books. |
+| Harvard Library Public Domain Corpus | Harvard reports roughly one million books and 220 billion machine-readable tokens, including more than 230 languages, but access to the corpus is limited to non-profit, educational and research uses and requires binding terms. The associated metadata alone is CC0. | **EXCLUDE from commercial-training shortlist** unless a compatible written permission route is offered. No access request or agreement made. |
+| Project Gutenberg | Its licence distinguishes US-public-domain works from copyrighted works included with rightsholder permission; that permission does not automatically extend to downstream users. It expressly directs non-US users to check local law. | **HOLD** until each candidate title is checked under UK copyright rules and its own ebook notice. US catalogue status is not sufficient. |
+| OpenStax | The general library is described by OpenStax as CC BY-NC-SA 4.0. Some specific titles (for example, legacy titles) have book-level CC BY 4.0 notices. | **EXCLUDE** general-library CC BY-NC-SA content for commercial training. A named title may be reconsidered only if its own current book-level notice confirms CC BY 4.0 and third-party components are separately cleared. |
+
+### Reproducibility pins inspected through Hugging Face metadata
+
+- `common-pile/oercommons` — `9b3305165b01bec541b6a6baaba2b5b8566dfe29`.
+- `common-pile/libretexts` — `d4ce4b1edf95888b24992db3bbb2ae8e2bf6c22f`.
+- `common-pile/pressbooks` (raw) — `29fa162fc78277b160a7010f18086b5189ffb761`.
+- `common-pile/pressbooks_filtered` — `1a1d3b50d77f834370f8eb4c0d174668dd1676bb`.
+- `Salesforce/wikitext` — `b08601e04326c79dfdd32d625aee71d232d685c3` (English, CC BY-SA 3.0 / GFDL metadata; still HOLD for licence and attribution review).
+
+The UTF-8 GB figures are dataset-card storage-size descriptions, not token counts or measured usable corpus volume. Hub revision pins establish which metadata/cards were reviewed, not the rights of underlying source works.
+
+### Primary references
+
+- [Common Pile OERCommons card](https://huggingface.co/datasets/common-pile/oercommons)
+- [Common Pile LibreTexts card](https://huggingface.co/datasets/common-pile/libretexts)
+- [Common Pile PressBooks raw card](https://huggingface.co/datasets/common-pile/pressbooks)
+- [Common Pile PressBooks filtered card](https://huggingface.co/datasets/common-pile/pressbooks_filtered)
+- [Common Pile paper and licensing limitations](https://arxiv.org/abs/2506.05209)
+- [Harvard Library Public Domain Corpus and use policy](https://library.harvard.edu/services-tools/harvard-library-public-domain-corpus)
+- [Project Gutenberg licence](https://www.gutenberg.org/policy/license.html)
+- [UK National Archives copyright duration guidance](https://www.nationalarchives.gov.uk/terms-and-conditions/copyright/copyright-and-related-rights/)
+- [UK Copyright, Designs and Patents Act 1988, section 12](https://www.legislation.gov.uk/ukpga/1988/48/section/12)
+- [OpenStax textbook licensing](https://help.openstax.org/s/article/Openstax-textbook-licensing-and-customization)
+- [Example OpenStax title with CC BY 4.0 notice](https://openstax.org/books/introduction-business/pages/preface)
+
+No source is approved by this audit. No data was acquired, processed or used for training.
+
+### Additional Common Pile candidates reviewed
+
+| Source | Evidence | Decision |
+|---|---|---|
+| Common Pile Project Gutenberg (raw) | Pinned revision `01dc90a5002f8977c7fb03a372c14bca29c65cf1`; card reports 71,810 English documents / about 26.2 UTF-8 GB, selected using source metadata marked Public Domain and including PG19 books described as over 100 years old. The card itself warns of licence laundering and inaccurate metadata. | **HOLD**. A US-oriented Public Domain label or 100-year age threshold does not establish UK public-domain status. Verify each title's original notice, authorship and applicable UK term. |
+| Common Pile Data Provenance Initiative (filtered) | Pinned revision `8f5afcf585e4618ff12f5b6d49cb5242faf5afbd`; card reports 3,508,518 documents / about 3 UTF-8 GB. It describes English or code, non-model-generated text, source audits and per-document licence metadata, but repeats the licence-misclassification warning. | **HOLD**. Heterogeneous supervised examples need task/source classification and independent row-level rights review; the aggregate curation method is useful evidence but not final clearance. |
+
+These additions do not change the overall selection: EEBO-TCP remains the leading public-text desk-review route; none of the new sources is approved. Storage sizes are not token counts.
+
+### Programming corpus lead: permissively labelled GitHub sample
+
+The Hugging Face card for `kenhktsui/github-code-permissive-sample` was inspected at pinned revision `a7f9c80f47669b89ba4aa0bc03a95dfbec6d0f3b`. It contains 3,211,428 code rows (2,569,156 train / 642,272 test); its card reports 7.53 GB download size and 23.17 GB generated dataset size. It samples `codeparrot/github-code` using five repository licence labels: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause and CC0-1.0.
+
+The dataset is described as intended for code-language-classifier training. The card exposes repository name, path, language and a repository licence label, but that does not establish a file-level grant for vendored, generated or third-party files. The parent corpus card lists 30 programming languages and 15 licence identifiers, including copyleft licences. The sample's exact language distribution and source-file rights have not been audited.
+
+**Decision: HOLD.** This is a potentially useful discovery lead, not a cleared code pretraining corpus. Require immutable repository snapshots, file-level licence and notice checks, source-language filtering, PII/secret scanning and review of generated/vendor content before reconsideration.
+
+Software Heritage's public FAQ separately states that it does not pre-screen archived repositories for licences, that automatically derived licence metadata may be incorrect, and that missing licence information should be treated as no permission. Its bulk-access terms prohibit extracting significant portions of the archive. Its 2023 code-LLM statement also asks for appropriately open model licensing, precise training-data identifiers and mechanisms for author exclusion. Therefore, the archive is a provenance reference, not a bulk code-dataset acquisition route under its ordinary terms.
+
+References: [permissive GitHub sample card](https://huggingface.co/datasets/kenhktsui/github-code-permissive-sample), [parent CodeParrot GitHub Code card](https://huggingface.co/datasets/codeparrot/github-code), [Software Heritage reuse FAQ](https://www.softwareheritage.org/software-heritage-faq/), [bulk-access terms](https://www.softwareheritage.org/legal/bulk-access-terms-of-use/), and [code-LLM statement](https://www.softwareheritage.org/2023/10/19/swh-statement-on-llm-for-code/).
+
+No code dataset is approved by this review; no code files were downloaded.
+
+## 2026-12-30 EEBO-TCP release, language and transcription audit
+
+Primary-source review of the TCP FAQ, release lists and capture specifications refines the existing EEBO-TCP CONDITIONAL decision.
+
+### Release and rights controls
+
+- TCP states that EEBO Phase I and II text transcriptions are public and reusable without TCP-imposed restrictions; Phase I was released in 2015 and Phase II in 2020. This applies to the text transcriptions, not ProQuest page images.
+- The raw bulk archive is not a clean release-only corpus: it includes never-edited or partly edited files, including a tranche of approximately 4,080 EEBO files without bibliographic headers. These are explicitly supplied as-is and are not all searchable online.
+- TCP publishes machine-readable lists of released titles and a separate EEBOdat production file. The production log records stages such as selection, keying, proofreading, editing and online placement. The released-file MARC list excludes unreleased pipeline records.
+- Therefore, candidate selection must be based on the official released-file list and the EEBOdat production status, not merely presence in the bulk archive or presence of a TCP ID.
+
+### English-only controls
+
+- TCP's capture specification permits `LANG` on a whole text or numbered division only when the bulk of that unit is in the indicated language and editors are sure of the language.
+- Language is assigned at the highest level where it applies; a mixed-language work can have separate English and Latin/French divisions. Multiple language codes are used for organized bilingual material. If the language is uncertain, the tag is omitted.
+- The specification uses `eng` for English without distinguishing Middle English as a separate code. The collection is predominantly English, but other languages occur.
+- Thus `LANG=eng` is a useful positive signal, but missing `LANG` is not an English signal. English-only processing must combine tags, language identification at document/section level and manual review. Mixed-language sections must be excluded or separated with provenance preserved.
+
+### Text quality and format controls
+
+- TCP's published vendor specification sets a transcription accuracy target of 99.995% or better. This is a project specification, not a measured accuracy result for every released record.
+- The transcriptions are diplomatic: original spellings and typographic irregularities are preserved rather than modernized. TCP notes that some apparent errors are original printer errors and should remain.
+- Some content is intentionally not captured as ordinary text, including most non-Latin alphabets, most mathematics, handwritten additions and text within illustrations. Illustrations and some other structures may be represented only by markers.
+- TCP recommends its P4 XML format, which uses UTF-8 and TEI bibliographic headers based on MARC. The P5 conversion is described as largely, but not completely, lossless. Preserve P4 XML as the source of record and parse its structure rather than flattening it blindly.
+- The 1.6-billion-word figure is a rough estimate derived from file size using approximately 6.89 bytes per word in a sample of about 700 EEBO files. It is not a measured word count and cannot be converted directly into model tokens.
+
+### Required pre-acquisition checklist
+
+1. Obtain the official release list, EEBOdat production log and released-file MARC list as metadata only; compare TCP IDs and reconcile statuses.
+2. Define an allowlist of released, completed/edited records; reject the unedited 4,080-file tranche and all pipeline/unreleased records.
+3. Parse P4 XML while retaining the original file, TCP ID, STC/Bib ID, MARC fields and document checksum.
+4. Build document- and division-level language decisions using `LANG`, language identification and human review; do not assume missing language tags mean English.
+5. Exclude images and image-derived assets; exclude or separately review mathematical and non-text structures.
+6. Sample transcription quality and markup extraction; report measured usable characters, words and tokenizer tokens only after approved acquisition and processing.
+
+**Decision remains CONDITIONAL.** No files, metadata lists or page images were downloaded in this desk review; no dataset acquisition or processing is authorized.
+
+### Official TCP references
+
+- [TCP FAQ: bulk downloads, released phases, text reuse and images](https://www.textpartnership.net/pages/faq.html)
+- [Machine-readable lists of released TCP titles](https://www.textpartnership.net/docs/filelists/release_lists.html)
+- [TCP capture/keying specifications, including language and accuracy requirements](https://www.textpartnership.net/docs/dox/instruct3.html)
+- [TCP mission/history and public reuse statement](https://www.textpartnership.net/pages/about-the-tcp.html)

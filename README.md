@@ -8,7 +8,7 @@ IPAD LLM is a research and engineering project to build a genuine, data-trained 
 
 The initial Phase 3 dataset-engineering foundation is implemented and validated across Linux and Windows with Python 3.11–3.13 CI. It provides controlled dataset ingestion and preparation, provenance and licensing metadata, deduplication and quality checks, four-way split handling, durable publication/recovery, and protected final-held-out evaluation.
 
-No datasets have been approved, downloaded, or processed. The model remains untrained; no training or paid infrastructure has been started. Dataset selection, licence review, and any real-data processing require separate approval.
+No datasets have been approved, downloaded, or processed. The model remains untrained; no training or paid infrastructure has been started. Dataset selection, licence review, and any real-data processing require separate approval. See the [dataset research](docs/dataset-research.md) and [source-by-source register](docs/dataset-source-register.md) for current evidence and decisions.
 
 ## Roadmap
 
