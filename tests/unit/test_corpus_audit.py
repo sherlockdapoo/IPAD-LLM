@@ -11,7 +11,12 @@ from ipad_llm.datasets import DatasetError
 class FakeTokenizer:
     revision = "test-tokenizer-v1"
 
-    def encode(self, text: str, add_bos: bool = False, add_eos: bool = False) -> list[int]:
+    def encode(
+        self,
+        text: str,
+        add_bos: bool = False,
+        add_eos: bool = False,
+    ) -> list[int]:
         result = [ord(char) for char in text]
         if add_bos:
             result.insert(0, 1)
@@ -38,16 +43,18 @@ class CorpusAuditTests(unittest.TestCase):
             "serialization_revision": "record-text-v1",
             "add_bos": True,
             "add_eos": True,
-            "files": [{
-                "path": "train.jsonl",
-                "sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
-                "source_id": "test/source",
-                "subset": "train",
-                "split": "training",
-                "language_verified": True,
-                "rights_status": "approved",
-                "source_approved": True,
-            }],
+            "files": [
+                {
+                    "path": "train.jsonl",
+                    "sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
+                    "source_id": "test/source",
+                    "subset": "train",
+                    "split": "training",
+                    "language_verified": True,
+                    "rights_status": "approved",
+                    "source_approved": True,
+                }
+            ],
         }
         manifest_path = root / "manifest.json"
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
@@ -84,6 +91,7 @@ class CorpusAuditTests(unittest.TestCase):
     def test_rejects_tokenizer_revision_mismatch(self):
         class WrongTokenizer(FakeTokenizer):
             revision = "wrong"
+
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             manifest, _ = self._fixture(root)
