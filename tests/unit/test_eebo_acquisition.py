@@ -22,7 +22,7 @@ class EeboAcquisitionTests(unittest.TestCase):
         xml = (
             b'<TEI xmlns="http://www.tei-c.org/ns/1.0">'
             b'<teiHeader><profileDesc><langUsage><language ident="eng"/>'
-            b'</langUsage></profileDesc></teiHeader></TEI>'
+            b"</langUsage></profileDesc></teiHeader></TEI>"
         )
         self.assertEqual(validate_tei_xml(xml), ("valid_english", "eng"))
 
