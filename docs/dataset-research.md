@@ -218,3 +218,8 @@ The focused review of English Wikipedia and English Wikinews is recorded in [dat
 ## 2026-12-31 European Union official text audit
 
 The focused review of EUR-Lex, European Commission publications and European Parliament open data is recorded in [dataset-eu-official-text-discovery-2026-12-31.md](dataset-eu-official-text-discovery-2026-12-31.md). These are conditional candidates: EUR-Lex legal acts, CC BY 4.0 editorial text and CC0 metadata require separate handling; Commission publications need individual copyright-page review; Parliament open-data terms apply to portal datasets, not automatically to all website documents. No files were downloaded or approved.
+
+
+## 2026-12-31 U.S. federal text audit
+
+The focused review of GovInfo, the Federal Register and Congressional Record is recorded in [dataset-us-federal-text-discovery-2026-12-31.md](dataset-us-federal-text-discovery-2026-12-31.md). These are conditional candidates: 17 U.S.C. §105 applies to federal employee works created in official duties, not every item hosted by government; GovInfo warns about embedded third-party material. No files were downloaded or approved.
