@@ -278,3 +278,8 @@ The focused review of the Canadian Open Government Licence, Open Science Canada,
 ## 2026-12-31 Irish, New Zealand and Australian public-sector text audit
 
 The focused review of Ireland's Open Data/PSI framework, Stats NZ, Govt.nz, NZGOAL, Aotearoa Data Explorer and Australian Bureau of Statistics is recorded in [dataset-ireland-new-zealand-australia-open-government-text-discovery-2026-12-31.md](dataset-ireland-new-zealand-australia-open-government-text-discovery-2026-12-31.md). Stats NZ, Govt.nz and ABS provide conditional CC BY 4.0 text leads subject to item-level scope and exclusions; Ireland is mainly a metadata/structured-data route unless linked text is independently cleared. No data was downloaded or approved.
+
+
+## 2026-12-31 UKHSA public educational-text rights follow-up
+
+The focused review of UK Health Security Agency public-facing guidance and its Knowledge and Library Services copyright guidance is recorded in [dataset-uk-health-security-educational-text-discovery-2026-12-31.md](dataset-uk-health-security-educational-text-discovery-2026-12-31.md). UKHSA/Crown-authored public material expressly covered by OGL is conditional at item level; NHS Licence Plus library material and non-commercial TDM permissions do not authorise commercial model training. No files were downloaded or approved.
