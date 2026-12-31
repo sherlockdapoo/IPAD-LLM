@@ -169,3 +169,7 @@ Full eligibility checklist and primary sources are in [dataset-source-register.m
 ## 2026-12-31 continued discovery
 
 The expanded candidate audit, including pinned Hub revisions, declared licences, reported row counts, category coverage, and source-specific HOLD/CONDITIONAL decisions, is recorded in [dataset-discovery-addendum-2026-12-31.md](dataset-discovery-addendum-2026-12-31.md). It is research only; no candidate is approved for acquisition.
+
+## 2026-12-31 mathematics follow-up
+
+The focused mathematics source audit, including the DeepMind procedural mathematics release, GSM8K provenance limitations, MATH competition-content rights hold and Lean formal-mathematics task provenance, is recorded in [dataset-mathematics-discovery-2026-12-31.md](dataset-mathematics-discovery-2026-12-31.md). All candidates remain CONDITIONAL or HOLD; benchmark splits remain protected and no acquisition is approved.
