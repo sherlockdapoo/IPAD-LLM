@@ -16,10 +16,7 @@ from ipad_llm.eebo_acquisition import (
 
 class EeboAcquisitionTests(unittest.TestCase):
     def test_catalog_accepts_dotted_tcp_identifiers_and_builds_xml_url(self):
-        catalogue = (
-            b'"TCP","Status"\n'
-            b'"K000039.000","Free"\n'
-        )
+        catalogue = b'"TCP","Status"\n"K000039.000","Free"\n'
         with patch(
             "ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue
         ):
