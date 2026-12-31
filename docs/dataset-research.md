@@ -288,3 +288,8 @@ The focused review of UK Health Security Agency public-facing guidance and its K
 ## 2026-12-31 DfE AI Content Store follow-up
 
 The focused review of the Department for Education AI Content Store is recorded in [dataset-uk-education-ai-content-store-discovery-2026-12-31.md](dataset-uk-education-ai-content-store-discovery-2026-12-31.md). The main store is a high-priority CONDITIONAL English educational-text source under its stated OGL v3.0 terms, subject to item-level exceptions, attribution, beta/API stability, provenance and corpus-inventory checks. Reading Room supplier-created foreground IP remains separately on HOLD. No API key, export or dataset was requested or acquired.
+
+
+## 2026-12-31 ONS statistical explanatory-text follow-up
+
+The focused review of ONS statistical bulletins, methodology text, OGL exemptions and the ONS Developer Hub is recorded in [dataset-uk-ons-statistical-explanatory-text-discovery-2026-12-31.md](dataset-uk-ons-statistical-explanatory-text-discovery-2026-12-31.md). ONS-authored narrative text is a CONDITIONAL high-priority modern-English source under the OGL default with item-level exclusions; API observations remain a separate structured-data class and the beta API requires version/rate-limit controls. No API was called or data downloaded.
