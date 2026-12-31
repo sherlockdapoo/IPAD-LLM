@@ -253,3 +253,8 @@ The focused review of ELTeC-eng, the Library of Congress Selected Digitized Book
 The focused review of FineWeb, Dolma, C4, Tatoeba and OPUS OpenSubtitles is recorded in [dataset-large-english-web-corpora-discovery-2026-12-31.md](dataset-large-english-web-corpora-discovery-2026-12-31.md). Tatoeba is CONDITIONAL on sentence-level attribution and quality controls; FineWeb, Dolma and C4 remain HOLD pending underlying-source rights analysis; OPUS OpenSubtitles is EXCLUDE absent explicit rightsholder permission. No data was downloaded or approved.
 
 Tatoeba follow-up: its official weekly export page distinguishes the standard CC BY 2.0 FR sentence export from a separate CC0-only sentence export. The CC0 export provides sentence ID, language, text and last-modified date; regular export records are ID, ISO 639-3 language code and text. Treat the CC0-only English subset as a conditional small-source lead, pending privacy, quality, deletion/update and integrity checks. See the expanded schema clarification in [dataset-large-english-web-corpora-discovery-2026-12-31.md](dataset-large-english-web-corpora-discovery-2026-12-31.md). No download is approved.
+
+
+## 2026-12-31 educational science-QA follow-up
+
+QASC and AI2 ARC are assessed in [dataset-educational-science-qa-arc-qasc-discovery-2026-12-31.md](dataset-educational-science-qa-arc-qasc-discovery-2026-12-31.md). QASC declares CC BY 4.0 but has material gaps in dataset-card provenance/privacy documentation; ARC declares CC BY-SA 4.0 and requires source-level provenance and ShareAlike/model-distribution review. Both remain CONDITIONAL/HOLD with dev/test splits protected. No files were downloaded or approved.
