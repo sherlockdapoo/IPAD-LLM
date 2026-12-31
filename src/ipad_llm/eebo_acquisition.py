@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import http.client
 import io
 import json
 import re
@@ -52,12 +53,35 @@ class DownloadResult:
     error: str | None = None
 
 
-def _request_bytes(url: str, *, timeout: int = DEFAULT_TIMEOUT) -> bytes:
+def _request_bytes(
+    url: str, *, timeout: int = DEFAULT_TIMEOUT, retries: int = DEFAULT_RETRIES
+) -> bytes:
+    """Fetch a complete response, retrying transient transport interruptions."""
+    if timeout < 1 or retries < 0:
+        raise DatasetError("timeout must be positive and retries cannot be negative")
     request = urllib.request.Request(
         url, headers={"User-Agent": "IPAD-LLM-EEBO-TCP-acquisition/1.0"}
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return response.read()
+    retryable_http_statuses = {408, 425, 429, 500, 502, 503, 504}
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code not in retryable_http_statuses or attempt == retries:
+                raise
+            retry_after = error.headers.get("Retry-After")
+            delay = (
+                min(float(retry_after), 60.0)
+                if retry_after and retry_after.isdigit()
+                else 2**attempt
+            )
+        except (http.client.HTTPException, OSError, urllib.error.URLError):
+            if attempt == retries:
+                raise
+            delay = 2**attempt
+        time.sleep(min(delay, 30))
+    raise DatasetError("Could not download the pinned EEBO-TCP catalogue")
 
 
 def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
