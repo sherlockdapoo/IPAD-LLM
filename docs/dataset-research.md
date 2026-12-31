@@ -173,3 +173,8 @@ The expanded candidate audit, including pinned Hub revisions, declared licences,
 ## 2026-12-31 mathematics follow-up
 
 The focused mathematics source audit, including the DeepMind procedural mathematics release, GSM8K provenance limitations, MATH competition-content rights hold and Lean formal-mathematics task provenance, is recorded in [dataset-mathematics-discovery-2026-12-31.md](dataset-mathematics-discovery-2026-12-31.md). All candidates remain CONDITIONAL or HOLD; benchmark splits remain protected and no acquisition is approved.
+
+
+## 2026-12-31 programming documentation follow-up
+
+The focused first-party programming documentation audit, including the Rust book, Go's canonical repository and MDN's split prose/code licensing, is recorded in [dataset-programming-discovery-2026-12-31.md](dataset-programming-discovery-2026-12-31.md). All three sources remain CONDITIONAL pending pinned-release, file-level rights, attribution and extraction-quality review. No source is approved for acquisition.
