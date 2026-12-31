@@ -310,3 +310,7 @@ The focused review of Google's Schema-Guided Dialogue (SGD) and SGD-X is recorde
 ## 2026-12-31 UK Hansard dialogue and modern-English follow-up
 
 The focused review of Commons and Lords Hansard, its historical archive and rolling-report status is recorded in [dataset-uk-hansard-dialogue-corpus-discovery-2026-12-31.md](dataset-uk-hansard-dialogue-corpus-discovery-2026-12-31.md). Corrected Hansard is a high-priority CONDITIONAL formal-English/dialogue-structure source under OPL v3.0, subject to exact resource scope, attribution, third-party exclusions, privacy and quality review; Historic Hansard remains CONDITIONAL/HOLD pending item-level scope and OCR QA; uncorrected rolling feeds remain HOLD. No transcripts were downloaded or approved.
+
+## 2026-12-31 dialogue and conversational-QA source follow-up
+
+The focused review of Taskmaster-2, MultiWOZ 2.1, CoQA and NarrativeQA is recorded in [dataset-dialogue-discovery-2026-12-31.md](dataset-dialogue-discovery-2026-12-31.md). Taskmaster-2 is CONDITIONAL under the original CC BY 4.0 notice pending count reconciliation, source pinning and privacy review; MultiWOZ 2.1 remains HOLD pending Cambridge-deposit versus transformed-mirror licence reconciliation; CoQA and NarrativeQA remain HOLD because their passages/books/scripts have mixed or third-party source rights. No records were downloaded or approved.
