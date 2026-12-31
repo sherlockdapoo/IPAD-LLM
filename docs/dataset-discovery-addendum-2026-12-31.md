@@ -305,3 +305,44 @@ The original PubMedQA project describes the corpus as being built from PubMed ab
 - NCBI, [Policies and Disclaimers](https://www.ncbi.nlm.nih.gov/home/about/policies/): rights may remain with original contributors and publishers.
 
 No data was downloaded or processed. OpenStax is excluded pending explicit written permission; PubMedQA remains HOLD pending record-level rights evidence. Neither is approved for acquisition or training.
+
+
+## 18. 2026-12-31 British Library historical-text corpus lead
+
+| Source and immutable collection records | Coverage / observed scale | Rights and provenance evidence | Current decision |
+|---|---|---|---|
+| British Library, [19th Century Digitised Books Collection](https://bl.iro.bl.uk/entities/digitalcollection/d648767f-612a-4c6b-84fe-8ec49edf1e1a); example OCR release [1850–1859](https://doi.org/10.21250/db8), [1700–1799](https://doi.org/10.21250/db2), [1870–1879](https://doi.org/10.21250/db10) | BL describes more than 60,000 digitised volumes and approximately 25 million pages from out-of-copyright 18th- and 19th-century works, across literature, poetry, history, geography and other subjects, in multiple languages. The 1850–1859 ALTO OCR dataset contains 5,818 volumes and is 26.43 GB; the 1700–1799 dataset is 2.29 GB; the 1870–1879 dataset is 29.99 GB. | The British Library collection record says the volumes are out of copyright and released under Public Domain Mark. Individual decade records identify the British Library as publisher and record the PDM 1.0 designation. PDM is a rights-status label, not a licence grant or legal guarantee; the project still needs item-level metadata and UK copyright checks, especially for later works, translations, illustrations and third-party inserts. | **CONDITIONAL / high-priority literature and historical-English candidate.** Prefer title-level metadata, author death dates, publication dates, language and rights record; retain original item identifiers, DOI, ALTO source files, OCR engine/quality metadata and checksums. Filter to English after reliable language identification. Assess OCR quality, page headers/footers, hyphenation, columns, duplicate editions, mixed-language passages, sensitive historical content and version overlap. Do not treat the whole multilingual collection as English or assume the Public Domain Mark alone clears every embedded component. |
+
+### Why this source is promising
+
+Unlike a third-party public-domain mirror, the British Library is the digitising institution and publishes collection-level and decade-level catalogue records with explicit rights-status metadata. It could contribute genuine historical literary and expository language rather than only modern web text. Its OCR is likely noisy and the collection is multilingual, so a title- and page-aware processing pipeline is required before any training-readiness claim.
+
+### Evidence reviewed
+
+- British Library, [19th Century Digitised Books Collection](https://bl.iro.bl.uk/entities/digitalcollection/d648767f-612a-4c6b-84fe-8ec49edf1e1a): 60,000+ volumes, 25 million pages, collection scope and Public Domain Mark statement.
+- British Library, [1850–1859 OCR dataset](https://doi.org/10.21250/db8): 5,818 volumes, ALTO XML, 26.43 GB and PDM 1.0.
+- British Library, [1700–1799 OCR dataset](https://doi.org/10.21250/db2): 2.29 GB and PDM 1.0.
+- British Library, [1870–1879 OCR dataset](https://doi.org/10.21250/db10): 8,630 volumes, 29.99 GB and PDM 1.0.
+
+No files were downloaded. The collection remains CONDITIONAL pending title-level rights and quality review.
+
+## 19. 2026-12-31 NASA technical literature source lead
+
+| Source | Coverage / observed scale | Rights and provenance evidence | Current decision |
+|---|---|---|---|
+| NASA, [Scientific and Technical Information Repository (NTRS)](https://ntrs.nasa.gov/) and [STI Repository API guidance](https://sti.nasa.gov/) | NASA's public repository exposes metadata and full-text documents across aeronautics, Earth science, space science, engineering, technology and operations. NASA's portal describes a substantial historical and current collection, including reports, papers, conference material, book chapters and technical publications. | NASA's current STI terms say documents are not protected by copyright unless a document's metadata or notice says otherwise; some material is contributed by private individuals or organisations and remains copyrighted. The NASA STI Repository OpenAPI is the recommended way to harvest the public collection. Public availability is not a blanket licence for every document or embedded component. | **CONDITIONAL / strong science and engineering source lead.** Use only public records with explicit rights metadata confirming no copyright restriction or an independently verified compatible licence. Exclude registered-only records and any document with third-party copyright notices absent permission. Preserve NASA STI ID, DOI/report number, authors, publication/revision date, funding/contractor status, rights metadata, source URL and checksum. Screen for superseded technical guidance, corrections, duplicate report versions, OCR/layout quality and embedded third-party figures/tables. |
+
+### NASA-specific controls
+
+- A NASA-funded or NASA-hosted paper is not automatically a U.S. Government work. Confirm document authorship and rights statement individually.
+- NASA's disclaimer specifically warns that private individuals or organisations may have contributed copyrighted material. A document can therefore be mixed-rights even when hosted in the public repository.
+- Use the public STI API and its published access guidance; do not scrape the website or attempt to access registered content.
+
+### Evidence reviewed
+
+- NASA, [STI Repository overview](https://sti.nasa.gov/what-is-the-sti-repository/): scope and content types.
+- NASA, [Use of STI / Disclaimers](https://sti.nasa.gov/disclaimers/): document-level copyright caveat and conditions for reuse.
+- NASA, [STI Repository](https://ntrs.nasa.gov/): public versus registered content distinction.
+- NASA, [STI public portal](https://sti.nasa.gov/): API is the recommended mechanism for harvesting the public collection.
+
+No documents were downloaded. NASA STI remains CONDITIONAL and is not approved for acquisition or training.
