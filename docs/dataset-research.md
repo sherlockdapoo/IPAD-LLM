@@ -178,3 +178,8 @@ The focused mathematics source audit, including the DeepMind procedural mathemat
 ## 2026-12-31 programming documentation follow-up
 
 The focused first-party programming documentation audit, including the Rust book, Go's canonical repository and MDN's split prose/code licensing, is recorded in [dataset-programming-discovery-2026-12-31.md](dataset-programming-discovery-2026-12-31.md). All three sources remain CONDITIONAL pending pinned-release, file-level rights, attribution and extraction-quality review. No source is approved for acquisition.
+
+
+## 2026-12-31 open-web and educational-text audit
+
+The focused review of Common Crawl, Wikisource and Open Textbook Library is recorded in [dataset-open-web-education-discovery-2026-12-31.md](dataset-open-web-education-discovery-2026-12-31.md). Common Crawl is treated as a discovery substrate rather than blanket rights clearance; Wikisource requires source-work and UK rights checks; Open Textbook Library titles require exact edition and licence review. All remain HOLD or CONDITIONAL. No data was downloaded or approved.
