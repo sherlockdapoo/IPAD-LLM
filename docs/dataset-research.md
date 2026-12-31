@@ -263,3 +263,8 @@ QASC and AI2 ARC are assessed in [dataset-educational-science-qa-arc-qasc-discov
 ## 2026-12-31 NOAA educational resources and English learner corpora
 
 The focused review of NOAA's education catalogue, NOAA Institutional Repository, Uppsala Student English corpus and British Academic Written English corpus is recorded in [dataset-noaa-education-and-english-learner-corpora-discovery-2026-12-31.md](dataset-noaa-education-and-english-learner-corpora-discovery-2026-12-31.md). NOAA-authored educational text is conditional at resource level; NOAA IR records need document-level rights clearance. Student-writing corpora remain HOLD pending depositor terms, consent and privacy verification. No data was downloaded or approved.
+
+
+## 2026-12-31 U.S. science education and official Q&A follow-up
+
+The focused review of USGS Water Science School Q&A, National Weather Service explanatory text and NASA Space Place is recorded in [dataset-usgs-nws-nasa-education-discovery-2026-12-31.md](dataset-usgs-nws-nasa-education-discovery-2026-12-31.md). USGS Water Science School Q&A is a high-priority conditional candidate because inspected items explicitly display Public Domain; NWS content is conditional with third-party exclusions; NASA Space Place needs article-level text-rights verification. No files were downloaded or approved.
