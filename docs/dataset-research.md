@@ -233,3 +233,11 @@ The focused review of GDELT, COCA and the NOW corpus is recorded in [dataset-con
 ## 2026-12-31 instruction-following and assistant-dialogue audit
 
 The focused review of OpenAssistant OASST1 and Databricks Dolly 15k is recorded in [dataset-instruction-following-oasst-dolly-audit-2026-12-31.md](dataset-instruction-following-oasst-dolly-audit-2026-12-31.md). OASST1 is conditional under Apache-2.0, subject to privacy/safety review and conversation-tree split controls; Dolly remains conditional under CC BY-SA 3.0 with a 15,011-versus-15,014 row-count discrepancy. No records were downloaded or approved.
+
+## 2026-12-31 reasoning and mathematical problem-solving follow-up
+
+The focused review of Natural Questions, StrategyQA, AQuA-RAT and the DeepMind procedural mathematics dataset is recorded in [dataset-reasoning-mathematical-problem-solving-discovery-2026-12-31.md](dataset-reasoning-mathematical-problem-solving-discovery-2026-12-31.md). Natural Questions and StrategyQA remain HOLD; AQuA-RAT and the DeepMind generator remain CONDITIONAL pending data-level rights, provenance, release-pinning and quality verification. No files were downloaded or approved.
+
+## 2026-12-31 educational question-answering follow-up
+
+The focused review of OpenBookQA, WikiQA, SciQ, Natural Questions and AI2 ARC is recorded in [dataset-educational-question-answering-discovery-2026-12-31.md](dataset-educational-question-answering-discovery-2026-12-31.md). OpenBookQA and WikiQA remain HOLD pending dataset-content rights; SciQ is excluded under current policy; Natural Questions and StrategyQA remain HOLD; ARC remains conditional under the existing review. No records were downloaded or approved.
