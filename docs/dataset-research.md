@@ -306,3 +306,7 @@ The focused review of Wizard of Wikipedia, Blended Skill Talk and LIGHT dialogue
 ## 2026-12-31 Schema-Guided Dialogue follow-up
 
 The focused review of Google's Schema-Guided Dialogue (SGD) and SGD-X is recorded in [dataset-schema-guided-dialogue-discovery-2026-12-31.md](dataset-schema-guided-dialogue-discovery-2026-12-31.md). SGD is CONDITIONAL/HOLD under CC BY-SA 4.0 pending ShareAlike, attribution, release-pinning and independent privacy/quality review; SGD-X is held out as a protected robustness benchmark to avoid schema/phrase leakage. No records were downloaded or approved.
+
+## 2026-12-31 UK Hansard dialogue and modern-English follow-up
+
+The focused review of Commons and Lords Hansard, its historical archive and rolling-report status is recorded in [dataset-uk-hansard-dialogue-corpus-discovery-2026-12-31.md](dataset-uk-hansard-dialogue-corpus-discovery-2026-12-31.md). Corrected Hansard is a high-priority CONDITIONAL formal-English/dialogue-structure source under OPL v3.0, subject to exact resource scope, attribution, third-party exclusions, privacy and quality review; Historic Hansard remains CONDITIONAL/HOLD pending item-level scope and OCR QA; uncorrected rolling feeds remain HOLD. No transcripts were downloaded or approved.
