@@ -11,8 +11,6 @@ on:
       - "src/ipad_llm/analytics.py"
       - "scripts/benchmark_dataset_engine.py"
       - "scripts/benchmark_dedup_recall.py"
-      - "tests/**"
-      - ".github/workflows/dataset-scalability.yml"
   push:
     branches: [main, "phase-3/**"]
     paths:
@@ -22,8 +20,6 @@ on:
       - "src/ipad_llm/analytics.py"
       - "scripts/benchmark_dataset_engine.py"
       - "scripts/benchmark_dedup_recall.py"
-      - "tests/**"
-      - ".github/workflows/dataset-scalability.yml"
 
 permissions:
   contents: read
