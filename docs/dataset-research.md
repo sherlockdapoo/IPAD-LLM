@@ -183,3 +183,8 @@ The focused first-party programming documentation audit, including the Rust book
 ## 2026-12-31 open-web and educational-text audit
 
 The focused review of Common Crawl, Wikisource and Open Textbook Library is recorded in [dataset-open-web-education-discovery-2026-12-31.md](dataset-open-web-education-discovery-2026-12-31.md). Common Crawl is treated as a discovery substrate rather than blanket rights clearance; Wikisource requires source-work and UK rights checks; Open Textbook Library titles require exact edition and licence review. All remain HOLD or CONDITIONAL. No data was downloaded or approved.
+
+
+## 2026-12-31 encyclopaedic, scientific and education-source audit
+
+The focused review of Wikidata, Open Library catalogue metadata, NASA NTRS document-level rights, OpenLearn, Khan Academy and CK-12 is recorded in [dataset-encyclopaedic-science-education-discovery-2026-12-31.md](dataset-encyclopaedic-science-education-discovery-2026-12-31.md). Wikidata and Open Library are conditional structured-data/metadata leads only; NTRS requires per-document rights review; OpenLearn, Khan Academy and CK-12 are excluded under current commercial-training policy. No data was downloaded or approved.
