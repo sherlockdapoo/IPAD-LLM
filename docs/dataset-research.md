@@ -198,3 +198,8 @@ The focused review of Project Gutenberg, Library of Congress Selected Digitized 
 ## 2026-12-31 peer-reviewed science and UK parliamentary/government audit
 
 The focused review of PLOS, eLife, the UK Open Parliament Licence, GOV.UK content terms and data.gov.uk catalogue metadata is recorded in [dataset-science-parliament-government-discovery-2026-12-31.md](dataset-science-parliament-government-discovery-2026-12-31.md). PLOS/eLife are conditional article-level candidates; Parliament and GOV.UK require exact resource-level licence checks; data.gov.uk catalogue metadata rights do not transfer to underlying resources. No files were downloaded or approved.
+
+
+## 2026-12-31 open textbooks and scholarly full-text rights audit
+
+The focused review of Wikibooks, LibreTexts, MIT OpenCourseWare, arXiv bulk full-text access and OpenAlex metadata is recorded in [dataset-open-textbooks-scholarly-rights-discovery-2026-12-31.md](dataset-open-textbooks-scholarly-rights-discovery-2026-12-31.md). Wikibooks/LibreTexts require per-page licence and model-distribution review; MIT OCW is excluded under the project's commercial-training-compatible source policy; arXiv bulk access is not a training licence; OpenAlex CC0 metadata does not clear linked full text. No files were downloaded or approved.
