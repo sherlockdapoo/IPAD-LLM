@@ -2,7 +2,7 @@
 
 **Scope:** Research-only review of NOAA-produced educational resources and selected English learner / academic-writing corpora. No files were downloaded, processed, approved or assigned to splits.
 
-## 50. NOAA-produced educational resources
+## 57. NOAA-produced educational resources
 
 | Source | Coverage / observed scale | Rights and provenance evidence | Disposition |
 |---|---|---|---|
@@ -20,7 +20,7 @@
 - The NOAA repository's full-text search is not a permission grant. Its own copyright page explicitly separates government works from publisher-owned works.
 - No source in this section is approved. No data was acquired.
 
-## 51. English learner and academic-writing corpora
+## 58. English learner and academic-writing corpora
 
 | Source | Coverage / reported scale | Rights and privacy evidence | Disposition |
 |---|---|---|---|
