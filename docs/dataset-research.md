@@ -323,3 +323,8 @@ The focused review of Python's official documentation, W3C technical documents a
 ## 2026-12-31 scientific QA and benchmark-protection follow-up
 
 The focused review of ORKG SciQA, ScienceQA and GPQA is recorded in [dataset-science-qa-rights-provenance-discovery-2026-12-31.md](dataset-science-qa-rights-provenance-discovery-2026-12-31.md). ORKG SciQA is CONDITIONAL pending original-deposit licence, provenance, immutable revision and split verification; ScienceQA is EXCLUDE under the official CC BY-NC-SA terms despite a conflicting mirror tag; GPQA is HOLD as a protected benchmark and must not enter training. No examples or dataset files were downloaded or copied.
+
+
+## 2026-12-31 expanded programming, mathematics and educational-QA audit
+
+The expanded review of CodeSearchNet, The Stack v1/v2, MBPP, APPS, Stanford/Code Alpaca, MathQA, AQuA-RAT, Natural Questions, BoolQ, WikiQA, SQuAD, OpenBookQA, SciQ and ARC is recorded in [dataset-programming-math-qa-expanded-audit-2026-12-31.md](dataset-programming-math-qa-expanded-audit-2026-12-31.md). The audit distinguishes dataset rights from repository software licences; keeps MBPP/APPS and QA evaluation partitions protected; places The Stack on HOLD as an impractical multi-terabyte acquisition; excludes Stanford Alpaca and SciQ under non-commercial terms; and holds sources with unresolved dataset-content or ShareAlike rights. No files or records were downloaded or approved.
