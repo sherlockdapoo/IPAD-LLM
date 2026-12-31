@@ -188,3 +188,8 @@ The focused review of Common Crawl, Wikisource and Open Textbook Library is reco
 ## 2026-12-31 encyclopaedic, scientific and education-source audit
 
 The focused review of Wikidata, Open Library catalogue metadata, NASA NTRS document-level rights, OpenLearn, Khan Academy and CK-12 is recorded in [dataset-encyclopaedic-science-education-discovery-2026-12-31.md](dataset-encyclopaedic-science-education-discovery-2026-12-31.md). Wikidata and Open Library are conditional structured-data/metadata leads only; NTRS requires per-document rights review; OpenLearn, Khan Academy and CK-12 are excluded under current commercial-training policy. No data was downloaded or approved.
+
+
+## 2026-12-31 literature, scholarly publishing and UK public-record audit
+
+The focused review of Project Gutenberg, Library of Congress Selected Digitized Books, DOAJ, DOAB, Europeana and the UK Open Government Licence is recorded in [dataset-literature-scholarly-uk-public-records-2026-12-31.md](dataset-literature-scholarly-uk-public-records-2026-12-31.md). Book and object rights require item-level review; CC0 catalogue metadata does not license indexed full text; OGL applies only where explicitly attached to the specific public-sector information. No data was downloaded or approved.
