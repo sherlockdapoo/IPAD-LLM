@@ -29,7 +29,7 @@ MAX_XML_BYTES = 128 * 1024 * 1024
 DEFAULT_TIMEOUT = 30
 DEFAULT_RETRIES = 4
 DEFAULT_CHECKPOINT_EVERY = 1000
-_ID_PATTERN = re.compile(r"^[A-Z][0-9]{5,8}$")
+_ID_PATTERN = re.compile(r"^[A-Z][0-9]{5,8}(?:\.[0-9]{3})?$")
 _XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
 
