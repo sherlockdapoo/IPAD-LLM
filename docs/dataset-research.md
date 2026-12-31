@@ -273,3 +273,8 @@ The focused review of USGS Water Science School Q&A, National Weather Service ex
 ## 2026-12-31 Canadian and Australian open-government text audit
 
 The focused review of the Canadian Open Government Licence, Open Science Canada, Statistics Canada, Australian Government Department of Education and CSIRO publications is recorded in [dataset-canada-australia-open-government-education-discovery-2026-12-31.md](dataset-canada-australia-open-government-education-discovery-2026-12-31.md). These are conditional, record-level sources only: use explicit per-record/per-publication licences, preserve attribution, and exclude personal information and third-party material. No files were downloaded or approved.
+
+
+## 2026-12-31 Irish, New Zealand and Australian public-sector text audit
+
+The focused review of Ireland's Open Data/PSI framework, Stats NZ, Govt.nz, NZGOAL, Aotearoa Data Explorer and Australian Bureau of Statistics is recorded in [dataset-ireland-new-zealand-australia-open-government-text-discovery-2026-12-31.md](dataset-ireland-new-zealand-australia-open-government-text-discovery-2026-12-31.md). Stats NZ, Govt.nz and ABS provide conditional CC BY 4.0 text leads subject to item-level scope and exclusions; Ireland is mainly a metadata/structured-data route unless linked text is independently cleared. No data was downloaded or approved.
