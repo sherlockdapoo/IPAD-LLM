@@ -27,6 +27,6 @@
 - University of Cambridge, [MultiWOZ 2.1 research-data deposit](https://doi.org/10.17863/CAM.41572): official dataset deposit and CC BY 4.0 rights metadata.
 - Hugging Face, [ConvLab MultiWOZ 2.1 card](https://huggingface.co/datasets/ConvLab/multiwoz21) at revision `5f55375edbfe0270c20bcf770751ad982c0e6614`: transformed dataset metadata, split counts and Apache-2.0 declaration.
 - Hugging Face, [CoQA card](https://huggingface.co/datasets/stanfordnlp/coqa) at revision `0d9e9952f1ef6e5415492d3d84b5873259137e3c`: component-source and licence distinctions.
-- Hugging Face, [NarrativeQA card](https://huggingface.co/datasets/deepmind/narrativeqa) at revision `2e643e7363944af1c33a652d1c87320d0871c4e4); DeepMind, [original repository and source description](https://github.com/google-deepmind/narrativeqa).
+- Hugging Face, [NarrativeQA card](https://huggingface.co/datasets/deepmind/narrativeqa) at revision `2e643e7363944af1c33a652d1c87320d0871c4e4`; DeepMind, [original repository and source description](https://github.com/google-deepmind/narrativeqa).
 
 No dataset bytes were downloaded. No source was approved, processed or assigned to a split. All decisions remain research dispositions, not legal clearance or acquisition approval.
