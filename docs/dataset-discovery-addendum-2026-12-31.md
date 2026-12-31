@@ -100,3 +100,22 @@ A second discovery pass found additional Common Pile components and a more trace
 3. **ArXiv:** use the per-paper licence and version metadata; isolate CC0 and CC BY only; check third-party figures/text and publisher restrictions.
 4. **News:** identify publisher-level CC BY-only sources with stable archives and capture publication dates/licence evidence.
 5. **Common Crawl / GitHub Archive:** do not progress to acquisition until the card-vs-Viewer discrepancies and exact per-record rights metadata are resolved.
+
+
+## 7. Further discovery: biomedical papers, Stack Exchange and public-domain books
+
+| Candidate and pinned revision | Coverage and scale | Rights/provenance evidence | Current decision |
+|---|---|---|---|
+| [PubMed filtered](https://huggingface.co/datasets/common-pile/pubmed_filtered) — `c156f0569a92d8f2edc33cebe1f72f7d3e1cae84` | English biomedical and life-sciences articles. Card reports 3,829,689 documents / 147.1 UTF-8 GB; Viewer currently reports 163,259 rows / 2.36 GB parquet. Per-record metadata exposes authors, journal, licence, provenance and URL. | Card says articles were selected where PubMed metadata indicated CC BY, CC BY-SA or CC0 and converted from PMC nXML to Markdown. Per-document licence is retained. Common Pile warns that licence metadata can be wrong. | **HOLD pending article-level audit.** Separate CC BY/CC0 from CC BY-SA; verify article/version licence, publisher terms, retractions, corrections, supplements and personal/clinical details. Biomedical specialist content is not a substitute for broad science. |
+| [Stack Exchange filtered](https://huggingface.co/datasets/common-pile/stackexchange_filtered) — `c0ac7373830c688a43fc12d1988c4b19ccd884ab` | English technical Q&A across many sites. Card reports 30,987,814 documents / 89.7 UTF-8 GB; Viewer currently reports 1,282,779 rows / 2.43 GB parquet. Metadata includes all_licenses, authors, comments flag, licence, provenance, site, sort and URL. | Collection combines community-uploaded December 2024 dumps with July 2024 official dumps to fill missing questions; each question, comments, answers and answer comments are grouped. Per-document licence metadata is present. Stack Exchange contribution rights vary by date: CC BY-SA 2.5, 3.0 or 4.0, so a single collection-wide licence is not accurate. | **HOLD pending date/site-level rights audit.** Do not treat all rows as CC BY-SA 4.0. Verify contribution timestamps, attribution requirements, site terms, deleted/edited content and split leakage; isolate CC BY-SA obligations before any use. |
+| [Project Gutenberg filtered](https://huggingface.co/datasets/common-pile/project_gutenberg_filtered) — `3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7` | English books. Card reports 55,454 documents / 20.1 UTF-8 GB; Viewer currently reports 14,354 rows / 3.05 GB parquet. Per-record metadata exposes language, licence, provenance, title and URL. | Collection selects English titles marked public domain in supplied Project Gutenberg metadata and adds PG19 titles published more than 100 years ago. Card warns that incorrect licensing information may remain. | **HOLD pending UK title-level rights audit.** Project Gutenberg's metadata and a 100-year publication cutoff do not prove UK public-domain status. Check author death, first publication, translations, editions and editorial material individually. |
+
+### 7.1 Viewer completeness warning
+
+The Common Pile dataset cards describe full-corpus totals, while Dataset Viewer results currently expose much smaller row counts for PubMed, Stack Exchange and Project Gutenberg. These are not interchangeable figures. Treat the Viewer results as partial observations until full shard manifests and local counts are reconciled. Do not use the difference to infer data loss or calculate token targets.
+
+### 7.2 Priority implications
+
+- **Books:** DOAB and the Standard Ebooks edition manifest currently provide stronger licence/provenance structures than a bulk Project Gutenberg public-domain flag. UK title-level review remains essential.
+- **Science:** PubMed/PMC offers a large article-level source with licence metadata, but the CC BY-SA component, clinical case details, retractions and article versions must be handled separately. A CC BY/CC0-only subset is the initial research direction, not an approval.
+- **General knowledge and technical explanations:** Stack Exchange can provide broad Q&A coverage, but per-contribution licence versions and comment attribution must be preserved. It must not be collapsed into one blanket licence.
