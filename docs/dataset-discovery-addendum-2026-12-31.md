@@ -169,3 +169,17 @@ This screening is deliberately strict: a high-quality dialogue source is not eli
 ### 10.1 Small-model suitability finding
 
 The SmolLM-Corpus name does not mean the full dataset is small. Its combined compressed data is hundreds of gigabytes and includes a code subset whose upstream licence constraints differ from the aggregate ODC-BY tag. For this project, candidate components must be selected and assessed independently; no full-mixture acquisition is recommended at this stage.
+
+
+## 11. UK parliamentary language corpus
+
+| Candidate and pinned revision | Coverage and observed scale | Rights/provenance evidence | Decision |
+|---|---|---|---|
+| [Historic Hansard Gender-Matched Corpus](https://huggingface.co/datasets/omarkhursheed/hansard-gendered-corpus) — `094ed86fb118067d70ba9791f3da7d37dc0c884b` | English House of Commons and Lords proceedings, 1803–2005. Card reports 6,783,015 speeches across 1,197,828 debates and about 9.4 GB; Dataset Viewer reports 8,025,152 rows and about 10.08 GB parquet. Metadata includes debate IDs, date/year, chamber, topic, full text, word/speech counts, speaker names and derived speaker attributes. | Dataset card declares Hansard speech text under the Open Parliament Licence v3.0 and derived metadata under CC BY 4.0. UK Parliament's official licence permits commercial use, adaptation and redistribution with the specified attribution: “Contains Parliamentary information licensed under the Open Parliament Licence v3.0.” Official Parliament pages confirm Hansard is the edited, substantially verbatim record and describe its historical coverage. | **CONDITIONAL / promising English-language source.** Verify the exact corpus build, row-count discrepancy, underlying historical-source coverage and per-record provenance. Use speech text only; assess dated language, OCR/transcription errors, political and institutional bias, quoted third-party material and sensitive personal references. Preserve the OPL attribution in source manifests. The gender labels and speaker metadata are not required for language-model training and should be omitted unless separately justified. |
+
+Primary rights and source evidence:
+- [UK Parliament — Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/)
+- [UK Parliament — Hansard overview](https://www.parliament.uk/about/how/publications/hansard/index/)
+- [UK Parliament — Historic Hansard](https://hansard.parliament.uk/about?historic=true)
+
+The licence is materially stronger evidence than a generic “other” Hub tag because the dataset card names OPL v3.0 and the official Parliament licence expressly allows commercial exploitation subject to attribution and exclusions. It does not, by itself, verify every third-party quotation or every row's provenance.
