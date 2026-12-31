@@ -203,3 +203,8 @@ The focused review of PLOS, eLife, the UK Open Parliament Licence, GOV.UK conten
 ## 2026-12-31 open textbooks and scholarly full-text rights audit
 
 The focused review of Wikibooks, LibreTexts, MIT OpenCourseWare, arXiv bulk full-text access and OpenAlex metadata is recorded in [dataset-open-textbooks-scholarly-rights-discovery-2026-12-31.md](dataset-open-textbooks-scholarly-rights-discovery-2026-12-31.md). Wikibooks/LibreTexts require per-page licence and model-distribution review; MIT OCW is excluded under the project's commercial-training-compatible source policy; arXiv bulk access is not a training licence; OpenAlex CC0 metadata does not clear linked full text. No files were downloaded or approved.
+
+
+## 2026-12-31 UK legal and archival text audit
+
+The focused review of legislation.gov.uk, Courts and Tribunals Judiciary publications, The National Archives website and archival records is recorded in [dataset-uk-legal-archival-text-discovery-2026-12-31.md](dataset-uk-legal-archival-text-discovery-2026-12-31.md). legislation.gov.uk and Judiciary publications are conditional OGL candidates subject to document/version and content review; bulk archival records remain on hold because catalogue/public-record status does not itself clear copyright. No files were downloaded or approved.
