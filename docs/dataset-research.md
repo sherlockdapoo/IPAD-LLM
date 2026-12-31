@@ -208,3 +208,8 @@ The focused review of Wikibooks, LibreTexts, MIT OpenCourseWare, arXiv bulk full
 ## 2026-12-31 UK legal and archival text audit
 
 The focused review of legislation.gov.uk, Courts and Tribunals Judiciary publications, The National Archives website and archival records is recorded in [dataset-uk-legal-archival-text-discovery-2026-12-31.md](dataset-uk-legal-archival-text-discovery-2026-12-31.md). legislation.gov.uk and Judiciary publications are conditional OGL candidates subject to document/version and content review; bulk archival records remain on hold because catalogue/public-record status does not itself clear copyright. No files were downloaded or approved.
+
+
+## 2026-12-31 Wikimedia encyclopaedic and news audit
+
+The focused review of English Wikipedia and English Wikinews is recorded in [dataset-wikimedia-encyclopaedia-news-discovery-2026-12-31.md](dataset-wikimedia-encyclopaedia-news-discovery-2026-12-31.md). Wikipedia is conditional pending per-page provenance and legal review of CC BY-SA/GFDL implications; Wikinews is conditional as a historical corpus with publication-date-specific CC BY terms and became read-only on 4 May 2026. No dumps were downloaded or approved.
