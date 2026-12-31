@@ -10,10 +10,44 @@ from ipad_llm.eebo_acquisition import (
     _download_one,
     acquire_eebo_tcp,
     validate_tei_xml,
+    load_free_catalog,
 )
 
 
 class EeboAcquisitionTests(unittest.TestCase):
+    def test_catalog_accepts_dotted_tcp_identifiers_and_builds_xml_url(self):
+        catalogue = (
+            b'"TCP","Status"\\n'
+            b'"K000039.000","Free"\\n'
+        )
+        with patch(
+            "ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue
+        ):
+            records, _ = load_free_catalog(expected_count=1)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0].tcp_id, "K000039.000")
+        self.assertEqual(
+            records[0].xml_url,
+            "https://raw.githubusercontent.com/"
+            "textcreationpartnership/K000039.000/master/K000039.000.xml",
+        )
+
+    def test_catalog_accepts_non_dotted_tcp_identifiers(self):
+        catalogue = b'"TCP","Status"\\n"A00002","Free"\\n'
+        with patch(
+            "ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue
+        ):
+            records, _ = load_free_catalog(expected_count=1)
+        self.assertEqual(records[0].tcp_id, "A00002")
+
+    def test_catalog_rejects_malformed_tcp_identifiers(self):
+        catalogue = b'"TCP","Status"\\n"K000039.invalid","Free"\\n'
+        with patch(
+            "ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue
+        ):
+            with self.assertRaises(DatasetError):
+                load_free_catalog(expected_count=1)
+
     def test_accepts_explicit_english_tei_language(self):
         xml = b'<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="eng"><text/></TEI>'
         self.assertEqual(validate_tei_xml(xml), ("valid_english", "eng"))
