@@ -2,7 +2,7 @@
 
 **Scope:** Research-only audit of OpenAssistant OASST1 and Databricks Dolly 15k using their pinned Hugging Face dataset revisions, dataset cards, repository licence files, official project documentation and Dataset Viewer metadata. No records were downloaded or inspected, no datasets were processed or approved, and no split assignments were made.
 
-## 44. OpenAssistant OASST1
+## 48. OpenAssistant OASST1
 
 **Candidate:** [OpenAssistant/oasst1](https://huggingface.co/datasets/OpenAssistant/oasst1)  
 **Inspected repository revision:** `fdf72ae0827c1cda404aff25b6603abec9e3399b`  
@@ -38,7 +38,7 @@ The schema includes message and parent IDs, a user identifier, creation date, te
 
 **CONDITIONAL — high-priority dialogue and assistant-response candidate; possible instruction-following support.** Apache-2.0 evidence is comparatively clear, and the ready subset is modest in storage terms. Before acquisition approval, require a documented rights/provenance sign-off, privacy and safety screening design, English-subset measurement, synthetic-record policy, tree-level split policy, and a reproducible serialization specification. No acquisition or processing is approved by this audit.
 
-## 45. Databricks Dolly 15k — reconciliation and quality notes
+## 49. Databricks Dolly 15k — reconciliation and quality notes
 
 **Candidate:** [databricks/databricks-dolly-15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k)  
 **Inspected repository revision:** `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`  
@@ -50,7 +50,7 @@ The current Dataset Viewer reports 15,011 rows in one train split, while the Ten
 
 **Disposition remains CONDITIONAL, not approved.** CC BY-SA 3.0 permits commercial reuse with attribution and ShareAlike obligations, but the implications for downstream model/checkpoint distribution require legal review. Preserve the source card and exact revision, trace Wikipedia-derived context, implement attribution and licence notices, inspect quality and factuality, and screen for personal or unsuitable content. The employee contributor pool and Wikipedia source passages also create topic, demographic and factual-coverage limitations. Keep this source separate from Apache-2.0 sources in licence accounting.
 
-## 46. Practical corpus controls
+## 50. Practical corpus controls
 
 - Keep OASST1 and Dolly in separate source/licence classes; never merge their provenance into a generic "open instruction data" label.
 - OASST1's upstream train/validation split is message-level in the Viewer. During any future processing, group by conversation tree and ensure no tree crosses train/dev/held-out boundaries. Do not assume the upstream validation split is a final held-out benchmark.
