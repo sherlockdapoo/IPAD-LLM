@@ -232,3 +232,28 @@ For a conservative text-only subset, CC0 and CC BY articles are the clearest sta
 - Hugging Face, [OER Foundation Dataset card](https://huggingface.co/datasets/rolodexter/OER-Foundation): declared CC BY 4.0 and task/subject description; actual stored files and upstream provenance remain unresolved.
 
 No source was approved, downloaded, processed or assigned to a training split. This research does not authorise acquisition.
+
+
+## 15. 2026-12-31 primary-source documentation and technical-text leads
+
+This pass prioritised original publishers with explicit reuse terms rather than another aggregate dataset card.
+
+| Source and pinned release/identity | Coverage / expected role | Rights and provenance evidence | Current decision |
+|---|---|---|---|
+| [Python 3.11 documentation](https://docs.python.org/3.11/license.html) — release documentation for Python 3.11.18; source tree [CPython v3.11.18 Doc](https://github.com/python/cpython/tree/v3.11.18/Doc) | English technical prose, tutorials, standard-library/API explanations, FAQs and small programming examples. A focused, relatively small source for software-engineering explanations; not a general code corpus. | Official Python documentation states that software and documentation use the Python Software Foundation License Version 2. Since Python 3.8.6, documentation examples/recipes/code are additionally dual-licensed under PSF-2 and Zero-Clause BSD. The PSF-2 grant permits worldwide reproduction, derivative works and distribution subject to retaining the licence and copyright notice. Individual incorporated third-party components can have different terms. | **CONDITIONAL / strong programming-documentation candidate.** Pin the exact CPython release tag and verify the documentation source tree plus all included files. Preserve PSF copyright/licence notices; separately inventory third-party content and code examples. Exclude generated API fragments that add no language value, build artefacts, duplicate translations and version-repeated pages. Prefer English only and group versions by canonical page to prevent near-duplicate leakage. |
+| [NIST Technical Series Publications](https://www.nist.gov/nist-research-library/nist-publications) — source collection; individual DOI and report revision required | Scientific and technical reports, recommendations, practice guides, measurement science, computing, engineering and standards. Potentially valuable formal explanatory prose and technical knowledge. | NIST says works authored by NIST employees are not copyright-protected in the United States; foreign rights are reserved, but NIST grants a non-exclusive, perpetual, paid-up, royalty-free worldwide right to reprint and create derivative works to the extent it may assert rights outside the US. NIST explicitly warns that some publications are authored by third parties and may remain copyrighted. The recommended NIST attribution must be retained. | **CONDITIONAL / promising science and technical-text source.** Include only reports whose authorship and rights statement establish NIST authorship or the stated worldwide grant. Hold joint/third-party-authored reports and embedded third-party figures/tables unless separately cleared. Pin report DOI, version/date, authorship, source URL and rights evidence; remove superseded drafts and check corrections/withdrawals. |
+
+### Source-specific controls
+
+- Python documentation is a better programming-prose lead than a large permissive-code-labelled GitHub sample: its publisher states a clear documentation licence. It remains a relatively small, versioned technical reference and cannot supply broad conversational or code-generation coverage by itself.
+- NIST's public-domain-in-the-US statement must not be misread as a universal public-domain dedication. The explicit worldwide reprint/derivative grant is the relevant route for NIST-authored works; third-party material remains out unless separately cleared.
+- Neither source has been downloaded, counted, deduplicated or processed. Release identity is recorded for reproducibility, but no exact training subset has been selected.
+
+### Evidence reviewed
+
+- Python, [History and License](https://docs.python.org/3.11/license.html) and [Copyright](https://docs.python.org/3.11/copyright.html): PSF-2 terms and the additional Zero-Clause BSD licence for documentation examples/recipes/code.
+- NIST, [Technical Series Publications](https://www.nist.gov/nist-research-library/nist-publications): publication types, DOI/preservation policy and specific foreign-rights grant for NIST-authored works.
+- NIST, [Library FAQs](https://www.nist.gov/nist-research-library/library-faqs): recommended attribution and general public-domain explanation.
+- NIST, [Copyright, Fair Use, and Licensing Statements](https://www.nist.gov/open/license): additional licensing distinctions for NIST technical series, software and data.
+
+No source was approved, downloaded, processed or assigned to a training split. This research does not authorise acquisition.
