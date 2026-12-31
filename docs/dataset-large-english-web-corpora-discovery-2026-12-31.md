@@ -32,3 +32,19 @@
 - OPUS, OpenSubtitles corpus disclaimer: https://opus.nlpl.eu/datasets/OpenSubtitles
 
 **No source in this addendum is approved.** Tatoeba is conditional on attribution-preserving, sentence-level review; FineWeb, Dolma and C4 are held pending underlying-source rights analysis; OpenSubtitles is excluded absent explicit rightsholder permission.
+
+
+## Tatoeba export-schema clarification
+
+The official Downloads page provides a more precise distinction than the general Terms of Use alone:
+
+- The regular sentence export is a tab-separated three-field record: sentence ID, ISO 639-3 language code and text. The export can be selected by language and is updated weekly (Saturday 06:30 UTC).
+- A separate “Sentences (CC0)” export contains only sentences made available under CC0 1.0 and includes sentence ID, language code, text and last-modified date. This is the clearest low-friction rights candidate for a first Tatoeba subset; it avoids relying on the default CC BY 2.0 FR attribution pathway for every sentence, but still needs provenance, quality and privacy checks.
+- The regular export is described as CC BY 2.0 FR, while the Terms explain that individual sentences can carry their own licence and that contributors may not submit text they do not own without specifying a compatible licence. Therefore, do not infer that every sentence in a generic export has an identical rights history without checking the export's applicable terms and any sentence-level licence metadata available.
+- Sentence-base and translation-link files identify original versus translated sentences and connect translation pairs. Keep these links to avoid counting translated variants as independent original English text. Exclude or separately label translation-derived English until its source and licence path are checked.
+- Audio is a separate rights domain. The audio index has per-record username, licence and attribution URL; an empty licence means the audio may not be reused outside Tatoeba. This project is text-only at this stage and should not acquire audio.
+- The CC0 subset should be evaluated independently from the CC BY export. Record the weekly export date, exact file checksum, row count, English ISO code filter, sentence IDs, last-modified dates and source page revision. Reconcile later deletions and licence corrections before each release.
+
+**Refined disposition:** Tatoeba's CC0-only text export is **CONDITIONAL / priority small-source candidate** pending review of its exact export, English subset, deletion/update process, privacy/safety and data quality. The regular export remains **CONDITIONAL** under attribution-preserving CC BY and sentence-specific licence controls. No download is approved.
+
+Primary source: https://tatoeba.org/en/downloads
