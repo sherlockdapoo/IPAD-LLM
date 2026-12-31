@@ -258,3 +258,8 @@ Tatoeba follow-up: its official weekly export page distinguishes the standard CC
 ## 2026-12-31 educational science-QA follow-up
 
 QASC and AI2 ARC are assessed in [dataset-educational-science-qa-arc-qasc-discovery-2026-12-31.md](dataset-educational-science-qa-arc-qasc-discovery-2026-12-31.md). QASC declares CC BY 4.0 but has material gaps in dataset-card provenance/privacy documentation; ARC declares CC BY-SA 4.0 and requires source-level provenance and ShareAlike/model-distribution review. Both remain CONDITIONAL/HOLD with dev/test splits protected. No files were downloaded or approved.
+
+
+## 2026-12-31 NOAA educational resources and English learner corpora
+
+The focused review of NOAA's education catalogue, NOAA Institutional Repository, Uppsala Student English corpus and British Academic Written English corpus is recorded in [dataset-noaa-education-and-english-learner-corpora-discovery-2026-12-31.md](dataset-noaa-education-and-english-learner-corpora-discovery-2026-12-31.md). NOAA-authored educational text is conditional at resource level; NOAA IR records need document-level rights clearance. Student-writing corpora remain HOLD pending depositor terms, consent and privacy verification. No data was downloaded or approved.
