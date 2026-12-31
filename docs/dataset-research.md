@@ -293,3 +293,8 @@ The focused review of the Department for Education AI Content Store is recorded 
 ## 2026-12-31 ONS statistical explanatory-text follow-up
 
 The focused review of ONS statistical bulletins, methodology text, OGL exemptions and the ONS Developer Hub is recorded in [dataset-uk-ons-statistical-explanatory-text-discovery-2026-12-31.md](dataset-uk-ons-statistical-explanatory-text-discovery-2026-12-31.md). ONS-authored narrative text is a CONDITIONAL high-priority modern-English source under the OGL default with item-level exclusions; API observations remain a separate structured-data class and the beta API requires version/rate-limit controls. No API was called or data downloaded.
+
+
+## 2026-12-31 House of Commons Library briefing follow-up
+
+The focused review of published Commons Library research briefings and OPL v3.0 is recorded in [dataset-uk-parliamentary-research-briefings-discovery-2026-12-31.md](dataset-uk-parliamentary-research-briefings-discovery-2026-12-31.md). Public briefing text whose own notice confirms OPL is a high-priority CONDITIONAL English explanatory source; subscription databases and third-party embedded material remain separately restricted and must not be treated as OPL-cleared. No PDFs or data were downloaded.
