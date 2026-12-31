@@ -223,3 +223,8 @@ The focused review of EUR-Lex, European Commission publications and European Par
 ## 2026-12-31 U.S. federal text audit
 
 The focused review of GovInfo, the Federal Register and Congressional Record is recorded in [dataset-us-federal-text-discovery-2026-12-31.md](dataset-us-federal-text-discovery-2026-12-31.md). These are conditional candidates: 17 U.S.C. §105 applies to federal employee works created in official duties, not every item hosted by government; GovInfo warns about embedded third-party material. No files were downloaded or approved.
+
+
+## 2026-12-31 contemporary English corpus and news metadata audit
+
+The focused review of GDELT, COCA and the NOW corpus is recorded in [dataset-contemporary-english-news-corpora-discovery-2026-12-31.md](dataset-contemporary-english-news-corpora-discovery-2026-12-31.md). GDELT is conditional for its own metadata only, not underlying article text; COCA and NOW remain on hold pending explicit commercial AI-training and downstream-use permission. No files were downloaded or approved.
