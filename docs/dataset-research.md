@@ -165,3 +165,7 @@ The TCP FAQ, machine-readable release lists and original capture specification w
 - The 1.6B-word estimate is derived from a rough 6.89-bytes-per-word factor applied to file size from a sample of about 700 files; it is not a measured word or token count.
 
 Full eligibility checklist and primary sources are in [dataset-source-register.md](dataset-source-register.md). No files, release lists or images were downloaded; no acquisition or processing is authorized.
+
+## 2026-12-31 continued discovery
+
+The expanded candidate audit, including pinned Hub revisions, declared licences, reported row counts, category coverage, and source-specific HOLD/CONDITIONAL decisions, is recorded in [dataset-discovery-addendum-2026-12-31.md](dataset-discovery-addendum-2026-12-31.md). It is research only; no candidate is approved for acquisition.
