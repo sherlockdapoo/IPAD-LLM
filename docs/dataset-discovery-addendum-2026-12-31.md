@@ -257,3 +257,22 @@ This pass prioritised original publishers with explicit reuse terms rather than 
 - NIST, [Copyright, Fair Use, and Licensing Statements](https://www.nist.gov/open/license): additional licensing distinctions for NIST technical series, software and data.
 
 No source was approved, downloaded, processed or assigned to a training split. This research does not authorise acquisition.
+
+
+## 16. 2026-12-31 human-authored instruction corpus lead
+
+| Candidate and pinned Hub revision | Coverage / observed scale | Rights and provenance evidence | Current decision |
+|---|---|---|---|
+| [Databricks Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k) — `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a` | English, approximately 15,000 human-authored instruction/response records spanning brainstorming, classification, closed/open question answering, generation, information extraction and summarisation. Hub metadata reports about 126 MB stored. | Original Databricks release says records were written by more than 5,000 Databricks employees in 2023. The dataset is explicitly released under CC BY-SA 3.0 Unported for academic or commercial use. Some tasks include Wikipedia reference passages, which the card also identifies as CC BY-SA 3.0. The source card documents annotator instructions, limitations and a known risk that concise annotation guidance may reduce rubric consistency. | **CONDITIONAL / high-priority instruction-following candidate.** Preserve Databricks and Wikipedia attribution, licence notices and ShareAlike analysis for distributed derivatives. Verify the original repository release and exact JSONL checksum; assess source text and response quality, factuality, repetition, prompt diversity, privacy and benchmark overlap. Apply the project's documented safety screening before accepting records; do not assume the card's absence-of-known-PII statement guarantees privacy. The dataset is a small SFT-style supplement, not general pretraining text or natural human-to-human dialogue. |
+
+### Why this candidate matters
+
+Dolly 15k adds a distinct, documented human-authored instruction source to a candidate list otherwise weighted toward synthetic dialogue and multi-source instruction mixtures. It has a clearer source and commercial-use statement than aggregate mixtures whose component licences are unresolved. Its CC BY-SA terms remain a real distribution consideration, so this is not an APPROVED decision. The 15k examples are also far too small to satisfy the project's broader language-model corpus needs on their own.
+
+### Evidence reviewed
+
+- Databricks, [original Dolly 2.0 release announcement](https://www.databricks.com/blog/2023/04/12/dolly-first-open-commercially-viable-instruction-tuned-llm): employee-authored collection, commercial-use statement and CC BY-SA 3.0 licence.
+- Hugging Face, [Databricks Dolly 15k dataset card](https://huggingface.co/datasets/databricks/databricks-dolly-15k): source categories, annotation method, Wikipedia passages, limitations and attribution requirements.
+- Hugging Face repository metadata at immutable revision `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`: English language tag, CC BY-SA 3.0 tag and stored-size metadata.
+
+No data was downloaded or processed. Dolly remains CONDITIONAL and is not approved for acquisition or training.
