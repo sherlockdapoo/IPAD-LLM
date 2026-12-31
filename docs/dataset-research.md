@@ -241,3 +241,8 @@ The focused review of Natural Questions, StrategyQA, AQuA-RAT and the DeepMind p
 ## 2026-12-31 educational question-answering follow-up
 
 The focused review of OpenBookQA, WikiQA, SciQ, Natural Questions and AI2 ARC is recorded in [dataset-educational-question-answering-discovery-2026-12-31.md](dataset-educational-question-answering-discovery-2026-12-31.md). OpenBookQA and WikiQA remain HOLD pending dataset-content rights; SciQ is excluded under current policy; Natural Questions and StrategyQA remain HOLD; ARC remains conditional under the existing review. No records were downloaded or approved.
+
+
+## 2026-12-31 English literature and broad-corpus rights follow-up
+
+The focused review of ELTeC-eng, the Library of Congress Selected Digitized Books package, Harvard Library Public Domain Corpus and PleIAs Common Corpus is recorded in [dataset-english-books-open-corpus-discovery-2026-12-31.md](dataset-english-books-open-corpus-discovery-2026-12-31.md). ELTeC-eng and the LoC OCR package are conditional pending UK title-level rights and QA; Harvard's corpus text is excluded under its non-profit/educational/research-only use policy; Common Corpus is HOLD wholesale and may only be reconsidered as a document-level rights-filtered subset. No data was downloaded or approved.
