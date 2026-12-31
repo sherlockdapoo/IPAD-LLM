@@ -268,3 +268,8 @@ The focused review of NOAA's education catalogue, NOAA Institutional Repository,
 ## 2026-12-31 U.S. science education and official Q&A follow-up
 
 The focused review of USGS Water Science School Q&A, National Weather Service explanatory text and NASA Space Place is recorded in [dataset-usgs-nws-nasa-education-discovery-2026-12-31.md](dataset-usgs-nws-nasa-education-discovery-2026-12-31.md). USGS Water Science School Q&A is a high-priority conditional candidate because inspected items explicitly display Public Domain; NWS content is conditional with third-party exclusions; NASA Space Place needs article-level text-rights verification. No files were downloaded or approved.
+
+
+## 2026-12-31 Canadian and Australian open-government text audit
+
+The focused review of the Canadian Open Government Licence, Open Science Canada, Statistics Canada, Australian Government Department of Education and CSIRO publications is recorded in [dataset-canada-australia-open-government-education-discovery-2026-12-31.md](dataset-canada-australia-open-government-education-discovery-2026-12-31.md). These are conditional, record-level sources only: use explicit per-record/per-publication licences, preserve attribution, and exclude personal information and third-party material. No files were downloaded or approved.
