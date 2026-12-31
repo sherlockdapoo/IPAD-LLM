@@ -2,7 +2,7 @@
 
 **Scope:** Research-only screening of educational and reading-comprehension question/answer datasets. No dataset files were downloaded, processed, approved or assigned to splits.
 
-## 46. Educational QA and explanation candidates
+## 51. Educational QA and explanation candidates
 
 | Source | Coverage / observed scale | Rights and provenance findings | Current decision |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | [AI2 ARC](https://allenai.org/data/arc) | Science question-answering benchmark with challenge/easy subsets and supporting knowledge requirements. The existing research register records the pinned candidate and ShareAlike concern. | CC BY-SA 4.0 is declared in the inspected Hub metadata, but attribution, ShareAlike implications, upstream source content and benchmark contamination remain review requirements. | **CONDITIONAL only as a benchmark-derived candidate.** Preserve exact subset and source split; keep validation/test protected; review rights and overlap before any training decision. |
 | [StrategyQA](https://allenai.org/data/strategyqa) | Implicit multi-hop reasoning questions with decompositions and evidence paragraphs; see the separate reasoning addendum. | Dataset-level rights and evidence-paragraph provenance were not established in this review. | **HOLD**, as recorded in the reasoning addendum. |
 
-## 47. Educational QA quality and split controls
+## 52. Educational QA quality and split controls
 
 - Multiple-choice benchmarks teach a narrow response format and should not dominate general-language pretraining.
 - Preserve question, answer options, correct answer, supporting evidence and source identifiers as separate structured fields until a versioned serializer is approved.
