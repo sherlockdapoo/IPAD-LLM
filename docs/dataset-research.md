@@ -228,3 +228,8 @@ The focused review of GovInfo, the Federal Register and Congressional Record is 
 ## 2026-12-31 contemporary English corpus and news metadata audit
 
 The focused review of GDELT, COCA and the NOW corpus is recorded in [dataset-contemporary-english-news-corpora-discovery-2026-12-31.md](dataset-contemporary-english-news-corpora-discovery-2026-12-31.md). GDELT is conditional for its own metadata only, not underlying article text; COCA and NOW remain on hold pending explicit commercial AI-training and downstream-use permission. No files were downloaded or approved.
+
+
+## 2026-12-31 instruction-following and assistant-dialogue audit
+
+The focused review of OpenAssistant OASST1 and Databricks Dolly 15k is recorded in [dataset-instruction-following-oasst-dolly-audit-2026-12-31.md](dataset-instruction-following-oasst-dolly-audit-2026-12-31.md). OASST1 is conditional under Apache-2.0, subject to privacy/safety review and conversation-tree split controls; Dolly remains conditional under CC BY-SA 3.0 with a 15,011-versus-15,014 row-count discrepancy. No records were downloaded or approved.
