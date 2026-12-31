@@ -213,3 +213,8 @@ The focused review of legislation.gov.uk, Courts and Tribunals Judiciary publica
 ## 2026-12-31 Wikimedia encyclopaedic and news audit
 
 The focused review of English Wikipedia and English Wikinews is recorded in [dataset-wikimedia-encyclopaedia-news-discovery-2026-12-31.md](dataset-wikimedia-encyclopaedia-news-discovery-2026-12-31.md). Wikipedia is conditional pending per-page provenance and legal review of CC BY-SA/GFDL implications; Wikinews is conditional as a historical corpus with publication-date-specific CC BY terms and became read-only on 4 May 2026. No dumps were downloaded or approved.
+
+
+## 2026-12-31 European Union official text audit
+
+The focused review of EUR-Lex, European Commission publications and European Parliament open data is recorded in [dataset-eu-official-text-discovery-2026-12-31.md](dataset-eu-official-text-discovery-2026-12-31.md). These are conditional candidates: EUR-Lex legal acts, CC BY 4.0 editorial text and CC0 metadata require separate handling; Commission publications need individual copyright-page review; Parliament open-data terms apply to portal datasets, not automatically to all website documents. No files were downloaded or approved.
