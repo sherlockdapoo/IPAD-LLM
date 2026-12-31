@@ -302,3 +302,7 @@ The focused review of published Commons Library research briefings and OPL v3.0 
 ## 2026-12-31 conversation and grounded-dialogue corpus follow-up
 
 The focused review of Wizard of Wikipedia, Blended Skill Talk and LIGHT dialogue is recorded in [dataset-conversation-dialogue-corpora-discovery-2026-12-31.md](dataset-conversation-dialogue-corpora-discovery-2026-12-31.md). Wizard of Wikipedia is CONDITIONAL under its explicit CC BY 4.0 dataset notice pending field-level Wikipedia/third-party rights and quality review; Blended Skill Talk is HOLD pending component-level rights lineage, including its Empathetic Dialogues dependency; LIGHT/WILD remain HOLD because the reviewed MIT licence covers software, not the dialogue data. No records were downloaded or approved.
+
+## 2026-12-31 Schema-Guided Dialogue follow-up
+
+The focused review of Google's Schema-Guided Dialogue (SGD) and SGD-X is recorded in [dataset-schema-guided-dialogue-discovery-2026-12-31.md](dataset-schema-guided-dialogue-discovery-2026-12-31.md). SGD is CONDITIONAL/HOLD under CC BY-SA 4.0 pending ShareAlike, attribution, release-pinning and independent privacy/quality review; SGD-X is held out as a protected robustness benchmark to avoid schema/phrase leakage. No records were downloaded or approved.
