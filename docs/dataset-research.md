@@ -1,6 +1,6 @@
 # Dataset research and licensing assessment
 
-Research snapshot: 2026-12-26.
+Research snapshot: 2026-12-31.
 Status: research only. No dataset is approved, downloaded, or processed for model development.
 
 This catalogue records the exact Hugging Face Hub revision observed during research. Revisions are commit identifiers, not moving branch names. Row counts and storage sizes are Hub-reported metadata and may represent multiple configurations or splits; they are not token counts. A candidate remains blocked until the exact subset, licence text, upstream terms, attribution, privacy, safety and intended use are reviewed and explicitly approved.
