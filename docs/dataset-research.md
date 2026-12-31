@@ -246,3 +246,8 @@ The focused review of OpenBookQA, WikiQA, SciQ, Natural Questions and AI2 ARC is
 ## 2026-12-31 English literature and broad-corpus rights follow-up
 
 The focused review of ELTeC-eng, the Library of Congress Selected Digitized Books package, Harvard Library Public Domain Corpus and PleIAs Common Corpus is recorded in [dataset-english-books-open-corpus-discovery-2026-12-31.md](dataset-english-books-open-corpus-discovery-2026-12-31.md). ELTeC-eng and the LoC OCR package are conditional pending UK title-level rights and QA; Harvard's corpus text is excluded under its non-profit/educational/research-only use policy; Common Corpus is HOLD wholesale and may only be reconsidered as a document-level rights-filtered subset. No data was downloaded or approved.
+
+
+## 2026-12-31 large English web-corpus and sentence-resource follow-up
+
+The focused review of FineWeb, Dolma, C4, Tatoeba and OPUS OpenSubtitles is recorded in [dataset-large-english-web-corpora-discovery-2026-12-31.md](dataset-large-english-web-corpora-discovery-2026-12-31.md). Tatoeba is CONDITIONAL on sentence-level attribution and quality controls; FineWeb, Dolma and C4 remain HOLD pending underlying-source rights analysis; OPUS OpenSubtitles is EXCLUDE absent explicit rightsholder permission. No data was downloaded or approved.
