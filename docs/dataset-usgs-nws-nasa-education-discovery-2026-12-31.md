@@ -2,7 +2,7 @@
 
 **Scope:** Research-only review of official science-education and public-information pages. No pages or datasets were downloaded, processed, approved or assigned to splits.
 
-## 52. U.S. Geological Survey Water Science School Q&A
+## 59. U.S. Geological Survey Water Science School Q&A
 
 | Source | Coverage / observed scale | Rights and provenance evidence | Disposition |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 - USGS media pages may contain images and linked assets. Use only the textual article content whose own source/usage notice is public domain; inspect media rights independently.
 - No complete machine-readable corpus or immutable release was identified. The future manifest must pin exact URLs and checksums; a live search result count is not a reproducible snapshot.
 
-## 53. National Weather Service educational and explanatory text
+## 60. National Weather Service educational and explanatory text
 
 | Source | Coverage / provenance | Rights evidence and limitations | Disposition |
 |---|---|---|---|
@@ -31,7 +31,7 @@
 - Do not present transformed text as official NWS content. Attribution and non-endorsement requirements remain applicable.
 - No stable, rights-filtered text corpus or immutable revision was identified in this review.
 
-## 54. NASA Space Place educational content
+## 61. NASA Space Place educational content
 
 | Source | Coverage / provenance | Rights evidence and limitations | Disposition |
 |---|---|---|---|
