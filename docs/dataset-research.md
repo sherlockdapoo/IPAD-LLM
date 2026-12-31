@@ -193,3 +193,8 @@ The focused review of Wikidata, Open Library catalogue metadata, NASA NTRS docum
 ## 2026-12-31 literature, scholarly publishing and UK public-record audit
 
 The focused review of Project Gutenberg, Library of Congress Selected Digitized Books, DOAJ, DOAB, Europeana and the UK Open Government Licence is recorded in [dataset-literature-scholarly-uk-public-records-2026-12-31.md](dataset-literature-scholarly-uk-public-records-2026-12-31.md). Book and object rights require item-level review; CC0 catalogue metadata does not license indexed full text; OGL applies only where explicitly attached to the specific public-sector information. No data was downloaded or approved.
+
+
+## 2026-12-31 peer-reviewed science and UK parliamentary/government audit
+
+The focused review of PLOS, eLife, the UK Open Parliament Licence, GOV.UK content terms and data.gov.uk catalogue metadata is recorded in [dataset-science-parliament-government-discovery-2026-12-31.md](dataset-science-parliament-government-discovery-2026-12-31.md). PLOS/eLife are conditional article-level candidates; Parliament and GOV.UK require exact resource-level licence checks; data.gov.uk catalogue metadata rights do not transfer to underlying resources. No files were downloaded or approved.
