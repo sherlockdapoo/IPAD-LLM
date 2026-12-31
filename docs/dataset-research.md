@@ -298,3 +298,7 @@ The focused review of ONS statistical bulletins, methodology text, OGL exemption
 ## 2026-12-31 House of Commons Library briefing follow-up
 
 The focused review of published Commons Library research briefings and OPL v3.0 is recorded in [dataset-uk-parliamentary-research-briefings-discovery-2026-12-31.md](dataset-uk-parliamentary-research-briefings-discovery-2026-12-31.md). Public briefing text whose own notice confirms OPL is a high-priority CONDITIONAL English explanatory source; subscription databases and third-party embedded material remain separately restricted and must not be treated as OPL-cleared. No PDFs or data were downloaded.
+
+## 2026-12-31 conversation and grounded-dialogue corpus follow-up
+
+The focused review of Wizard of Wikipedia, Blended Skill Talk and LIGHT dialogue is recorded in [dataset-conversation-dialogue-corpora-discovery-2026-12-31.md](dataset-conversation-dialogue-corpora-discovery-2026-12-31.md). Wizard of Wikipedia is CONDITIONAL under its explicit CC BY 4.0 dataset notice pending field-level Wikipedia/third-party rights and quality review; Blended Skill Talk is HOLD pending component-level rights lineage, including its Empathetic Dialogues dependency; LIGHT/WILD remain HOLD because the reviewed MIT licence covers software, not the dialogue data. No records were downloaded or approved.
