@@ -318,3 +318,8 @@ The focused review of Taskmaster-2, MultiWOZ 2.1, CoQA and NarrativeQA is record
 ## 2026-12-31 technical documentation and standards follow-up
 
 The focused review of Python's official documentation, W3C technical documents and IETF RFCs is recorded in [dataset-technical-standards-documentation-discovery-2026-12-31.md](dataset-technical-standards-documentation-discovery-2026-12-31.md). Python documentation is CONDITIONAL under PSF-2 pending immutable release pinning and third-party-content review; W3C and IETF prose remain HOLD because unmodified-copy permissions do not clearly grant the transformations required for corpus preparation. No documents were downloaded or approved.
+
+
+## 2026-12-31 scientific QA and benchmark-protection follow-up
+
+The focused review of ORKG SciQA, ScienceQA and GPQA is recorded in [dataset-science-qa-rights-provenance-discovery-2026-12-31.md](dataset-science-qa-rights-provenance-discovery-2026-12-31.md). ORKG SciQA is CONDITIONAL pending original-deposit licence, provenance, immutable revision and split verification; ScienceQA is EXCLUDE under the official CC BY-NC-SA terms despite a conflicting mirror tag; GPQA is HOLD as a protected benchmark and must not enter training. No examples or dataset files were downloaded or copied.
