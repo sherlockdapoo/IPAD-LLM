@@ -283,3 +283,8 @@ The focused review of Ireland's Open Data/PSI framework, Stats NZ, Govt.nz, NZGO
 ## 2026-12-31 UKHSA public educational-text rights follow-up
 
 The focused review of UK Health Security Agency public-facing guidance and its Knowledge and Library Services copyright guidance is recorded in [dataset-uk-health-security-educational-text-discovery-2026-12-31.md](dataset-uk-health-security-educational-text-discovery-2026-12-31.md). UKHSA/Crown-authored public material expressly covered by OGL is conditional at item level; NHS Licence Plus library material and non-commercial TDM permissions do not authorise commercial model training. No files were downloaded or approved.
+
+
+## 2026-12-31 DfE AI Content Store follow-up
+
+The focused review of the Department for Education AI Content Store is recorded in [dataset-uk-education-ai-content-store-discovery-2026-12-31.md](dataset-uk-education-ai-content-store-discovery-2026-12-31.md). The main store is a high-priority CONDITIONAL English educational-text source under its stated OGL v3.0 terms, subject to item-level exceptions, attribution, beta/API stability, provenance and corpus-inventory checks. Reading Room supplier-created foreground IP remains separately on HOLD. No API key, export or dataset was requested or acquired.
