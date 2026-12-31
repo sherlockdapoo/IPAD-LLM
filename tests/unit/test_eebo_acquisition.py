@@ -1,8 +1,9 @@
 import hashlib
+import http.client
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from ipad_llm.datasets import DatasetError
 from ipad_llm.eebo_acquisition import (
@@ -10,11 +11,46 @@ from ipad_llm.eebo_acquisition import (
     _download_one,
     acquire_eebo_tcp,
     load_free_catalog,
+    _request_bytes,
     validate_tei_xml,
 )
 
 
 class EeboAcquisitionTests(unittest.TestCase):
+    def test_catalog_request_retries_incomplete_read(self):
+        interrupted = MagicMock()
+        interrupted.__enter__.return_value.read.side_effect = http.client.IncompleteRead(
+            b"partial", 10
+        )
+        complete = MagicMock()
+        complete.__enter__.return_value.read.return_value = b"complete catalogue"
+        with (
+            patch(
+                "ipad_llm.eebo_acquisition.urllib.request.urlopen",
+                side_effect=[interrupted, complete],
+            ) as opened,
+            patch("ipad_llm.eebo_acquisition.time.sleep"),
+        ):
+            result = _request_bytes("https://example.invalid/catalog.csv", retries=1)
+        self.assertEqual(result, b"complete catalogue")
+        self.assertEqual(opened.call_count, 2)
+
+    def test_catalog_request_stops_after_retry_limit(self):
+        interrupted = MagicMock()
+        interrupted.__enter__.return_value.read.side_effect = http.client.IncompleteRead(
+            b"partial", 10
+        )
+        with (
+            patch(
+                "ipad_llm.eebo_acquisition.urllib.request.urlopen",
+                return_value=interrupted,
+            ) as opened,
+            patch("ipad_llm.eebo_acquisition.time.sleep"),
+            self.assertRaises(http.client.IncompleteRead),
+        ):
+            _request_bytes("https://example.invalid/catalog.csv", retries=2)
+        self.assertEqual(opened.call_count, 3)
+
     def test_catalog_accepts_dotted_tcp_identifiers_and_builds_xml_url(self):
         catalogue = b'"TCP","Status"\n"K000039.000","Free"\n'
         with patch("ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue):
