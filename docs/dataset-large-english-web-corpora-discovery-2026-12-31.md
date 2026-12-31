@@ -2,7 +2,7 @@
 
 **Scope:** Research-only review of large-scale English web-text corpora and a smaller sentence-level resource. No corpus files were downloaded, processed, approved or assigned to splits.
 
-## 46. Large-scale web corpora and sentence resources
+## 53. Large-scale web corpora and sentence resources
 
 | Source | Coverage / reported scale | Rights and provenance evidence | Current disposition |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | [Tatoeba text corpus](https://tatoeba.org/en/terms_of_use) — sentence-level contribution data | Multilingual collection of user-contributed example sentences with language metadata, contributor attribution and sentence identifiers. Potentially useful for short sentence patterns and translation-pair discovery, but not a substitute for long-form English pretraining. | Tatoeba's terms state that textual sentences use CC BY 2.0 France by default, with attribution to the sentence author. Sentence contributions may be deleted when abuse is found. Audio has separate terms and must not be treated as covered by the text licence. A dataset export must preserve each sentence's contributor/licence metadata and handle sentences with different or changed terms. | **CONDITIONAL / small sentence-level candidate.** Before acquisition, confirm current export format and sentence-level licence fields; retain author attribution and sentence IDs; filter English source sentences explicitly; exclude audio unless independently licensed; screen personal data, abusive content, duplicates, machine-generated or low-quality entries; and preserve deletion/removal updates. Do not collapse all entries into an unattributed aggregate. |
 | [OPUS OpenSubtitles](https://opus.nlpl.eu/datasets/OpenSubtitles) | Subtitle-derived multilingual parallel text, potentially useful for dialogue and colloquial language. | OPUS explicitly says it does not own the underlying text. Its disclaimer says it offers files it believes it may redistribute and operates a notice-and-takedown process. That statement is not a rights grant from film/television rightsholders and does not establish commercial AI-training permission for subtitle text. | **EXCLUDE from the current acquisition shortlist absent explicit rightsholder permission.** Do not infer permission from availability, parallel-corpus packaging or OPUS redistribution. Subtitle text is third-party expressive content; the project should prioritise sources with clearer source-level rights. |
 
-## 47. Implications for the corpus plan
+## 54. Implications for the corpus plan
 
 - ODC-BY on a curated database and copyright permission for each underlying webpage are separate questions. FineWeb and C4 remain HOLD because their source material is Common Crawl web text; the dataset card's database licence is not a blanket training licence for all page contents.
 - Dolma's licence change is meaningful for the database and attribution obligations, but does not remove the need to inspect heterogeneous upstream source rights, privacy and takedown status.
