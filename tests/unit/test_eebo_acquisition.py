@@ -9,16 +9,16 @@ from ipad_llm.eebo_acquisition import (
     EeboRecord,
     _download_one,
     acquire_eebo_tcp,
-    validate_tei_xml,
     load_free_catalog,
+    validate_tei_xml,
 )
 
 
 class EeboAcquisitionTests(unittest.TestCase):
     def test_catalog_accepts_dotted_tcp_identifiers_and_builds_xml_url(self):
         catalogue = (
-            b'"TCP","Status"\\n'
-            b'"K000039.000","Free"\\n'
+            b'"TCP","Status"\n'
+            b'"K000039.000","Free"\n'
         )
         with patch(
             "ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue
@@ -33,7 +33,7 @@ class EeboAcquisitionTests(unittest.TestCase):
         )
 
     def test_catalog_accepts_non_dotted_tcp_identifiers(self):
-        catalogue = b'"TCP","Status"\\n"A00002","Free"\\n'
+        catalogue = b'"TCP","Status"\n"A00002","Free"\n'
         with patch(
             "ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue
         ):
@@ -41,7 +41,7 @@ class EeboAcquisitionTests(unittest.TestCase):
         self.assertEqual(records[0].tcp_id, "A00002")
 
     def test_catalog_rejects_malformed_tcp_identifiers(self):
-        catalogue = b'"TCP","Status"\\n"K000039.invalid","Free"\\n'
+        catalogue = b'"TCP","Status"\n"K000039.invalid","Free"\n'
         with patch(
             "ipad_llm.eebo_acquisition._request_bytes", return_value=catalogue
         ):
