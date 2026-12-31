@@ -206,3 +206,29 @@ These are source-level leads in the Common Pile processing repository, not indep
 | Python Enhancement Proposals (PEPs) | Technical design documents for the Python language and ecosystem. | Python PEP policy says new PEPs should use dual public-domain/CC0 dedication, but some older PEPs use the Open Publication License. Check each PEP's copyright/licence statement. | **CONDITIONAL / small programming-documentation source.** Pin the Python PEP repository revision and retain per-PEP licence evidence; not a general code corpus. |
 
 These source-level pipelines are not to be mistaken for released datasets. No source code from this table has been run and no data have been acquired.
+
+
+## 14. 2026-12-31 biomedical literature and OER follow-up
+
+A focused follow-up examined the official PMC distribution policy and two additional English educational-text leads. These are research records only; no files were downloaded.
+
+| Candidate and immutable Hub revision | Coverage / observed scale | Rights and provenance findings | Current decision |
+|---|---|---|---|
+| [PMC Open Access Subset](https://huggingface.co/datasets/pmc/open_access) — `97e6b8285d143c98a48b6a38ae13eccbf19c9738` | English biomedical and life-sciences articles; Hub card describes more than 3.4 million articles/preprints. Hub metadata reports approximately 156.6 GB stored. | The Hub metadata aggregates CC0, CC BY, CC BY-SA, CC BY-ND, non-commercial variants, other and unknown terms. NCBI's current policy separates commercial-use-allowed (CC0, CC BY, CC BY-SA, CC BY-ND), non-commercial-only, and other/custom/unknown articles. Rights are article-specific; figures and embedded third-party material may have separate rights. | **CONDITIONAL / high-value specialist science source, not a bulk approval.** Select only exact article records with independently parsed CC0 or CC BY licences for the conservative first pass. Hold CC BY-SA for compatibility review; exclude NC, ND, unknown and custom terms pending qualified review. Preserve PMCID, DOI, publisher, article licence, licence URL, retraction/correction status and source XML identity. Check biomedical accuracy, outdated guidance, PII, retractions, duplicate versions and specialist-domain balance. |
+| [OER Foundation Dataset](https://huggingface.co/datasets/rolodexter/OER-Foundation) — repository revision `ff443c2e990b003fdee68741e9f9c3e62b7d2fe1` | English educational resources; card advertises subject/grade metadata and question-answering, summarisation and text-generation tasks. Hub size bucket is broad (100M–1B), but repository metadata reports zero stored bytes. | Hub card declares CC BY 4.0, but no primary publisher/source inventory or independently verifiable record-level licence evidence was established in this pass. The mismatch between a large size bucket and zero reported storage means usable content availability is unresolved. | **HOLD.** Do not count its advertised scale. Verify that actual data files exist, inspect repository history and full card, identify every upstream publisher/source and exact licence, and establish attribution/derivative conditions before any consideration. |
+
+### PMC distribution and licence controls
+
+NCBI's current PMC Article Datasets page states that the old FTP and cloud distribution changes completed on 26 August 2026. Automated systematic retrieval is restricted to the PMC Cloud Service, PMC OAI-PMH, E-Utilities and BioC API; scraping article pages or using another automated route is prohibited. The PMC copyright notice also warns that free-to-read does not mean reusable, and that images/illustrations may remain third-party copyrighted even within otherwise reusable articles. The project must therefore use only an authorised current retrieval service and retain article-level licence evidence; the old static bulk-package assumptions in historical dataset cards must not be used as acquisition instructions.
+
+For a conservative text-only subset, CC0 and CC BY articles are the clearest starting candidates. CC BY-SA is commercially usable at the licence level but creates additional adaptation/share-alike questions. CC BY-ND should not be treated as automatically suitable for tokenisation or other transformations without a specific legal review. No article should be accepted merely because the aggregate Hub repository has a permissive licence tag.
+
+### Evidence reviewed
+
+- NCBI, [PMC Article Datasets](https://pmc.ncbi.nlm.nih.gov/tools/textmining): current retrieval services, licence groupings and 26 August 2026 distribution transition.
+- NCBI, [PMC Copyright Notice](https://pmc.ncbi.nlm.nih.gov/about/copyright): free access versus reuse, restrictions on systematic downloading, and third-party figure/image rights.
+- NCBI, [PMC FAQ](https://pmc.ncbi.nlm.nih.gov/about/faq/): confirms only designated auxiliary services may be used for systematic retrieval.
+- Hugging Face, [PMC Open Access Subset card](https://huggingface.co/datasets/pmc/open_access): language/task metadata and aggregate mixed-licence description.
+- Hugging Face, [OER Foundation Dataset card](https://huggingface.co/datasets/rolodexter/OER-Foundation): declared CC BY 4.0 and task/subject description; actual stored files and upstream provenance remain unresolved.
+
+No source was approved, downloaded, processed or assigned to a training split. This research does not authorise acquisition.
