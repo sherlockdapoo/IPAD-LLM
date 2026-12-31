@@ -314,3 +314,7 @@ The focused review of Commons and Lords Hansard, its historical archive and roll
 ## 2026-12-31 dialogue and conversational-QA source follow-up
 
 The focused review of Taskmaster-2, MultiWOZ 2.1, CoQA and NarrativeQA is recorded in [dataset-dialogue-discovery-2026-12-31.md](dataset-dialogue-discovery-2026-12-31.md). Taskmaster-2 is CONDITIONAL under the original CC BY 4.0 notice pending count reconciliation, source pinning and privacy review; MultiWOZ 2.1 remains HOLD pending Cambridge-deposit versus transformed-mirror licence reconciliation; CoQA and NarrativeQA remain HOLD because their passages/books/scripts have mixed or third-party source rights. No records were downloaded or approved.
+
+## 2026-12-31 technical documentation and standards follow-up
+
+The focused review of Python's official documentation, W3C technical documents and IETF RFCs is recorded in [dataset-technical-standards-documentation-discovery-2026-12-31.md](dataset-technical-standards-documentation-discovery-2026-12-31.md). Python documentation is CONDITIONAL under PSF-2 pending immutable release pinning and third-party-content review; W3C and IETF prose remain HOLD because unmodified-copy permissions do not clearly grant the transformations required for corpus preparation. No documents were downloaded or approved.
