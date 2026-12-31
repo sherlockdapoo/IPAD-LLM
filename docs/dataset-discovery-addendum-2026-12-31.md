@@ -276,3 +276,32 @@ Dolly 15k adds a distinct, documented human-authored instruction source to a can
 - Hugging Face repository metadata at immutable revision `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`: English language tag, CC BY-SA 3.0 tag and stored-size metadata.
 
 No data was downloaded or processed. Dolly remains CONDITIONAL and is not approved for acquisition or training.
+
+
+## 17. 2026-12-31 rights correction: OpenStax derivatives and PubMedQA
+
+This pass checked original publisher and government copyright statements against permissive-looking Hub/software licence tags. It found two important false-positive risks.
+
+| Candidate and immutable Hub revision | Coverage / observed scale | Primary-source rights findings | Current decision |
+|---|---|---|---|
+| OpenStax-derived Hub collections, including [crumb/openstax-text](https://huggingface.co/datasets/crumb/openstax-text) (`8f502ca45f9f05cb5673eae445b7a97a4e8c4349`), [HuggingFaceTB/openstax_paragraphs](https://huggingface.co/datasets/HuggingFaceTB/openstax_paragraphs) (`d336e6a20db3540f7c96dae6bb4a9f1297b70f39`), [pranav-gupta/openstax-qa](https://huggingface.co/datasets/pranav-gupta/openstax-qa) (`1eafca778505d699033c92554b5984621f11380d`), and generated OpenStax-grounded instruction/chat derivatives such as [dfm10-openstax-mimir-sft](https://huggingface.co/datasets/schneiderkamplab/dfm10-openstax-mimir-sft) (`11888c034350eaa197a8c4441710445df52f4a6f`) | Textbooks, paragraph chunks, textbook QA, and generated educational instruction/chat examples. Several Hub cards advertise CC BY 4.0 despite upstream OpenStax content. | OpenStax's current general licensing guidance says its textbook library is CC BY-NC-SA 4.0, and its current AI-use guidance says books specifically prohibit LLM training or ingestion without OpenStax permission. Individual title prefaces can show other licences (for example, CC BY), so the exact title notice still matters; however, title-level CC BY alone does not override an explicit AI-training restriction. A repackager's Hub metadata or a generated derivative's declared CC BY licence cannot grant rights in underlying OpenStax source text. | **EXCLUDE from the current acquisition/training candidate pool unless OpenStax grants prior written AI-training permission and each source title's rights are verified.** Treat the Hub CC BY tags as insufficient. Generated QA/chat derivatives remain excluded or held until the source text, transformation and independent output rights are established. Reconsider only with documented permission covering the exact titles, derivative format, intended training and model distribution. |
+| [PubMedQA](https://huggingface.co/datasets/qiaojin/PubMedQA) — `9001f2853fb87cab8d220904e0de81ac6973b318` | English biomedical research QA: 1,000 expert-labelled, 61,200 unlabeled and 211,300 artificially generated question/abstract/answer instances, according to the original project. | The original GitHub repository has an MIT licence file, but the project describes its data as collected from PubMed abstracts. NLM explicitly states that PubMed abstracts may be protected by U.S. or foreign copyright and that the publisher or author may hold those rights; NLM does not grant blanket reuse rights. The MIT file therefore cannot be treated as a licence for the underlying abstracts. | **HOLD / not cleared for training.** Separate the code licence from the dataset-content rights. Require record-level abstract source, publisher/author, PMID, licence/permission evidence and text provenance. Restrict any future candidate subset to records whose abstract text is independently verified as reusable for the intended training and distribution. Keep benchmark/test records out of training. |
+
+### OpenStax decision rationale
+
+The official OpenStax pages are more authoritative than downstream dataset-card licence tags. Current general guidance states CC BY-NC-SA 4.0, and the AI-specific guidance explicitly requires permission for model training/large-scale ingestion. Some individual titles carry CC BY notices, but the project must not infer training permission from a generic CC BY label where a title-specific AI restriction is also present. No OpenStax title is approved through this audit. This correction supersedes any earlier interpretation that an OpenStax-derived Hub dataset's CC BY tag alone makes it eligible.
+
+### PubMedQA decision rationale
+
+The original PubMedQA project describes the corpus as being built from PubMed abstracts and includes a repository MIT licence. NLM's copyright policy states that PubMed abstracts can be protected works and that users must determine the rights of each item. Accordingly, the repository's software licence is not evidence that all included abstract text can be redistributed or used for model training. This is a content-rights hold, not a judgement on the scientific usefulness of the QA format.
+
+### Evidence reviewed
+
+- OpenStax, [Licensing information for textbooks](https://help.openstax.org/s/article/Licensing-information-of-OpenStax-textbooks): current general textbook licence guidance.
+- OpenStax, [Using OpenStax Content with AI Tools](https://help.openstax.org/s/article/Using-OpenStax-Content-with-AI-Tools): title-specific AI restrictions and requirement to obtain permission for model training/large-scale ingestion.
+- OpenStax, [Introduction to Computer Science preface](https://openstax.org/books/introduction-computer-science/pages/preface): example of title-level CC BY-NC-SA and explicit LLM-training restriction.
+- PubMedQA, [official project homepage](https://pubmedqa.github.io/) and [original GitHub repository](https://github.com/pubmedqa/pubmedqa): dataset construction, scale and repository licence.
+- NLM, [Copyright Information & Downloading NLM Data](https://www.nlm.nih.gov/databases/download.html): PubMed abstracts may be protected by U.S. or foreign copyright; NLM does not provide blanket rights or legal advice.
+- NCBI, [Policies and Disclaimers](https://www.ncbi.nlm.nih.gov/home/about/policies/): rights may remain with original contributors and publishers.
+
+No data was downloaded or processed. OpenStax is excluded pending explicit written permission; PubMedQA remains HOLD pending record-level rights evidence. Neither is approved for acquisition or training.
