@@ -1550,3 +1550,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Exact-head workflow check: PR-event CI #1584 passed all 3 quality/package jobs and PR-event Tests #1584 passed all 6 Ubuntu/Windows × Python 3.11–3.13 jobs. Push Tests #1583 passed all 6 jobs. Push CI #1583 remained pending with no job details returned at the latest poll; no pass is claimed for that run.
 - Documentation-only register and diary update. No datasets, metadata, publications or samples downloaded/copied/processed; no source approved or split-assigned; no permission request, licence acceptance, registration or payment. No model, tokenizer, app, training, evaluation or infrastructure changes. No local tests run.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Our World in Data rights audit — 2027-01-01
+- Researched OWID's official About page, FAQs/reuse guidelines, Chart Data API announcement/documentation and current Grapher repository licence.
+- Added `docs/dataset-our-world-in-data-rights-audit-2027-01-01.md`; it separates OWID-authored prose, charts, third-party underlying datasets, software and branding. OWID-authored writing remains CONDITIONAL at page level; chart datasets are HOLD by default pending provider-level rights; current Grapher software is excluded from reuse.
+- Key unresolved rights issue: OWID's broad CC BY statement coexists with FAQ guidance requiring prior approval for material edits. This needs legal interpretation before acquisition or transformation. The Chart Data API exposes citation/version metadata but documents a 403 for non-redistributable data; do not treat API accessibility as a licence.
+- Added research-index note and source-register entry 362. The audit, index, register and root diary are documentation-only.
+- No article/page download, scrape, API call, chart/data export, permission request, registration, licence acceptance, acquisition, processing or split assignment. No model, tokenizer, application, training, evaluation or infrastructure changes. No local tests run.
+- PR #14 remains open and unmerged; no merge is authorised.
