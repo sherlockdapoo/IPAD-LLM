@@ -100,6 +100,35 @@ Primary sources:
 - https://www.ncbi.nlm.nih.gov/books/NBK45610/
 - https://ncbi.nlm.nih.gov/sites/books/about/copyright/
 
+
+## 237. NLM LitArch Open Access subset — licence, metadata and ingestion-boundary audit (2027-01-01)
+
+**Disposition: CONDITIONAL — only individually verified files whose exact licence permits the intended commercial-capable training and downstream checkpoint use.** Inclusion in the LitArch Open Access (OA) subset is not itself blanket commercial-training clearance. NLM says the subset includes public-domain works, Creative Commons or similar licences, and works whose authors/publishers explicitly agreed to subset terms; it explicitly says licence terms differ by work and must be read from the licence text accompanying each downloadable file. NLM's file-submission guidance also recognises that OA licences can restrict derivatives or limit reuse to non-commercial purposes. Therefore, NC, ND, custom, ambiguous or missing terms cannot be accepted merely because a title appears in the OA file list.
+
+### Rights and scope controls
+
+- The general Bookshelf collection is not the OA subset. NLM says most Bookshelf content remains under traditional copyright and that the NLM LitArch FTP service is the only permitted automated retrieval route for the OA subset; systematic automated retrieval from other Bookshelf endpoints is prohibited.
+- The OA file list is available as TXT and CSV. NLM documents fields for archive path, title, publisher, publication date, Bookshelf accession ID and last-updated timestamp. These are discovery/version fields, not a substitute for each file's licence statement.
+- Each downloadable title is packaged as a .tar.gz archive; source files can include .nxml encoded in the NLM/BITS DTD, PDF and image/graphics files. NLM states the FTP service is normally updated daily. This is a live catalogue cadence, not a guarantee that a particular title's content or licence is unchanged.
+- NLM's file-submission specification requires an applicable licence to be explicitly recorded in the source XML and says the licence should also be present in the PDF. For standard licences, an unambiguous URI is expected. Preserve and cross-check the XML and PDF notices; treat conflicts, missing declarations or mismatched versions as HOLD.
+- The FTP subset is the approved automated access path described by NLM, but that does not waive each file's licence. Do not use Bookshelf page crawling, other endpoints, or the general archive as an alternative bulk route.
+
+### Proposed metadata and content controls
+
+If a future acquisition is explicitly approved, first capture only the official TXT/CSV inventory as a candidate register, then assess a title before fetching its archive. For each accepted title, retain Bookshelf ID, title, publisher, publication date, file-list last-updated timestamp, exact archive path, archive checksum, source XML/PDF checksums, XML DTD/schema version, authors/editors, rights holder, verbatim licence statement and URI, licence version, attribution requirements, and a record of excluded components. Parse BITS/NXML structurally; preserve chapters, sections, tables, equations, footnotes, references and embedded media relationships rather than flattening the source. Exclude images and other third-party components unless their rights are independently established.
+
+The subject matter is biomedical and clinical. A future content-quality review must distinguish explanatory/reference text from time-sensitive clinical recommendations, preserve publication/update dates, flag superseded guidance and screen for personal or sensitive information. NLM's archive-selection process includes scientific and technical quality review, but that does not replace project-level content validation, privacy screening or source-specific rights review. UK territorial treatment of U.S. government public-domain works remains a separate legal question; do not infer a UK-wide conclusion from U.S. public-domain status.
+
+### Primary official references
+
+- NLM LitArch Open Access subset: https://www.ncbi.nlm.nih.gov/books/about/openaccess/
+- NLM LitArch FTP service and inventory fields: https://www.ncbi.nlm.nih.gov/sites/books/about/ftp/
+- NLM file-submission specifications, including licence tagging and XML requirements: https://www.ncbi.nlm.nih.gov/books/about/filespec/
+- NLM Bookshelf copyright notice: https://www.ncbi.nlm.nih.gov/sites/books/about/copyright/
+- NLM information for authors and publishers, including the OA-subset participation route: https://www.ncbi.nlm.nih.gov/books/about/publishers/
+
+This is a desk audit only. No FTP listing, archive, book, XML, PDF, image or other dataset payload was fetched. No source was approved, acquired, sampled, processed or assigned to a split; no permission, registration, licence acceptance or agreement was sought.
+
 ---
 
 ## Batch outcome and restrictions
