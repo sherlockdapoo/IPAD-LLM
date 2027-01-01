@@ -117,6 +117,16 @@ The pinned application source at `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c` conf
 
 Pinned evidence: [API LanguageCode schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Controller/VHosts/Api/ApiController.php), [language table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/languages.sql), [language library](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Lib/LanguagesLib.php), and [official Tatoeba language exceptions article](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions).
 
+
+
+### Nullable language-field and unsupported-language handling
+
+A further source-level edge case affects the raw CC0 `Lang` field. At the pinned application revision, the `sentences.lang` database column is nullable (`varchar(4) DEFAULT NULL)). The weekly CC0 export query selects `s.lang` directly and does not include a `lang IS NOT NULL` predicate. Separately, the API schema documents that a sentence's language can be `null` when a language has been assigned an ISO 639-3 code but is not yet supported on Tatoeba. Therefore, the published export query does not itself exclude rows with a null language value.
+
+This is not merely an “unknown code” case: SQL NULL is distinct from a literal placeholder or an empty string. The exact TSV serialisation of SQL NULL was not established by the inspected helper, which only documents the field layout; it must be checked against an approved export file if acquisition is later authorised. Until then, the validator must be designed to preserve the raw field representation and separately report null, empty, placeholder and non-empty code values. Do not infer a missing language from sentence text, map null to “unknown”, or count it as a valid ISO/Tatoeba code.
+
+Pinned evidence: [sentence table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql), [weekly CC0 export SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql), and [API sentence schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Model/Behavior/ExposedOnApiBehavior.php).
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
