@@ -888,3 +888,9 @@ OBR website information is **CONDITIONAL — high-priority UK macroeconomic and 
 HSE-authored Crown material is a **CONDITIONAL — high-priority UK technical/explanatory-text candidate** where the exact website page or publication is covered by OGL. HSE says most HSE-authored publications are Crown copyright/OGL; HSE Research Reports and Insight Research are open access, and HSE-led peer-reviewed papers are CC BY where the publisher offers that route. HSE Books' majority-product OGL statement has explicit exceptions: the Law Poster suite and Accident Book are not licensed for third-party reuse; some multimedia is third-party/consortium-owned. Exclude logos, third-party images/illustrations/media and uncleared contributions. Publication-level rights, ML training/weights scope, versioning and bulk inventory remain to be reviewed.
 
 Full audit: [HSE publications and research text rights audit](dataset-uk-health-safety-executive-rights-audit-2027-01-01.md).
+
+
+### UK Food Standards Agency (FSA) publications, research and data (2027-01-01)
+FSA-authored/Crown-owned explanatory text and individual reports with a verified OGL notice are **CONDITIONAL — high-priority UK public-sector research-text candidates**. food.gov.uk states Crown copyright unless otherwise indicated; FSA publication examples carry OGL v3.0 notices, with third-party material excluded. The Research and Evidence platform is a hosting/publication channel, not a blanket licence: a Fera-owned report hosted there explicitly restricts reproduction. Keep structured Data Catalog records separate from prose; dataset-specific OGL labels do not clear linked content, personal/operational records, logos or imagery. No complete bulk full-text inventory was established.
+
+Full audit: [FSA publications, research and data rights audit](dataset-uk-food-standards-agency-rights-audit-2027-01-01.md).
