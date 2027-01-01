@@ -1652,3 +1652,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - ParaCrawl remains HOLD/EXCLUDE for underlying text: CC0 covers packaging only; ParaCrawl disclaims ownership of extracted text and has a takedown process.
 - No corpus, transcript, media, API or sample accessed/downloaded; no account, licence acceptance, permission request or rights-holder contact. No source approved, processed or split-assigned. No model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
 - At the start of this batch, exact head 61ad0a45f65785ac0e013176d850382f93260311 had all four workflows fully passed: push CI #1640 (3/3), push Tests #1640 (6/6), PR CI #1641 (3/3), PR Tests #1641 (6/6); all jobs concluded success, with no failed steps. This batch creates a new head; these checks do not validate the new head.
+
+
+## Exact-head workflow checkpoint — Europarl / TED / ParaCrawl audit — 2027-01-01
+- Verified audit, research index, source register and root memory on the branch. PR #14 description updated and fetched back; it includes the new three/four-source audit summary.
+- Research commit immediately before this checkpoint: `45653be6b9c9693c0e3e793ea7549e18f18995ee`. Compare against main `18507ea19e5125c1e0ca87d403cd44864e35bd89`: 494 commits ahead, zero behind; 120 changed paths, all under `docs/**` plus root `memory.txt`. PR #14 remains OPEN and UNMERGED; no merge is authorised.
+- Exact-head push CI #1645 (run 53206489000) and push Tests #1645 (run 53206489026) were queued at the poll. No PR-event runs had appeared yet. No job-level outcomes or pass are claimed. The following memory update advances the branch, so poll checks for the new exact SHA before reporting final validation.
+- No local tests run (documentation-only). No source downloaded, sampled, processed, approved or split-assigned. No model, tokenizer, app, training, evaluation or infrastructure changes.
