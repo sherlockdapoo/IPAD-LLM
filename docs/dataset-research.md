@@ -780,3 +780,9 @@ Full audit: [USGS Water Science School rights and corpus-suitability audit](data
 DfE National Curriculum framework and subject documents are CONDITIONAL at exact-item level: DfE's publication scheme and GOV.UK terms describe the OGL route but preserve item-level exceptions and third-party rights. STA's 2026 KS2 copyright report identifies OGL-covered Crown material, third-party English-reading extracts/images, and no third-party material in the specified maths and grammar/punctuation/spelling tests. Assessment papers are HOLD OUT of training by default to protect evaluation integrity. No files acquired or processed.
 
 Full audit: [England National Curriculum and STA Key Stage 2 assessment text rights audit](dataset-england-national-curriculum-assessment-rights-audit-2027-01-01.md).
+
+
+### The National Archives Discovery catalogue/API follow-up — 2027-01-01
+Discovery contains catalogue descriptions from The National Archives and 2,500+ contributing archives; it is not full-text search of digitised records. The API's published terms expressly prohibit caching/storing API-returned content, making it incompatible with retaining a training corpus under current terms. General catalogue descriptions remain HOLD due multi-institution provenance; individually evidenced Crown/OGL descriptions are CONDITIONAL. Digitised records have separate non-commercial private-study/education restrictions and are not cleared for commercial training. No API call, export or permission request was made.
+
+Detailed follow-up: [UK legal and archival text discovery audit](dataset-uk-legal-archival-text-discovery-2026-12-31.md).
