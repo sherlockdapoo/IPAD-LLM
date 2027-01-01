@@ -1346,3 +1346,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated section 349 of the consolidated rights register and the research index. Tatoeba remains CONDITIONAL; the CC0 label is not a blanket privacy, provenance or third-party-rights clearance.
 - No Tatoeba content acquired, downloaded, sampled or processed; no source approved or split-assigned. No model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. The latest changes require fresh exact-head CI/Tests verification.
+
+
+## Tatoeba CC0 schema precision correction — 2027-01-01
+- Corrected the earlier readiness-audit wording that described the CC0 export's `Lang` field as an ISO language code without direct support from the CC0 section of the official Downloads page.
+- The general Sentences export explicitly identifies ISO 639-3; the CC0 section documents the field name `Lang` but does not state the code standard. The audit now requires retaining the raw value and verifying its standard from an identified reference before normalisation. The pilot specification and research index already state this requirement.
+- Documentation precision correction only. No data downloaded, sampled or processed; no source approved or split-assigned; no model/tokenizer/app/training/evaluation/infrastructure changes. No local tests run.
+- Previous exact head `d59342aae5c50c78c4309aa062ed4eeeef03e72e`: push Tests #1463 was in progress; push CI #1463 and PR CI #1464 were pending. No completed check was claimed for that head. This correction creates a new head and requires fresh exact-head checks.
+- PR #14 remains open and unmerged; no merge is authorised.
