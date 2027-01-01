@@ -1445,3 +1445,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No export, sample or dataset record downloaded/copied/processed; no API/bucket request, account, permission request, licence acceptance, contact, contract or payment; no source approved or split-assigned. Documentation-only; no local tests run.
 - Before this batch, exact head `9c144557587471edb0e34aa349c1deb91106cc31`: push CI #1522 and Tests #1522 passed; PR CI #1523 passed; PR Tests #1523 was still in progress. These checks validate the previous head only.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Tatoeba implementation-source links added — 2027-01-01
+- Added direct links pinned to Tatoeba/tatoeba2 `dev` commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c` for the weekly export SQL, sentence-table schema, SentencesTable model and Downloads template.
+- The links make the evidence for the CC0 licence filter, four-field output and unused correctness-column caveat independently inspectable.
+- Updated the Tatoeba readiness audit, pilot validation specification, research index and this root memory file; fetch-back verification is required before treating the updates as complete.
+- No dataset acquired or processed; no source approved or split-assigned. Documentation-only; no local tests run.
