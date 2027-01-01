@@ -937,3 +937,19 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, prompts, conversations, completions or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Real-user chat and preference-corpus rights audit
+
+- Continued authorised Phase 3 documentation-only research while current-head GitHub workflows were active.
+- Added docs/dataset-real-user-chat-and-preference-corpora-rights-audit-2027-01-01.md, sections 316–319:
+  - WildChat-1M: HOLD. Current card reports 837,987 rows under ODC-BY but includes real-user conversations and metadata such as hashed IPs, inferred location and request headers; database licensing does not resolve consent/privacy risks.
+  - Chatbot Arena Conversations: HOLD for prompt-only review and EXCLUDE model outputs under CC BY-NC 4.0. The 33K-conversation corpus includes user IDs/timestamps, moderation labels and gated terms; no access was requested or accepted.
+  - UltraFeedback: HOLD as an aggregate of 63,967 prompts, 256K responses and about 380K feedback records from six sources and 17 models. MIT metadata does not clear source or model-output terms.
+  - UltraFeedback Binarized Preferences Cleaned: HOLD as a derivative. Targeted TruthfulQA/ShareGPT decontamination does not resolve upstream rights or prove complete benchmark cleanliness.
+- Added the index entry for sections 316–319 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit 43d059ab837358e13fa55a7b0de216905131fbc3; index updated in commit e85d6ca5ffbc7200f18e123c3cc7d8a79e5093e4. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face cards and revisions, source/metadata schemas, update history, dataset licence statements and derivative decontamination notes. Findings are preliminary screening, not legal advice or final rights clearance.
+- No conversation payloads, prompts, completions, user records or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No gated terms were accepted, access requested, permissions sought, agreements entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
