@@ -45,3 +45,42 @@
 - The National Archives, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 **No source in this addendum is approved.** Project Gutenberg and Library of Congress book texts require item-level UK rights review; DOAJ/DOAB/Europeana metadata is distinct from underlying content rights; OGL is conditional on explicit item-level application. No files were downloaded or processed.
+
+## 30. Library of Congress Selected Digitized Books, loc.gov API and MARC Open Access — rights and corpus-readiness recheck (2027-01-01)
+
+### 30.1 Selected Digitized Books full-text package
+
+**Disposition: CONDITIONAL candidate for a bounded, item-verified text subset; not a blanket approval for the entire Library of Congress website or all LoC datasets.** The collection's own Rights and Access page says books in Selected Digitized Books are public domain and free to use and reuse, and the LC Labs package README repeats that collection-level statement. This is materially stronger than the generic LoC digital-collections position, which warns that online availability is not reuse permission and that individual rights records can be incomplete or inaccurate. The collection-level statement should therefore be retained as primary evidence, but each item still needs identity, provenance, jurisdiction and component checks before it enters a UK-based commercial-capable model corpus.
+
+The published LC Labs data-package README v1.1 (last updated 17 April 2024) describes a growing collection and an exploratory snapshot containing full text for 90,414 selected books in 166,218 TXT/JSON files, plus metadata JSON/CSV, an image manifest and a 1,000-item sample. Its underlying metadata snapshot was gathered on 26 August 2022; the README states that 1,894 metadata items had no corresponding text extract at that point, and that the package may not contain all text now available because the collection continues to grow. Do not present those historical counts as current collection totals or assume that the package is a continuously refreshed complete dump.
+
+The collection is explicitly curated rather than a random sample of US publishing: the README describes selection shaped by digitisation priorities and subject areas, with a historical emphasis on children's and young-adult literature. It covers fiction, nonfiction and poetry, with most material US-published and English-language but some foreign-language works and works published outside the United States. This selection bias matters for dataset balance and must be recorded rather than treated as a representative English-language sample.
+
+### 30.2 Rights, territory and components
+
+- The collection-level public-domain statement is a positive rights signal for the books in this named collection. Do not extend it to other LoC collections, event recordings, photographs, maps, manuscripts, third-party resources, or the wider Selected Datasets portal. LoC's general rights guidance says the Library often does not own collection-item copyright, and item-level Rights and Access / Rights Advisory records may be incomplete or inaccurate.
+- For this project, preserve the collection's exact rights notice and the item's rights advisory, original publication date/place, creator, edition/translation status, source collection, canonical item ID and any third-party component notes. Foreign-published works, translations, later editions, unpublished material and embedded illustrations need separate territorial and component review. A US public-domain conclusion alone does not automatically settle UK protection or other applicable rights.
+- LoC says works produced by its employees in the course of official duties are available worldwide under CC0 1.0 unless otherwise indicated. That statement concerns LoC U.S. Government works, not the whole collection.
+- The package's historical content advisory warns that older source texts and catalogue descriptions may contain terminology and stereotypes that are offensive to communities represented. A future quality review should preserve historical context while applying the project's content-quality and age-appropriate safety filters; this is independent of copyright status.
+- The text is OCR generated from page images. Preserve page/book alignment and source image identifiers; measure OCR corruption, missing pages, duplicated pages, reading-order errors, encoding, language and extraction completeness before any training decision. The manifest records image IDs, MD5 hashes and image locations; MD5 is not sufficient as the project's integrity hash, so independently compute SHA-256 only after an acquisition is explicitly approved.
+
+### 30.3 API and MARC metadata are separate
+
+The loc.gov JSON/YAML API exposes item, collection, image and descriptive/bibliographic metadata, requires no API key, enforces rate limiting and does not support search pagination beyond the 100,000th result. It is a discovery and metadata access route, not a blanket right to reuse the linked digital object. Follow item-level rights fields and collection-specific notices; do not treat an API response or image URL as a licence.
+
+The separate MARC Open Access / MDSConnect service advertises nearly 25 million retrospective 2016 MARC records, distributed as zipped UTF-8 and XML files, and describes them as made available primarily for research and development usage. The page does not state a CC0 or other explicit commercial-training licence for those MARC records. Therefore, **MARC Open Access metadata remains HOLD for inclusion in a commercial-capable training corpus** until an applicable reuse grant is established. Do not confuse the words 'open-access' in the product name with a public-domain dedication or training licence.
+
+### 30.4 Proposed future gate
+
+If the user later authorises a bounded pilot, begin with a named subcollection and an immutable package/version rather than crawling loc.gov. Confirm the exact collection-level and item-level rights statements, UK territorial treatment, package provenance, snapshot date, file counts and checksums; retain source ID, title, author, dates, language, edition, rights advisory, page segmentation and OCR lineage. Exclude unclear foreign works, third-party components, personal/sensitive material and items with incomplete or conflicting rights evidence. The 2022 package is a historical snapshot with known coverage gaps, not a current full export. No download, sample, API call, MARC retrieval, rights enquiry or licence acceptance is authorised by this audit.
+
+### Official sources
+
+- Library of Congress, [Selected Digitized Books — Rights and Access](https://www.loc.gov/collections/selected-digitized-books/about-this-collection/rights-and-access/).
+- LC Labs, [Selected Digitized Books data package README](https://data.labs.loc.gov/digitized-books/README.html).
+- Library of Congress, [Understanding Copyright](https://www.loc.gov/legal/understanding-copyright/).
+- Library of Congress, [JSON/YAML API](https://www.loc.gov/apis/json-and-yaml).
+- Library of Congress, [MARC Distribution Services / MARC Open Access](https://www.loc.gov/cds/products/marcDist.php).
+- Library of Congress, [Selected Datasets — Rights and Access](https://www.loc.gov/collections/selected-datasets/about-this-collection/rights-and-access/).
+
+Desk research only: no LoC package, text, image, metadata, MARC file or API response was downloaded or sampled. No source was approved, processed or split-assigned; no rights-holder contact, account, licence acceptance or permission request occurred.
