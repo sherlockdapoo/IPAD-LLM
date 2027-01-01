@@ -40,6 +40,16 @@ Tatoeba's own language-request guidance says newly supported corpus languages sh
 
 This establishes ISO 639-3 as Tatoeba's normal policy for newly supported languages, but it does **not** establish that every value in the CC0 export is a valid, current ISO 639-3 code. Preserve the raw Lang value. For any separately approved snapshot, build a versioned per-value mapping/validation report that distinguishes standard ISO 639-3 identifiers, documented legacy exceptions, unknown/unresolved values and any macrolanguage/individual-language issues. Do not silently normalise, discard or relabel exceptional values. The candidate remains CONDITIONAL.
 
+The pinned application source provides a more precise schema contract than the Downloads page's simplified description:
+- The public API's `LanguageCode` schema describes a value as an ISO 639-3 code **or a Tatoeba exceptional code**, with lowercase alphabetic syntax and a length of 3–4 characters.
+- The `languages` database table stores the code in a unique `varchar(4)` field.
+- The Downloads template describes the export field as an ISO 639-3 code, but that prose omits the exceptional-code qualification explicitly documented by the API.
+- The application's language library contains a curated language-code/name list and an ISO 639-3-to-ISO 639-1 mapping; it should not be treated as a complete external standards registry.
+
+Therefore, a future validator must not assume that a three-letter regex proves ISO 639-3 membership, nor reject a four-character value solely because it is not three characters. Preserve the raw field and validate against a pinned ISO 639-3 registry plus a separately versioned Tatoeba exception mapping. Keep standard identifiers, documented exceptions, syntactically valid but unmapped values, malformed values and unknown-language placeholders as distinct outcomes. A Tatoeba exception article explicitly says its list may not be exhaustive, so any unlisted value remains unresolved rather than being guessed.
+
+Pinned implementation evidence: [API LanguageCode schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Controller/VHosts/Api/ApiController.php), [languages table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/languages.sql), [language library](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Lib/LanguagesLib.php), and [Downloads template](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/templates/Pages/downloads.php).
+
 
 
 ### Community governance, provenance and quality limits
@@ -98,6 +108,14 @@ Official implementation references (pinned to Tatoeba `dev` commit `0f5ef70a7aa1
 - [Sentences table model](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Model/Table/SentencesTable.php) — correctness bounds and licence validation.
 - [Downloads template](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/templates/Pages/downloads.php) — public CC0 export description and field layout.
 
+
+
+
+### Source-level language-code schema verification
+
+The pinned application source at `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c` confirms that the export's language field is not guaranteed to be a pure ISO 639-3 namespace. The API schema explicitly permits ISO 639-3 **or exceptional Tatoeba codes**, with lowercase alphabetic syntax and 3–4 characters; the database's unique language-code column is `varchar(4)`. This is more precise than the Downloads template's short description, which calls the value an ISO 639-3 code without spelling out the exception. The official exception article states that its list may not be exhaustive and includes both macrolanguage legacy entries and codes outside ISO 639-3 (for example, Berber and CycL). Accordingly, regex validation alone is insufficient, and a strict three-character filter would be incorrect. Preserve raw values and validate them against pinned ISO 639-3 data plus a versioned Tatoeba exception list. Unmapped values must remain unresolved, not inferred from sentence text or silently discarded.
+
+Pinned evidence: [API LanguageCode schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Controller/VHosts/Api/ApiController.php), [language table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/languages.sql), [language library](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Lib/LanguagesLib.php), and [official Tatoeba language exceptions article](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions).
 
 ## Project relevance
 
