@@ -778,3 +778,21 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - PR-event CI run #1250 (ID `53163874192`) and Tests run #1250 (ID `53163874319`) were queued for head `70d84820c8acff4b2500dae20f7978e9fad94428`; these are not passes and are not yet complete. A memory-only commit is being made after this checkpoint, so the exact new head's checks must be polled separately.
 - No local tests were run because all changes are documentation/research only. No dataset data was downloaded, copied, sampled, processed, approved or assigned to any split. No terms were accepted, permissions requested, agreements entered or payments made. No model, tokenizer, app, training configuration, evaluation material or infrastructure changed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Latest continuation — 2027-01-01 (speech-transcript corpus rights audit, sections 266–276)
+
+- Re-fetched PR #14, root memory and research index before editing. PR #14 remains open and unmerged; no merge is authorised.
+- Added `docs/dataset-speech-transcript-corpora-rights-audit-2027-01-01.md`, sections 266–276, and indexed it in `docs/dataset-research.md`.
+- VoxPopuli: CONDITIONAL/HOLD for transcribed data only. Its archived repository labels VoxPopuli Data CC0, but the European Parliament legal notice contains item-specific reuse conditions; the mixed LM data also includes Europarl text with separate terms. Keep pretrained models/code (CC BY-NC 4.0) out of any data candidate.
+- LibriSpeech, LibriSpeech-PC and eight-language MLS: CONDITIONAL/HOLD. OpenSLR labels releases CC BY 4.0; the underlying LibriVox/Project Gutenberg books are public domain under US law but not necessarily in the UK, and permission-only titles/translator rights need title-level review. LibriSpeech-PC is text-only and more practical but inherits source rights and split boundaries.
+- MLCommons People's Speech supervised: CONDITIONAL/HOLD only for individually traceable CC BY records; CC BY-SA subsets require separate ShareAlike review. Card reports 8,051,212 rows and about 2.12 TB, incomplete source-producer metadata, possible ASR-generated training transcripts and personal/sensitive information concerns. Full local acquisition is impractical.
+- Unsupervised People's Speech: HOLD and low relevance to text-only baseline; audio-only, over 89 languages, CC BY-SA 4.0 aggregate with a per-file licence manifest, no transcripts/alignment.
+- GigaSpeech: EXCLUDE under non-commercial gated research/education terms; SpeechColab disclaims ownership of source audio. No access request or acceptance.
+- TED-LIUM: EXCLUDE; TED talks/transcripts are identified as TED Conferences LLC property and release 3 is CC BY-NC-ND 3.0.
+- AMI: CONDITIONAL/HOLD for transcript-only use after participant consent/privacy and annotation review; corpus and annotations are CC BY 4.0. Exclude audio/video/biometric streams.
+- Earnings-22: HOLD due to a material CC BY-SA 4.0 versus CC BY 4.0 declaration conflict; verify authoritative release and participant/source rights. Protect benchmark validation/test.
+- SPGISpeech: EXCLUDE; Kensho terms limit use to academic/internal purposes and prohibit database creation, derivative works and reprocessing.
+- No dataset files, transcripts, audio, metadata or samples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No gated terms were accepted, and no access request, licence acceptance, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
+- Documentation-only; no local tests were run. The audit and index are committed; fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
+- PR #14 remains open and unmerged. No merge is authorised.
