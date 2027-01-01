@@ -835,3 +835,9 @@ Full audit: [DGT-Acquis and JRC-Acquis rights audit](dataset-dgt-acquis-and-jrc-
 DGT-TM is CONDITIONAL: the Commission grants non-exclusive, free, worldwide rights for uses complying with Decision 2011/833/EU; it is a 24-language, EURAMIS-derived collection of fragments with preprocessing, automatic post-2011 alignment, duplicates and non-Acquis records. EAC-TM is HOLD pending rights-chain confirmation for National Agency translations; its small 2012 Forms/Reference TMX files are labels/values, not prose. ECDC-TM is CONDITIONAL under its explicit perpetual, worldwide, royalty-free commercial/non-commercial licence; pin the October 2012 package and keep the separate English full-text package on hold pending scope verification. No data accessed.
 
 Full audit: [DGT-TM, EAC-TM and ECDC-TM rights audit](dataset-dgt-eac-ecdc-translation-memory-rights-audit-2027-01-01.md).
+
+
+### Justice Laws Website and Canadian federal legislative XML (2027-01-01)
+The Justice Laws Website's federal Acts and Regulations are a high-priority **CONDITIONAL** legal-text candidate. The Reproduction of Federal Law Order permits reproduction of federal enactments/consolidations without charge or permission, subject to accuracy and non-official-representation conditions; Open Government Portal records the XML index and bulk resources under OGL Canada 2.0, including commercial reuse. Preserve the two distinct rights bases and obtain legal review of ML-training/downstream-weight scope. Exclude stale provincial court-rule XML identified in repository issue #10, point-in-time/repealed versions from the current-law pool, repository software/assets, third-party material and personal data. Keep bilingual versions, identifiers and current-to/last-amended dates separate. No data acquired.
+
+Full audit: [Justice Laws Website and Canadian federal legislative XML rights audit](dataset-canada-justice-laws-xml-rights-audit-2027-01-01.md).
