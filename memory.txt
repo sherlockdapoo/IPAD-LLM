@@ -1161,3 +1161,16 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No HPLT dataset, sample, metadata file, crawl record or source text was downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No access agreement, terms, permission or contract accepted/requested; no payments.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
+
+
+## 2027-01-01 CC-100 and OPUS-100 rights audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Added `docs/dataset-cc100-and-opus100-multilingual-corpora-rights-audit-2027-01-01.md`, sections 148–149:
+  - CC-100: HOLD. Hugging Face metadata says licence unknown; source is derived from 2018 Common Crawl snapshots; dataset card says no IP claim on corpus preparation and binds use to Common Crawl terms. The card explicitly warns personal/sensitive information may be present. Common Crawl terms preserve third-party source rights and include broad AI/ML indemnification language.
+  - OPUS-100: HOLD as an aggregate. The official description says it concatenates heterogeneous OPUS source corpora without source balancing/curation; HF metadata says licence unknown. Every upstream corpus/version needs rights and attribution review; preserve original train/dev/test and zero-shot boundaries.
+- Added the audit to `docs/dataset-research.md` and extended the consolidated rights register through section 348.
+- Evidence reviewed: official CC-100/HF card, Common Crawl terms, OPUS-100 official description/HF card and OPUS catalogue. Findings are preliminary screening, not legal advice or final clearance.
+- No dataset records, source text, metadata files or samples downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No terms, access agreements, permissions, contracts or payments.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
