@@ -215,3 +215,6 @@
 
 
 | 364 | UK Health and Safety Executive (HSE) publications and research text | CONDITIONAL — high-priority bounded Crown/OGL candidate | Exact HSE-authored/Crown-owned items may be screened under OGL; HSE-led peer-reviewed articles require publisher-level CC BY verification. HSE Books' Law Poster suite and Accident Book are excluded; multimedia/consortium works, logos and third-party media are not cleared. Preserve item/version/rights evidence and review ML/weights scope. No complete bulk full-text inventory established. |
+
+
+| 365 | UK Food Standards Agency (FSA) publications, research and data | CONDITIONAL — exact FSA/Crown/OGL narrative only; structured datasets separate | food.gov.uk material is Crown copyright unless otherwise stated; reviewed FSA publication examples carry OGL v3.0. Research and Evidence is not a blanket licence: third-party/contractor-owned reports require item-level rights. Keep Data Catalog datasets separate and screen privacy/confidentiality; exclude FSA/FHRS logos, imagery and third-party media. No complete bulk narrative inventory established. |
