@@ -137,6 +137,16 @@ This supports that the export pipeline explicitly anticipates both a null marker
 
 Pinned evidence: [export pipeline](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/cron/export.sh).
 
+
+
+### Sentence storage and duplicate-integrity implications
+
+The pinned `sentences` schema stores `text` as `varbinary(1500) NOT NULL`, specifically noting support for UTF-8 characters encoded on four bytes. It also has a binary hash field and a non-unique `KEY dedup_idx (text(767), lang)`; this is an index, not a uniqueness constraint. The table's unique key is the sentence ID. Consequently, the schema does not guarantee one unique text per language, and the existence of a “dedup” index must not be mistaken for enforced duplicate elimination. The 1,500 limit is a byte limit for the binary field, not a promise of 1,500 Unicode characters.
+
+For a future approved pilot, preserve source text bytes and decode strictly as UTF-8; report invalid encodings rather than silently replacing bytes. Measure exact and normalised duplicates independently, preserve source IDs, and make any Unicode normalisation/case-folding policy explicit and versioned. Avoid destructive deduplication: duplicate sentences can have distinct source IDs and may carry separate provenance histories that are absent from the CC0 export. The export's four fields do not expose the source hash, owner or creation timestamp, so those properties cannot be reconstructed from the CC0 file alone.
+
+Pinned evidence: [sentence table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql) and [weekly CC0 export SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql).
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
