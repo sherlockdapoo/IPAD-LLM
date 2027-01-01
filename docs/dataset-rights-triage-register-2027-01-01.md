@@ -1,0 +1,95 @@
+# Dataset rights triage register
+
+**As of:** 2027-01-01  
+**Coverage:** New rights audits, sections 282–324, across code, mathematics, instruction/chat and preference corpora.  
+**Purpose:** Consolidate screening outcomes so future dataset work does not mistake a promising source, mirror licence tag or research note for acquisition approval.
+
+> **Important:** Every status below is preliminary rights/provenance screening, not legal clearance or permission to acquire, process or train. No source in this register has been approved for acquisition or model use.
+
+## Status definitions
+
+- **CONDITIONAL/HOLD:** Potentially worth further review, but only after the listed source/record-level gates are resolved. No rows are approved.
+- **HOLD:** Rights, provenance, consent, split or other material evidence is missing or conflicting. Do not acquire or use yet.
+- **EXCLUDE:** The reviewed terms conflict with the current commercial-training-compatible project policy or the source has a material restriction that makes it unsuitable under current requirements.
+- **Purpose-limited:** Even if rights are later cleared, the source is limited to a specific future purpose (for example, protected evaluation or preference modelling) and is not baseline pretraining data.
+
+## Code corpora and programming benchmarks
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 282 | CodeSearchNet | CONDITIONAL/HOLD | Verify each source repository/file licence from the per-language licence metadata; allow only individually traceable, compatible records; split by repository and protect official test data. |
+| 283 | MBPP | HOLD | Original dataset-content grant for crowd-sourced problems, solutions and tests is unclear; reconcile secondary CC BY 4.0 metadata; protect test and few-shot task IDs. |
+| 284 | APPS | HOLD | Resolve problem/solution/test rights against each upstream source URL and platform; protect all 5,000 test rows. |
+| 285 | DS-1000 | HOLD | Resolve Stack Overflow source rights/terms; protect all 1,000 benchmark items from training and tokenizer fitting. |
+| 286 | CommitPackFT | CONDITIONAL/HOLD | Verify each repository licence at the exact commit, embedded third-party files and commit-message provenance; exclude unknown/incompatible rows and split by repository. |
+| 287 | CodeAlpaca 20K | HOLD | Resolve original dataset-content grant, generated-output terms and conflicting Apache/CC BY 4.0 mirror metadata. |
+| 288 | Magicoder OSS-Instruct-75K | CONDITIONAL/HOLD | Trace each StarCoderData/The Stack seed snippet to repository/file/commit/licence; verify removal propagation and generated-output provenance. |
+| 289 | Magicoder-Evol-Instruct-110K / Evol-CodeAlpaca-v1 | HOLD | Establish complete upstream task/output rights and generation lineage; decontamination is not a licence. |
+| 290 | CodeFeedback-Filtered-Instruction | HOLD | Reconcile rights across four upstream sources, including ShareGPT and synthetic responses; retain parent/source IDs. |
+| 291 | WizardCoder resources | EXCLUDE | Official project disclaimer restricts associated resources to academic research and prohibits commercial use. |
+
+## Mathematical reasoning and math-instruction corpora
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 292 | NuminaMath-CoT | HOLD | Resolve version-specific Apache/CC BY-NC metadata history and rights for exam PDFs, forums, contest questions, translations and derivative datasets; reconcile 14-row count discrepancy; protect test rows. |
+| 293 | MetaMathQA | CONDITIONAL/HOLD | A GSM8K-only subset may be reconsidered after row-level provenance; MATH-derived records remain HOLD; preserve original source splits. |
+| 294 | OpenMathInstruct-1 | CONDITIONAL/HOLD | NVIDIA License is commercial-use compatible subject to its conditions, but GSM8K/MATH source rights remain a gate; consider only a verified GSM8K-only subset after approval. |
+| 295 | Orca-Math Word Problems 200K | CONDITIONAL/HOLD | Verify Lila and DMath seed-question rights and exact generation provenance; check overlap with other math datasets. |
+| 296 | PRM800K | HOLD | Establish dataset-content and annotator-data rights; review labeler metadata; preserve the special 500-problem held-out boundary and the 4,500 MATH-test-to-train mapping. |
+| 297 | MathInstruct / MAmmoTH | HOLD | Reconcile all 13 component sources; exclude CAMEL Math; keep GSM8K-RFT and unlisted components on HOLD; preserve per-row source labels. |
+| 298 | CAMEL Math | EXCLUDE | CC BY-NC 4.0 and research-only gate conflict with current commercial-training-compatible policy. |
+| 299 | MathQA | CONDITIONAL/HOLD | Train-only candidate after AQuA-RAT source rights are verified; preserve 29,837/4,475/2,985 train/validation/test boundaries. |
+| 300 | TheoremQA | CONDITIONAL/HOLD — evaluation only | Verify rights for theorem text and images; protect the complete 800-row test benchmark; no training/tokenizer use. |
+| 301 | NumGLUE | CONDITIONAL/HOLD — evaluation only | Verify each upstream task/source licence and preserve original eight-task split mappings; no training until cleared. |
+
+## Instruction mixtures and chat corpora
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 302 | UltraChat 200K | CONDITIONAL/HOLD | Verify ChatGPT-generated output rights and original release terms; preserve all four SFT/generation train/test splits. |
+| 303 | OpenHermes 2.5 | HOLD | Reconcile a large mixed-source collection; exclude non-commercial/academic-only components and keep missing-source/licence records on HOLD. |
+| 304 | SlimOrca | HOLD | Resolve FLAN component licences, GPT-4 generation terms and record-level source lineage. |
+| 305 | Tulu V2 SFT Mixture | HOLD | ODC-BY does not override component licences; exclude CC BY-NC/NC-SA, keep unlicensed sources on HOLD, and verify all other components. |
+| 306 | LMSYS-Chat-1M | EXCLUDE | Gated agreement is non-transferable/non-sublicensable and restricts dataset transfer; real-user privacy and deletion obligations conflict with current reproducible/distributable workflow. No gated access. |
+| 307 | Airoboros 2.2 | HOLD | Resolve GPT-4 API terms concerning competing models, web-scraped source rights and broader benchmark contamination. |
+| 308 | GPT4-LLM / GPT4-LLM-Cleaned | EXCLUDE | Original data is CC BY-NC 4.0 and research-only; cleaned mirrors inherit source restrictions. |
+| 309 | LIMA | EXCLUDE | CC BY-NC-SA or stricter inherited source terms conflict with current policy. |
+| 310 | Glaive Code Assistant | CONDITIONAL/HOLD | Verify Apache-2.0 covers dataset content and confirm generation/source provenance, quality and benchmark decontamination. |
+| 311 | Open-Platypus | HOLD | Mixed source licences include non-commercial, missing and other terms; partial removal of about 200 benchmark-test questions is not comprehensive decontamination. |
+| 312 | FLAN Collection / Open-Orca FLAN mirror | HOLD | Aggregate CC BY 4.0 label does not override the licences of individual FLAN tasks; Google's Apache licence covers repository code, not all task data. |
+| 313 | OpenOrca | HOLD | MIT metadata does not clear FLAN component rights or GPT-3.5/GPT-4 output terms; dataset is unsplit. |
+| 314 | ShareGPT Vicuna Unfiltered | HOLD | Third-party Apache-labelled re-upload does not establish contributor rights, consent, privacy clearance or deletion processes. |
+| 315 | Unnatural Instructions | HOLD | Original MIT licence covers software/documentation, not clearly dataset content; reconcile source counts with mirror metadata. |
+| 316 | WildChat-1M | HOLD | ODC-BY does not resolve real-user content rights, consent, privacy/re-identification risk or hashed-IP/location/request-header metadata. |
+| 317 | Chatbot Arena Conversations | HOLD — prompt-only review; EXCLUDE model outputs | User prompts are CC BY 4.0 but require consent/privacy review; model outputs are CC BY-NC 4.0; no gated access. |
+| 318 | UltraFeedback | HOLD | Reconcile six prompt-source licences and model-output terms; preserve source IDs, model versions and benchmark boundaries. |
+| 319 | UltraFeedback Binarized Preferences Cleaned | HOLD | Derivative inherits upstream restrictions; targeted TruthfulQA/ShareGPT removal does not establish complete rights or decontamination. |
+
+## Preference and reward-model corpora
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 320 | HelpSteer | CONDITIONAL/HOLD — preference/reward modelling only | Verify CC BY 4.0 covers prompts, in-house model responses and annotations; preserve train/validation; not baseline pretraining. |
+| 321 | HelpSteer2 | CONDITIONAL/HOLD — preference/reward modelling only | Verify CC BY 4.0 and resolve ShareGPT-derived prompt rights/consent; preserve train/validation/preference structures. |
+| 322 | Nectar | EXCLUDE | Apache-2.0 declaration is expressly conditional on not competing with OpenAI; card also states non-commercial research-preview terms. |
+| 323 | PKU-SafeRLHF | EXCLUDE | CC BY-NC 4.0 conflicts with current commercial-training-compatible policy. |
+| 324 | Anthropic HH-RLHF | CONDITIONAL/HOLD — preference modelling only | Verify dataset rights; keep chosen/rejected preference data separate from SFT; do not use red-team transcripts for fine-tuning or preference modelling. |
+
+## Project-wide gates before any acquisition
+
+1. **Policy decision:** Confirm the project's intended commercial use and downstream distribution model; this determines which licences are compatible.
+2. **Source-level rights:** For every candidate, retain authoritative licence text, source identity, version, attribution, applicable terms and evidence that the grant covers the actual dataset content.
+3. **Record-level provenance:** Preserve parent dataset, source record ID, repository/file/commit where applicable, transformations, generation model/version and removal status.
+4. **Split integrity:** Maintain separate train, train-validation, dev and final-held-out manifests. Benchmark prompts, answers, tests and source test splits must never leak into training or tokenizer fitting.
+5. **Deduplication:** Detect exact and near-duplicate overlap across original datasets and all derivatives before any split assignment.
+6. **Privacy and safety:** Real-user conversations and preference corpora require separate consent, minimisation, deletion-propagation and safety reviews; do not ingest them by default.
+7. **Acquisition approval:** No download, access request, licence acceptance, permission request, processing, manifest assignment or training may occur until the user explicitly authorises the specific source and scope.
+
+## Current outcome
+
+- No source in sections 282–324 is approved for acquisition or training.
+- No datasets or metadata were downloaded, copied, sampled, processed or assigned to any split.
+- No access terms, gated agreements, licences or contracts were accepted.
+- No permissions were requested and no payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
