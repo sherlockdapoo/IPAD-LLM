@@ -668,3 +668,8 @@ The review of HPLT Monolingual Datasets 3.0 and the HPLT Pool 4.0 is recorded in
 ## 2027-01-01 CC-100 and OPUS-100 multilingual corpus rights audit
 
 The review of CC-100 and OPUS-100 is recorded in [dataset-cc100-and-opus100-multilingual-corpora-rights-audit-2027-01-01.md](dataset-cc100-and-opus100-multilingual-corpora-rights-audit-2027-01-01.md), sections 148–149. CC-100 is HOLD: its Hugging Face card declares the licence unknown, the corpus is Common Crawl-derived, source-site rights remain applicable, and the card explicitly warns that personal/sensitive information may be present. OPUS-100 is HOLD as an aggregate: the card declares the licence unknown and the corpus concatenates heterogeneous OPUS sources, each requiring version-specific rights and attribution review. Preserve original evaluation splits. No data was downloaded or processed; no source is approved or assigned to a split.
+
+
+## 2027-01-01 Tatoeba CC0-only export readiness audit
+
+The focused review of Tatoeba's separate CC0-only sentence export is recorded in [dataset-tatoeba-cc0-subset-readiness-audit-2027-01-01.md](dataset-tatoeba-cc0-subset-readiness-audit-2027-01-01.md), section 150. The official weekly export contains only sentences available under CC0 1.0 and includes sentence ID, language code, text and last-modified date. Tatoeba says CC0 is an explicit contributor choice and is limited to original sentences; translations and audio are not cleared by the CC0-only export. This is a CONDITIONAL high-priority bounded text candidate, subject to pinning the exact export, privacy/safety/quality checks and language-scope selection. Do not confuse it with the general CC BY 2.0 FR export. No data was downloaded or processed; no source is approved or assigned to a split.
