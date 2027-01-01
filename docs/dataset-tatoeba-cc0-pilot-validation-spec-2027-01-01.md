@@ -57,7 +57,10 @@ No project language scope has yet been approved. Do not ingest every language by
 Before acquisition, the project owner must choose an explicit language allowlist and explain its relationship to the model's intended use. The official page currently lists English among the CC0 export's available languages, but that does not establish that English-only is the right project scope.
 
 For an approved snapshot:
-- preserve the original `Lang` value exactly;
+- preserve the original `Lang` value exactly, including null/empty distinctions where the file format exposes them;
+- classify SQL NULL, an empty field, literal placeholder values and non-empty codes separately; the source `sentences.lang` column is nullable and the CC0 SQL does not filter nulls;
+- do not infer a missing language from sentence text or silently convert null/empty values to an `unknown` code;
+- because the source helper only documents field order and does not prove SQL-NULL serialisation, verify this behaviour against an approved export fixture before defining parser semantics;
 - validate each value against a pinned ISO 639-3 registry and a separately versioned Tatoeba exception mapping;
 - recognise that Tatoeba's API schema permits ISO 639-3 or exceptional codes, 3–4 lowercase alphabetic characters, and that the database stores codes in `varchar(4)`; do not treat a regex or length check as proof of standards membership;
 - classify standard ISO 639-3 codes, documented Tatoeba exceptions (including legacy macrolanguage/collection cases), syntactically valid but unmapped values, malformed values and unknown-language placeholders separately;
