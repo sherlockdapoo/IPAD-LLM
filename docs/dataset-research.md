@@ -817,3 +817,9 @@ Full audit: [Open Library and Internet Archive rights audit](dataset-open-librar
 HathiTrust full-text books remain CONDITIONAL only for exact public-domain or open-licensed items after UK rights, vendor/source restrictions and component review; full-view/download access is not a training licence. In-copyright and limited/search-only full text is EXCLUDED absent a separate rights-holder grant. HTRC public Data Capsule/Analytics services were discontinued after 30 September 2026 and the Center closes at end-2026. Extracted Features v2.5 is a CC BY 4.0 derived dataset of page-level token/POS counts and metadata (April 2025 snapshot, 18.7m volumes); it is not ordinary ordered prose and the feature licence does not clear underlying books. No account, data request, API call or download occurred.
 
 Full audit: [HathiTrust and HTRC rights audit](dataset-hathitrust-and-htrc-rights-audit-2027-01-01.md).
+
+
+### Europarl, DCEP, TED transcripts and ParaCrawl rights audit (2027-01-01)
+Europarl 1996–2011 is HOLD: its corpus page describes aligned Parliament proceedings but does not state a clear corpus-wide content licence; the EP general legal notice is conditional and does not clear every extracted record/translation. DCEP is HOLD for this project's intended commercial-capable model use: the EP grants rights free/worldwide for research purposes only and requires provenance/ownership attribution. TED transcripts are EXCLUDED absent a separate written AI/ML licence: current TED Terms explicitly exclude dataset incorporation and model training/evaluation/operation even for non-commercial research. ParaCrawl is HOLD because its CC0 licence covers packaging only; the project disclaims ownership of the extracted text. No data acquired.
+
+Full audit: [Europarl, DCEP, TED and ParaCrawl rights audit](dataset-europarl-dcep-ted-paracrawl-rights-audit-2027-01-01.md).
