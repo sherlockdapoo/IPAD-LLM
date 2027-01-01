@@ -1234,3 +1234,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No Parliamentary dataset, API records, transcripts, archive files, samples or metadata downloaded, copied, sampled or processed. No access request, licence acceptance, permission request, contract or payment. No source approved or assigned to any split.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
+
+
+## Workflow-status correction — 2027-01-01
+
+- Correction to the immediately preceding UK Parliamentary records audit entry: its statement that the preceding head `31346b8410624d0c68021fbd114313db65e41dac` passed all four workflows was inaccurate. A fresh exact-SHA poll returned push CI #1412 and push Tests #1412 as **cancelled**; PR CI #1413 completed **successfully** (Python 3.11, 3.12 and 3.13 quality/package-build jobs all passed); PR Tests #1413 was **still in progress** at the poll. Its completed jobs: Ubuntu Python 3.11, 3.12 and 3.13 passed; Windows Python 3.13 and 3.11 were cancelled; Windows Python 3.12 remained in progress. Do not report the full test matrix as passed.
+- The UK Parliamentary audit, research index and rights-register rows 353–354 were fetched back and verified. At that point compare reported 343 commits ahead, zero behind, 107 changed paths, all under `docs/` or root `memory.txt`.
+- No dataset content acquired or processed, no source approved, no model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run. PR #14 remains open and unmerged; no merge authorised.
