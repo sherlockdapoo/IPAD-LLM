@@ -1795,3 +1795,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Rights evidence: NAO copyright statement https://www.nao.org.uk/about-us/copyright-statement/ ; NAO FOI/copyright page https://www.nao.org.uk/about-us/foi/ ; example 2026 NAO-copyright report https://www.nao.org.uk/wp-content/uploads/2026/03/investigation-into-the-governments-intervention-in-british-steels-Scunthorpe-site.pdf ; example 2021 OGL-labelled publication https://www.nao.org.uk/wp-content/uploads/2021/05/Main-Supply-Estimate-2021-2022.Accessible.pdf ; OGL v3.0 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ .
 - Preflight at the previous known PR #14 head `5797a2ed9d13d6ffcd231d99c39fab42b0fd53fe`: PR CI #1696 and PR Tests #1696 both succeeded; push Tests #1696 succeeded; push CI #1696 remained pending. This does not validate the NAO batch. Poll the exact new head after completing the index/register/diary updates.
 - PR #14 remains open/unmerged; no merge authorised.
+
+
+## UK NAO audit verification checkpoint — 2027-01-01
+- Re-fetched and verified the NAO audit, research index, canonical source-register entry 378, rights-triage entry 360 and diary. PR #14 comment `8292859404` records the batch.
+- At commit `fb74ea129589011692e928e843b5a414f64a95de`, comparison with main `18507ea19e5125c1e0ca87d403cd44864e35bd89` showed 540 commits ahead, zero behind and 129 changed paths, all documentation plus root `memory.txt`.
+- Exact-head push CI #1697 (run 53211828111) and push Tests #1697 (run 53211828077) were queued at the time of polling. No PR-event run had been verified for this exact head. These are not passes; poll the next head and continue monitoring.
+- PR #14 remains open and unmerged. Documentation-only; no local tests run. No source approved/acquired and no model, tokenizer, app, training or infrastructure change. No merge authorised.
