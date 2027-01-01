@@ -1749,3 +1749,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Fetched back and verified the audit, research index and source register. No PDF/text/bulk download, API, scrape, sample, rights request, licence acceptance, acquisition, processing or split assignment. No source approved. Documentation-only; no local tests run.
 - Previous CRS research head `9a18df571a2cf558e47c87846a595eabbac015db`: push Tests #1686 (run 53210556801) pending and push CI #1686 (run 53210556962) queued; no PR-event runs returned. This did not validate the new Supreme Court batch.
 - PR #14 remains open/unmerged; a CRS research comment was added (comment 8292655383). The PR description is too large to replace safely. This diary update advances the branch; poll the new exact head and add a PR conversation comment. No merge authorised.
+
+
+## Exact-head workflow checkpoint — U.S. Supreme Court reports audit — 2027-01-01
+- Research head before this checkpoint: `71e4735af4a7182c1a28034b307385dc52b0a14e`. Compared with main `18507ea19e5125c1e0ca87d403cd44864e35bd89`: 526 commits ahead, zero behind, 127 changed paths; all are under `docs/**` plus root `memory.txt`. PR #14 remains OPEN and UNMERGED.
+- Exact-head push CI #1692 (run 53210659530) and push Tests #1692 (run 53210659423) were queued/pending. PR CI #1693 (run 53210664308) and PR Tests #1693 (run 53210664263) were queued. No current-head check was complete; no pass is claimed.
+- PR conversation comments record the last two batches: CRS Reports comment 8292655383 and United States Reports comment 8292671543. The Congressional Record batch is comment 8292641664. The PR body remains too large to replace without truncation.
+- This checkpoint advances the branch; poll the new exact SHA. Documentation-only; no local tests run. No sources approved or acquired, no data downloaded/sampled/processed/split-assigned, and no model/tokenizer/app/training/evaluation/infrastructure changes. No merge authorised.
