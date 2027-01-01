@@ -1488,3 +1488,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated readiness audit, pilot validation specification, research index, rights-register section 349 and root memory. No dataset/export/sample acquired or processed; no source approved or split-assigned. Documentation-only; no local tests run.
 - Before this batch, exact PR #14 head `aab9e61d6f871e1d709a191a61f7c8d8356d4c1a`: push CI #1559 all three Python 3.11–3.13 quality/build jobs passed; PR CI #1560 had not yet been polled to completion. Push Tests #1559 job details were unavailable; PR Tests #1560 had all three Ubuntu jobs passed and all three Windows jobs in progress. These results validate the previous head only.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Phase 3 Tatoeba source-code audit progress checkpoint — 2027-01-01
+- Completed four source-level follow-ups against the pinned official Tatoeba/tatoeba2 `dev` commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`: (1) API language-code schema and Tatoeba exceptions; (2) nullable `sentences.lang` plus raw `\\N`/empty handling in `docs/cron/export.sh`; (3) text storage as `varbinary(1500)` and non-unique `(text(767), lang)` index; (4) omitted source hash/owner/creation/review fields in the four-column CC0 export.
+- Updated and fetched back the Tatoeba readiness audit, pilot validation specification, research index, rights-register section 349 and this memory file for each batch. The candidate remains CONDITIONAL; no source approved.
+- No dataset/export/sample/record downloaded, copied, sampled or processed. No API/bucket request, account, contributor permission request, licence acceptance, contact, contract or payment. No split assignment. Documentation-only; no local tests run.
+- Current PR #14 branch head before this checkpoint: `632ef7263c5b716589a4dc8d51dbf3247d9f7e3c`; 439 commits ahead, zero behind; 113 changed files, documentation/root memory only. PR remains open and unmerged; no merge is authorised.
+- Exact-head checks at last poll: push CI #1565 passed all three Python 3.11–3.13 quality/build jobs; push Tests #1565 pending; PR CI #1566 pending; PR Tests #1566 in progress. Do not treat test matrix as passed until all six Ubuntu/Windows × Python 3.11–3.13 jobs finish successfully.
+- Next: continue Phase 3 rights/provenance research, monitor exact-head CI/Tests, and keep Tatoeba acquisition/processing blocked pending explicit approval.
