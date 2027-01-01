@@ -809,3 +809,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, transcripts, metadata, audio or samples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No terms were accepted or access requests made. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
 - Documentation-only; no local tests were run. Audit file and index entry are committed; fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Verification checkpoint — 2027-01-01 (speech research batches 266–281)
+
+- Completed two additional documentation-only research batches: speech-transcript corpora (sections 266–276) and multilingual speech-translation/meeting corpora (sections 277–281).
+- Fetched back both new audit files and verified all expected numbered sections and source names. Fetched back `docs/dataset-research.md` and verified both index entries. Fetched back root `memory.txt` and verified both dated diary entries.
+- PR #14 description updated with both batches. Latest head at checkpoint: `f64bee78674b883b94040a65991e7cfea9a5d720`; base SHA remains `18507ea19e5125c1e0ca87d403cd44864e35bd89`; compare showed 259 commits ahead, 0 behind and 85 changed paths, all under `docs/` or root `memory.txt`.
+- Exact-head push CI run #1261 (ID `53165159736`) is in progress and Tests run #1261 (ID `53165159698`) is queued. Neither is yet a pass. Previous head's CI #1256 passed, but its Tests run was still in progress at the last poll; it does not replace checks for the current head.
+- No local tests were run because all changes are documentation/research only. No dataset data was downloaded, copied, sampled, processed, approved or assigned to any split. No gated terms were accepted, permissions requested, agreements entered or payments made. No model, tokenizer, app, training configuration, evaluation material or infrastructure changed.
+- PR #14 remains open and unmerged. No merge is authorised.
