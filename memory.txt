@@ -1513,3 +1513,9 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Investigated an apparent compare-API anomaly: 24 entries in the compare result showed zero additions/deletions, including recently added docs and memory. Direct fetch confirmed the USGS audit and other sampled files contain full content; fetching the PR patch for the USGS audit returned its full 42-line addition. Treat zero stats as compare metadata anomaly/truncated stats, not empty files. No evidence of zero-byte files in the sampled set.
 - Root memory was appended and must be fetched back for verification. No local tests run; no source downloaded, copied, sampled, processed, approved or split-assigned. No training or model change.
 - No merge or close authorised. Next: complete any remaining source audit / PR review work while preserving the no-acquisition and no-merge constraints.
+
+## Post-diary commit status correction — 2027-01-01
+- The preceding diff-review diary entry was committed as `fe52eb0968a0770b18a83891bec5b6270c9d03d4`, which advanced PR #14 from `3c063deeebb43da8625d6fbd404219ff6baa35d2`. The four successful workflow runs #1572/#1573 validate the preceding head `3c063...`, not the new memory commit.
+- Current PR head at this entry: `fe52eb0968a0770b18a83891bec5b6270c9d03d4`; PR #14 remains open and unmerged, 445 commits ahead, 114 changed files. Fresh exact-head runs #1574 (push Tests in progress, push CI queued) and #1575 (PR CI and Tests queued) have appeared; no exact-head pass is claimed.
+- Root memory was fetched back from GitHub; this entry is the correction to the prior line that said the diary was still awaiting fetch-back. No further repository file edits are planned in this session so that checks can run against a stable head.
+- No dataset acquisition, processing, approval or split assignment; no training/model/app/infrastructure change. No merge authorised.
