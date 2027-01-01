@@ -336,3 +336,10 @@ Primary-source review of the TCP FAQ, release lists and capture specifications r
 - Underlying chart data is HOLD by default because most series are supplied by third parties. Review each provider's rights independently; OWID-created/processed data still needs item-level metadata and attribution checks. Respect documented non-redistributable responses.
 - Current OWID Grapher source code is not generally reusable without prior written permission and is excluded from this corpus.
 - No page, chart, API response or dataset acquired, copied or processed; no source approved or split-assigned. Full audit: docs/dataset-our-world-in-data-rights-audit-2027-01-01.md.
+
+## 363. NLM LitArch Open Access subset — 2027-01-01
+
+- **Disposition: CONDITIONAL by exact file and licence.** Inclusion in the NLM LitArch OA subset is not blanket commercial-training permission. NLM says each work has its own licence terms; its submission guidance explicitly recognises NC and ND restrictions.
+- NLM identifies its FTP service as the only permitted automated retrieval route for the OA subset. Its TXT/CSV file list provides title, publisher, publication date, Bookshelf ID, archive path and last-updated time, but not a substitute for per-file rights review.
+- Preserve and cross-check XML/PDF licence statements and URIs, BITS/NXML structure, title/version metadata and checksums. Exclude third-party images/components unless separately cleared; screen clinical currency and personal information. U.S. public-domain status does not settle UK territorial treatment.
+- No file list, archive, book, XML, PDF, image or data was downloaded or processed; no source approved or split-assigned. Detailed audit: docs/dataset-scholarly-metadata-registries-rights-audit-2027-01-01.md, section 237.
