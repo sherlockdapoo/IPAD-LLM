@@ -224,3 +224,6 @@
 
 
 | 367 | UK devolved executive publications and open-data rights | CONDITIONAL — exact authority/item Crown/OGL text; portals and mixed-rights platforms separate | Scottish Government and Welsh Government have OGL publication defaults with stated exceptions; NIO and NI Executive notices apply only to their own Crown material and preserve third-party rights. Hwb is mixed-rights/HOLD. OpenDataNI and Data about Scotland are separate dataset-level licensing surfaces, not blanket narrative licences. Verify department, item, language/version, attribution, third-party and privacy scope. |
+
+
+| 368 | UK Environment Agency publications, research and environmental information | CONDITIONAL — exact Agency-authored/Crown narrative with item-level OGL; data/registers separate | Publication scheme is discovery/access, not a blanket licence. Defra DSP OGL default is subject to dataset metadata, supporting information, third-party rights and separate service terms. Conditional Licence registers may impose personal/internal, one-year or contract-only conditions; OGL excludes personal data. Keep structured environmental data separate; screen OS/Natural England/UKCEH/consultant components and commissioned reports. No complete bulk narrative inventory established. |
