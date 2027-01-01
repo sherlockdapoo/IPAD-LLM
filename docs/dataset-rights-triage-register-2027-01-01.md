@@ -1,7 +1,7 @@
 # Dataset rights triage register
 
 **As of:** 2027-01-01  
-**Coverage:** New rights audits, sections 282–349, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
+**Coverage:** New rights audits, sections 282–352, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
 **Purpose:** Consolidate screening outcomes so future dataset work does not mistake a promising source, mirror licence tag or research note for acquisition approval.
 
 > **Important:** Every status below is preliminary rights/provenance screening, not legal clearance or permission to acquire, process or train. No source in this register has been approved for acquisition or model use.
@@ -110,7 +110,7 @@
 
 ## Current outcome
 
-- No source in sections 282–349 is approved for acquisition or training.
+- No source in sections 282–352 is approved for acquisition or training.
 - No datasets or metadata were downloaded, copied, sampled, processed or assigned to any split.
 - No access terms, gated agreements, licences or contracts were accepted.
 - No permissions were requested and no payments made.
@@ -157,3 +157,12 @@
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
 | 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; do not mix general CC BY 2.0 FR sentences, translations or audio. Pin weekly snapshot; privacy/safety/quality and language-scope checks remain. |
+
+
+## Public-domain book collections and open textbooks
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 350 | Standard Ebooks | CONDITIONAL per-work | Project's collection policy is based on US public-domain status; verify UK public-domain status for each original work and separately assess translations, annotations, illustrations and editorial contributions. |
+| 351 | Project Gutenberg | HOLD | US public-domain status does not establish UK status; per-work rights, trademark/package terms and authorised bulk-access route need review. Main website restricts automated access. |
+| 352 | OpenStax textbooks | EXCLUDE unless separate commercial grant | CC BY-NC-SA 4.0 NonCommercial restriction; obtain a separate written grant covering intended training/use/distribution before reconsideration. |
