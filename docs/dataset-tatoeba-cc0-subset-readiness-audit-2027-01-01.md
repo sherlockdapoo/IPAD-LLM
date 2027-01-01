@@ -91,6 +91,14 @@ Important limitation: the same repository's `docs/database/tables/sentences.sql`
 
 The implementation confirms the published four-column schema and CC0 licence filter, but it cannot prove that a contributor correctly held all rights or that a sentence was genuinely original. It is a description of Tatoeba's export implementation at the pinned source revision, not an independent audit of the live database or a guarantee that the production export currently matches that code. Before any separately approved acquisition, recheck the source revision and compare the exact downloaded file's schema and licence scope against the current official page. Keep the source CONDITIONAL.
 
+
+Official implementation references (pinned to Tatoeba `dev` commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`):
+- [Weekly export SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql) — CC0 filter and four selected columns.
+- [Sentence table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql) — `correctness` field comment and licence enum.
+- [Sentences table model](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Model/Table/SentencesTable.php) — correctness bounds and licence validation.
+- [Downloads template](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/templates/Pages/downloads.php) — public CC0 export description and field layout.
+
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
