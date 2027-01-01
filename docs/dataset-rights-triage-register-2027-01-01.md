@@ -180,7 +180,7 @@
 
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
-| 355 | legislation.gov.uk statutory text | CONDITIONAL — high-priority structured-text candidate | OGL v3.0 except where otherwise stated; exclude or separately license EUR-Lex-derived and third-party material, screen personal data, preserve Westlaw/BHO attributions, distinguish versions and use official bulk/feed route rather than large one-off crawl. |
+| 355 | legislation.gov.uk statutory text | CONDITIONAL — high-priority structured-text candidate | Partial, multi-source corpus; OGL v3.0 except where otherwise stated; exclude or separately license EUR-Lex-derived and third-party material, exclude personal data, preserve Westlaw/BHO attributions, distinguish item/version/extent/language and unapplied effects, account for historic OCR/PDF gaps and Publication Log gaps, and resolve conflicting 1,500/3,000 requests-per-5-minute policy pages before any API/bulk access. |
 
 
 ## Wikimedia text dumps
