@@ -221,3 +221,6 @@
 
 
 | 366 | UK Department for Transport (DfT) research, publications and transport text | CONDITIONAL — exact DfT-owned/Crown/OGL narrative; external research rights checked separately | DfT publication scheme expressly permits reuse of DfT content under OGL but is a class description, not a full item inventory; sensitive commercial/personal, security and legal-advice material excluded. DfT commissions external research and agencies publish their own research, so verify copyright ownership and each report notice. Keep STATS19/open transport datasets separate; only released open subset is a future structured-data candidate. |
+
+
+| 367 | UK devolved executive publications and open-data rights | CONDITIONAL — exact authority/item Crown/OGL text; portals and mixed-rights platforms separate | Scottish Government and Welsh Government have OGL publication defaults with stated exceptions; NIO and NI Executive notices apply only to their own Crown material and preserve third-party rights. Hwb is mixed-rights/HOLD. OpenDataNI and Data about Scotland are separate dataset-level licensing surfaces, not blanket narrative licences. Verify department, item, language/version, attribution, third-party and privacy scope. |
