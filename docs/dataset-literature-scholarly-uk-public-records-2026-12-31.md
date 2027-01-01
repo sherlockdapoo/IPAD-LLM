@@ -84,3 +84,38 @@ If the user later authorises a bounded pilot, begin with a named subcollection a
 - Library of Congress, [Selected Datasets — Rights and Access](https://www.loc.gov/collections/selected-datasets/about-this-collection/rights-and-access/).
 
 Desk research only: no LoC package, text, image, metadata, MARC file or API response was downloaded or sampled. No source was approved, processed or split-assigned; no rights-holder contact, account, licence acceptance or permission request occurred.
+
+## 31. Europeana current rights-statement taxonomy and metadata reuse recheck (2027-01-01)
+
+**Disposition unchanged: CONDITIONAL for Europeana metadata; digital objects only by exact rights statement and provider evidence.** This update checked the current Terms of Use and Europeana Knowledge Base's accepted-rights list (page updated 18 August 2026). It sharpens the implementation gate rather than approving the aggregator or any underlying collection.
+
+### 31.1 Metadata is CC0, but the reuse guidelines add attribution and update expectations
+
+Europeana's Terms of Use state that all metadata available on europeana.eu is under CC0 1.0. The separate metadata Usage Guidelines explicitly say they are goodwill guidelines rather than a legal contract, but request attribution to both the supplying institution and all contributing aggregators, including Europeana; preservation of CC0 links; disclosure of metadata modifications; and making metadata plus improvements available under the same unrestricted terms. They also warn that metadata is dynamic and recommend using the API or implementing an update mechanism. The project should therefore preserve source/provider/aggregator provenance, CC0 URI, retrieval timestamp, source record link and transformation history, and should not imply institutional endorsement or claim exclusive rights over the metadata.
+
+### 31.2 The 14 accepted object rights values are not interchangeable
+
+Europeana's accepted-rights page (updated 18 August 2026) lists 14 standardised values: six Creative Commons licences, two Creative Commons public-domain tools and six Rights Statements Consortium (RSC) statements. The distinction is critical:
+
+- **CC0 1.0:** the clearest reuse route where validly applied by the rights holder/authorised provider to the exact digital object. Preserve the URI and provider attribution.
+- **Public Domain Mark (PDM):** indicates the work is believed to be out of copyright worldwide; it is a status mark, not a licence grant. Independently verify territorial status and any non-copyright restrictions.
+- **CC BY:** commercial reuse and adaptation are allowed subject to attribution and licence conditions; retain creator, provider, source URL and exact licence version.
+- **CC BY-SA:** commercial reuse/adaptation is allowed but adaptations must be shared under the same licence. Do not assume the relationship between model training, model weights and ShareAlike is settled; keep on HOLD pending legal interpretation of the intended training and checkpoint-distribution use.
+- **CC BY-ND:** permits redistribution, including commercial redistribution, only without alterations. Do not treat it as a training-text permission for a pipeline that normalises, segments, tokenises or otherwise transforms the work; exclude unless counsel establishes that the precise proposed acts are permitted.
+- **CC BY-NC and NC variants:** non-commercial restrictions conflict with the project's commercial-capable downstream policy; exclude.
+- **RSC rights statements are not licences.** They describe rights status and constraints; they do not themselves grant a general reuse permission. InC requires additional rights-holder permission; InC-EDU is education-only; NoC-NC records a contractual non-commercial restriction on a public-domain work; NoC-OKLR records another known legal restriction; orphan-work and unknown-status labels do not independently grant reuse. Treat all RSC statements as HOLD unless a separate applicable legal basis or permission is established.
+
+### 31.3 Operational controls
+
+Europeana's Terms say it is not the copyright owner of metadata, digital objects or digitised heritage objects supplied by partners and cannot guarantee that the provider-supplied rights information is always correct. API object URLs and thumbnails must be used according to the `edm:rights` value associated with the object; if that field is missing, the terms direct users to applicable copyright law or the provider's website. The terms also allow Europeana to remove metadata/thumbnails and require users to cease use on request. For any future approved metadata-only use, retain the exact record and provider identifiers, `edm:rights` URI and label, provider rights page, aggregator provenance, metadata snapshot date and update strategy. Never infer object rights from a CC0 metadata record.
+
+Europeana blog and exhibition texts are separately licensed CC BY-SA unless stated otherwise, while images/media are marked individually. They are not part of the general CC0 metadata grant and should not be folded into a metadata extraction.
+
+### Official sources rechecked
+
+- Europeana, [Terms of Use](https://www.europeana.eu/en/rights/terms-of-use), especially metadata/digital objects, provider responsibility and API object URLs.
+- Europeana, [Usage Guidelines for Metadata](https://www.europeana.eu/en/rights/usage-guidelines-for-metadata), including source attribution, dynamic metadata and same-terms sharing of improvements.
+- Europeana Knowledge Base, [Accepted rights statements and URIs](https://europeana.atlassian.net/wiki/spaces/EF/pages/1503756289), updated 18 August 2026.
+- Europeana PRO, [Guidelines for sharing content online](https://pro.europeana.eu/post/recommendations-about-sharing-content-online-for-professionals), updated 22 April 2026.
+
+No Europeana API request, account/key creation, metadata export, object download, scrape or sample occurred. No source was approved or split-assigned; no permission request or licence acceptance was made.
