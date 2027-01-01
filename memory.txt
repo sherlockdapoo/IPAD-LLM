@@ -1407,3 +1407,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - The current CC0 export's displayed language list includes Arabic, Berber and Odia, which also appear by name in Tatoeba's exception list, as well as “Unknown language”. The export page does not expose exact codes beside those names in its prose, so code-to-name mappings must be verified from an approved snapshot. Do not treat Toki Pona as a legacy exception based on the reviewed exception list.
 - Corrected the CC0 readiness audit, pilot validation specification, research index and rights-register section 349 to remove the inaccurate/narrow exception wording and require explicit per-value verification. The source remains CONDITIONAL.
 - No Tatoeba export or sample downloaded, copied or processed; no source approved or split-assigned. Documentation-only; no local tests run.
+
+
+## legislation.gov.uk bulk endpoint connectivity attempt — 2027-01-01
+- After confirming AWS S3 website endpoints are HTTP-only, attempted to retrieve the canonical legislation bulk endpoint over HTTP to inspect only its root index (no dataset payload).
+- The research browser had previously upgraded the HTTP URL to HTTPS, which AWS does not support for S3 website endpoints. A separate Python HTTP retrieval attempt failed during DNS resolution with `Temporary failure in name resolution`; the container download attempt also failed without returning an HTTP status.
+- No HTTP response was obtained; this is a research-runtime network/DNS limitation, not evidence that the bucket is offline. No successful index, bucket listing, archive or dataset-file retrieval occurred. Operational availability, freshness and inventory remain unverified.
+- Updated section 160 and the research index to record the failed verification attempt accurately. No data acquired or processed; no source approved or split-assigned. Documentation-only; no local tests run.
