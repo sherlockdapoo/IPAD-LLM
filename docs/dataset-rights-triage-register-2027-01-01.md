@@ -212,3 +212,6 @@
 
 
 | 363 | IMF current policy/data terms (follow-up to section 96) | EXCLUDE publications; HOLD statistical data for training absent explicit ML permission | IMF's current policy expressly prohibits LLM training on IMF Content/Sites without explicit permission and prohibits automated bulk download without permission. Statistical data has a separate reuse clause but commercial reuse requires permission and general terms continue to apply; HOLD all IMF data for training absent explicit ML permission. Third-party material requires independent clearance. Follow-up is incorporated in docs/dataset-un-imf-wto-rights-audit-2027-01-01.md. |
+
+
+| 364 | UK Health and Safety Executive (HSE) publications and research text | CONDITIONAL — high-priority bounded Crown/OGL candidate | Exact HSE-authored/Crown-owned items may be screened under OGL; HSE-led peer-reviewed articles require publisher-level CC BY verification. HSE Books' Law Poster suite and Accident Book are excluded; multimedia/consortium works, logos and third-party media are not cleared. Preserve item/version/rights evidence and review ML/weights scope. No complete bulk full-text inventory established. |
