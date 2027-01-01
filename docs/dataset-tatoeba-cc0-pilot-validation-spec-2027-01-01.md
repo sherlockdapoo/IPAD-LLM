@@ -20,7 +20,7 @@ The official Downloads page currently states that weekly exports are updated eve
 
 `Sentence id [tab] Lang [tab] Text [tab] Date last modified`
 
-The page's general Sentences section explicitly describes its language field as ISO 639-3; the CC0 section lists the `Lang` field but does not separately specify its code standard. Therefore, do not silently assume the CC0 export uses ISO 639-3. On a future, separately approved acquisition, validate the actual values against an identified language-code reference and record any exceptions.
+The page's general Sentences section explicitly describes its language field as ISO 639-3; the CC0 section lists the Lang field but does not separately specify its code standard. Tatoeba's language-request policy says newly supported corpus languages normally use individual-language ISO 639-3 codes, but it explicitly preserves legacy exceptions; its exceptions article documents historical non-standard cases, and the current CC0 language list includes Toki Pona and “Unknown language”. Therefore, ISO 639-3 is the normal policy, not a guarantee that every CC0 Lang value is a valid current ISO 639-3 identifier. On a future, separately approved acquisition, preserve raw values and validate each against a pinned reference, recording standard codes, documented legacy exceptions, unknown/unresolved values and macrolanguage issues separately. Do not silently normalise or discard exceptions.
 
 The official page renders the current CC0 filename dynamically. The exact filename, snapshot date, file size and checksum are therefore **not established by this research-only review**. Capture them from the page and downloaded file only if acquisition is separately approved. Never guess a filename or reuse a stale snapshot.
 
@@ -168,7 +168,7 @@ A future pilot can be proposed for approval only when all of the following are e
 - [ ] Current rights pages reviewed and evidence retained.
 - [ ] Exact language allowlist approved.
 - [ ] Schema and file-integrity checks pass with reconciled counts.
-- [ ] Language-code and date-format policies are documented.
+- [ ] Language-code and date-format policies are documented, with raw Lang values preserved and exceptions reported.
 - [ ] Privacy and age-appropriate safety filters are documented and reviewed.
 - [ ] Quality, duplicate and representativeness reports are available.
 - [ ] Source IDs and provenance manifest are complete.
@@ -182,6 +182,8 @@ Until those gates are met, disposition remains **CONDITIONAL — research candid
 ## Primary sources
 
 - Tatoeba, [Downloads](https://tatoeba.org/en/downloads) — weekly schedule, export distinction and documented CC0 schema.
+- Tatoeba, [Language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request) — normal ISO 639-3 policy for newly supported individual languages, with legacy exceptions.
+- Tatoeba, [Language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) — legacy exceptions and policy history.
 - Tatoeba, [How to contribute under CC0](https://en.wiki.tatoeba.org/articles/show/cc0-contributions) — explicit CC0 choice and original-sentence restriction.
 - Tatoeba, [Terms of Use](https://tatoeba.org/en/terms_of_use) — contributor responsibility, content-quality limitations, privacy and reuse terms.
 
