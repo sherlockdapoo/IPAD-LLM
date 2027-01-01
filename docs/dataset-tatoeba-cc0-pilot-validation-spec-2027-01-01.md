@@ -58,7 +58,7 @@ Before acquisition, the project owner must choose an explicit language allowlist
 
 For an approved snapshot:
 - preserve the original `Lang` value exactly, including null/empty distinctions where the file format exposes them;
-- classify SQL NULL, an empty field, literal placeholder values and non-empty codes separately; the source `sentences.lang` column is nullable and the CC0 SQL does not filter nulls;
+- classify the raw MySQL `\\N` null marker, an empty field, literal placeholder values and non-empty codes separately; the source `sentences.lang` column is nullable and the CC0 SQL does not filter nulls;
 - do not infer a missing language from sentence text or silently convert null/empty values to an `unknown` code;
 - because the source helper only documents field order and does not prove SQL-NULL serialisation, verify this behaviour against an approved export fixture before defining parser semantics;
 - validate each value against a pinned ISO 639-3 registry and a separately versioned Tatoeba exception mapping;
