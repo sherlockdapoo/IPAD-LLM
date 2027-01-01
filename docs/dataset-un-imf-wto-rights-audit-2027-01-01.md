@@ -48,6 +48,17 @@ Before any acquisition:
 Primary evidence:
 - [IMF — Copyright and Usage](https://www.imf.org/en/about/copyright-and-terms)
 
+
+### IMF current policy and statistical-data terms recheck — 2027-01-01
+
+The current IMF Copyright and Usage page was re-opened for a focused distinction between publications and statistical data. Its general content terms limit ordinary non-systematic downloading/printing to personal, non-commercial use; systematic copying/downloading and substantial reuse require written permission. Its fair-use limit is the lesser of 1,000 words or one-quarter of a source and is expressly framed for non-commercial purposes. The current page separately and expressly prohibits automated bulk download without explicit permission and use of IMF Content or Sites for LLM training without explicit permission.
+
+IMF statistical data has a separate reuse clause permitting specified extraction, copying, derivative works, publication and distribution subject to accurate attribution, integrity and transformation-disclosure conditions. However, the same page says the general terms continue to apply and says potential commercial reuse of IMF Data requires permission. The broad LLM-training prohibition is stated for IMF Content and Sites. Therefore the data-specific reuse clause is **not** treated as an LLM-training grant: IMF statistical datasets remain HOLD for training absent explicit permission covering that use. Keep structured data distinct from prose.
+
+The eLibrary FAQ says IMF content is not public domain and disallows commercial or systematic distribution under ordinary user rights. Its publication archive and PDF/ePub download facilities describe access formats, not a bulk training licence. No complete machine-readable full-text inventory, reproducible English-only snapshot, permitted bulk training export, corpus count or token count was established from the reviewed pages. IMF disclaimers also warn that third-party content may not be owned or controlled by the IMF; those components need independent clearance.
+
+Official pages rechecked: [IMF Copyright and Usage](https://www.imf.org/en/About/copyright-and-terms), [IMF eLibrary FAQ](https://www.elibrary.imf.org/page/Frequently%20Asked%20Questions%20%20%20%20%20/frequently-asked-questions-), [IMF eLibrary startup guide](https://www.elibrary.imf.org/page/72), and [IMF eLibrary Rights and Permissions](https://www.elibrary.imf.org/page/53). No account, API, download, scrape, export, sample, contact or permission request occurred.
+
 ## 97. World Trade Organization (WTO) official documents and publications — CONDITIONAL / HOLD by material class
 
 The WTO copyright and permissions page states that unrestricted official WTO documents and legal texts are free for public use. It separately states that other material, including official publications, may be reproduced for non-commercial purposes with attribution and notice to the WTO, and that commercial use of website materials requires written permission. The WTO logo is a registered trademark and is outside any general text-reuse assumption.
