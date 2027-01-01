@@ -225,3 +225,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No CDC, MedlinePlus, EPA or other dataset payloads were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed. No local tests were run.
 - PR #14 remains open and unmerged. At the latest check it was mergeable, 120 commits ahead of main and zero behind, with 45 changed files; the compare inventory contains documentation and `memory.txt` only. No merge is authorised.
 - The current audit/index head is `e5328d382aeef289a6d1b3e7317c97a43698b4d7`. This diary append will create another head; poll its fresh push and pull-request CI/test runs before claiming the new head is validated.
+
+
+[2027-01-01] — Phase 3 UK public-sector, legislation and parliamentary text rights audit
+
+- Began by checking PR #14 head `e2f3570229357767d5c0e91c24d6c39a9e7cc535`. Its push and pull_request CI and test workflows all completed successfully: 4 runs, 18/18 jobs successful. Push CI #1007: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131881522; push Tests #1007: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131881582; PR CI #1008: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131885538; PR Tests #1008: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131885513.
+- Added `docs/dataset-uk-public-sector-legislation-parliament-rights-audit-2027-01-01.md` (commit `18951faa60de185a987844f884b07e17b93901fe`), covering sections 103–105:
+  - UK public-sector information under OGL v3.0: CONDITIONAL by exact item and rights holder; commercial reuse and adaptation are permitted under the licence, but source attribution is required and personal data, third-party material and bespoke/non-commercial items are not cleared.
+  - Legislation.gov.uk: CONDITIONAL; OGL v3.0 is stated to cover the content, but EUR-Lex-derived material has dual-licence and attribution requirements, and Westlaw-contributed historical versions need their own provenance/attribution marker. Preserve legal version/as-at status and amendment lineage.
+  - UK Parliament OPL v3.0: CONDITIONAL for exact covered text with attribution, personal-data and third-party exclusions; exclude stated audio/video, photography, archives and heritage material.
+- Official source review included The National Archives OGL v3.0 and exceptions guidance, legislation.gov.uk reuse documentation, and UK Parliament's OPL and copyright exclusions pages. Web evidence was checked against the primary sources; no blanket site-wide clearance was assumed.
+- Indexed the audit in `docs/dataset-research.md` (commit `eeb622bad96789c1296e4f3037da89f06905153b`). The audit and index were fetched back from the PR branch and verified; section 105 and the index entry are present.
+- No UK government, legislation or parliamentary corpus data was downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed. No local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. The documentation/index changes are limited to research records; check current PR metadata and CI after this diary commit.
+- This append preserves the entire previous root-level `memory.txt` and records this continuation chronologically.
