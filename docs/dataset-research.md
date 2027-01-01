@@ -1004,3 +1004,10 @@ Full audit: [Marine Directorate data and publications rights audit](dataset-scot
 **CONDITIONAL — exact BODC records explicitly marked Open Data under OGL; hold or exclude restricted and mixed-rights holdings.** BODC's deposit conditions require depositor ownership/authority and grant BODC a non-exclusive, perpetual dissemination licence that may include commercial use; Open Data are published with an appropriate OGL statement. This does not mean all legacy holdings are open. Other BODC licences may limit use to academic research, require commercial permission/fees, prohibit third-party redistribution or internet use, or impose royalties. Audiovisual data are academic-only under fair dealing unless an express rights waiver applies. Preserve DOI, originator, funder, licence and processing provenance.
 
 Full audit: [BODC marine data rights audit](dataset-uk-british-oceanographic-data-centre-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 NERC Environmental Data Service and environmental data rights audit
+
+**CONDITIONAL — high-priority umbrella discovery source; exact dataset Use Constraints control.** NERC EDS spans five specialist centres across marine, atmosphere/Earth observation, geoscience, polar, and terrestrial/freshwater data. EDS reuse FAQs state OGL v3.0 as the NERC dataset default, allowing commercial reuse with attribution, unless a different licence is specified in the record's Use Constraints. The NERC policy requires open availability within two years for NERC-funded data, but third-party rights, EIR exceptions, embargoes and special access conditions remain. NERC information products (e.g. tidal predictions and land-cover maps) are distinct from raw environmental data and may carry charges/restrictive terms. UKRI's new Research Data Policy was published in October 2026 but applies only to in-scope funding opportunities launched on/after 1 April 2027.
+
+Full audit: [NERC EDS environmental data rights audit](dataset-uk-nerc-environmental-data-service-rights-audit-2027-01-01.md).
