@@ -1,7 +1,7 @@
 # Dataset rights triage register
 
 **As of:** 2027-01-01  
-**Coverage:** New rights audits, sections 282–324, across code, mathematics, instruction/chat and preference corpora.  
+**Coverage:** New rights audits, sections 282–327, across code, mathematics, instruction/chat and preference corpora.  
 **Purpose:** Consolidate screening outcomes so future dataset work does not mistake a promising source, mirror licence tag or research note for acquisition approval.
 
 > **Important:** Every status below is preliminary rights/provenance screening, not legal clearance or permission to acquire, process or train. No source in this register has been approved for acquisition or model use.
@@ -86,9 +86,13 @@
 6. **Privacy and safety:** Real-user conversations and preference corpora require separate consent, minimisation, deletion-propagation and safety reviews; do not ingest them by default.
 7. **Acquisition approval:** No download, access request, licence acceptance, permission request, processing, manifest assignment or training may occur until the user explicitly authorises the specific source and scope.
 
+| 325 | Skywork Reward Preference 80K v0.1/v0.2 | HOLD — future reward-model research only | No dataset licence in reviewed cards; v0.1 has RewardBench overlap; v0.2 removes 4,957 pairs but still inherits HelpSteer2/OffsetBias/WildGuard/Magpie source restrictions. |
+| 326 | OffsetBias | CONDITIONAL/HOLD — evaluator/reward-model use only | BSD-3-Clause tag, but prompt sources (Alpaca, UltraChat, Evol-Instruct, FLAN) and GPT-3.5/GPT-4/Claude 3 Opus output terms need review. |
+| 327 | RewardBench | CONDITIONAL/HOLD — protected evaluation only | ODC-BY; review each upstream benchmark component; keep all raw/filtered prompts and answers outside training, tokenizer and synthetic-data paths. |
+
 ## Current outcome
 
-- No source in sections 282–324 is approved for acquisition or training.
+- No source in sections 282–327 is approved for acquisition or training.
 - No datasets or metadata were downloaded, copied, sampled, processed or assigned to any split.
 - No access terms, gated agreements, licences or contracts were accepted.
 - No permissions were requested and no payments made.
