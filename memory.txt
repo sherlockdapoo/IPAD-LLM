@@ -1220,3 +1220,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Latest verified head before this checkpoint: `6a43a36277e3960a540302829b226c236dd8cee0`; compare reported 338 commits ahead and zero behind `main`, 106 changed paths, all under `docs/` or root `memory.txt`.
 - Previous head `44b3267904453da24d8e5b8c242869fc7b36edc5` passed push CI/Tests #1404 and PR CI/Tests #1405. No workflow runs for the new exact head were returned at the latest poll. This diary append creates another head and requires fresh checks.
 - PR #14 remains open and unmerged. No merge is authorised. No dataset content acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+
+
+## 2027-01-01 UK Parliamentary records / OPL rights audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Re-polled exact preceding head `31346b8410624d0c68021fbd114313db65e41dac`: push CI #1408 and Tests #1408 passed; PR CI #1409 and Tests #1409 passed. All four workflows completed successfully for that preceding head, not the new commits below.
+- Added `docs/dataset-uk-parliamentary-records-open-parliament-licence-audit-2027-01-01.md`, section 154.
+- UK Parliament Open Parliament Licence v3.0 grants worldwide, royalty-free, perpetual, non-exclusive rights and permits commercial use/adaptation with attribution. However, it expressly excludes personal data and third-party rights Parliament cannot license. Exact record/dataset coverage must be confirmed; API availability alone is not a licence.
+- Contemporary OPL-labelled parliamentary text/Hansard: HOLD pending record-level licence scope, privacy and third-party screening. Historic Hansard archive: separate HOLD because its landing page says all Parliamentary copyrights are reserved; do not infer OPL coverage.
+- Added the audit to `docs/dataset-research.md` and extended the consolidated rights register through section 354.
+- Evidence: official OPL v3.0, Parliamentary copyright guidance, Hansard overview, Developer Hub and Historic Hansard API/archive pages. Preliminary screening only, not legal advice or final clearance.
+- No Parliamentary dataset, API records, transcripts, archive files, samples or metadata downloaded, copied, sampled or processed. No access request, licence acceptance, permission request, contract or payment. No source approved or assigned to any split.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
