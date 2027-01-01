@@ -768,3 +768,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No web-corpus data, text records, metadata or samples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No terms were accepted, and no permission request, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
 - Documentation-only; no local tests were run. Index and diary fetch-back verification and PR description update remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Verification checkpoint — 2027-01-01 (research batches 252–265)
+
+- Completed three additional documentation-only research batches: code-generation/software-engineering benchmarks (sections 252–255), international case-law/legal text (sections 256–260), and multilingual web corpora (sections 261–265).
+- Fetched back each of the three new audit files and verified the expected source names and substantive content. Fetched back `docs/dataset-research.md` and confirmed the new index entries. Fetched back this diary after appending the corresponding batch entries.
+- PR #14 description updated with all three research batches. At this checkpoint PR #14 was open and unmerged; branch `phase-3/dataset-discovery-2026-12-31`; latest verified research head before this checkpoint was `70d84820c8acff4b2500dae20f7978e9fad94428`; base `main`; compare showed 252 commits ahead, 0 behind and 83 changed paths, all under `docs/` or root `memory.txt`.
+- PR-event CI run #1250 (ID `53163874192`) and Tests run #1250 (ID `53163874319`) were queued for head `70d84820c8acff4b2500dae20f7978e9fad94428`; these are not passes and are not yet complete. A memory-only commit is being made after this checkpoint, so the exact new head's checks must be polled separately.
+- No local tests were run because all changes are documentation/research only. No dataset data was downloaded, copied, sampled, processed, approved or assigned to any split. No terms were accepted, permissions requested, agreements entered or payments made. No model, tokenizer, app, training configuration, evaluation material or infrastructure changed.
+- PR #14 remains open and unmerged. No merge is authorised.
