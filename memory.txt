@@ -1264,3 +1264,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Latest verified head before this checkpoint: `eede09508cec96581b98b735414a49d522fa0712`; compare reports 348 commits ahead and zero behind `main`, 108 changed paths, all under `docs/` or root `memory.txt`.
 - No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and requires fresh exact-head checks.
 - PR #14 remains open and unmerged. No merge is authorised. No data acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+
+
+## 2027-01-01 Wikimedia / Wikipedia text-dump rights audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Re-polled exact preceding head `59a0c76d349bba61ce5014e468856d223c37e37b`: PR CI #1429 and PR Tests #1429 completed successfully. Push CI #1428 and push Tests #1428 were still pending at the poll. The PR workflow results are successful; do not claim push workflows completed.
+- Added `docs/dataset-wikimedia-wikipedia-dumps-rights-audit-2027-01-01.md`, section 156.
+- Wikimedia's default text contributor terms use CC BY-SA 4.0 and GFDL; commercial reuse is allowed subject to conditions. Attribution and ShareAlike obligations are material; page-level imported text may carry different licence terms. Whether training, weights, outputs or distribution trigger obligations remains unresolved. Disposition: HOLD pending qualified legal review and explicit project acceptance.
+- Public dumps are monthly but described by Wikimedia as not backups, consistent or complete. The official dump page flags January 2027 export transitions; robot policy and June 2026 notice require a valid User-Agent for automated dump downloads. Acquisition must wait until the current supported export route and requirements are verified.
+- Added the audit to `docs/dataset-research.md` and extended the consolidated rights register through section 356.
+- Evidence: Wikimedia Foundation Terms of Use, official Data dumps page, Robot policy and June 2026 User-Agent enforcement notice. Preliminary screening only, not legal advice or final clearance.
+- No Wikimedia dumps, page text, API records, revision histories, samples or metadata downloaded, copied, sampled or processed. No account, API credential, permission request, licence acceptance, contract or payment. No source approved or assigned to any split.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
