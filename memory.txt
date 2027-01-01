@@ -1020,3 +1020,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - All 96 PR changed paths remain under docs/ or root memory.txt; no model, tokenizer, application, dataset payload, training, evaluation or infrastructure files were changed.
 - No dataset was acquired, copied, sampled, processed or assigned to any split. No access terms, permissions, contracts or payments.
 - Documentation-only; no local tests run.
+
+
+## 2027-01-01 Tool-use and software-agent benchmark rights audit
+
+- Continued authorised Phase 3 documentation-only research.
+- Added docs/dataset-tool-use-agent-benchmarks-rights-audit-2027-01-01.md, sections 328–330:
+  - ToolBench: EXCLUDE under current policy pending written clarification of the research/educational-only statement, the conflicting Apache-2.0 declaration and rights for RapidAPI-sourced material and ChatGPT-generated outputs. Upstream public issue #91 records a licence clarification question and a response that did not fully resolve the README/release discrepancy.
+  - API-Bank: HOLD. The reviewed Hugging Face README is only a 21-byte MIT metadata declaration and does not establish that dialogue text, API schemas, examples, expected outputs and bundled code are all covered. Preserve train/evaluation boundaries.
+  - SWE-bench Verified: HOLD for protected evaluation only if content rights are cleared; the official Hub card has no dataset licence declaration. The project code's MIT licence does not automatically relicense user-authored GitHub issue/PR text or every patch/test contribution. Keep the full 500-item benchmark and gold material outside all training, tokenizer, synthetic-data and tuning paths.
+- Added the audit index entry to docs/dataset-research.md.
+- Research used official Hugging Face dataset cards and upstream project documentation, the ToolBench public licence discussion, and the API-Bank/SWE-bench papers. Findings are preliminary screening, not legal advice or final rights clearance.
+- GitHub commits: audit file created in commit 95e67dd19c87c9bcfd1931a40ab8a4c3d035a5cb; index updated in commit 1da46a72d1430b5a0ce6521b6d15d75f07f9b357. This root diary append is the next write; fetch-back verification remains pending.
+- No data, API specifications, issue text, patches or agent traces were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No terms accepted, permissions requested, contracts entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Latest workflow checks were green before these commits; new head checks must be polled after this update.
