@@ -1559,3 +1559,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Added research-index note and source-register entry 362. The audit, index, register and root diary are documentation-only.
 - No article/page download, scrape, API call, chart/data export, permission request, registration, licence acceptance, acquisition, processing or split assignment. No model, tokenizer, application, training, evaluation or infrastructure changes. No local tests run.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+## NLM LitArch Open Access subset audit — 2027-01-01
+- Revisited the existing NCBI Bookshelf entry in the scholarly metadata audit and deepened it with a focused review of the NLM LitArch Open Access subset, official FTP service and file-submission/licence-tagging specifications.
+- Added section 237 to docs/dataset-scholarly-metadata-registries-rights-audit-2027-01-01.md, an index entry to docs/dataset-research.md, and rights-register entry 363 to docs/dataset-source-register.md.
+- Finding: OA-subset membership is not blanket commercial-training permission. NLM says each downloadable file has its own licence; NC/ND or otherwise incompatible terms remain excluded. The official LitArch FTP service is the only permitted automated retrieval route. Its TXT/CSV inventory provides discovery/version fields but not a substitute for per-file licence review. XML/PDF licence statements should be cross-checked; preserve BITS/NXML structure and exclude uncleared third-party components.
+- Future screening must also address clinical currency, superseded guidance, personal/sensitive information and the unresolved UK territorial treatment of U.S. government public-domain works.
+- No FTP listing, archive, book, XML, PDF, image or dataset payload downloaded; no source approved, acquired, sampled, processed or split-assigned; no permission request, registration, licence acceptance or agreement. No model, tokenizer, application, training, evaluation or infrastructure change.
+- Documentation-only; no local tests run. Exact-head CI and test checks for the preceding head 6164bfaa192af4e95d706f0005e9c714f3febd46 were verified successful: push CI #1596 (3/3), push Tests #1596 (6/6), PR CI #1597 (3/3), PR Tests #1597 (6/6). The new documentation commits trigger fresh runs; these prior checks do not validate the new head.
+- PR #14 remains open and unmerged. No merge is authorised.
