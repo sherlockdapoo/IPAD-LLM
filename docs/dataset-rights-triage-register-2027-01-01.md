@@ -1,7 +1,7 @@
 # Dataset rights triage register
 
 **As of:** 2027-01-01  
-**Coverage:** New rights audits, sections 282–356, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
+**Coverage:** New rights audits, sections 282–357, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
 **Purpose:** Consolidate screening outcomes so future dataset work does not mistake a promising source, mirror licence tag or research note for acquisition approval.
 
 > **Important:** Every status below is preliminary rights/provenance screening, not legal clearance or permission to acquire, process or train. No source in this register has been approved for acquisition or model use.
@@ -110,7 +110,7 @@
 
 ## Current outcome
 
-- No source in sections 282–356 is approved for acquisition or training.
+- No source in sections 282–357 is approved for acquisition or training.
 - No datasets or metadata were downloaded, copied, sampled, processed or assigned to any split.
 - No access terms, gated agreements, licences or contracts were accepted.
 - No permissions were requested and no payments made.
@@ -188,3 +188,10 @@
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
 | 356 | Wikipedia / Wikimedia project text dumps | HOLD | CC BY-SA 4.0/GFDL conditions, attribution and ShareAlike; obtain legal review of model training, weights, outputs and distribution before approval. Page-level imported text can have different licences. Confirm current January 2027 export format and User-Agent policy before acquisition. |
+
+
+## EU legal documents
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 357 | EUR-Lex EU legal documents, editorial content and metadata | CONDITIONAL — bounded multilingual legal-text candidate | Legal documents reusable commercially unless otherwise specified; CC BY 4.0 editorial/summaries/consolidated texts; CC0 metadata. Per-document special conditions, third-party/personal data and authoring-institution scope need screening. Bulk in-force legal-acts dump requires EU Login; no registration/download authorised. |
