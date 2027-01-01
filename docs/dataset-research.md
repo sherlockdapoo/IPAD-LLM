@@ -997,3 +997,10 @@ Full audit: [SEPA publications and environmental data rights audit](dataset-scot
 **CONDITIONAL — exact Marine Directorate datasets/publications with item-level OGL or another compatible commercial-capable licence.** Marine Directorate is part of the Scottish Government; Crown copyright material is generally OGL except logos and third-party content. Its DOI-enabled data portal publishes standardised metadata and machine-readable resources, but historical portal material says OGL only “where possible”, so each record's licence controls. Salmon and sea-trout fishery statistics 2023–2025 provide published OGL datasets; selected Scottish Marine and Freshwater Science reports and the 2024–25 science/data annual report carry OGL notices. NMPi map layers need per-layer source/licence checks. FOI/EIR releases may carry non-commercial-only notices; commercial/proprietary source layers and underlying data are not automatically cleared.
 
 Full audit: [Marine Directorate data and publications rights audit](dataset-scotland-marine-directorate-data-publications-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 British Oceanographic Data Centre marine data rights audit
+
+**CONDITIONAL — exact BODC records explicitly marked Open Data under OGL; hold or exclude restricted and mixed-rights holdings.** BODC's deposit conditions require depositor ownership/authority and grant BODC a non-exclusive, perpetual dissemination licence that may include commercial use; Open Data are published with an appropriate OGL statement. This does not mean all legacy holdings are open. Other BODC licences may limit use to academic research, require commercial permission/fees, prohibit third-party redistribution or internet use, or impose royalties. Audiovisual data are academic-only under fair dealing unless an express rights waiver applies. Preserve DOI, originator, funder, licence and processing provenance.
+
+Full audit: [BODC marine data rights audit](dataset-uk-british-oceanographic-data-centre-rights-audit-2027-01-01.md).
