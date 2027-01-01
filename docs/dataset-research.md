@@ -983,3 +983,10 @@ Full audit: [Natural Resources Wales publications and environmental data rights 
 **HOLD by default for general website text/publications because official copyright pages conflict; CONDITIONAL only for exact records with clear current item-level open licences.** NatureScot's newer copyright page (10 April 2025) limits website information to internal organisational/personal use and prohibits commercial use; a separate older page (31 January 2023) says most content is OGL. The information-reuse page (28 September 2026) says Natural Spaces spatial data and research reports are freely usable but does not resolve the licence conflict. Exact record metadata/licence is essential. The Species at Risk database expressly disallows for-profit commercial/revenue use and is excluded. Sensitive species locations are deliberately generalised in public views; do not reconstruct precise locations. Third-party OS, aerial imagery and Oceanwise components require separate rights.
 
 Full audit: [NatureScot publications and environmental data rights audit](dataset-scotland-naturescot-publications-data-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 Scotland SEPA publications and environmental data rights audit
+
+**CONDITIONAL — exact SEPA products explicitly released under OGL v3.0; HOLD by default for other data and narrative publications.** SEPA's general Data Reuse Statement v3.1 (2016) is restrictive: non-commercial use only for SEPA-owned data, no third-party rights and no public redistribution. Later explicit OGL products are separate: authorisation public-register records, hydrometric time-series API data, selected Open Data Hub datasets and downloadable flood-map products. Flood-map OGL does not cover the licensed underlying models/inputs, and viewer copying has separate restrictions. SEPA says check licence and attribution for each data type; no blanket corpus licence.
+
+Full audit: [SEPA publications and environmental data rights audit](dataset-scotland-sepa-publications-environmental-data-rights-audit-2027-01-01.md).
