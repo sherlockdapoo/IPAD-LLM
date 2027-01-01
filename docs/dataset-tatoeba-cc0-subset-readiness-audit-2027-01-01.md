@@ -81,6 +81,16 @@ This means the export is a snapshot of the CC0 subset as published at a particul
 
 The candidate remains CONDITIONAL. No terms acceptance or legal sign-off has occurred.
 
+
+
+### Implementation-level verification of the weekly CC0 export
+
+The official Tatoeba application repository's `dev` branch was inspected at commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`. Its `docs/database/scripts/weekly_exports.sql` defines the CC0 export as the fields `id, lang, text, modified` from `sentences`, filtered by `correctness > -1` and `license = 'CC0 1.0'`. This independently confirms that the weekly CC0 export is selected by the sentence-level CC0 licence field, rather than being a general sentence export relabelled as CC0.
+
+Important limitation: the same repository's `docs/database/tables/sentences.sql` comments that the `correctness` column is “currently not used”. The SQL predicate therefore confirms that rows with a stored value of `-1` are excluded, but it does **not** establish that the remaining sentences passed a substantive quality review, nor does it mean the separate experimental `users_sentences` review table was consulted. The export query does not join usernames, reviews, tags, translations or other auxiliary tables.
+
+The implementation confirms the published four-column schema and CC0 licence filter, but it cannot prove that a contributor correctly held all rights or that a sentence was genuinely original. It is a description of Tatoeba's export implementation at the pinned source revision, not an independent audit of the live database or a guarantee that the production export currently matches that code. Before any separately approved acquisition, recheck the source revision and compare the exact downloaded file's schema and licence scope against the current official page. Keep the source CONDITIONAL.
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
