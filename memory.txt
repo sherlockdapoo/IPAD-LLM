@@ -197,3 +197,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No test failures were reported. Both test matrices are not yet complete, so neither is reported as fully passed.
 - PR #14 remains open and unmerged. No merge, training, dataset download/processing, model change or infrastructure action was performed.
 - This entry records the monitoring state only. The diary update itself creates a new PR head and new workflow runs; poll those new runs separately.
+
+
+[2027-01-01] — Completed CI and test verification for latest research diary head
+
+- Rechecked PR #14 before recording this continuation. It remains open, unmerged and mergeable; no merge is authorised. The PR currently reports 44 changed files, 2,749 additions and 2 deletions.
+- Verified the previously recorded latest head `16c21dcb5e9c7ef1128b9f274446a7ff5228dfbc` against both push and pull_request workflow events.
+- Push CI #1005 passed all three quality/package-build jobs (Python 3.11, 3.12 and 3.13): https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131476262
+- Push Tests #1005 passed all six Linux/Windows × Python 3.11–3.13 test jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131476273
+- PR CI #1006 passed all three quality/package-build jobs (Python 3.11, 3.12 and 3.13): https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131482709
+- PR Tests #1006 passed all six Linux/Windows × Python 3.11–3.13 test jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131482696
+- All 18 jobs across the four current-head workflow runs concluded SUCCESS. This verifies CI and test matrices for head 16c21dc; no local test run is claimed.
+- No dataset payloads were downloaded, copied, sampled or processed; no source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
+- Appended this entry to the existing root-level `memory.txt` without replacing earlier diary content. This memory update creates a new PR head and therefore requires a fresh check poll.
+- PR #14 remains open and unmerged. No merge is authorised.
