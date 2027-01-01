@@ -115,3 +115,13 @@
 - No access terms, gated agreements, licences or contracts were accepted.
 - No permissions were requested and no payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
+
+
+## UK and international museum research-text sources
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 340 | Victoria and Albert Museum (V&A) website, collection text and APIs | HOLD / EXCLUDE absent express permission | Current website/API terms limit permitted reuse to non-commercial purposes and direct commercial API use to V&A Images; third-party rights remain separate. |
+| 341 | British Museum Research Repository | CONDITIONAL by record/file; otherwise HOLD | Use only exact items/files carrying a compatible explicit licence; unlicensed items are all rights reserved and embargoed items are unavailable. |
+| 342 | Getty Vocabularies AAT/TGN/ULAN | CONDITIONAL — high-priority terminology candidate | Current 2026 data designation is CC0; pin exact snapshot, preserve IDs/source references and contextual flags. Legacy ODC-By snapshots retain their own terms; CONA/IA future access remains unsettled. |
+
