@@ -1174,3 +1174,16 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset records, source text, metadata files or samples downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No terms, access agreements, permissions, contracts or payments.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
+
+
+## 2027-01-01 Tatoeba CC0-only export readiness audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Added `docs/dataset-tatoeba-cc0-subset-readiness-audit-2027-01-01.md`, section 150.
+- Tatoeba's official downloads page provides a distinct weekly CC0-only sentence export with sentence ID, language code, text and last-modified date; the general sentence export is CC BY 2.0 FR and must not be treated as CC0.
+- Contributor guidance says CC0 is an explicit contributor choice and is currently limited to original sentences; translations and audio have separate rights and are not cleared by the CC0-only export.
+- Disposition: CONDITIONAL, high-priority bounded text candidate. Remaining gates include exact snapshot/hash, privacy/safety/quality review, language selection and duplicate-group split design. This is a small supplementary candidate, not a complete pretraining corpus. No token count has been measured by IPAD LLM.
+- Added the audit to `docs/dataset-research.md` and extended the rights register through section 349.
+- No Tatoeba export or sentence downloaded, copied, sampled or processed. No source approved or assigned to any split. No contributor access request, licence acceptance, permission, contract or payment.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
