@@ -1452,3 +1452,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - The links make the evidence for the CC0 licence filter, four-field output and unused correctness-column caveat independently inspectable.
 - Updated the Tatoeba readiness audit, pilot validation specification, research index and this root memory file; fetch-back verification is required before treating the updates as complete.
 - No dataset acquired or processed; no source approved or split-assigned. Documentation-only; no local tests run.
+
+
+## Tatoeba language-code implementation audit — 2027-01-01
+- Inspected official `Tatoeba/tatoeba2` `dev` source at commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`: API `LanguageCode` schema, `languages` database table, `LanguagesLib.php`, and Downloads template.
+- API schema explicitly permits ISO 639-3 **or exceptional Tatoeba codes**, lowercase alphabetic, length 3–4. The language table stores unique codes in `varchar(4)`. Downloads template's shorter ISO 639-3 wording omits the exception qualification. Thus a three-character regex does not establish ISO membership, and a strict three-character filter would be wrong.
+- The official Tatoeba exception article says the list may not be exhaustive; it includes legacy macrolanguage/collection entries and non-ISO codes such as Berber and CycL. Preserve raw Lang and validate only against a pinned ISO 639-3 registry plus a versioned Tatoeba exception mapping. Classify standard, documented exception, syntactically valid but unmapped, malformed and unknown-placeholder values separately. Do not infer or normalise unresolved codes.
+- Updated Tatoeba readiness audit, pilot validation specification, research index, rights-register section 349 and root `memory.txt`. No dataset/export/sample acquired or processed; no source approved or split-assigned. Documentation-only; no local tests run.
+- Exact pre-batch PR #14 head `a6a529016faf7a76738bf798100aafd350b9a49d`: push CI #1536 and Tests #1536 passed; PR CI #1537 and Tests #1537 passed. These checks validate the previous head only.
+- PR #14 remains open and unmerged; no merge is authorised.
