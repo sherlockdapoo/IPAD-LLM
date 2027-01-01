@@ -42,7 +42,7 @@ CC0's scope must also be stated precisely. Creative Commons describes CC0 1.0 as
 ### Rights decision gate
 
 Before any download:
-1. Re-open the official Downloads page, CC0 contributor guidance and current Terms of Use.
+1. Re-open the official Downloads page, CC0 contributor guidance and current Terms of Use. Obtain and review the current French Terms of Use because Tatoeba states that the latest French version prevails over translations; the English page currently states an effective date of 24 April 2022.
 2. Record retrieval time in UTC, page URLs, page/version evidence where available, and local copies or hashes of the rights evidence where permitted.
 3. Confirm that the chosen link is the **Sentences (CC0)** export, not the general Sentences file.
 4. Record the exact export filename and displayed snapshot/update date.
@@ -127,7 +127,7 @@ The CC0 export's documented fields do not include the separate `sentences_base` 
 If acquisition is separately approved, create a machine-readable manifest before transformation. At minimum record:
 
 - stable project source key and source name;
-- official Downloads page URL, CC0 contributor-guidance URL, community-guidelines URL and terms URL;
+- official Downloads page URL, CC0 contributor-guidance URL, community-guidelines URL, English and French terms URLs, and the applicable terms revision/effective date;
 - exact export filename and snapshot/update date;
 - retrieval timestamp in UTC;
 - source licence identifier (CC0 1.0) and rights-evidence retrieval date;
@@ -140,10 +140,15 @@ If acquisition is separately approved, create a machine-readable manifest before
 - privacy/safety rule-set version and aggregate exclusion counts;
 - explicit note that the source export has no owner/moderation/review metadata and that community guidelines are not per-record verification;
 - text-normalisation and deduplication method versions, if used;
-- source sentence ID retained for every derived record; and
+- source sentence ID retained for every derived record;
+- dated rights-evidence snapshot and a documented later-snapshot comparison/removal-correction process; and
 - transformation code revision and output checksums.
 
 The manifest must distinguish source facts from project-derived decisions. Never write a licence conclusion such as “all records legally cleared” merely because the export is labelled CC0.
+
+### Snapshot and rights-change monitoring
+
+The source is updated weekly. For any separately approved use, compare each newly published official CC0 export with the pinned source snapshot by sentence ID and relevant source fields. Report additions, removals, text/date changes and language changes separately; do not silently overwrite the pinned source. If a sentence disappears or is later identified as mislicensed, copied, privacy-invasive or otherwise problematic, quarantine it from future processing and apply the project's documented correction/removal policy to derived data. Preserve the evidence needed to explain which snapshot and source IDs entered each dataset revision. Tatoeba's Terms of Use say licence changes may not be retroactive and that administrators may correct licences in abuse cases; do not make a legal assumption about retroactivity without review. Recheck the latest French Terms of Use, which Tatoeba says prevails over translations, before source approval and on each material terms update.
 
 ## 8. Split isolation and leakage controls
 
