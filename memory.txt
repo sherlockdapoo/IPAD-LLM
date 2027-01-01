@@ -1811,3 +1811,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No CCC API/catalogue export/report/PDF/HTML/chart/dataset/sample download, account, licence acceptance, permission request, contact, acquisition, processing, approval or split assignment. No model/tokenizer/app/training/infrastructure changes. Documentation-only; no local tests run.
 - Rights evidence: CCC copyright/terms https://www.theccc.org.uk/copyright-terms-conditions/ ; example 2026 progress report https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2026-report-to-parliament/ ; 2025 progress report https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2025-report-to-parliament/ ; Seventh Carbon Budget https://www.theccc.org.uk/publication/the-seventh-carbon-budget/ ; OGL v3.0 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ .
 - Prior NAO work: PR #14 remains open/unmerged. At previous diary head `fc8efcb570b24a13f324ae1cf9be75ed2f0679ac`, exact-head push/PR workflow queries returned no runs. This does not validate the CCC batch. Poll exact-head checks after the diary update. No merge authorised.
+
+
+## UK CCC audit verification checkpoint — 2027-01-01
+- Re-fetched and verified the CCC audit, research index, canonical source-register entry 379, rights-triage entry 361 and root diary. PR #14 conversation comment `8292882635` records the batch.
+- At head `b2207d7bec04ad151f9344b47d0c8a16e0b4546a`, comparison with main `18507ea19e5125c1e0ca87d403cd44864e35bd89` reports 546 commits ahead, zero behind, 130 changed paths; all are documentation plus root `memory.txt`.
+- Exact-head push and pull-request workflow queries returned no runs. No CI/test pass is claimed for the CCC batch. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged. No sources approved/acquired; no model/tokenizer/app/training/infrastructure changes. No merge authorised.
