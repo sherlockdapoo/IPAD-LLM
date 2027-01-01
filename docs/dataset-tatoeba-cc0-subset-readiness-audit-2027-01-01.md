@@ -36,7 +36,7 @@ Primary CC0 evidence: [CC0 1.0 deed](https://creativecommons.org/publicdomain/ze
 
 ### Language-code policy clarification
 
-Tatoeba's own language-request guidance says newly supported corpus languages should use three-letter ISO 639-3 identifiers and be individual languages rather than macrolanguages. However, the same guidance explicitly allows legacy exceptions, and Tatoeba's language-exceptions article documents historical exceptions (including CycL and Toki Pona) and explains that earlier language codes were not always assigned under the current policy. The current CC0 export's language list includes Toki Pona and “Unknown language”.
+Tatoeba's own language-request guidance says newly supported corpus languages should use three-letter ISO 639-3 identifiers and be individual languages rather than macrolanguages. However, the same guidance explicitly allows legacy exceptions, and Tatoeba's language-exceptions article documents historical exceptions (including entries such as CycL, Berber and Nahuatl, plus a number of ISO 639-3 macrolanguage codes) and explains that earlier language codes were not always assigned under the current policy. The current CC0 export's language list includes names that also appear in Tatoeba's exceptions list, including Arabic, Berber and Odia, as well as “Unknown language”. The export page does not publish the underlying code for each displayed language name in its prose, so exact code-to-name matches must be verified from a separately approved snapshot.
 
 This establishes ISO 639-3 as Tatoeba's normal policy for newly supported languages, but it does **not** establish that every value in the CC0 export is a valid, current ISO 639-3 code. Preserve the raw Lang value. For any separately approved snapshot, build a versioned per-value mapping/validation report that distinguishes standard ISO 639-3 identifiers, documented legacy exceptions, unknown/unresolved values and any macrolanguage/individual-language issues. Do not silently normalise, discard or relabel exceptional values. The candidate remains CONDITIONAL.
 
@@ -48,7 +48,7 @@ This is a more practical bounded candidate than multi-terabyte web crawls: the o
 
 - Tatoeba, [Downloads — sentence exports and CC0-only export](https://tatoeba.org/en/downloads).
 - Tatoeba, [Language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request) — normal ISO 639-3 policy for newly supported individual languages, with explicit legacy exceptions.
-- Tatoeba, [Language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) — historical code exceptions and changes to language policy.
+- Tatoeba, [Language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) — historical exceptions include macrolanguage codes, collection-of-languages codes and codes outside ISO 639-3; the list says it may not be exhaustive.
 - Tatoeba, [How to contribute under CC0](https://en.wiki.tatoeba.org/articles/show/cc0-contributions).
 - Tatoeba, [Terms of Use — reusing website content](https://tatoeba.org/en/terms_of_use).
 
