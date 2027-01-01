@@ -211,3 +211,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset payloads were downloaded, copied, sampled or processed; no source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
 - Appended this entry to the existing root-level `memory.txt` without replacing earlier diary content. This memory update creates a new PR head and therefore requires a fresh check poll.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+[2027-01-01] — Phase 3 U.S. public-health and environmental text rights audit
+
+- Continued the authorised documentation-only dataset-rights research on PR #14 after verifying that the previous diary head `16c21dcb5e9c7ef1128b9f274446a7ff5228dfbc` passed all four push/PR CI and test runs (18/18 jobs successful; links recorded in the preceding entry).
+- Added `docs/dataset-us-public-health-environmental-rights-audit-2027-01-01.md` (commit `60c4757d0cbfe7afb090a95fdd60c022a11d5161`), with sections 100–102:
+  - CDC/ATSDR and CDC Stacks: CONDITIONAL/HOLD for individually verified U.S.-government-authored material. CDC's reuse conditions include attribution, non-endorsement, no-substantive-change and free-availability statements; contractor/grantee and third-party material is not cleared. CDC Stacks journal articles retain their individual licences.
+  - MedlinePlus/NLM: CONDITIONAL only for NLM's expressly enumerated public-domain text categories (health-topic summaries, medical-test information and Genetics summaries/handbook); exclude vendor encyclopaedia/drug/supplement material, protected images and personal-use RSS feeds.
+  - EPA: HOLD for commercial training absent exact item-level public-domain status or a compatible commercial grant; EPA's general site terms warn that commercial use may be protected.
+- Official sources reviewed: CDC https://www.cdc.gov/other/agencymaterials.html; CDC Stacks https://stacks.cdc.gov/Content%20and%20Copyright; MedlinePlus https://medlineplus.gov/about/using/usingcontent/; EPA https://www.epa.gov/web-policies-and-procedures/epa-disclaimers.
+- Indexed the audit in `docs/dataset-research.md` (commit `e5328d382aeef289a6d1b3e7317c97a43698b4d7`). Sections 100–102 are indexed. Both the new addendum and index entry were fetched back from the PR branch and verified.
+- No CDC, MedlinePlus, EPA or other dataset payloads were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed. No local tests were run.
+- PR #14 remains open and unmerged. At the latest check it was mergeable, 120 commits ahead of main and zero behind, with 45 changed files; the compare inventory contains documentation and `memory.txt` only. No merge is authorised.
+- The current audit/index head is `e5328d382aeef289a6d1b3e7317c97a43698b4d7`. This diary append will create another head; poll its fresh push and pull-request CI/test runs before claiming the new head is validated.
