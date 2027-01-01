@@ -1773,3 +1773,9 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - PR #14 conversation comment `8292756327` records the batch. PR remains open and unmerged; no merge authorised.
 - Exact-head Actions queries for `02dbb86e5a8f26e80c69c60a475b6ead14b0f0d0` returned no push or pull-request workflow runs; combined commit status was empty. This is **no check result**, not a pass. No local tests run because this is documentation-only. Re-poll the new diary commit at the next milestone.
 - No GAO content or feed accessed/downloaded; no API, account, contact, rights request, permission, acquisition, processing, approval or split assignment. No model, tokenizer, app, training or infrastructure change.
+
+
+## GAO audit source-register reconciliation — 2027-01-01
+- Repository inspection clarified that there are two distinct registers: `docs/dataset-rights-triage-register-2027-01-01.md` (its own numbering, previously through 358) and the canonical `docs/dataset-source-register.md` (previously through 376).
+- The GAO audit was appended as entry 359 in the rights-triage register and has now also been appended as **entry 377** in the canonical source register. The earlier diary/comment wording that referred to entry 359 as the source-register entry was imprecise; 359 is the triage-register entry, 377 is the canonical source-register entry.
+- Canonical source-register update commit: `307fbea9fe2ecccd7a9cbcb0e6f6f087eb3de6c2`. Fetch back and verify this update, then update the PR comment to report both identifiers accurately.
