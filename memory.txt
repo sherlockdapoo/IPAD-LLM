@@ -100,3 +100,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Created the addendum in commit `14ccc945cf326582f9c952ccf8d4a1607a3d5cbd` and indexed it in `docs/dataset-research.md` in commit `1ee839f7738277a75551becaba6bf5bdf3e3c347`.
 - After indexing, PR #14 was open and mergeable; its head was `1ee839f7738277a75551becaba6bf5bdf3e3c347`, 98 commits ahead and zero behind main, with 38 changed files, 2,224 additions and 2 deletions. The accumulated changed-file inventory contained documentation paths only.
 - CI #961 and Tests #961 validate the prior head only. New checks triggered by this continuation must complete before the new head is described as passing. PR #14 remains open and unmerged; no merge is authorised.
+
+
+[2027-01-01] — PR #14 validation and review-status update
+
+- Current-head CI #971 passed all three quality/package-build jobs on Python 3.11, 3.12 and 3.13: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53128840456
+- Current-head Tests #971 passed all six Ubuntu/Windows × Python 3.11–3.13 jobs. Unit tests, integration tests and runtime-environment checks passed in all six jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53128840410
+- Rechecked the GitHub PR API after these runs: PR #14 remains open, unmerged, mergeable and clean. It is not authorised to merge.
+- Updated the PR description with the 2027-01-01 dialogue-corpus audit, the branch synchronization, exact current-head comparison and successful CI/test run links.
+- The preceding research/index/diary head was `45e8d0d9066052f9d6e21b0618b2aaecd397baa3`; the append-only diary update in this commit records the successful #971 results. The new diary commit triggers another validation run, which must be checked separately before this final head is described as passing.
+- No dataset payloads were downloaded or processed; no source was approved; no model, tokenizer, training or infrastructure changes were made.
