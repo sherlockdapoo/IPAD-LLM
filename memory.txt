@@ -1827,3 +1827,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No OBR API/catalogue/report/PDF/spreadsheet/ZIP/presentation/sample download, account, licence acceptance, contact, permission request, acquisition, processing, approval or split assignment. No model/tokenizer/app/training/infrastructure changes. Documentation-only; no local tests run.
 - Rights evidence: OBR copyright https://obr.uk/legal-pages/copyright/ ; Economic and Fiscal Outlook archive https://obr.uk/economic-and-fiscal-outlooks/ ; OBR data https://obr.uk/data/ ; OBR FAQs https://obr.uk/faqs/ ; OGL v3.0 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ .
 - Prior verified CCC checkpoint head `218e31ec05368c7fb294817e7d01dfd2748e8f9a`: exact-head push/PR workflow queries returned no runs. This does not validate the OBR batch. Poll the new exact head after updating the index/registers/diary. PR #14 remains open/unmerged; no merge authorised.
+
+
+## UK OBR audit verification checkpoint — 2027-01-01
+- Re-fetched and verified the OBR audit, research index, canonical source-register entry 380, rights-triage entry 362 and root diary. PR #14 conversation comment `8292908132` records the batch.
+- At head `657b4a244e82f4ae58aa206bc8d2181778a79e44`, comparison with main `18507ea19e5125c1e0ca87d403cd44864e35bd89` reports 552 commits ahead, zero behind, 131 changed paths; all are documentation plus root `memory.txt`.
+- Exact-head push and pull-request workflow queries returned no runs. No CI/test pass is claimed for this batch. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged. No sources approved/acquired; no model/tokenizer/app/training/infrastructure changes. No merge authorised.
