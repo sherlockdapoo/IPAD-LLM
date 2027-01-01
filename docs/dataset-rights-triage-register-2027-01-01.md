@@ -1,7 +1,7 @@
 # Dataset rights triage register
 
 **As of:** 2027-01-01  
-**Coverage:** New rights audits, sections 282–339, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
+**Coverage:** New rights audits, sections 282–346, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
 **Purpose:** Consolidate screening outcomes so future dataset work does not mistake a promising source, mirror licence tag or research note for acquisition approval.
 
 > **Important:** Every status below is preliminary rights/provenance screening, not legal clearance or permission to acquire, process or train. No source in this register has been approved for acquisition or model use.
@@ -110,7 +110,7 @@
 
 ## Current outcome
 
-- No source in sections 282–339 is approved for acquisition or training.
+- No source in sections 282–346 is approved for acquisition or training.
 - No datasets or metadata were downloaded, copied, sampled, processed or assigned to any split.
 - No access terms, gated agreements, licences or contracts were accepted.
 - No permissions were requested and no payments made.
@@ -135,3 +135,10 @@
 | 344 | National Museums Scotland (NMS) Public Task information and collections | CONDITIONAL only with exact compatible licence/written grant; otherwise HOLD | Commercial reuse applies to certain Public Task information, not automatically to all collection records or website content; identify creator, field scope and third-party/privacy restrictions. |
 | 345 | Royal Museums Greenwich (RMG) collections and API | EXCLUDE CC BY-NC-ND material; HOLD other content/API | Collection records/images are non-commercial/no-derivatives where that licence is indicated; API access is subject to terms and is not a commercial training grant. |
 
+
+
+## Multilingual web-crawl corpus sources
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 346 | HPLT Monolingual Datasets 3.0 / HPLT Pool 4.0 | HOLD — not approved for training | v3 CC0 grant covers packaging, not underlying extracted text; source-work rights, PII/privacy, filtering and takedown propagation unresolved. v4 is a ~440 TiB raw research pool, not training-ready, and reviewed v4 page does not establish a training licence. |
