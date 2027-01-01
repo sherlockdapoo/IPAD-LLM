@@ -894,3 +894,9 @@ Full audit: [HSE publications and research text rights audit](dataset-uk-health-
 FSA-authored/Crown-owned explanatory text and individual reports with a verified OGL notice are **CONDITIONAL — high-priority UK public-sector research-text candidates**. food.gov.uk states Crown copyright unless otherwise indicated; FSA publication examples carry OGL v3.0 notices, with third-party material excluded. The Research and Evidence platform is a hosting/publication channel, not a blanket licence: a Fera-owned report hosted there explicitly restricts reproduction. Keep structured Data Catalog records separate from prose; dataset-specific OGL labels do not clear linked content, personal/operational records, logos or imagery. No complete bulk full-text inventory was established.
 
 Full audit: [FSA publications, research and data rights audit](dataset-uk-food-standards-agency-rights-audit-2027-01-01.md).
+
+
+### UK Department for Transport (DfT) research, publications and transport text (2027-01-01)
+DfT-owned/Crown explanatory and research text is **CONDITIONAL** under the department's express OGL reuse statement, subject to exact item-level ownership and third-party checks. DfT publishes research and analysis reports but commissions external organisations and distinguishes research by its agencies. Funding/hosting does not itself establish Crown ownership. Keep STATS19 and other transport datasets separate from narrative; only the explicitly released open subset may be considered in a distinct structured-data track. No complete machine-readable narrative inventory or bulk full-text export was established.
+
+Full audit: [DfT research, publications and transport text rights audit](dataset-uk-department-for-transport-rights-audit-2027-01-01.md).
