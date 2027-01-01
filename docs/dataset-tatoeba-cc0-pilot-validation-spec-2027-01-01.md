@@ -1,0 +1,186 @@
+# Tatoeba CC0-only pilot validation specification (pre-acquisition)
+
+**Prepared:** 2027-01-01  
+**Status:** Research and design only. This document does not approve the source, authorise a download, or authorise processing or split assignment.  
+**Candidate disposition:** CONDITIONAL.
+
+## 1. Purpose and boundary
+
+Define the checks required before the Tatoeba CC0-only sentence export could be considered for a small, auditable supplementary-text pilot on the local development machine.
+
+This is not a training-corpus proposal and does not establish that the source is suitable. Tatoeba itself describes the downloads as intended for language-tool/data processing, but also says it does not systematically verify sentence meaning or truth and cannot guarantee every contribution's correctness. Treat the source as community-contributed language material, not verified factual knowledge.
+
+**In scope only:** the weekly export explicitly labelled **Sentences (CC0)** on Tatoeba's official Downloads page.
+
+**Out of scope:** the general Sentences export (CC BY 2.0 FR), Detailed Sentences export, translations, sentence-pair/custom exports, audio, links, tags, user lists, comments, wall messages and all other Tatoeba material. Do not combine these files or infer that the CC0 label applies to them.
+
+## 2. Source identity and rights evidence
+
+The official Downloads page currently states that weekly exports are updated every Saturday at 06:30 UTC. Its CC0 section describes a file containing all sentences available under CC0 and lists these fields:
+
+`Sentence id [tab] Lang [tab] Text [tab] Date last modified`
+
+The page's general Sentences section explicitly describes its language field as ISO 639-3; the CC0 section lists the `Lang` field but does not separately specify its code standard. Therefore, do not silently assume the CC0 export uses ISO 639-3. On a future, separately approved acquisition, validate the actual values against an identified language-code reference and record any exceptions.
+
+The official page renders the current CC0 filename dynamically. The exact filename, snapshot date, file size and checksum are therefore **not established by this research-only review**. Capture them from the page and downloaded file only if acquisition is separately approved. Never guess a filename or reuse a stale snapshot.
+
+Tatoeba's CC0 contributor guidance says CC0 is an explicit contributor choice and is currently available only for original sentences created by the contributor; translations and audio are not eligible under that feature. The CC0-only export is distinct from the general CC BY 2.0 FR export. Keep the contributor guidance and terms snapshot with the source evidence.
+
+Tatoeba's Terms of Use also state that:
+- contributors are responsible for the rights in their contributions, and Tatoeba cannot systematically check all content;
+- the site focuses on sentence form and does not verify the truth or factual accuracy of sentence content;
+- content may be perceived as offensive, problematic or erroneous;
+- privacy information may be voluntarily included in contributions; and
+- reuse is the reuser's responsibility, with the individual sentence's licence controlling the reuse choice.
+
+CC0 status does not remove the need for privacy, safety, quality or provenance controls.
+
+### Rights decision gate
+
+Before any download:
+1. Re-open the official Downloads page, CC0 contributor guidance and current Terms of Use.
+2. Record retrieval time in UTC, page URLs, page/version evidence where available, and local copies or hashes of the rights evidence where permitted.
+3. Confirm that the chosen link is the **Sentences (CC0)** export, not the general Sentences file.
+4. Record the exact export filename and displayed snapshot/update date.
+5. Obtain an explicit project decision for the exact source, snapshot, language scope and intended use.
+
+No account, contributor permission, registration, terms acceptance or contact with Tatoeba is required or authorised by this specification.
+
+## 3. Language scope
+
+No project language scope has yet been approved. Do not ingest every language by default.
+
+Before acquisition, the project owner must choose an explicit language allowlist and explain its relationship to the model's intended use. The official page currently lists English among the CC0 export's available languages, but that does not establish that English-only is the right project scope.
+
+For an approved snapshot:
+- preserve the original `Lang` value exactly;
+- validate each value against the selected, documented language-code reference;
+- report row counts and text-quality metrics by language;
+- quarantine unknown or ambiguous codes rather than silently relabelling them;
+- measure script coverage and character distribution; and
+- keep all excluded languages out of the pilot manifest, while retaining aggregate exclusion counts.
+
+Do not translate, transliterate or infer a language from the sentence text as a substitute for the source language field.
+
+## 4. Schema and integrity validation
+
+The parser must validate the documented four-column, tab-separated CC0 schema. It must not fall back to another Tatoeba export format.
+
+Required checks:
+- file is readable and its compression/container format matches the approved filename and source description;
+- every accepted record has exactly four fields;
+- sentence ID is present, parseable and unique within the snapshot;
+- language value is present and passes the approved code validation;
+- text is valid Unicode and is not empty or whitespace-only;
+- last-modified value is present and is parseable under a documented date policy; preserve the raw source value even if a normalised timestamp is also produced;
+- malformed records are counted and quarantined by reason, not silently dropped;
+- the parser reports total input records, accepted records, rejected records and duplicate-ID counts, with totals reconciling exactly.
+
+Preserve raw text. If normalisation is later approved, store it as a separate derived field with a versioned transformation description; never overwrite the source text. Do not silently remove punctuation, diacritics, casing or script-specific marks.
+
+The source page does not publish numeric sentence-length limits or a quality score. Do not invent thresholds before seeing an approved sample. First report the length distribution by language, then propose thresholds for explicit review.
+
+## 5. Privacy and content-safety screening
+
+A CC0 label is not a privacy clearance. The text field may contain personal information even though the CC0 export does not list a username field.
+
+After separate acquisition approval, screen for:
+- personal contact details, account identifiers, credentials or other private information;
+- highly identifying personal details or sensitive personal information;
+- spam, malformed text, copied fragments and obvious data corruption;
+- abusive, harassing or hateful material;
+- explicit or otherwise age-inappropriate material; and
+- content that is unsafe or unsuitable for the project's intended audience.
+
+Use automated detection as a first-pass filter, not as proof that a record is safe. Define a conservative review and exclusion policy before processing. Human review should use a bounded, documented sample and avoid reproducing sensitive text in logs, reports or issue comments.
+
+For rejected records, retain only the minimum audit metadata needed (source sentence ID, reason code, rule/version and decision timestamp). Do not place rejected raw text in logs or Git. If a record is ambiguous, quarantine it pending review rather than accepting it by default.
+
+## 6. Quality, duplicates and representativeness
+
+A sentence collection is context-poor and should be treated only as a possible supplementary source. It cannot establish broad factual coverage or replace a diverse, rights-cleared corpus.
+
+For an approved pilot, report:
+- record counts by language;
+- unique sentence-ID counts;
+- empty/malformed record counts;
+- character and token-length distributions by language;
+- script and Unicode-category coverage;
+- exact duplicate text counts;
+- normalised duplicate counts, with the normalisation method versioned;
+- near-duplicate cluster counts, with the similarity method and threshold documented;
+- repeated boilerplate, spam and low-information sentence rates; and
+- a stratified human-reviewed quality sample per included language.
+
+Keep exact source IDs and duplicate-cluster IDs. Do not merge records solely because their text is similar. Any filtering threshold must be documented and reproducible.
+
+The CC0 export's documented fields do not include the separate `sentences_base` original/translation relation file. Do not join in other exports merely to enrich the pilot. The CC0 contributor guidance is the current basis for the original-sentence boundary; any future requirement for record-level independent verification needs a separate rights and schema review.
+
+## 7. Provenance manifest
+
+If acquisition is separately approved, create a machine-readable manifest before transformation. At minimum record:
+
+- stable project source key and source name;
+- official Downloads page URL and CC0 contributor-guidance URL;
+- exact export filename and snapshot/update date;
+- retrieval timestamp in UTC;
+- source licence identifier (CC0 1.0) and rights-evidence retrieval date;
+- original file size and SHA-256 checksum;
+- compression/container type;
+- documented source schema and parser version;
+- selected language allowlist and language-code reference/version;
+- input, accepted, rejected and duplicate record counts;
+- per-language counts;
+- privacy/safety rule-set version and aggregate exclusion counts;
+- text-normalisation and deduplication method versions, if used;
+- source sentence ID retained for every derived record; and
+- transformation code revision and output checksums.
+
+The manifest must distinguish source facts from project-derived decisions. Never write a licence conclusion such as “all records legally cleared” merely because the export is labelled CC0.
+
+## 8. Split isolation and leakage controls
+
+No split assignment is authorised now. If a later project decision approves the source and processing:
+- keep the source inventory separate from train, train-validation, dev and final-held-out manifests;
+- group exact duplicates and near-duplicate clusters before any split assignment;
+- keep every member of a duplicate cluster in one split;
+- prevent final-held-out records and their derived forms from entering training or tokenizer fitting;
+- record the split-policy version and assignment seed in the manifest; and
+- ensure the final-held-out manifest is access-controlled and excluded from all training-data discovery paths.
+
+Do not use Tatoeba's own translation links, sentence pairs or other exports to build parallel examples under this CC0-only decision.
+
+## 9. Local resource assessment
+
+No export size, record count, token count, RAM use, disk use or processing speed has been measured by IPAD LLM. Do not claim that the dataset is small or fits the laptop until these are measured from an approved snapshot.
+
+After acquisition approval, first record compressed size and estimate decompressed size from file metadata or a bounded, approved inspection. Prefer streaming parsing and bounded batches over loading the full corpus into memory. Measure peak RAM, temporary disk use and elapsed time on the HP laptop before proposing any larger source or processing run.
+
+This work does not authorise training, tokenizer changes, benchmark use, cloud compute or infrastructure changes.
+
+## 10. Pilot acceptance checklist
+
+A future pilot can be proposed for approval only when all of the following are evidenced:
+
+- [ ] Exact CC0-only export and snapshot identified; no general CC BY export mixed in.
+- [ ] Current rights pages reviewed and evidence retained.
+- [ ] Exact language allowlist approved.
+- [ ] Schema and file-integrity checks pass with reconciled counts.
+- [ ] Language-code and date-format policies are documented.
+- [ ] Privacy and age-appropriate safety filters are documented and reviewed.
+- [ ] Quality, duplicate and representativeness reports are available.
+- [ ] Source IDs and provenance manifest are complete.
+- [ ] Local disk/RAM/time requirements are measured.
+- [ ] Duplicate-cluster and held-out leakage controls are specified.
+- [ ] Project owner separately approves acquisition and processing.
+- [ ] Project owner separately approves any split assignment.
+
+Until those gates are met, disposition remains **CONDITIONAL — research candidate only**.
+
+## Primary sources
+
+- Tatoeba, [Downloads](https://tatoeba.org/en/downloads) — weekly schedule, export distinction and documented CC0 schema.
+- Tatoeba, [How to contribute under CC0](https://en.wiki.tatoeba.org/articles/show/cc0-contributions) — explicit CC0 choice and original-sentence restriction.
+- Tatoeba, [Terms of Use](https://tatoeba.org/en/terms_of_use) — contributor responsibility, content-quality limitations, privacy and reuse terms.
+
+**Current project state:** no Tatoeba data downloaded, copied, sampled or processed; no source approved; no split assignment; no model/tokenizer/app/training/evaluation/infrastructure change. Documentation only.
