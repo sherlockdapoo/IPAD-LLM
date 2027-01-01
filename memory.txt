@@ -706,3 +706,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dump, post, profile, comment, revision, metadata or API response was downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
 - This is documentation-only work; no local tests were run. Fetch-back verification, PR description update, changed-path review and exact-head CI/Tests polling remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Latest continuation — 2027-01-01 (open-domain QA and retrieval rights audit, sections 241–244)
+
+- Re-fetched the current branch research index and root `memory.txt` before editing. PR #14 remains open and unmerged; no merge is authorised.
+- Added `docs/dataset-open-domain-qa-retrieval-rights-audit-2027-01-01.md`, sections 241–244, covering MS MARCO, ORCAS and HotpotQA, with a cross-reference to the existing Natural Questions audits.
+- MS MARCO and ORCAS are EXCLUDED: Microsoft's official terms restrict both to non-commercial research, grant no dataset or underlying IP rights, and warn that Microsoft may not own the source-document rights. The audit records published MS MARCO corpus/query scale only as source metadata; nothing was downloaded.
+- HotpotQA is CONDITIONAL / HOLD: the official project states both the QA dataset and its processed Wikipedia corpus are CC BY-SA 4.0. Attribution, ShareAlike implications for the model/checkpoint lifecycle, source provenance and benchmark split isolation require further review. Natural Questions remains HOLD under the existing dedicated audits.
+- No dataset files, records, passages, questions, labels or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training, evaluation or infrastructure changes occurred.
+- Documentation-only; no local tests were run. Fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
+- PR #14 remains open and unmerged. No merge is authorised.
