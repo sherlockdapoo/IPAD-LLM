@@ -762,3 +762,9 @@ Pinned evidence: [sentence schema](https://github.com/Tatoeba/tatoeba2/blob/0f5e
 Inspected pinned `docs/cron/export.sh` at Tatoeba commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`. Its `split_file` function checks the second TSV field (Lang) for MySQL's raw null marker `\\N` or an empty string and routes either to the per-language `unknown` directory. It writes the original row unchanged, so the directory label is not substituted into the Lang field. The split is applied to `sentences_CC0.csv`. This confirms the pipeline anticipates null/empty values, not that every live snapshot contains them. Future validation should preserve `\\N` and empty distinctly and report counts separately. No data acquired; source remains CONDITIONAL.
 
 Pinned source: [export.sh](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/cron/export.sh).
+
+
+### Tatoeba sentence storage and duplicate-integrity audit (section 157)
+The pinned `sentences` schema stores text as `varbinary(1500) NOT NULL` (the comment notes four-byte UTF-8 support), and defines `KEY dedup_idx (text(767), lang)` as a non-unique index. It has no unique text/language constraint; the unique key is sentence ID. Thus the “dedup” index does not prove duplicates are eliminated. The 1,500 limit is bytes, not Unicode characters. The four-field CC0 export omits source hash, owner and creation timestamp. Future approved processing should decode UTF-8 strictly, report invalid bytes and byte-length distributions, measure exact/normalised duplicates separately, preserve source IDs and avoid destructive deduplication. No data acquired; source remains CONDITIONAL.
+
+Pinned evidence: [sentence schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql) and [CC0 SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql).
