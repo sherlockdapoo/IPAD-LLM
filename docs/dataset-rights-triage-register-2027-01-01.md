@@ -254,3 +254,6 @@
 
 
 | 377 | Wales Natural Resources Wales (NRW) publications and environmental data | CONDITIONAL — exact NRW-authored OGL and record-level open data; sensitive/third-party held | NRW-authored webpages/documents OGL unless otherwise indicated; third-party hosted content excluded; logos restricted. DataMapWales open/OGL vs sensitive conditional licence. NBN Atlas Wales records require provider-level licence and ecological-resolution review. Third-party catalogue entries usually NRW internal-use only. Public-task statement excludes personal, third-party, FOI/EIR-exempt and non-public-task commercial information. No complete rights-tagged full-text inventory. |
+
+
+| 378 | Scotland NatureScot publications and environmental data | HOLD by default; CONDITIONAL only for exact item-level open-licensed records | Official copyright pages conflict: 2025 current page limits website content to internal/personal, no commercial use; 2023 page says most information OGL. 2026 reuse page says spatial data/reports freely usable but no licence clarification. Exact metadata controls. Species at Risk database excludes for-profit commercial/revenue use. Sensitive species locations are deliberately generalised. OS/Bluesky/Getmapping/Oceanwise components need separate rights. |
