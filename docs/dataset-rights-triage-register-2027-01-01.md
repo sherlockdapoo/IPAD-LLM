@@ -125,3 +125,13 @@
 | 341 | British Museum Research Repository | CONDITIONAL by record/file; otherwise HOLD | Use only exact items/files carrying a compatible explicit licence; unlicensed items are all rights reserved and embargoed items are unavailable. |
 | 342 | Getty Vocabularies AAT/TGN/ULAN | CONDITIONAL — high-priority terminology candidate | Current 2026 data designation is CC0; pin exact snapshot, preserve IDs/source references and contextual flags. Legacy ODC-By snapshots retain their own terms; CONA/IA future access remains unsettled. |
 
+
+
+## UK museum, library and maritime collection text sources
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 343 | Wellcome Collection digitised items and catalogue/API data | CONDITIONAL by exact item/field; EXCLUDE NC and subscription content | Verify item-level Public Domain/CC0/CC BY notice, source-work rights, privacy/sensitivity and takedown status; subscription resources are non-commercial research/private-study only. |
+| 344 | National Museums Scotland (NMS) Public Task information and collections | CONDITIONAL only with exact compatible licence/written grant; otherwise HOLD | Commercial reuse applies to certain Public Task information, not automatically to all collection records or website content; identify creator, field scope and third-party/privacy restrictions. |
+| 345 | Royal Museums Greenwich (RMG) collections and API | EXCLUDE CC BY-NC-ND material; HOLD other content/API | Collection records/images are non-commercial/no-derivatives where that licence is indicated; API access is subject to terms and is not a commercial training grant. |
+
