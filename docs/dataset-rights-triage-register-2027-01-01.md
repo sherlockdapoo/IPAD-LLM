@@ -269,3 +269,6 @@
 
 
 | 382 | UK NERC Environmental Data Service (EDS) and environmental data | CONDITIONAL — exact record-level OGL v3 or compatible licence; other holdings held/excluded | EDS FAQ says NERC datasets default to OGL v3 unless a different licence is specified in record Use Constraints. Five data centres; third-party/statutory data and domain-specific terms remain. NERC-funded data open within two years subject to EIR/third-party/embargo exceptions. Information products differ from environmental data and may be charged/restricted. UKRI Research Data Policy published Oct 2026 applies to new in-scope opportunities from 1 Apr 2027 only. |
+
+
+| 383 | UK Centre for Environmental Data Analysis (CEDA) archive | CONDITIONAL — exact commercial-capable OGL/compatible records; access and licence distinct | Each dataset has its own licence. Access types include unrestricted, registered, embargoed, authorised-only, request-only and unavailable; access is not reuse permission. CEDA licences include OGL, UK Non-Commercial OGL, CUGL (no onward sharing), restricted/embargoed and bespoke provider terms. Met Office/ECMWF and other third-party holdings may remain restricted. Catalogue metadata/DOIs do not license underlying files. |
