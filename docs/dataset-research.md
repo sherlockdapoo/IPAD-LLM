@@ -703,3 +703,8 @@ The review of EUR-Lex legal documents, editorial content and metadata is recorde
 ## 2027-01-01 Phase 3 priority candidate shortlist
 
 The comparative shortlist is in [dataset-priority-candidate-shortlist-2027-01-01.md](dataset-priority-candidate-shortlist-2027-01-01.md). For the next rights/engineering readiness step only (not approval or acquisition), the current order is: (1) Tatoeba's distinct CC0-only original-sentence export as a bounded pilot candidate; (2) legislation.gov.uk statutory text; (3) EUR-Lex legal documents; (4) UK Parliament OPL-labelled records/Hansard (HOLD); and (5) Wikimedia/Wikipedia dumps (HOLD pending ShareAlike/model-training legal review). The shortlist defines rights, quality, privacy, provenance, split-isolation and local-hardware gates. No source is approved and no data was downloaded or processed.
+
+
+## 2027-01-01 Tatoeba CC0-only pilot validation specification
+
+The pre-acquisition validation plan is recorded in [dataset-tatoeba-cc0-pilot-validation-spec-2027-01-01.md](dataset-tatoeba-cc0-pilot-validation-spec-2027-01-01.md). It defines the exact CC0-only export boundary, source/rights evidence, language-scope decision, four-field TSV validation, privacy and age-appropriate safety screening, quality and duplicate analysis, provenance manifest, split-isolation gates and local-resource measurements. It also records a source-schema nuance: the Downloads page explicitly labels the general Sentences export language field ISO 639-3, but the CC0 section only names the `Lang` field, so the CC0 code standard must be verified from an approved snapshot rather than assumed. This remains a CONDITIONAL research candidate only. No data acquired or processed; no approval or split assignment.
