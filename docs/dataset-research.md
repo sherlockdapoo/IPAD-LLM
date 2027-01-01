@@ -617,7 +617,7 @@ The review of HelpSteer, HelpSteer2, Nectar, PKU-SafeRLHF and Anthropic HH-RLHF 
 
 ## 2027-01-01 Consolidated rights triage register
 
-A consolidated screening register for sections 282–327 is available in [dataset-rights-triage-register-2027-01-01.md](dataset-rights-triage-register-2027-01-01.md). It groups 46 additional source/derivative candidates by domain, records their current preliminary status and principal rights/provenance/split gate, and states project-wide controls before any acquisition. The register is a navigation/decision aid only: no source is approved, and it does not replace the detailed source audits or legal review.
+A consolidated screening register for sections 282–339 is available in [dataset-rights-triage-register-2027-01-01.md](dataset-rights-triage-register-2027-01-01.md). It groups 58 additional source/derivative candidates by domain, records their current preliminary status and principal rights/provenance/split gate, and states project-wide controls before any acquisition. The register is a navigation/decision aid only: no source is approved, and it does not replace the detailed source audits or legal review.
 
 
 ## 2027-01-01 Preference-benchmark and reward-mixture rights audit
@@ -643,3 +643,8 @@ The review of ToolACE and the Berkeley Function Calling Leaderboard (BFCL) is re
 ## 2027-01-01 τ-family and evolving tool-agent benchmark rights audit
 
 The review of Δ-τ Bench, τ-bench/τ²/τ³-bench, τ-bench-LILT and AgentSuite τ-bench trajectories is recorded in [dataset-tau-and-evolving-tool-agent-benchmark-rights-audit-2027-01-01.md](dataset-tau-and-evolving-tool-agent-benchmark-rights-audit-2027-01-01.md), sections 336–339. Δ-τ Bench is HOLD for evaluation pending a dataset-content licence; the card describes 1,588 tasks (1,191 train / 397 test), while the linked MIT licence applies to code and does not establish data rights. Original τ-bench is MIT-licensed but marked outdated; later τ²/τ³ releases must be versioned separately and kept evaluation-only. τ-bench-LILT is MIT but gated with a non-redistribution condition and an explicit canary against pretraining; no access requested or terms accepted. AgentSuite trajectories cover 30 models × 165 tasks but have no dataset licence declaration and require provider-output terms/provenance review. No data was acquired or processed.
+
+
+## 2027-01-01 Consolidated rights register extension
+
+The consolidated [dataset-rights-triage-register-2027-01-01.md](dataset-rights-triage-register-2027-01-01.md) now covers sections 282–339 (58 sequential candidate entries), including the new tool-use, function-calling, software-agent and τ-family benchmark reviews. The register records each source's preliminary status and principal rights/provenance/split gate. It remains a screening aid only; no source is approved for acquisition or use.
