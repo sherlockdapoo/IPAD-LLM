@@ -260,3 +260,6 @@
 
 
 | 379 | Scotland Scottish Environment Protection Agency (SEPA) publications and environmental data | CONDITIONAL — exact OGL v3.0 products; general terms non-commercial/HOLD | General Data Reuse Statement v3.1 (2016) is non-commercial only for SEPA-owned data; no third-party rights/public distribution. Explicit OGL products include public-register authorisations, hydrometric API data, exact Open Data Hub records and downloadable flood maps. Flood-map OGL excludes underlying licensed models/inputs; viewer copying restricted; third-party attribution required. General publications need item-level licence. |
+
+
+| 380 | Scotland Marine Directorate (formerly Marine Scotland) data and publications | CONDITIONAL — exact item-level OGL/compatible records; FOI/EIR and third-party held | Scottish Government Crown copyright/OGL applies except logos/third-party. Marine Directorate portal says OGL “where possible”; each dataset DOI metadata/licence controls. Salmon/sea-trout statistics 2023–25, selected SMFS reports and 2024–25 portfolio annual report carry OGL. NMPi layers require per-layer rights/attribution; proprietary inputs and underlying source data excluded. FOI/EIR releases may be non-commercial-only. No complete rights-cleared corpus inventory. |
