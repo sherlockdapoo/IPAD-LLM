@@ -1008,3 +1008,15 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - GitHub commits: triage register extension in commit 184fc434855d64859de393e4122286735ee911a8; index update in commit 222752fa0952db3cebc60f38a8907466382b7275. Root diary update is the next repository write; fetch-back verification remains pending.
 - No dataset content was acquired, copied, sampled, processed or assigned to a split. No terms or permissions were accepted or requested. No model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Exact-head CI/Tests and final fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Current-head verification checkpoint
+
+- Re-fetched and verified the latest preference benchmark audit, triage register, research index and root diary from GitHub.
+- The triage register contains exactly 46 sequential entries, sections 282–327; the index records the same coverage.
+- PR #14 is still open and unmerged. No merge is authorised.
+- At head 1a06fbfb897dcef631af7b7cf4568c523d978841, push CI run #1335 completed successfully; push Tests #1335 was pending. PR CI #1336 was pending and PR Tests #1336 was queued at the last status read.
+- This diary checkpoint is a new documentation commit and therefore creates a new PR head; fresh CI/Tests runs must be checked against the new head before any final status statement.
+- All 96 PR changed paths remain under docs/ or root memory.txt; no model, tokenizer, application, dataset payload, training, evaluation or infrastructure files were changed.
+- No dataset was acquired, copied, sampled, processed or assigned to any split. No access terms, permissions, contracts or payments.
+- Documentation-only; no local tests run.
