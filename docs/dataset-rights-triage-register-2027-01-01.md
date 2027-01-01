@@ -272,3 +272,6 @@
 
 
 | 383 | UK Centre for Environmental Data Analysis (CEDA) archive | CONDITIONAL — exact commercial-capable OGL/compatible records; access and licence distinct | Each dataset has its own licence. Access types include unrestricted, registered, embargoed, authorised-only, request-only and unavailable; access is not reuse permission. CEDA licences include OGL, UK Non-Commercial OGL, CUGL (no onward sharing), restricted/embargoed and bespoke provider terms. Met Office/ECMWF and other third-party holdings may remain restricted. Catalogue metadata/DOIs do not license underlying files. |
+
+
+| 384 | UK National Biodiversity Network (NBN) Atlas occurrence records | CONDITIONAL — exact CC0/CC BY/OGL records; CC BY-NC excluded; missing/other/mixed held | Data Partners retain ownership; a page can combine datasets under different licences. Record/dataset licence and Data Partner Terms control. CC BY-NC is non-commercial only and NBN warns that commercial viewing/indirect use can be covered. Sensitive-species public records are generalised; enhanced-resolution access uses Restricted Re-use Licence tied to environmental benefit and is excluded. Species lists may have no licence. |
