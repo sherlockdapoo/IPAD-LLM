@@ -303,3 +303,11 @@ Primary-source review of the TCP FAQ, release lists and capture specifications r
 - [Machine-readable lists of released TCP titles](https://www.textpartnership.net/docs/filelists/release_lists.html)
 - [TCP capture/keying specifications, including language and accuracy requirements](https://www.textpartnership.net/docs/dox/instruct3.html)
 - [TCP mission/history and public reuse statement](https://www.textpartnership.net/pages/about-the-tcp.html)
+
+## 359. England National Curriculum and STA Key Stage 2 assessment material — 2027-01-01
+
+- DfE National Curriculum collection and framework/English subject pages identify statutory curriculum scope, publisher, document dates and separate HTML/PDF assets. DfE's publication scheme says reuse of DfE publications will in most cases require OGL; GOV.UK says most content is OGL but item-level exceptions and third-party rights remain. Disposition: CONDITIONAL for exact DfE-authored documents with item-level OGL/compatible permission.
+- STA's 2026 KS2 copyright report expressly applies OGL v3.0 to Crown-copyright material except listed components and prescribes attribution. It identifies third-party extracts and credited images in English reading papers; it states no third-party material in the specified 2026 mathematics and English grammar/punctuation/spelling tests. Findings are limited to the 2026 KS2 series.
+- Assessment materials are HOLD OUT of the training pool by default to protect evaluation integrity, even where rights permit reuse. If ever used, keep them in a separate evaluation/reference manifest with year/series provenance and strict contamination controls.
+- No curriculum/test files downloaded, sampled, processed, approved or split-assigned; no permissions or registrations sought.
+- Sources and detailed findings: docs/dataset-england-national-curriculum-assessment-rights-audit-2027-01-01.md.
