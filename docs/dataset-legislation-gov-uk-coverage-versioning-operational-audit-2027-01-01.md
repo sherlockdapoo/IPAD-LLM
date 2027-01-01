@@ -181,3 +181,56 @@ The plaintext formats also trade away structure: “complete” plaintext remove
 The existence of a bulk route improves the technical feasibility assessment, but it does not approve use. Before any acquisition, the project would still need to verify the canonical endpoint, whether the alpha site is currently maintained, its latest snapshot date, exact directory/index inventory, completeness by type/year, file sizes/checksums, update cadence, licensing notices, and whether the current fair-use rules apply to the bulk host. No endpoint, index, archive or API resource was fetched in this audit.
 
 For a future small pilot, a bounded UK Public General Acts year/type subset in CLML may be more manageable than the full collection, but the exact scope and version family must be approved first. Avoid the bulk plaintext-operative dataset as the sole training source because it intentionally removes non-operative language and structural context.
+
+
+## 160. Current bulk endpoint reference, live-status limits and API reconciliation evidence — 2027-01-01
+
+### Canonical endpoint spelling
+
+The current public `main` README of the official `legislation/clml-schema` repository explicitly identifies the bulk-download host as:
+
+`http://leggovuk.s3-website-eu-west-1.amazonaws.com`
+
+This confirms the spelling used in the schema repository and resolves the earlier uncertainty about the extra “u” appearing in extracted text from the older National Archives PDF. The README says the main `legislation.xsd` schema applies to UK primary/secondary datasets available from both legislation.gov.uk and this bulk-download site.
+
+The exact URL is an Amazon S3 **website endpoint** using HTTP. The research browser could not retrieve it: its open attempt upgraded the URL to HTTPS, which failed. This is a limitation of the research access path, not evidence that the bucket is offline. No direct HTTP request, bucket-listing request, index request, archive request or dataset-file request was made.
+
+### What current evidence does and does not establish
+
+- The official schema README is current repository documentation and confirms the canonical hostname, but it does not state a last bulk-data refresh date, publish an inventory, describe a current directory layout, or confirm that the alpha is still operational.
+- A 2017 National Archives staff post describes the site as a publicly accessible alpha that was regularly updated while testing was still being completed. That is historical evidence only; it cannot establish 2027 availability, freshness or completeness.
+- The current official legislation data-reuse documentation describes the live API, its XML/CLML representations, search/list feeds and metadata. It does not currently document the S3 bulk site as a maintained, production-grade download service.
+- Therefore, the canonical endpoint spelling is **confirmed**, but live operational status, current inventory, latest snapshot date, object counts, checksums, update cadence and completeness remain **unverified**. Do not describe the site as either live or retired on this evidence.
+
+### Current API evidence and safer inventory/reconciliation design
+
+The current official API guide says the API exposes legislation content and metadata and recommends XML/CLML for structured legislation. It documents search/list feeds, which are paginated (20 entries by default) and ordered by last modification date. The guide also documents the Changes to Legislation/effects API.
+
+The current Publication Log documentation says the feed records publication, republication and withdrawal events for legislation, associated documents, impact assessments and effects. It supports filtering by date, content type, category, document type, year, number, language and event; the documentation recommends filtered feeds rather than requesting the full feed. Crucially, the documentation explicitly warns that pre-5 July 2023 administrative-log deficiencies mean some resources were published without a Publication Log entry. The log is therefore useful for monitoring later changes, but it is not a complete historical inventory by itself.
+
+The current effects documentation describes effect records containing effect type, affecting and affected provisions, commencement/in-force dates, extent/territorial application, applied/requires-applied statuses, Welsh equivalents and notes. However, an effect record **does not contain the amending text and is not a machine-readable instruction for applying the amendment**. The API can expose outstanding/unapplied effects in CLML metadata, but a pipeline must not assume that the effects feed can mechanically reconstruct a legally current text from a bulk XML file. Any future reconciliation requires a separately designed and approved method, with editorial/legal semantics preserved; otherwise the dataset must retain and disclose the source's unapplied-effects limitation.
+
+The official data inventory continues to describe the corpus as partial and multi-source. It reports that it holds almost all UK primary and secondary legislation published since 1988, but also documents missing categories, PDF-only items, historical base-date gaps, uneven amendment recording and currency that is not guaranteed per item. An API-based baseline catalogue would therefore need explicit type/year/jurisdiction scope and pinned query parameters, response timestamps, pagination state and item/version identifiers; it must not be represented as a complete catalogue of UK law.
+
+### Rate-limit discrepancy remains unresolved
+
+The current API guide states 3,000 requests per five minutes per IP address. The legacy legislation.gov.uk Fair Use Policy states 1,500 requests per five-minute period, measured per user across IP addresses, and recommends a conservative crawl rate. These statements differ both in ceiling and in measurement unit. Until The National Archives clarifies which policy governs the intended access route, retain the stricter 1,500 ceiling as a planning constraint and do not initiate API or bulk access.
+
+### Updated assessment
+
+The bulk endpoint is now identified with high confidence, but its current service status and data inventory are not verified. The current official API documentation provides a better-documented alternative for structured retrieval and change monitoring, but its feeds have historical gaps and its effects records are not executable amendment instructions. This improves the design evidence but does not clear rights, completeness, current-law accuracy, privacy, third-party provenance or acquisition.
+
+- Disposition remains **CONDITIONAL — candidate only**.
+- No source is approved; no dataset, index, bucket listing, API response, metadata record or sample was downloaded or processed.
+- No API/bucket request, account, permission request, licence acceptance, contact, contract or payment was made.
+- No source has been assigned to train, train-validation, dev or final-held-out.
+- No model, tokenizer, application, training, evaluation or infrastructure changes were made.
+
+### Additional primary sources
+
+- Official [legislation/clml-schema README](https://github.com/legislation/clml-schema) — canonical S3 website hostname and CLML schema scope.
+- The National Archives, [Legislation API overview](https://legislation.github.io/data-documentation/api/overview.html) — current API capabilities, CLML, search/list feeds and rate statement.
+- The National Archives, [Publication Log](https://legislation.github.io/data-documentation/api/publication-log.html) — publication/republication/withdrawal events, filters, pagination and pre-5 July 2023 administrative-log gaps.
+- The National Archives, [Effects (amendments and commencements)](https://legislation.github.io/data-documentation/model/effects.html) — effect semantics and explicit limitations on automated application.
+- The National Archives, [What data we hold on legislation.gov.uk](https://legislation.github.io/data-documentation/what-we-have.html) — partial coverage, missingness, amendment-recording limitations and currency.
+- National Archives staff post, [National Laws in Great Britain: availability for Bulk Download](https://discuss.okfn.org/t/national-laws-in-great-britain-availability-for-bulk-download/5379) (2017) — historical alpha announcement only, not evidence of current operation.
