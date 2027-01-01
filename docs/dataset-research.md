@@ -990,3 +990,10 @@ Full audit: [NatureScot publications and environmental data rights audit](datase
 **CONDITIONAL — exact SEPA products explicitly released under OGL v3.0; HOLD by default for other data and narrative publications.** SEPA's general Data Reuse Statement v3.1 (2016) is restrictive: non-commercial use only for SEPA-owned data, no third-party rights and no public redistribution. Later explicit OGL products are separate: authorisation public-register records, hydrometric time-series API data, selected Open Data Hub datasets and downloadable flood-map products. Flood-map OGL does not cover the licensed underlying models/inputs, and viewer copying has separate restrictions. SEPA says check licence and attribution for each data type; no blanket corpus licence.
 
 Full audit: [SEPA publications and environmental data rights audit](dataset-scotland-sepa-publications-environmental-data-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 Scotland Marine Directorate data and publications rights audit
+
+**CONDITIONAL — exact Marine Directorate datasets/publications with item-level OGL or another compatible commercial-capable licence.** Marine Directorate is part of the Scottish Government; Crown copyright material is generally OGL except logos and third-party content. Its DOI-enabled data portal publishes standardised metadata and machine-readable resources, but historical portal material says OGL only “where possible”, so each record's licence controls. Salmon and sea-trout fishery statistics 2023–2025 provide published OGL datasets; selected Scottish Marine and Freshwater Science reports and the 2024–25 science/data annual report carry OGL notices. NMPi map layers need per-layer source/licence checks. FOI/EIR releases may carry non-commercial-only notices; commercial/proprietary source layers and underlying data are not automatically cleared.
+
+Full audit: [Marine Directorate data and publications rights audit](dataset-scotland-marine-directorate-data-publications-rights-audit-2027-01-01.md).
