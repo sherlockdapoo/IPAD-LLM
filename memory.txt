@@ -1,0 +1,12 @@
+write here under here
+2027-01-01 00:15 UTC — File edit test
+Confirmed that memory.txt is accessible. Added this short diary entry to verify that new notes can be appended while preserving the existing text above.
+
+[2027-01-01 00:17 UTC]
+Started using memory.txt as the IPAD LLM project diary.
+The diary will record actual project work, decisions, changes,
+errors, tests, commits and next steps chronologically.
+Earlier entries must be preserved.
+
+[2027-01-01 00:26 UTC]
+Created the repository-hosted project diary at memory.txt so future entries can be appended through GitHub commits and reviewed in the repository.
