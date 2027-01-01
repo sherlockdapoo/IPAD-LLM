@@ -251,3 +251,6 @@
 
 
 | 376 | UK Joint Nature Conservation Committee (JNCC) publications and biodiversity data | CONDITIONAL — exact JNCC datasets/reports with OGL v3.0 or compatible item-level licence | 2018 Open Data Policy is staff policy, not item licence; JNCC is not a Crown body. Exact dataset record, depositor authority, metadata, third-party lineage and attribution control. Report 764 (2024) and 2022–23 Annual Report carry OGL v3.0 except otherwise stated; third-party images/components need clearance. Ecological sensitivity (species/habitat/geological locations), personal/volunteer data and confidentiality are explicit risk gates. 2019 1,300+ dataset count is historical, not current. |
+
+
+| 377 | Wales Natural Resources Wales (NRW) publications and environmental data | CONDITIONAL — exact NRW-authored OGL and record-level open data; sensitive/third-party held | NRW-authored webpages/documents OGL unless otherwise indicated; third-party hosted content excluded; logos restricted. DataMapWales open/OGL vs sensitive conditional licence. NBN Atlas Wales records require provider-level licence and ecological-resolution review. Third-party catalogue entries usually NRW internal-use only. Public-task statement excludes personal, third-party, FOI/EIR-exempt and non-public-task commercial information. No complete rights-tagged full-text inventory. |
