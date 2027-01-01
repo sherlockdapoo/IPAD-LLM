@@ -151,3 +151,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No publication files or datasets were downloaded, copied, sampled or processed. No source was assigned to any split. No model, tokenizer, training configuration or infrastructure was changed.
 - The two documentation commits and this diary update create a new head; all resulting checks must be polled separately. No local test run is claimed.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+[2027-01-01] — Phase 3 UN, IMF and WTO rights audit and current-head CI verification
+
+- Re-polled PR #14 current head before this research batch. Head `fb75af8c5f43e3620a3d9f4ca96d168d6373d4a7` passed all current push and pull-request checks: push CI #53130226352 (3/3), push Tests #53130226353 (6/6), PR CI #53130231288 (3/3), PR Tests #53130231319 (6/6). Direct links: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130226352, https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130226353, https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130231288, https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130231319. All 18 jobs concluded success; no failures.
+- Added `docs/dataset-un-imf-wto-rights-audit-2027-01-01.md` (commit `26841b1771f0f9fd4f981d87cc30a95371e0a536`), sections 95–97: UN Secretariat official-document/publication distinctions and Digital Library automated-download approval; IMF's explicit LLM-training permission and automated bulk-download restrictions; WTO unrestricted official documents/legal texts versus non-commercial publication reuse and written permission for commercial use.
+- Indexed the audit in `docs/dataset-research.md` (commit `6cf9febe7966040ec0a7ba0ab06c9467c0f9d3c3`). UN remains conditional only on exact public-domain/document and platform checks; IMF is HOLD absent explicit LLM-training permission; WTO is conditional for exact unrestricted documents and HOLD for other commercial-use material. No source is approved.
+- No UN, IMF or WTO content was downloaded, copied, sampled or processed. No source was assigned to any split. No model, tokenizer, training configuration or infrastructure was changed.
+- These documentation/index changes are followed by this diary append; the new head's CI/test runs must be checked separately. No local tests are claimed.
+- PR #14 remains open and unmerged; no merge is authorised.
