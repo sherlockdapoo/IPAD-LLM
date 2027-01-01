@@ -102,6 +102,8 @@ Use automated detection as a first-pass filter, not as proof that a record is sa
 
 For rejected records, retain only the minimum audit metadata needed (source sentence ID, reason code, rule/version and decision timestamp). Do not place rejected raw text in logs or Git. If a record is ambiguous, quarantine it pending review rather than accepting it by default.
 
+The pinned Tatoeba application source currently documents the CC0 export SQL predicate `correctness > -1`; its schema comments that the `correctness` field is currently unused. Do not interpret the predicate as an approved/reviewed/quality-checked status. The project must run its own quality assessment if acquisition is later approved.
+
 ## 6. Quality, duplicates and representativeness
 
 A sentence collection is context-poor and should be treated only as a possible supplementary source. It cannot establish broad factual coverage or replace a diverse, rights-cleared corpus. Tatoeba's community guidelines specify natural, complete sentences and prohibit AI-generated sentences, copied copyrighted sources, spam and intentionally confusing examples, but these community rules are not a per-record quality warranty. Tatoeba states that it cannot systematically verify all content and does not guarantee factual correctness.
@@ -120,7 +122,7 @@ For an approved pilot, report:
 
 Keep exact source IDs and duplicate-cluster IDs. Do not merge records solely because their text is similar. Any filtering threshold must be documented and reproducible.
 
-The CC0 export's documented fields do not include the separate `sentences_base` original/translation relation file. Do not join in other exports merely to enrich the pilot. The CC0 contributor guidance is the current basis for the original-sentence boundary; any future requirement for record-level independent verification needs a separate rights and schema review. The CC0 export also omits owner usernames, contributor attestations, moderation state and review outcomes. The separate Detailed Sentences and experimental Users' sentence reviews exports contain usernames and are outside this scope; do not join them or treat experimental review values as ground truth without separate privacy, rights and schema approval.
+The CC0 export's documented fields do not include the separate `sentences_base` original/translation relation file. Do not join in other exports merely to enrich the pilot. The CC0 contributor guidance is the current basis for the original-sentence boundary; any future requirement for record-level independent verification needs a separate rights and schema review. The CC0 export also omits owner usernames, contributor attestations, the raw correctness field and review outcomes. Tatoeba's official weekly-export SQL selects `id, lang, text, modified` where `correctness > -1` and `license = 'CC0 1.0'`; however, the same repository's sentence-table schema comments that `correctness` is currently not used. This filter is not evidence of a substantive quality review. The separate Detailed Sentences and experimental Users' sentence reviews exports contain usernames and are outside this scope; the CC0 export query does not join them. Do not join them or treat experimental review values as ground truth without separate privacy, rights and schema approval.
 
 ## 7. Provenance manifest
 
@@ -138,7 +140,7 @@ If acquisition is separately approved, create a machine-readable manifest before
 - input, accepted, rejected and duplicate record counts;
 - per-language counts;
 - privacy/safety rule-set version and aggregate exclusion counts;
-- explicit note that the source export has no owner/moderation/review metadata and that community guidelines are not per-record verification;
+- explicit note that the source export has no owner, raw correctness or review metadata; the export SQL applies a `correctness > -1` filter, but the source schema marks that field as currently unused, so it is not a quality label;
 - text-normalisation and deduplication method versions, if used;
 - source sentence ID retained for every derived record;
 - dated rights-evidence snapshot and a documented later-snapshot comparison/removal-correction process; and
