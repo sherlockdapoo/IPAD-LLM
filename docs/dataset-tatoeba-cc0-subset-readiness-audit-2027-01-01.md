@@ -63,6 +63,24 @@ For a future separately approved pilot:
 
 Primary evidence: [Tatoeba Rules and Guidelines](https://en.wiki.tatoeba.org/articles/show/guidelines), [How to contribute under CC0](https://en.wiki.tatoeba.org/articles/show/cc0-contributions), [Downloads](https://tatoeba.org/en/downloads), and [Terms of Use](https://tatoeba.org/en/terms_of_use).
 
+
+
+### Terms-versioning, licence-correction and deletion implications
+
+The current English Terms of Use page states that it took effect on 24 April 2022 and that, where translations differ, the most recent French version prevails. The French-language terms page confirms this precedence rule. The research browser could not open the French page directly, so the exact current French text and revision date must be rechecked before any acquisition or legal sign-off.
+
+The terms have several operational consequences for a version-pinned CC0 candidate:
+
+- Tatoeba says contributors remain responsible for their contributions, that it cannot perform exhaustive/systematic content or licence checks, and that volunteer contributor skills are not verified.
+- Tatoeba focuses on sentence form, not factual substance; it does not professionally validate grammar/translation quality or judge the truth of sentence claims. Sentences may be erroneous, offensive or problematic.
+- Tatoeba's terms describe changing a sentence's licence only toward a more restrictive licence; the implications of a change may not be retroactive. Administrators may correct a sentence's licence when abuse is found.
+- Deleting a contributor profile does not remove their contributions; Tatoeba says contributions remain and the username is changed to be more anonymous.
+- The terms themselves may be updated, and Tatoeba says changes take effect upon publication rather than retroactively.
+
+This means the export is a snapshot of the CC0 subset as published at a particular time, not a permanent assertion that each record will always remain in the CC0 export or that no later rights/privacy correction will occur. For any future approved use, preserve dated copies/hashes of the applicable French terms, English translation, CC0 guide and export; retain sentence IDs and snapshot provenance; compare later official CC0 snapshots for removals, modifications and membership changes; and define a documented process to quarantine or remove affected records from future datasets/checkpoints where appropriate. Do not infer that a later licence correction is retroactive or non-retroactive for every legal purpose: the terms themselves qualify the point, and legal review is required.
+
+The candidate remains CONDITIONAL. No terms acceptance or legal sign-off has occurred.
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
