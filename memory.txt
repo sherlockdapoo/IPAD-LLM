@@ -887,3 +887,20 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, questions, solutions, images or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Large instruction mixtures and chat-corpus rights audit
+
+- Continued authorised Phase 3 documentation-only research while current-head GitHub workflows were active.
+- Added docs/dataset-large-instruction-mixtures-and-chat-corpora-rights-audit-2027-01-01.md, sections 302–306:
+  - UltraChat 200K: CONDITIONAL/HOLD. The MIT-tagged derivative contains ChatGPT-generated dialogues and four separate train/test splits (SFT and generation); generated-output rights and exact upstream release require verification.
+  - OpenHermes 2.5: HOLD as an aggregate. Approximately 1M synthetic/compiled examples combine many sources, including non-commercial CAMEL material, academic-only WizardLM resources, LMSYS Chat-1M and datasets with missing source provenance/licences.
+  - SlimOrca: HOLD pending FLAN component rights and source lineage. Its MIT tag does not itself clear the FLAN mixture or GPT-4-generated completions.
+  - Tulu V2 SFT Mixture: HOLD as an aggregate. Its ODC-BY notice explicitly says subset licences differ and some portions are non-commercial; CC BY-NC, CC BY-NC-SA and unlicensed components must be excluded or held.
+  - LMSYS-Chat-1M: EXCLUDE from the current project corpus pending a materially different written grant. Its gated agreement is non-transferable/non-sublicensable, restricts dataset transfer and allows deletion requests; the corpus contains real-user conversations, imperfect redaction and no benchmark decontamination. No agreement was accepted and no gated access was requested.
+- Added the index entry for sections 302–306 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit c9d14debf742357367e876b52e9d504ce4b5c2e5; index updated in commit 66c62f1c02b26bc2c21253e9207707b2c67556c2. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face cards and revisions for all five datasets, including source inventories, split counts, subset licences and LMSYS agreement terms. Findings are preliminary screening, not legal advice or final rights clearance.
+- No dataset files, prompts, conversations, user records or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No gated terms were accepted, access requested, permissions sought, contracts entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
