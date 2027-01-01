@@ -921,3 +921,19 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, prompts, completions, source code or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 FLAN, ShareGPT and automatically generated instruction-corpus rights audit
+
+- Continued authorised Phase 3 documentation-only research while current-head GitHub workflows were active.
+- Added docs/dataset-flan-sharegpt-and-automatically-generated-instruction-corpora-rights-audit-2027-01-01.md, sections 312–315:
+  - FLAN Collection/Open-Orca FLAN mirror: HOLD as an aggregate. The approximately 300 GB mirror displays CC BY 4.0 but explicitly says component dataset licences still apply; Google's Apache-2.0 licence covers FLAN repository code, not every underlying task.
+  - OpenOrca: HOLD. Approximately 1M GPT-4 and 3.2M GPT-3.5 completions are generated from FLAN questions; its MIT tag does not clear component rights or provider terms, and the dataset is unsplit.
+  - ShareGPT Vicuna Unfiltered: HOLD. A third-party Apache-2.0 re-upload of about 53K cleaned conversations does not establish original contributor rights, consent, privacy clearance or deletion processes.
+  - Unnatural Instructions: HOLD. The original repo's MIT licence covers software/documentation, not clearly dataset content. The README describes 68,478 core and 240,670 full examples, while the Hugging Face mirror metadata reports 66,010 rows; reconcile exact source files/revisions.
+- Added the index entry for sections 312–315 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit f8f5b4ea3dcbae31e5cdd788a41869a7d1d593a5; index updated in commit d694e653c8d3b8bc39c17ba4a1cec78a758943ec. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face cards and revisions, original Google FLAN README/LICENSE, OpenOrca card/source fields, ShareGPT re-upload README and original Unnatural Instructions README/LICENSE. Findings are preliminary screening, not legal advice or final rights clearance.
+- No dataset files, prompts, conversations, completions or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
