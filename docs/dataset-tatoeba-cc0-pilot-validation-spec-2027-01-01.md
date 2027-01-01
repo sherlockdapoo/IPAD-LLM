@@ -102,7 +102,7 @@ Use automated detection as a first-pass filter, not as proof that a record is sa
 
 For rejected records, retain only the minimum audit metadata needed (source sentence ID, reason code, rule/version and decision timestamp). Do not place rejected raw text in logs or Git. If a record is ambiguous, quarantine it pending review rather than accepting it by default.
 
-The pinned Tatoeba application source currently documents the CC0 export SQL predicate `correctness > -1`; its schema comments that the `correctness` field is currently unused. Do not interpret the predicate as an approved/reviewed/quality-checked status. The project must run its own quality assessment if acquisition is later approved.
+The pinned Tatoeba application source currently documents the CC0 export SQL predicate `correctness > -1`; its schema comments that the `correctness` field is currently unused. Do not interpret the predicate as an approved/reviewed/quality-checked status. The project must run its own quality assessment if acquisition is later approved. See the [pinned weekly export SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql) and [sentence table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql).
 
 ## 6. Quality, duplicates and representativeness
 
