@@ -185,3 +185,15 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No UNICEF or ILO content was downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
 - Appending this entry preserves the complete existing diary. The resulting commit will trigger new workflow runs; those must be checked against the new head before validation is claimed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+[2027-01-01] — CI monitoring continuation
+
+- Rechecked all four workflow runs for head `539057a8a77f3d70a18106e7531f2a46049f1b0a`.
+- Push CI #997: SUCCESS, all 3/3 quality/package jobs passed: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131309301
+- PR CI #998: SUCCESS, all 3/3 quality/package jobs passed: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131313919
+- Push Tests #997: still IN PROGRESS. Ubuntu Python 3.11–3.13 passed; Windows Python 3.11–3.13 were still running integration tests at last inspection: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131309317
+- PR Tests #998: still IN PROGRESS. Ubuntu Python 3.11 and 3.13 passed; Ubuntu Python 3.12 passed on the latest poll. Windows Python 3.11–3.13 remained in progress: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53131313916
+- No test failures were reported. Both test matrices are not yet complete, so neither is reported as fully passed.
+- PR #14 remains open and unmerged. No merge, training, dataset download/processing, model change or infrastructure action was performed.
+- This entry records the monitoring state only. The diary update itself creates a new PR head and new workflow runs; poll those new runs separately.
