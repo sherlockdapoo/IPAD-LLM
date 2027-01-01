@@ -177,6 +177,6 @@ Secondary discovery reference (not a rights grant):
 | Slovenia / dLib.si | **CONDITIONAL Public Domain only** | Exact Public Domain rights field and mandatory attribution; exclude “In Copyright”; hold missing-rights/OOC. |
 | Croatia / NSK | **CONDITIONAL Public Domain only** | Exact item label and source notice; hold other licences until checked; exclude controlled legal-deposit content. |
 | Albania / National Library | **HOLD** | No blanket digital-collection licence established; item-level rights or written permission required. |
-| North Macedonia / NUB** | **HOLD** | Exact platform/item licence; Vesnici's membership and publication-copy terms; primary CC licence evidence required for DLib.mk. |
+| North Macedonia / NUB | **HOLD** | Exact platform/item licence; Vesnici's membership and publication-copy terms; primary CC licence evidence required for DLib.mk. |
 
 No source in this addendum is approved for acquisition or training. No collection files, metadata exports, OCR, images, scans or API responses were downloaded, copied, sampled or processed. No source was assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure was changed.
