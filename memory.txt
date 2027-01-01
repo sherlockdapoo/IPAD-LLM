@@ -1103,3 +1103,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No datasets, benchmark files, user queries, audio, API descriptions, issue text, patches or model trajectories were downloaded, copied, sampled or processed. No source assigned to train, train-validation, dev or final-held-out. No gated access, terms, permissions, contracts or payments.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. New exact-head checks must be polled after this commit.
+
+
+## 2027-01-01 UK and international museum research-text rights audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Re-polled the preceding exact head `9ed7edc2e10cde47b13d93b82267013ec1674985`: push CI #1367 and push Tests #1367 both completed successfully. This validates that preceding head only, not the documentation commits recorded below.
+- Added `docs/dataset-uk-and-international-museum-research-text-rights-audit-2027-01-01.md`, sections 138–141:
+  - V&A website, collection text and APIs: HOLD/EXCLUDE absent express commercial AI-training permission; current terms describe non-commercial website/API uses and require commercial API enquiries to V&A Images. Third-party content remains separately protected.
+  - British Museum Research Repository: CONDITIONAL only for exact records/files with a compatible explicit licence; unlicensed material is all rights reserved and embargoed files remain unavailable.
+  - Getty AAT/TGN/ULAN: CONDITIONAL high-priority terminology candidate under the current 2026 CC0 designation, subject to exact snapshot/version validation, provenance and contextual review. Legacy ODC-By snapshots retain their own terms; CONA/IA future access remains unsettled.
+- Official evidence reviewed: V&A website/API terms, developer portal, Freedom of Information and Public Task pages; British Museum Research Repository help; Getty Vocabularies current FAQ and a current TGN concept record. Findings are preliminary desk screening, not legal advice or final rights clearance.
+- GitHub commits: audit file created in `080920aebbc3f18a02a8fcb5862a754c23ba2b41`; research index updated in `b2113603146c8ae8ecbc5f82edf86cd8abea0218`; consolidated rights register extended through section 342 in `f0f209df3062fa53b28bceb22e337d758f94b3b1`. Root diary append is this commit; fetch-back verification is still required.
+- No museum records, vocabulary data, repository files, images, metadata or API responses were downloaded, copied, sampled or processed. No API terms were accepted, no key/account requested, no permission sought, no contracts or payments. No source approved or assigned to train, train-validation, dev or final-held-out.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head workflows triggered by these commits must be polled and reported separately.
