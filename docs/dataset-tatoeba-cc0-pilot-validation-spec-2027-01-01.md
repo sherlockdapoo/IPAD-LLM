@@ -58,13 +58,16 @@ Before acquisition, the project owner must choose an explicit language allowlist
 
 For an approved snapshot:
 - preserve the original `Lang` value exactly;
-- validate each value against the selected, documented language-code reference;
+- validate each value against a pinned ISO 639-3 registry and a separately versioned Tatoeba exception mapping;
+- recognise that Tatoeba's API schema permits ISO 639-3 or exceptional codes, 3–4 lowercase alphabetic characters, and that the database stores codes in `varchar(4)`; do not treat a regex or length check as proof of standards membership;
+- classify standard ISO 639-3 codes, documented Tatoeba exceptions (including legacy macrolanguage/collection cases), syntactically valid but unmapped values, malformed values and unknown-language placeholders separately;
+- do not assume the published exception list is exhaustive; keep unlisted values unresolved rather than guessing;
 - report row counts and text-quality metrics by language;
 - quarantine unknown or ambiguous codes rather than silently relabelling them;
 - measure script coverage and character distribution; and
 - keep all excluded languages out of the pilot manifest, while retaining aggregate exclusion counts.
 
-Do not translate, transliterate or infer a language from the sentence text as a substitute for the source language field.
+Do not translate, transliterate or infer a language from the sentence text as a substitute for the source language field. The Downloads page's simplified “ISO 639-3” description is qualified by the API schema's explicit allowance for Tatoeba exceptional codes.
 
 ## 4. Schema and integrity validation
 
