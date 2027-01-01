@@ -1050,3 +1050,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset rows, audio, API descriptions or benchmark examples were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No gated access, terms, permissions, contracts or payments.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Earlier latest-head checks were in progress/pending; fresh exact-head checks must be polled after this commit.
+
+
+## 2027-01-01 ToolACE and function-calling benchmark rights audit
+
+- Continued authorised Phase 3 documentation-only research while PR #14 checks were running.
+- Added docs/dataset-toolace-and-function-calling-benchmark-rights-audit-2027-01-01.md, sections 334–335:
+  - ToolACE: CONDITIONAL/HOLD for a later tool-use SFT stage. Official card declares Apache-2.0 and reports 11,300 rows from a 26,507-API pool; per-API source provenance, third-party documentation rights and generation model/provider terms require verification. The card exposes only one train split.
+  - Berkeley Function Calling Leaderboard (BFCL): HOLD for protected evaluation only after release-specific rights/privacy review. Its card declares Apache-2.0, but V2 Live explicitly uses real-world user-provided queries collected through partnerships and public access to a hosted endpoint. Require contributor notice/consent, partner agreements, privacy/deletion controls and third-party schema/API rights. Keep all prompts, schemas and expected calls out of training and tuning. Do not assume V1/V2/V3 have identical provenance.
+- Added the audit index entry to docs/dataset-research.md.
+- Evidence reviewed includes official Hub cards, the ToolACE paper, BFCL release documentation and its official V2 Live source description. Findings are preliminary screening, not legal advice or final rights clearance.
+- GitHub commits: audit file created in commit b55c772691d6268417c5de12734cdf65a860a1a2; index updated in commit 7c5a36923dae2b0da93961c53d99b8a1c5b5277c. This diary append is the next repository write; fetch-back verification remains pending.
+- No dataset records, real-user queries or API payloads were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No terms accepted, permissions requested, contracts entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. New exact-head checks must be polled after this commit.
