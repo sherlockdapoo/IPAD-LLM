@@ -1625,3 +1625,9 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - EF v2.5 is a CC BY 4.0 derived-feature dataset (April 2025 snapshot: 18,725,868 volumes; 6,867,699,164 pages; 3,255,304,293,468 tokens represented). Its page-level token/POS counts and metadata are not ordered prose and cannot serve as ordinary next-token pretraining text. It includes features from in-copyright volumes; its licence does not clear underlying books.
 - No account, membership, API, dataset request, file transfer, book/OCR/EF download, sample, licence acceptance, contact, permission request, acquisition, processing or split assignment. No model, tokenizer, application, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. The previous exact head and its workflow statuses are recorded in the preceding checkpoint; this batch creates a new head and requires fresh exact-SHA checks.
+
+
+## Exact-head workflow checkpoint — HathiTrust audit — 2027-01-01
+- Research head before this checkpoint: bac962096f19451187b46aa159f1d31019d6a124. Compare against main 18507ea19e5125c1e0ca87d403cd44864e35bd89: 487 commits ahead, zero behind; 119 changed paths, all docs/** plus root memory.txt.
+- Exact-head push CI #1634 (run 53205584758) had no jobs returned at the poll; push Tests #1634 (run 53205584776) had three Ubuntu jobs passed and three Windows jobs in progress. PR CI #1635 (run 53205588048) passed all three Python 3.11–3.13 quality/build jobs. PR Tests #1635 (run 53205588110) had all six Ubuntu/Windows × Python 3.11–3.13 jobs in progress. No full test-matrix pass is claimed; poll exact SHA and inspect job-level results.
+- PR #14 description includes the HathiTrust audit. PR remains OPEN and UNMERGED; no merge is authorised.
