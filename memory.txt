@@ -1425,3 +1425,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No export, sample or record downloaded/copied/processed; no contributor access request, account, permission request, licence acceptance, contact, contract or payment; no source approved or split-assigned. Documentation-only; no local tests run.
 - Before this batch, exact head `e0b7fd6793468f2dce5c786ee229546580efe500`: push CI #1507 and PR CI #1508 passed; push Tests #1507 had all six Ubuntu/Windows × Python 3.11–3.13 jobs passed; PR Tests #1508 had five of six jobs passed and Python 3.13 Windows integration tests still in progress. This validates the previous head only.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Tatoeba terms-versioning and licence-correction audit — 2027-01-01
+- Rechecked Tatoeba's current English Terms of Use and the official French-language Terms of Use via indexed official results.
+- The English terms page states an effective date of 24 April 2022 and says the latest French version prevails where translations differ. The French page was found in official search results, but direct page opening failed in the research browser; its exact current text/revision date must be checked again before acquisition or legal sign-off.
+- Terms say contributors remain responsible, the project cannot systematically check all content/licences, and sentence quality/factual truth are not professionally validated. Sentence licences can be changed only toward more restrictive terms; the implications may not be retroactive, and admins may correct licences in abuse cases. Profile deletion does not remove contributions; usernames are anonymised. Terms may be updated and changes take effect on publication.
+- Updated Tatoeba readiness audit, pilot validation specification, research index and rights-register section 349. Any future approved pilot must pin bilingual rights evidence and weekly CC0 export snapshots, compare IDs/fields for additions/removals/changes, and define quarantine/removal handling for corrections. No legal conclusion about retroactivity is made.
+- No export/sample/record downloaded, copied or processed; no terms acceptance, account, contributor access request, permission request, contact, contract or payment; no source approved or split-assigned. Documentation-only; no local tests run.
+- PR #14 exact head before this batch: `91bba4db2d67b8fd14195d7ca2a9a9b667d7872f`; push CI #1515 and PR CI #1516 passed. Push Tests #1515 was queued; PR Tests #1516 was in progress. These checks validate the previous head only.
+- PR #14 remains open and unmerged; no merge is authorised.
