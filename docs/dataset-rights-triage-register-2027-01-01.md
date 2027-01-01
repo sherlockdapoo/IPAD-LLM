@@ -156,7 +156,7 @@
 
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
-| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; do not mix general CC BY 2.0 FR sentences, translations or audio. CC0 does not waive third-party privacy/publicity, patent or trademark rights and carries no rights-clearance warranty; pin weekly snapshot and screen authorship/provenance, privacy/safety and quality. Preserve raw Lang: ISO 639-3 is Tatoeba's normal policy for new languages, but documented legacy exceptions and Unknown language exist, so validate/map each value explicitly before any language allowlist. |
+| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; do not mix general CC BY 2.0 FR sentences, translations or audio. CC0 does not waive third-party privacy/publicity, patent or trademark rights and carries no rights-clearance warranty; pin weekly snapshot and screen authorship/provenance, privacy/safety and quality. Preserve raw Lang: ISO 639-3 is Tatoeba's normal policy for new languages, but documented macrolanguage/collection exceptions, codes outside ISO 639-3 and Unknown language exist, so validate/map each value explicitly before any language allowlist. |
 
 
 ## Public-domain book collections and open textbooks
