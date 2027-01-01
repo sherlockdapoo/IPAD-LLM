@@ -156,7 +156,7 @@
 
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
-| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; SQL filters `license = 'CC0 1.0'` and emits ID/Lang/text/modified, but `correctness > -1` is not a quality review. Community rules are not systematically enforced; export omits owner/contributor/review metadata. API explicitly permits ISO 639-3 or exceptional Tatoeba codes (3–4 lowercase characters); database stores `varchar(4)`, while Downloads wording is simplified. Preserve raw Lang; validate against pinned ISO 639-3 data plus versioned exception mapping; do not assume exception list exhaustive or guess unresolved values. Pin bilingual terms and weekly snapshot correction/removal process. |
+| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only CC0 1.0 export; SQL filters licence and emits ID/Lang/text/modified, but `correctness > -1` is not quality review. `sentences.lang` is nullable and CC0 SQL has no non-null filter; API says null can mean assigned ISO 639-3 language not yet supported. Keep null, empty, placeholder and non-empty codes distinct; do not infer. API permits 3–4-char ISO 639-3 or exceptional codes; validate against pinned registry plus versioned exceptions. Export omits owner/contributor/review metadata; community rules not systematically enforced. Pin bilingual terms and weekly correction/removal process. |
 
 
 ## Public-domain book collections and open textbooks
