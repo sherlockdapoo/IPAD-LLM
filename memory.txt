@@ -1064,3 +1064,19 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset records, real-user queries or API payloads were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No terms accepted, permissions requested, contracts entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. New exact-head checks must be polled after this commit.
+
+
+## 2027-01-01 τ-family and evolving tool-agent benchmark rights audit
+
+- Continued authorised Phase 3 documentation-only research.
+- Added docs/dataset-tau-and-evolving-tool-agent-benchmark-rights-audit-2027-01-01.md, sections 336–339:
+  - Δ-τ Bench: HOLD for evaluation pending a dataset-content licence. The card describes 1,588 tasks (1,191 train / 397 test); linked MIT licence is for code and does not establish dataset-content rights. Preserve the official split and all reference trajectories.
+  - τ-bench/τ²/τ³-bench: CONDITIONAL/HOLD for protected evaluation. Original τ-bench is MIT-licensed but explicitly marked outdated; later versions must be versioned separately. Keep benchmark tasks, policies, databases and trajectories out of training/tuning.
+  - τ-bench-LILT: HOLD; MIT card but access-gated with an explicit non-redistribution condition and canary against pretraining. Synthetic customer data is described, with separate GeoNames/name-source attributions. No access requested and no terms accepted.
+  - AgentSuite τ-bench trajectories: HOLD; 30 models × 165 tasks, but no dataset licence declaration or provider/model-specific output-rights matrix. Require provenance and provider-terms review.
+- Added the audit index entry to docs/dataset-research.md.
+- Evidence reviewed includes official Hub cards, benchmark repository notices and release documentation. Findings are preliminary screening, not legal advice or final rights clearance.
+- GitHub commit: audit file created in commit acf05989a2f6803f7a732b83cb8ac2bee719c591; index updated in commit f79436cbdcbb4084871cc48685b800016efb975f. This diary append is the next repository write; fetch-back verification remains pending.
+- No dataset files, benchmark tasks or model trajectories were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No gated access, terms, permissions, contracts or payments.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. New exact-head checks must be polled after this commit.
