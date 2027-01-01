@@ -110,3 +110,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated the PR description with the 2027-01-01 dialogue-corpus audit, the branch synchronization, exact current-head comparison and successful CI/test run links.
 - The preceding research/index/diary head was `45e8d0d9066052f9d6e21b0618b2aaecd397baa3`; the append-only diary update in this commit records the successful #971 results. The new diary commit triggers another validation run, which must be checked separately before this final head is described as passing.
 - No dataset payloads were downloaded or processed; no source was approved; no model, tokenizer, training or infrastructure changes were made.
+
+
+[2027-01-01] — Expanded Phase 3 source audit: CC0 speech text, educational resources and technical Q&A
+
+- Continued PR #14 after a fresh preflight. PR #14 was open, unmerged and mergeable on `phase-3/dataset-discovery-2026-12-31`, at head `cff32a7d8850f2049b7f7868eba861b11925c228`, with 39 changed files (2,247 additions, 2 deletions). The branch was aligned with its base.
+- Confirmed the preceding diary-update head's CI #973 passed all three Python 3.11–3.13 quality/package-build jobs and Tests #973 passed all six Ubuntu/Windows × Python 3.11–3.13 jobs. Run links: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129096892 and https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129096885.
+- Reviewed four further sources and added `docs/dataset-cc0-education-and-stackexchange-audit-2027-01-01.md` (commit `a03086def689f8a8b132f047a76bd8458e0e55e5`):
+  - Mozilla Common Voice English sentence text: CONDITIONAL for an official, source-cited CC0 text-only subset distributed through Mozilla Data Collective; audio and speaker/demographic fields excluded.
+  - Saylor University: CONDITIONAL only for individually identified Saylor-authored CC BY 4.0 text; third-party course resources and final exam materials excluded.
+  - Wikiversity: CONDITIONAL/HOLD pending page/revision-level CC BY-SA/GFDL provenance, attribution, copyleft and quality review.
+  - Stack Exchange/Stack Overflow: HOLD. The current self-service data-dump agreement is not an LLM-training route; only a separate written data-licensing agreement that expressly permits the intended use could be considered.
+- Indexed the addendum in `docs/dataset-research.md` (commit `b9a3bb06db47e34966860c5c705c42c3eb77357b`).
+- No dataset payloads, posts, course materials, Common Voice sentences, audio or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
+- The two documentation commits trigger fresh workflow runs. CI #973 and Tests #973 above validate the prior head only; the new head's checks must be completed separately.
+- PR #14 remains open and unmerged; no merge is authorised.
