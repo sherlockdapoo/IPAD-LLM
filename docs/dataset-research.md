@@ -853,3 +853,9 @@ Full audit: [Supreme Court of Canada judgments and reasons rights audit](dataset
 GovInfo's Congressional Record help page expressly permits republication except for copyrighted articles. The daily Record is a **CONDITIONAL** specialist candidate, not general conversational data. It contains spoken proceedings mixed with member insertions/appended words, a separate Extension of Remarks section, Daily Digest summaries and House lobbyist lists. Exclude copyrighted articles, third-party content, Extension of Remarks and ambiguous inserted material by default. The collection is ASCII/PDF, 1994–present on GovInfo; its public bulk XML list does not include CREC. A GovInfo API key is required for API access; none requested. ML-training/downstream-weight and UK/international territorial scope require legal review.
 
 Full audit: [U.S. Congressional Record rights and corpus-scope audit](dataset-us-congressional-record-rights-audit-2027-01-01.md).
+
+
+### U.S. Congressional Research Service Reports (2027-01-01)
+CRS Reports are a **CONDITIONAL — high-priority long-form research candidate**. 2 U.S.C. §166a requires a public report collection and comprehensive, structured, downloadable index (including bulk download), and prescribes a notice stating that CRS Reports are not copyright-protected in the United States and may be reproduced/distributed in full without CRS permission. The notice expressly excludes third-party images/material from automatic clearance. The broader Congress.gov CRS Products collection also includes testimony, infographics and other products; this audit covers CRS Reports only. API endpoints exist for report discovery but require an api.data.gov key. ML-training, model-distribution and UK/international rights scope require legal review.
+
+Full audit: [Congressional Research Service reports rights and provenance audit](dataset-us-crs-reports-rights-audit-2027-01-01.md).
