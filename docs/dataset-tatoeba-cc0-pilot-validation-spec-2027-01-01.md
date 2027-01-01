@@ -26,6 +26,8 @@ The official page renders the current CC0 filename dynamically. The exact filena
 
 Tatoeba's CC0 contributor guidance says CC0 is an explicit contributor choice and is currently available only for original sentences created by the contributor; translations and audio are not eligible under that feature. The CC0-only export is distinct from the general CC BY 2.0 FR export. Keep the contributor guidance and terms snapshot with the source evidence.
 
+Tatoeba's CC0 guide describes a permission gate for contributors who want to submit or change sentences under CC0. This is a contributor-side feature permission, not a stated prerequisite for downstream reuse of the public CC0 export. Do not request contributor access for IPAD LLM as part of this research. Tatoeba's community guidelines also prohibit copied copyrighted material, AI-generated sentences, references to non-public real people, hateful/antagonistic content, spam and intentionally confusing examples. These rules are not proof of per-record enforcement: the terms say content is not systematically checked. The four-field CC0 export contains no owner, moderation state, review result or contributor attestation. Treat the missing record-level provenance/moderation metadata as an explicit residual risk.
+
 Tatoeba's Terms of Use also state that:
 - contributors are responsible for the rights in their contributions, and Tatoeba cannot systematically check all content;
 - the site focuses on sentence form and does not verify the truth or factual accuracy of sentence content;
@@ -88,9 +90,11 @@ A CC0 label is not a privacy clearance. The text field may contain personal info
 
 After separate acquisition approval, screen for:
 - personal contact details, account identifiers, credentials or other private information;
+- references that identify non-public real people, even when the statement is positive or neutral;
 - highly identifying personal details or sensitive personal information;
 - spam, malformed text, copied fragments and obvious data corruption;
-- abusive, harassing or hateful material;
+- abusive, harassing or hateful material, including content targeting protected or other groups;
+- spam, intentionally confusing examples, unnecessary annotations, and text that appears copied or AI-generated (as screening signals, not proof of provenance);
 - explicit or otherwise age-inappropriate material; and
 - content that is unsafe or unsuitable for the project's intended audience.
 
@@ -100,7 +104,7 @@ For rejected records, retain only the minimum audit metadata needed (source sent
 
 ## 6. Quality, duplicates and representativeness
 
-A sentence collection is context-poor and should be treated only as a possible supplementary source. It cannot establish broad factual coverage or replace a diverse, rights-cleared corpus.
+A sentence collection is context-poor and should be treated only as a possible supplementary source. It cannot establish broad factual coverage or replace a diverse, rights-cleared corpus. Tatoeba's community guidelines specify natural, complete sentences and prohibit AI-generated sentences, copied copyrighted sources, spam and intentionally confusing examples, but these community rules are not a per-record quality warranty. Tatoeba states that it cannot systematically verify all content and does not guarantee factual correctness.
 
 For an approved pilot, report:
 - record counts by language;
@@ -116,14 +120,14 @@ For an approved pilot, report:
 
 Keep exact source IDs and duplicate-cluster IDs. Do not merge records solely because their text is similar. Any filtering threshold must be documented and reproducible.
 
-The CC0 export's documented fields do not include the separate `sentences_base` original/translation relation file. Do not join in other exports merely to enrich the pilot. The CC0 contributor guidance is the current basis for the original-sentence boundary; any future requirement for record-level independent verification needs a separate rights and schema review.
+The CC0 export's documented fields do not include the separate `sentences_base` original/translation relation file. Do not join in other exports merely to enrich the pilot. The CC0 contributor guidance is the current basis for the original-sentence boundary; any future requirement for record-level independent verification needs a separate rights and schema review. The CC0 export also omits owner usernames, contributor attestations, moderation state and review outcomes. The separate Detailed Sentences and experimental Users' sentence reviews exports contain usernames and are outside this scope; do not join them or treat experimental review values as ground truth without separate privacy, rights and schema approval.
 
 ## 7. Provenance manifest
 
 If acquisition is separately approved, create a machine-readable manifest before transformation. At minimum record:
 
 - stable project source key and source name;
-- official Downloads page URL and CC0 contributor-guidance URL;
+- official Downloads page URL, CC0 contributor-guidance URL, community-guidelines URL and terms URL;
 - exact export filename and snapshot/update date;
 - retrieval timestamp in UTC;
 - source licence identifier (CC0 1.0) and rights-evidence retrieval date;
@@ -134,6 +138,7 @@ If acquisition is separately approved, create a machine-readable manifest before
 - input, accepted, rejected and duplicate record counts;
 - per-language counts;
 - privacy/safety rule-set version and aggregate exclusion counts;
+- explicit note that the source export has no owner/moderation/review metadata and that community guidelines are not per-record verification;
 - text-normalisation and deduplication method versions, if used;
 - source sentence ID retained for every derived record; and
 - transformation code revision and output checksums.
