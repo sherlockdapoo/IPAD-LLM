@@ -156,7 +156,7 @@
 
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
-| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; do not mix general CC BY 2.0 FR sentences, translations or audio. CC0 does not waive third-party privacy/publicity, patent or trademark rights and carries no rights-clearance warranty. Community rules prohibit copied/AI-generated material and non-public real-person references but are not systematically enforced; the four-field export omits owner, contributor-attestation, moderation and review metadata. English Terms of Use say the latest French version prevails, licence changes may not be retroactive and admins may correct licences; pin bilingual terms and weekly snapshot diffs/removal-correction process. Preserve raw Lang and classify standard codes, documented exceptions and unresolved values. |
+| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; official export SQL filters `license = 'CC0 1.0'` and emits ID/Lang/text/modified, but also filters `correctness > -1`; the source schema says correctness is currently unused, so this is not a quality review. Community rules prohibit copied/AI-generated material and non-public real-person references but are not systematically enforced; export omits owner/contributor/review metadata. Pin bilingual terms and weekly snapshot diffs/removal-correction process. Preserve raw Lang and classify standard codes, documented exceptions and unresolved values. |
 
 
 ## Public-domain book collections and open textbooks
