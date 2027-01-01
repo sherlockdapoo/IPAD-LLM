@@ -796,3 +796,16 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, transcripts, audio, metadata or samples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No gated terms were accepted, and no access request, licence acceptance, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
 - Documentation-only; no local tests were run. The audit and index are committed; fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Latest continuation — 2027-01-01 (multilingual speech-translation and meeting-corpus audit, sections 277–281)
+
+- Added `docs/dataset-multilingual-speech-translation-and-meeting-corpora-audit-2027-01-01.md`, sections 277–281, and indexed it in `docs/dataset-research.md`.
+- FLEURS: HOLD for training; conditional/hold for benchmark-only evaluation. The Google card says 2,009 parallel prompts from FLoRes dev/devtest across 102 languages and labels the dataset CC BY 4.0; the existing FLoRes-200 audit records CC BY-SA 4.0. Shared dev/devtest prompts create benchmark-contamination risk even where speech speakers differ.
+- CoVoST/CoVoST 2: HOLD. Upstream archived repository labels CoVoST data CC0, but current Hugging Face card tags CoVoST 2 CC BY-NC 4.0. Tatoeba OOD evaluation material is separately CC BY 2.0 FR for sentences and varies by speech file; keep it out pending per-component rights review.
+- Europarl-ST: HOLD. Official UPV page describes nine languages and 72 translation directions, but the reviewed official release page/README did not expose a dataset-wide content licence. EP item-level rights notices and translation provenance need resolution.
+- ICSI Meeting Corpus: CONDITIONAL/HOLD for transcript-only use; official portal says about 70 hours and CC BY 4.0 for signals/transcriptions/some annotations, but participant consent/privacy and third-party annotation coverage need review. Exclude audio/biometric fields.
+- MLCommons Multilingual Spoken Words: HOLD for general text training; 50 languages, 23.4M one-second audio examples and 340K keywords under CC BY 4.0. Isolated word labels have limited language-model value; speaker identification is prohibited by the dataset's stated use condition. No audio or speaker data is relevant to the text-only baseline.
+- No dataset files, transcripts, metadata, audio or samples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No terms were accepted or access requests made. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
+- Documentation-only; no local tests were run. Audit file and index entry are committed; fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
+- PR #14 remains open and unmerged. No merge is authorised.
