@@ -1196,3 +1196,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Latest verified pre-checkpoint head: `9507a2f1beff1a1d42496ea17b2dc05596d453b8`; compare reports 333 commits ahead and zero behind `main`, with 105 changed paths, all under `docs/` or root `memory.txt`.
 - No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and therefore requires fresh exact-head checks.
 - PR #14 remains open and unmerged. No merge is authorised. No dataset content was acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+
+
+## 2027-01-01 Public-domain book collections and OpenStax audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Re-polled exact preceding head `44b3267904453da24d8e5b8c242869fc7b36edc5`: push CI #1404 and Tests #1404 passed; PR CI #1405 and Tests #1405 passed. All four workflows completed successfully for that preceding head, not the new commits below.
+- Added `docs/dataset-public-domain-books-and-openstax-rights-audit-2027-01-01.md`, sections 151–153:
+  - Standard Ebooks: CONDITIONAL per-work. It selects works believed to be US public domain and explicitly warns that status may differ in other countries. Verify UK rights for each work and separately assess translations, annotations, illustrations and editorial contributions.
+  - Project Gutenberg: HOLD pending UK per-work rights, package/trademark review and authorised bulk access. Its terms warn non-US users to check local law and restrict automated access to the main website.
+  - OpenStax: EXCLUDE under current project policy unless separate written commercial permission is obtained; official guidance identifies CC BY-NC-SA 4.0 and says commercial use is not allowed under that licence.
+- Added the audit to `docs/dataset-research.md` and extended the consolidated rights register through section 352.
+- Primary evidence: Standard Ebooks official collection policy/overview/GitHub, Project Gutenberg terms/licence, UK IPO copyright duration guidance, and OpenStax official licensing/commercial-use guidance. Preliminary screening only, not legal advice or final clearance.
+- No ebook files, archives, samples or OpenStax content downloaded, copied, sampled or processed. No permission request, licence acceptance, access agreement, contract or payment. No source approved or assigned to train, train-validation, dev or final-held-out.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
