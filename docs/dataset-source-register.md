@@ -328,3 +328,11 @@ Primary-source review of the TCP FAQ, release lists and capture specifications r
 - World Bank OKR is CONDITIONAL by exact work/component. Only individually verified CC BY 4.0 or CC BY 3.0 IGO works may proceed to further screening; NC and NC-ND works are excluded under current project policy. Preserve exact IGO licence identity, full attribution fields, translation/adaptation notices and third-party component exclusions.
 - OECD written publications are CONDITIONAL by publication date and exact copyright page. Post-1 July 2024 items may use the CC BY 4.0 default only where the individual notice confirms it; pre-policy material requires verification of sole OECD ownership and applicable terms/attribution. Third-party components, data, multimedia, logos and branding are outside the written-text clearance.
 - No repository-wide licence is inferred for either source. No source is approved, acquired, sampled, processed or split-assigned. Detailed evidence and gates: docs/dataset-worldbank-oecd-open-text-audit-2027-01-01.md.
+
+
+## 362. Our World in Data written content and chart data — 2027-01-01
+
+- OWID-authored articles/data insights are CONDITIONAL by individual page, author, applicable CC BY notice, attribution and embedded third-party content. The FAQ's prior-approval wording for material edits must be reconciled with the broad CC BY statement before any acquisition/transformation.
+- Underlying chart data is HOLD by default because most series are supplied by third parties. Review each provider's rights independently; OWID-created/processed data still needs item-level metadata and attribution checks. Respect documented non-redistributable responses.
+- Current OWID Grapher source code is not generally reusable without prior written permission and is excluded from this corpus.
+- No page, chart, API response or dataset acquired, copied or processed; no source approved or split-assigned. Full audit: docs/dataset-our-world-in-data-rights-audit-2027-01-01.md.
