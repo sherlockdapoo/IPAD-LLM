@@ -981,3 +981,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - This is documentation-only consolidation. No dataset content or metadata was acquired, downloaded, copied, sampled, processed or assigned to any split. No terms were accepted, permissions requested, contracts entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. No local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Exact-head CI/Tests and final fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Preference-benchmark and reward-mixture rights audit
+
+- Continued authorised Phase 3 documentation-only research while current-head GitHub workflows were active.
+- Added docs/dataset-preference-benchmark-and-reward-mixture-rights-audit-2027-01-01.md, sections 325–327:
+  - Skywork Reward Preference 80K v0.1/v0.2: HOLD for future reward-model research. v0.2 has 77,016 pairs from HelpSteer2, OffsetBias, WildGuard and Magpie sources and removes 4,957 pairs with RewardBench overlap; v0.1 has 81,973 pairs and is explicitly contaminated for RewardBench evaluation. Neither reviewed card declares a dataset licence.
+  - OffsetBias: CONDITIONAL/HOLD. 8,504 BSD-3-Clause-labelled preference pairs use prompts from Alpaca, UltraChat, Evol-Instruct and FLAN, with GPT-3.5/GPT-4/Claude 3 Opus responses; prompt-source and provider-output terms remain unresolved.
+  - RewardBench: CONDITIONAL/HOLD for protected evaluation only. ODC-BY, 5,123 raw and 2,985 filtered examples across multiple benchmark sources; all examples remain outside training/tokenizer/synthetic-data paths.
+- Added the index entry for sections 325–327 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit a87e47181b1ca19b1809ea23e50f1864de9f3a79; index updated in commit 7b9920831ba9835431954cfec3c0448ed47c0e12. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face cards and revisions, component source lists, version-specific contamination notes, dataset schemas and benchmark split information. Findings are preliminary screening, not legal advice or final rights clearance.
+- No preference records, prompts, responses or benchmark examples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No terms were accepted, permissions requested, contracts entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
