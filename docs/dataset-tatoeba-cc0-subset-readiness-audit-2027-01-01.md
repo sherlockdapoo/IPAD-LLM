@@ -40,6 +40,29 @@ Tatoeba's own language-request guidance says newly supported corpus languages sh
 
 This establishes ISO 639-3 as Tatoeba's normal policy for newly supported languages, but it does **not** establish that every value in the CC0 export is a valid, current ISO 639-3 code. Preserve the raw Lang value. For any separately approved snapshot, build a versioned per-value mapping/validation report that distinguishes standard ISO 639-3 identifiers, documented legacy exceptions, unknown/unresolved values and any macrolanguage/individual-language issues. Do not silently normalise, discard or relabel exceptional values. The candidate remains CONDITIONAL.
 
+
+
+### Community governance, provenance and quality limits
+
+Tatoeba's published community guidelines add useful screening criteria beyond the CC0 licence boundary:
+
+- Contributors are instructed to add natural, complete sentences, use normal spelling/capitalisation/punctuation, avoid copied copyrighted sources and not submit AI-generated sentences.
+- The guidelines prohibit sentences referring to non-public real people, including positive or neutral references, to protect contributor and reader privacy.
+- The guidelines prohibit abusive or antagonistic content targeting protected or other groups, spam, intentionally confusing/bad examples and unnecessary annotations.
+- Tatoeba's CC0 contributor guide says CC0 is available only for original sentences created by the contributor; translations and audio are derivative works and are not eligible for independent CC0 assignment under the current feature.
+- Access permission described by the CC0 guide concerns the ability to **contribute** under CC0. It is not evidence that a downstream user needs that contributor permission to use the separately published CC0 export; the export's own terms and licence still govern reuse.
+
+These are community rules and contributor assertions, not evidence that every record was checked or that violations are absent. Tatoeba's terms separately say the site cannot systematically verify all content. The CC0 export schema contains only sentence ID, raw language value, text and last-modified date; it does not include the owner username, review outcome, contributor attestation record, moderation state or a source citation for each sentence. The separate detailed-sentences export contains usernames, and the experimental user-sentence-review file contains usernames and review values, but both are outside this CC0-only scope and must not be joined into the pilot without a separate privacy/rights/schema review.
+
+For a future separately approved pilot:
+- Treat community guidelines as screening rules, not as a quality warranty or a verified per-record moderation label.
+- Exclude sentences that identify non-public real people or expose private information; do not retain raw rejected text in logs.
+- Add targeted screening for AI-generated-looking text, copied material, spam, abusive/hateful text, annotations and unnatural/ambiguous examples, while recognising automated classifiers cannot establish authorship or policy compliance.
+- Do not use Tatoeba's experimental user-review file as a quality ground truth or import its usernames. If review metadata is ever considered, it requires separate approval and privacy review.
+- Preserve the limitation that contributor-level provenance and moderation state cannot be reconstructed from the four-field CC0 export alone. Keep the source CONDITIONAL until the project accepts this limitation and the rights/privacy review is complete.
+
+Primary evidence: [Tatoeba Rules and Guidelines](https://en.wiki.tatoeba.org/articles/show/guidelines), [How to contribute under CC0](https://en.wiki.tatoeba.org/articles/show/cc0-contributions), [Downloads](https://tatoeba.org/en/downloads), and [Terms of Use](https://tatoeba.org/en/terms_of_use).
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
