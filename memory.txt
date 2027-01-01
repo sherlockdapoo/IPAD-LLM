@@ -1461,3 +1461,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated Tatoeba readiness audit, pilot validation specification, research index, rights-register section 349 and root `memory.txt`. No dataset/export/sample acquired or processed; no source approved or split-assigned. Documentation-only; no local tests run.
 - Exact pre-batch PR #14 head `a6a529016faf7a76738bf798100aafd350b9a49d`: push CI #1536 and Tests #1536 passed; PR CI #1537 and Tests #1537 passed. These checks validate the previous head only.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Tatoeba nullable language-field audit — 2027-01-01
+- Inspected pinned Tatoeba application source at `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`: sentence-table schema, weekly CC0 export SQL and API sentence schema.
+- The `sentences.lang` database column is nullable (`varchar(4) DEFAULT NULL)); the CC0 export SQL selects `s.lang` and has no `IS NOT NULL` filter. The API schema says language may be null when assigned an ISO 639-3 code but not yet supported on Tatoeba.
+- Therefore, null is a possible query result and must not be collapsed into an empty value, placeholder or “unknown” code. The inspected Downloads helper confirms field layout only, not the exact TSV serialisation of SQL NULL; verify against an approved export fixture if acquisition is authorised. Do not infer language from sentence text.
+- Updated readiness audit, pilot validation specification, research index, rights-register section 349 and root memory. No export or dataset record downloaded/copied/processed; no source approved or split-assigned. Documentation-only; no local tests run.
+- Previous exact PR #14 head `8f77fe3073392e0ba8a4fb499becc53bfd540067`: push CI #1543 and Tests #1543 were queued at last check; no PR-event runs had appeared. These statuses apply to the previous head only.
+- PR #14 remains open and unmerged; no merge is authorised.
