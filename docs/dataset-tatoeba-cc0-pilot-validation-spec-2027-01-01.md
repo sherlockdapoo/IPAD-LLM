@@ -74,7 +74,7 @@ Do not translate, transliterate or infer a language from the sentence text as a 
 
 ## 4. Schema and integrity validation
 
-The parser must validate the documented four-column, tab-separated CC0 schema. It must not fall back to another Tatoeba export format.
+The parser must validate the documented four-column, tab-separated CC0 schema. It must not fall back to another Tatoeba export format. The source sentence table stores text as `varbinary(1500) NOT NULL`, so treat the limit as bytes, decode UTF-8 strictly and report invalid encodings; do not silently replace malformed byte sequences. The source table's `(text(767), lang)` dedup index is non-unique, so duplicate records are possible and must be measured rather than assumed removed. The CC0 export omits the source hash, owner and creation timestamp.
 
 Required checks:
 - file is readable and its compression/container format matches the approved filename and source description;
@@ -120,8 +120,9 @@ For an approved pilot, report:
 - empty/malformed record counts;
 - character and token-length distributions by language;
 - script and Unicode-category coverage;
-- exact duplicate text counts;
+- exact duplicate text counts, preserving source IDs;
 - normalised duplicate counts, with the normalisation method versioned;
+- byte-length distribution and strict UTF-8 decoding failures;
 - near-duplicate cluster counts, with the similarity method and threshold documented;
 - repeated boilerplate, spam and low-information sentence rates; and
 - a stratified human-reviewed quality sample per included language.
