@@ -969,3 +969,10 @@ Full audit: [UKCEH publications and environmental data rights audit](dataset-uk-
 **CONDITIONAL — high-priority UK biodiversity and nature-conservation source, with separate narrative and structured-data tracks.** JNCC's 2018 Open Data Policy is a staff policy, not a licence for any specific dataset; it expressly says item-level reuse terms must be checked. JNCC is not a Crown body and is covered by normal copyright. Exact JNCC data records with explicit OGL v3.0 or compatible open licences are conditional, subject to provenance, depositor authority, third-party terms and attribution. JNCC Report 764 (2024) and the 2022–23 Annual Report carry OGL v3.0 except where otherwise stated; third-party images/components need separate clearance. Material ecological risks include sensitive species/habitat/geological locations, personal/volunteer data and confidential partner information. The 2019 page's 1,300+ dataset count is historical, not a current inventory.
 
 Full audit: [JNCC publications and biodiversity data rights audit](dataset-uk-joint-nature-conservation-committee-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 Natural Resources Wales publications and environmental data rights audit
+
+**CONDITIONAL — high-priority Welsh environmental, ecological, hydrological and regulatory source.** NRW-authored webpages/documents and DataMapWales records explicitly marked open/OGL are conditional candidates. NRW distinguishes open data from sensitive data under a conditional licence; records marked third party are generally held for NRW internal reuse and cannot normally be relicensed externally. NRW's own public-task statement excludes personal data, third-party-owned material, FOI/EIR-exempt information and certain commercial activities (land lease, timber sales, laboratory services). NBN Atlas Wales contains ecology data from multiple providers and requires record-level rights and ecological-sensitivity checks. Third-party material and logos are excluded from the NRW OGL grant.
+
+Full audit: [Natural Resources Wales publications and environmental data rights audit](dataset-uk-natural-resources-wales-publications-data-rights-audit-2027-01-01.md).
