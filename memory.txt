@@ -729,3 +729,16 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No files, examples, translations, passages, questions, answers or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
 - Documentation-only; no local tests were run. Fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Latest continuation — 2027-01-01 (code-generation and software-engineering benchmark audit, sections 252–255)
+
+- Re-fetched PR #14, the research index and root `memory.txt` before editing. PR #14 remains open and unmerged; no merge is authorised.
+- Added `docs/dataset-code-generation-and-software-engineering-benchmarks-rights-audit-2027-01-01.md`, covering HumanEval, CodeContests, SWE-bench and a current-terms recheck for The Stack v2. Indexed sections 252–255 in `docs/dataset-research.md`.
+- HumanEval is CONDITIONAL for evaluation-only use: its official Hugging Face card labels the 164-row dataset MIT, but all 164 test tasks are protected from training, and exact release/file coverage still requires verification.
+- CodeContests is CONDITIONAL/HOLD: the project states CC BY 4.0 for non-code material, but names CodeNet, Description2Code and contest platforms as upstream sources and warns that third-party terms may apply. Official train/validation/test splits must remain distinct; validation/test are protected.
+- SWE-bench is HOLD for training and CONDITIONAL/HOLD for protected evaluation: the MIT licence on project code does not clear issue text, source repositories, patches, tests or third-party contributions. Benchmark tasks and gold patches remain held out.
+- The Stack v2 current card requires a Software Heritage/INRIA agreement for bulk download, adherence to Software Heritage's model-training principles, compliance with original repository licences/attribution, and updates to the latest usable version; opt-out requests apply to current/future training. No agreement or access was initiated.
+- No dataset files, code, problem statements, issues, patches, tests or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
+- Documentation-only; no local tests were run. The new audit and index were committed to the existing PR branch. Fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
+- PR #14 remains open and unmerged. No merge is authorised.
