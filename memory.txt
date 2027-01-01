@@ -1386,3 +1386,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset, bucket listing, index, API response, metadata or sample downloaded/processed; no API/bucket request, account, permission request, licence acceptance, contact, contract or payment; no source approved or split-assigned. No model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run.
 - Before this batch, exact head `a8ed690a8739c401cbd27eb7d758dfa98a9f5007`: push CI #1479 and Tests #1479 passed; PR CI #1480 and Tests #1480 passed. CI and Tests were successful on both push and pull_request events for Python 3.11–3.13, including Ubuntu and Windows. These checks validate the previous head only; this documentation batch requires new exact-head checks.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## AWS endpoint protocol clarification — 2027-01-01
+- Checked AWS's current S3 website-endpoint documentation after the research browser failed to open the legislation bulk URL.
+- AWS confirms that S3 static website endpoints use HTTP and do not support HTTPS. The browser's HTTPS-upgraded failure is therefore an expected protocol mismatch, not evidence that the legislation bulk bucket is offline.
+- Added the AWS primary-source citation and corrected the explanation in section 160 of the legislation.gov.uk audit. No HTTP request, bucket listing, index request or dataset-file request was made.
+- No dataset acquired/processed; no source approved or split-assigned. Documentation-only; no local tests run.
