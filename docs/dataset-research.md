@@ -351,3 +351,8 @@ The focused review of Mozilla Common Voice, Saylor University original course fr
 ## 2027-01-01 institutional open-textbook and Pressbooks follow-up
 
 The focused review of BCcampus Open Education, Open Oregon Educational Resources and the Pressbooks Directory is recorded in [dataset-institutional-oer-pressbooks-audit-2027-01-01.md](dataset-institutional-oer-pressbooks-audit-2027-01-01.md). BCcampus is CONDITIONAL for exact book-level CC BY 4.0 text with third-party and adaptation lineage checks. Open Oregon is CONDITIONAL/EXCLUDE by exact title: selected CC BY 4.0 books may be reconsidered, CC BY-SA requires separate review, and NC-licensed books are excluded. Pressbooks Directory is a discovery catalogue only; each title must be cleared at its canonical publisher page. No textbook was downloaded or approved.
+
+
+## 2027-01-01 World Bank and OECD open-text follow-up
+
+The focused review of the World Bank Open Knowledge Repository and OECD written publications is recorded in [dataset-worldbank-oecd-open-text-audit-2027-01-01.md](dataset-worldbank-oecd-open-text-audit-2027-01-01.md). World Bank OKR is CONDITIONAL by exact work and component: CC BY 4.0 / CC BY 3.0 IGO items may be screened further, while NC/NC-ND works are excluded under current policy. OECD written publications are CONDITIONAL by publication date and item-level copyright notice: most post-1 July 2024 written content defaults to CC BY 4.0, while pre-policy solely OECD-owned content may have commercial-use permission under separate terms. Third-party elements, OECD data, multimedia and branding require separate review. No source is approved and no data was downloaded.
