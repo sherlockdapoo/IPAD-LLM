@@ -16,7 +16,7 @@ The terms of use place responsibility for respecting each sentence's licence on 
 Before any acquisition:
 - Pin the exact weekly export date, filename, retrieval date, file hash and official page/terms snapshot.
 - Confirm that the selected file is specifically the CC0-only export, not the general CC BY 2.0 FR sentence file.
-- Retain sentence ID, ISO language code and last-modified date in every derived record; preserve source-to-derived mapping and transformation history.
+- Retain sentence ID, the raw `Lang` value and last-modified date in every derived record; validate the `Lang` code standard against an identified reference before normalising it, and preserve source-to-derived mapping and transformation history.
 - Do not merge translated sentences or audio into the CC0 subset. Translations and audio require separate rights review.
 - Review for personal data, names, contact details, sensitive material, spam, offensive text and other unsafe or low-quality records; CC0 does not waive privacy or safety obligations.
 - Measure language distribution, sentence length, script coverage, duplicates, near-duplicates and malformed text. The export is sentence-level and context-poor, so it should be treated as a small supplementary source rather than a complete general-purpose pretraining corpus.
