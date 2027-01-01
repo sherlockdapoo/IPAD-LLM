@@ -847,3 +847,9 @@ Full audit: [Justice Laws Website and Canadian federal legislative XML rights au
 The Supreme Court's own Terms explicitly place decisions and reasons within the Reproduction of Federal Law Order, permitting reproduction subject to accuracy and non-official-representation conditions. This is a **CONDITIONAL** high-priority judicial-text candidate; ML workflow scope, version lineage and an authorised acquisition route still require review. Exclude headnotes, paragraph numbers, editorial citation lists, Cases in Brief, bulletins, news releases, third-party material and court-record documents outside the reasons. The Court's own S.C.R. version is official; interim digital versions may contain errors. The Refugee Law Lab repackaged bulk dataset is CC BY-NC 4.0 and excluded from commercial-capable training.
 
 Full audit: [Supreme Court of Canada judgments and reasons rights audit](dataset-canada-supreme-court-judgments-rights-audit-2027-01-01.md).
+
+
+### U.S. Congressional Record (2027-01-01)
+GovInfo's Congressional Record help page expressly permits republication except for copyrighted articles. The daily Record is a **CONDITIONAL** specialist candidate, not general conversational data. It contains spoken proceedings mixed with member insertions/appended words, a separate Extension of Remarks section, Daily Digest summaries and House lobbyist lists. Exclude copyrighted articles, third-party content, Extension of Remarks and ambiguous inserted material by default. The collection is ASCII/PDF, 1994–present on GovInfo; its public bulk XML list does not include CREC. A GovInfo API key is required for API access; none requested. ML-training/downstream-weight and UK/international territorial scope require legal review.
+
+Full audit: [U.S. Congressional Record rights and corpus-scope audit](dataset-us-congressional-record-rights-audit-2027-01-01.md).
