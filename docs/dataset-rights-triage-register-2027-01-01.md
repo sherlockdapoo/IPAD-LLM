@@ -1,7 +1,7 @@
 # Dataset rights triage register
 
 **As of:** 2027-01-01  
-**Coverage:** New rights audits, sections 282–327, across code, mathematics, instruction/chat and preference corpora.  
+**Coverage:** New rights audits, sections 282–339, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
 **Purpose:** Consolidate screening outcomes so future dataset work does not mistake a promising source, mirror licence tag or research note for acquisition approval.
 
 > **Important:** Every status below is preliminary rights/provenance screening, not legal clearance or permission to acquire, process or train. No source in this register has been approved for acquisition or model use.
@@ -90,9 +90,27 @@
 | 326 | OffsetBias | CONDITIONAL/HOLD — evaluator/reward-model use only | BSD-3-Clause tag, but prompt sources (Alpaca, UltraChat, Evol-Instruct, FLAN) and GPT-3.5/GPT-4/Claude 3 Opus output terms need review. |
 | 327 | RewardBench | CONDITIONAL/HOLD — protected evaluation only | ODC-BY; review each upstream benchmark component; keep all raw/filtered prompts and answers outside training, tokenizer and synthetic-data paths. |
 
+
+## Tool-use and agent benchmarks
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 328 | ToolBench / ToolLLaMA | EXCLUDE pending written clarification | Research/educational-only statement conflicts with Apache-2.0 declaration; verify RapidAPI source rights and ChatGPT output terms; upstream issue #91 records unresolved clarification history. |
+| 329 | API-Bank | HOLD | Hub README is only a 21-byte MIT metadata declaration; verify licence scope for dialogues, API schemas, examples and outputs; preserve training/evaluation boundaries. |
+| 330 | SWE-bench Verified | HOLD — protected evaluation only | Official Hub card has no dataset licence; GitHub issue/PR text and contributor patches/tests are not automatically relicensed by project code MIT. Keep all 500 items and gold material out of training/tuning. |
+| 331 | ToolAlpaca | CONDITIONAL/HOLD — future tool-use SFT only | Verify public-API catalogue rights and model-provider output terms; third-party mirror has 4,046 train + 68 test rows vs paper's 3,938 instances; protect evaluation data. |
+| 332 | ToolQA | CONDITIONAL/HOLD — protected evaluation only | Apache-2.0 project declaration does not clear all embedded external corpora (flight, coffee, Yelp, Airbnb, GSM8K, DBLP, SciREX); keep benchmark questions/answers out of training. |
+| 333 | ToolTalk samples | HOLD | Gated audio/text listing, licence tagged other; recording/participant consent, privacy/deletion controls and third-party content rights unresolved; no gated access. |
+| 334 | ToolACE | CONDITIONAL/HOLD — future tool-use SFT only | Apache-2.0 card, 11,300 rows and 26,507-API pool; verify per-API provenance, third-party documentation rights and generation model/provider terms; only one train split. |
+| 335 | Berkeley Function Calling Leaderboard (BFCL) | HOLD — protected evaluation only | Apache-2.0 card, but V2 Live includes real-world user-provided queries; require contributor notice/consent, partner agreements and privacy/deletion evidence; keep all versions out of training/tuning. |
+| 336 | Δ-τ Bench | HOLD — protected evaluation only | 1,588 tasks (1,191 train / 397 test); linked MIT licence covers code but dataset-content licence is absent; preserve official split and reference trajectories. |
+| 337 | τ-bench / τ²-bench / τ³-bench | CONDITIONAL/HOLD — protected evaluation only | Original τ-bench is MIT-licensed but marked outdated; version successors separately and preserve all benchmark tasks, policies, databases and trajectories outside training/tuning. |
+| 338 | τ-bench-LILT | HOLD — gated evaluation only | MIT card but explicit access gate/non-redistribution condition and canary against pretraining; do not request access or accept terms without approval. |
+| 339 | AgentSuite τ-bench trajectories | HOLD | 30 models × 165 tasks; no dataset licence declaration or provider-specific output-rights matrix; require provenance and provider-terms review. |
+
 ## Current outcome
 
-- No source in sections 282–327 is approved for acquisition or training.
+- No source in sections 282–339 is approved for acquisition or training.
 - No datasets or metadata were downloaded, copied, sampled, processed or assigned to any split.
 - No access terms, gated agreements, licences or contracts were accepted.
 - No permissions were requested and no payments made.
