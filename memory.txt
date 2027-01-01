@@ -1241,3 +1241,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Correction to the immediately preceding UK Parliamentary records audit entry: its statement that the preceding head `31346b8410624d0c68021fbd114313db65e41dac` passed all four workflows was inaccurate. A fresh exact-SHA poll returned push CI #1412 and push Tests #1412 as **cancelled**; PR CI #1413 completed **successfully** (Python 3.11, 3.12 and 3.13 quality/package-build jobs all passed); PR Tests #1413 was **still in progress** at the poll. Its completed jobs: Ubuntu Python 3.11, 3.12 and 3.13 passed; Windows Python 3.13 and 3.11 were cancelled; Windows Python 3.12 remained in progress. Do not report the full test matrix as passed.
 - The UK Parliamentary audit, research index and rights-register rows 353–354 were fetched back and verified. At that point compare reported 343 commits ahead, zero behind, 107 changed paths, all under `docs/` or root `memory.txt`.
 - No dataset content acquired or processed, no source approved, no model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run. PR #14 remains open and unmerged; no merge authorised.
+
+
+## 2027-01-01 legislation.gov.uk statutory-text rights audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Added `docs/dataset-legislation-gov-uk-open-government-licence-audit-2027-01-01.md`, section 155.
+- legislation.gov.uk is managed by The National Archives on behalf of HM Government and states OGL v3.0 applies except where otherwise stated. The reuse statement says all legislation text can be reused under OGL, but Westlaw UK and British History Online contributions require additional attribution; EUR-Lex-derived content follows a separate Commission reuse regime.
+- XML/RDF/XML and OpenAPI formats are available. The fair-use policy encourages reuse but requires crawler identification, rate compliance and use of another route rather than a large one-off crawl; update feeds are available.
+- Disposition: CONDITIONAL, high-priority structured UK statutory-text candidate. Remaining gates: exact item scope, OGL exceptions, EU-derived and third-party content, personal-data filtering, version/deduplication policy and approved bulk/feed acquisition route. Domain is specialised legal English, not general dialogue.
+- Added the audit to `docs/dataset-research.md` and extended the consolidated rights register through section 355.
+- Evidence: official legislation.gov.uk reuse statement, OpenAPI docs, fair-use policy, National Archives publishing overview and accessibility guidance. Preliminary screening only, not legal advice or final clearance.
+- No legislation files, API responses, bulk archives, samples or metadata downloaded, copied, sampled or processed. No API credentials/access request, licence acceptance, permission request, contract or payment. No source approved or assigned to any split.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Exact-head CI/Tests for head `5627b293558470ae1893ecd9d0142540db02a735` were pending at the last poll; fresh checks are required after these commits.
