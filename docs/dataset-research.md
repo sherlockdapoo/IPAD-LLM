@@ -361,3 +361,8 @@ The focused review of the World Bank Open Knowledge Repository and OECD written 
 ## 2027-01-01 United Nations, IMF and WTO rights follow-up
 
 The focused review is recorded in [dataset-un-imf-wto-rights-audit-2027-01-01.md](dataset-un-imf-wto-rights-audit-2027-01-01.md). UN Secretariat documents are CONDITIONAL only after item-level public-domain verification; UN Digital Library automated downloads require Library approval, and publications/reports remain HOLD without compatible item-level permission. IMF content is HOLD/EXCLUDE for training absent explicit permission specifically covering LLM training and automated acquisition. WTO unrestricted official documents/legal texts are CONDITIONAL by exact item; commercial use of other WTO material requires written permission. No source is approved and no data was downloaded.
+
+
+## 2027-01-01 ILO and UNICEF open-text rights follow-up
+
+The focused audit is recorded in [dataset-ilo-unicef-rights-audit-2027-01-01.md](dataset-ilo-unicef-rights-audit-2027-01-01.md). ILO is CONDITIONAL for exact ILO-authored text in post-3 May 2023 knowledge products carrying CC BY 4.0, subject to item-level copyright-page, third-party-content, attribution and format checks; pre-policy works require their own licence. UNICEF website and publication material remains HOLD absent prior written permission that expressly covers commercial LLM training and bulk acquisition; platform-specific educational/non-commercial restrictions are not training permission. No source is approved and no content was downloaded.
