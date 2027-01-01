@@ -904,3 +904,20 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, prompts, conversations, user records or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No gated terms were accepted, access requested, permissions sought, contracts entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Instruction-source components and code-mixture rights audit
+
+- Continued authorised Phase 3 documentation-only research while current-head GitHub workflows were active.
+- Added docs/dataset-instruction-source-components-and-code-mixtures-rights-audit-2027-01-01.md, sections 307–311:
+  - Airoboros 2.2: HOLD pending authoritative review of the GPT-4 API terms (the dataset author warns about restrictions concerning competing models), scraped-source rights and benchmark contamination.
+  - GPT4-LLM and GPT4-LLM-Cleaned: EXCLUDE. The original repository explicitly licenses the data CC BY-NC 4.0 for research-only use; cleaning disclaimers/refusals does not change the source licence.
+  - LIMA: EXCLUDE. Its README applies CC BY-NC-SA or any stricter source-data licence.
+  - Glaive Code Assistant: CONDITIONAL/HOLD. Approximately 140K synthetic code QA examples with Apache-2.0 metadata; verify dataset-content licence coverage, generation terms and provenance.
+  - Open-Platypus: HOLD as an aggregate. 24,926 rows combine components with CC BY-NC-SA, non-commercial, missing and other licences; the reported removal of approximately 200 benchmark-test questions is not comprehensive decontamination evidence.
+- Added the index entry for sections 307–311 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit 914e4cae7068e5d9bacfa6454a05f96ae5472d14; index updated in commit bccded326592004ff1f397c9dee2741833e9cd2d. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face cards/revisions and the original GPT4-LLM GitHub README/data licence notice. Findings are preliminary screening, not legal advice or final rights clearance.
+- No dataset files, prompts, completions, source code or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
