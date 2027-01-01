@@ -311,3 +311,13 @@ Primary-source review of the TCP FAQ, release lists and capture specifications r
 - Assessment materials are HOLD OUT of the training pool by default to protect evaluation integrity, even where rights permit reuse. If ever used, keep them in a separate evaluation/reference manifest with year/series provenance and strict contamination controls.
 - No curriculum/test files downloaded, sampled, processed, approved or split-assigned; no permissions or registrations sought.
 - Sources and detailed findings: docs/dataset-england-national-curriculum-assessment-rights-audit-2027-01-01.md.
+
+
+## 360. The National Archives Discovery catalogue and API — 2027-01-01
+
+- Discovery describes 37m+ catalogue descriptions from The National Archives and 2,500+ contributing repositories; descriptions are multi-source metadata, not full text of digitised records. Platform-wide Crown/OGL language does not establish rights for every contributed description.
+- Discovery API terms require access contact and explicitly prohibit caching/storing API-returned content. Current API-specific guidance says 3,000 calls/day and at most one request/second; broader website automation policy separately says 3,000 requests/5 minutes, requires an identifying User-Agent and robots.txt compliance. Do not conflate these limits. API responses are EXCLUDED from a persistent training corpus under the published no-store term.
+- General catalogue descriptions are HOLD pending provenance, item-level licence and current export/retention route. Descriptions proven to be Crown/OGL or submitted under the documented Manage Your Collections OGL arrangement are CONDITIONAL by record/collection, with personal/third-party screening.
+- Digitised archival record copies are HOLD/EXCLUDE from commercial training absent separate rights: TNA's copyright guidance limits downloaded copies to non-commercial private study/research or education, and underlying works may remain third-party copyright even if public records.
+- CSV export limits are inconsistent across reviewed contexts: March 2025 FOI says up to 10,000 search results; current search-help page describes export for result sets under 1,000. Do not infer a bulk route or use a limit until current terms are clarified.
+- No API call, catalogue export, archival record/image download, access request, email, licence acceptance or permission request; no source approval or split assignment. Detailed evidence in docs/dataset-uk-legal-archival-text-discovery-2026-12-31.md.
