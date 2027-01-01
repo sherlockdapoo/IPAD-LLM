@@ -663,3 +663,8 @@ The review of Wellcome Collection, National Museums Scotland (NMS) and Royal Mus
 ## 2027-01-01 HPLT multilingual web-corpus rights audit
 
 The review of HPLT Monolingual Datasets 3.0 and the HPLT Pool 4.0 is recorded in [dataset-hplt-multilingual-web-corpus-rights-audit-2027-01-01.md](dataset-hplt-multilingual-web-corpus-rights-audit-2027-01-01.md), sections 146–147. HPLT v3.0 is HOLD: its terms explicitly say the CC0 grant covers the corpus packaging, not the underlying extracted text, and source-work rights remain unresolved despite CC0 metadata labels. HPLT Pool 4.0 is HOLD and is not a training-ready release: the project describes it as a roughly 440 TiB raw research pool, not directly suitable for language engineering, with a cleaned/filtered release still pending and no v4-specific training grant established in the reviewed material. No data was downloaded or processed; no source is approved or assigned to a split.
+
+
+## 2027-01-01 CC-100 and OPUS-100 multilingual corpus rights audit
+
+The review of CC-100 and OPUS-100 is recorded in [dataset-cc100-and-opus100-multilingual-corpora-rights-audit-2027-01-01.md](dataset-cc100-and-opus100-multilingual-corpora-rights-audit-2027-01-01.md), sections 148–149. CC-100 is HOLD: its Hugging Face card declares the licence unknown, the corpus is Common Crawl-derived, source-site rights remain applicable, and the card explicitly warns that personal/sensitive information may be present. OPUS-100 is HOLD as an aggregate: the card declares the licence unknown and the corpus concatenates heterogeneous OPUS sources, each requiring version-specific rights and attribution review. Preserve original evaluation splits. No data was downloaded or processed; no source is approved or assigned to a split.
