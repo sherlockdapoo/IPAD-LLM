@@ -257,3 +257,6 @@
 
 
 | 378 | Scotland NatureScot publications and environmental data | HOLD by default; CONDITIONAL only for exact item-level open-licensed records | Official copyright pages conflict: 2025 current page limits website content to internal/personal, no commercial use; 2023 page says most information OGL. 2026 reuse page says spatial data/reports freely usable but no licence clarification. Exact metadata controls. Species at Risk database excludes for-profit commercial/revenue use. Sensitive species locations are deliberately generalised. OS/Bluesky/Getmapping/Oceanwise components need separate rights. |
+
+
+| 379 | Scotland Scottish Environment Protection Agency (SEPA) publications and environmental data | CONDITIONAL — exact OGL v3.0 products; general terms non-commercial/HOLD | General Data Reuse Statement v3.1 (2016) is non-commercial only for SEPA-owned data; no third-party rights/public distribution. Explicit OGL products include public-register authorisations, hydrometric API data, exact Open Data Hub records and downloadable flood maps. Flood-map OGL excludes underlying licensed models/inputs; viewer copying restricted; third-party attribution required. General publications need item-level licence. |
