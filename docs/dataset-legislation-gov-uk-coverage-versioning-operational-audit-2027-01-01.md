@@ -193,7 +193,7 @@ The current public `main` README of the official `legislation/clml-schema` repos
 
 This confirms the spelling used in the schema repository and resolves the earlier uncertainty about the extra “u” appearing in extracted text from the older National Archives PDF. The README says the main `legislation.xsd` schema applies to UK primary/secondary datasets available from both legislation.gov.uk and this bulk-download site.
 
-The exact URL is an Amazon S3 **website endpoint** using HTTP. The research browser could not retrieve it: its open attempt upgraded the URL to HTTPS, which failed. This is a limitation of the research access path, not evidence that the bucket is offline. No direct HTTP request, bucket-listing request, index request, archive request or dataset-file request was made.
+The exact URL is an Amazon S3 **website endpoint** using HTTP. AWS documentation confirms that S3 website endpoints do not support HTTPS. The research browser could not retrieve it because its open attempt upgraded the URL to HTTPS, which failed; this is an expected protocol mismatch, not evidence that the bucket is offline. No direct HTTP request, bucket-listing request, index request, archive request or dataset-file request was made.
 
 ### What current evidence does and does not establish
 
@@ -234,3 +234,4 @@ The bulk endpoint is now identified with high confidence, but its current servic
 - The National Archives, [Effects (amendments and commencements)](https://legislation.github.io/data-documentation/model/effects.html) — effect semantics and explicit limitations on automated application.
 - The National Archives, [What data we hold on legislation.gov.uk](https://legislation.github.io/data-documentation/what-we-have.html) — partial coverage, missingness, amendment-recording limitations and currency.
 - National Archives staff post, [National Laws in Great Britain: availability for Bulk Download](https://discuss.okfn.org/t/national-laws-in-great-britain-availability-for-bulk-download/5379) (2017) — historical alpha announcement only, not evidence of current operation.
+- AWS, [Website endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html) — S3 website endpoint URL form and explicit no-HTTPS limitation.
