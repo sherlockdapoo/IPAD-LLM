@@ -1278,3 +1278,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No Wikimedia dumps, page text, API records, revision histories, samples or metadata downloaded, copied, sampled or processed. No account, API credential, permission request, licence acceptance, contract or payment. No source approved or assigned to any split.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
+
+
+## Verification checkpoint — 2027-01-01 (Wikimedia text dumps)
+
+- Fetched back and verified the Wikimedia rights audit (section 156), research index, consolidated rights register and root diary. Verified register row 356 and coverage through section 356.
+- Latest verified head before this checkpoint: `c7e72e34460f86e0492d0533d957310745c4b7fe`; compare reported 353 commits ahead and zero behind `main`, 109 changed paths, all under `docs/` or root `memory.txt`.
+- No push or pull_request workflow runs for that exact head were returned at the latest poll. The memory checkpoint creates a new head and requires fresh exact-head checks.
+- PR #14 remains open and unmerged. No merge is authorised. No source approved or data acquired/processed; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
