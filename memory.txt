@@ -1320,3 +1320,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Exact preceding head `bc852d51d4eb729f84b7958276e5ade1063fc82e`: push CI #1444 and push Tests #1444 were pending; PR CI #1445 was pending and PR Tests #1445 was queued at the latest poll. No checks are claimed as passed for that head.
 - No dataset content downloaded, copied, sampled or processed; no source approved or assigned to a split. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head checks are required after this batch.
+
+
+## Verification checkpoint — 2027-01-01 (Phase 3 candidate shortlist)
+
+- Fetched back and verified `docs/dataset-priority-candidate-shortlist-2027-01-01.md`, its research-index entry and root `memory.txt`.
+- The shortlist compares five candidates: Tatoeba CC0-only, legislation.gov.uk, EUR-Lex, UK Parliament OPL/Hansard and Wikimedia/Wikipedia. Its ordering is for further readiness research only; no source is approved.
+- Latest verified head before this checkpoint: `57aaf52f549715d525559113454eb2785d8104c1`; compare reported 362 commits ahead and zero behind `main`, 111 changed paths, all under `docs/` or root `memory.txt`.
+- No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and requires fresh exact-head checks.
+- PR #14 remains open and unmerged. No merge is authorised. No data acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
