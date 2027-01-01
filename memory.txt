@@ -996,3 +996,15 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No preference records, prompts, responses or benchmark examples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No terms were accepted, permissions requested, contracts entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Rights triage register extension
+
+- Extended docs/dataset-rights-triage-register-2027-01-01.md from sections 282–324 (43 entries) to sections 282–327 (46 entries), adding:
+  - Skywork Reward Preference 80K v0.1/v0.2: HOLD for future reward-model research; v0.1 has documented RewardBench overlap, v0.2 removes 4,957 pairs but inherits component-source restrictions and has no dataset licence in the reviewed card.
+  - OffsetBias: CONDITIONAL/HOLD for evaluator/reward-model use; BSD-3-Clause metadata but prompt-source and generated-output terms require review.
+  - RewardBench: CONDITIONAL/HOLD for protected evaluation only; keep all raw/filtered benchmark material outside training and tokenizer paths.
+- Updated docs/dataset-research.md to state the register covers 46 candidates (sections 282–327).
+- GitHub commits: triage register extension in commit 184fc434855d64859de393e4122286735ee911a8; index update in commit 222752fa0952db3cebc60f38a8907466382b7275. Root diary update is the next repository write; fetch-back verification remains pending.
+- No dataset content was acquired, copied, sampled, processed or assigned to a split. No terms or permissions were accepted or requested. No model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Exact-head CI/Tests and final fetch-back verification remain pending after these commits.
