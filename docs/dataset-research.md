@@ -366,3 +366,8 @@ The focused review is recorded in [dataset-un-imf-wto-rights-audit-2027-01-01.md
 ## 2027-01-01 ILO and UNICEF open-text rights follow-up
 
 The focused audit is recorded in [dataset-ilo-unicef-rights-audit-2027-01-01.md](dataset-ilo-unicef-rights-audit-2027-01-01.md). ILO is CONDITIONAL for exact ILO-authored text in post-3 May 2023 knowledge products carrying CC BY 4.0, subject to item-level copyright-page, third-party-content, attribution and format checks; pre-policy works require their own licence. UNICEF website and publication material remains HOLD absent prior written permission that expressly covers commercial LLM training and bulk acquisition; platform-specific educational/non-commercial restrictions are not training permission. No source is approved and no content was downloaded.
+
+
+## 2027-01-01 U.S. public-health and environmental text rights follow-up
+
+The focused audit of CDC/ATSDR, CDC Stacks, MedlinePlus/NLM and the U.S. Environmental Protection Agency is recorded in [dataset-us-public-health-environmental-rights-audit-2027-01-01.md](dataset-us-public-health-environmental-rights-audit-2027-01-01.md). CDC and CDC Stacks are CONDITIONAL/HOLD for individually verified U.S.-government-authored text, with explicit attribution, non-endorsement, no-substantive-change and third-party-content conditions requiring legal review; hosted journal articles retain item-specific licences. MedlinePlus is CONDITIONAL only for NLM's enumerated public-domain text categories; vendor content, protected images and personal-use RSS feeds are excluded. EPA remains HOLD for commercial training absent an exact item-level public-domain or compatible commercial licence. No source is approved and no content was downloaded or processed.
