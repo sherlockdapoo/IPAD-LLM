@@ -24,6 +24,14 @@ Before any acquisition:
 - Create project-controlled train/train-validation/dev/final-held-out manifests only after explicit source and scope approval. Keep sentence IDs and duplicate clusters grouped to prevent leakage.
 - Record CC0 1.0 provenance in manifests and retain the exact export version so future removals or corrections can be traced.
 
+## CC0 legal scope and residual rights
+
+Creative Commons describes CC0 1.0 as a public-domain dedication, with a public licence fallback where a waiver is not effective. Its scope is copyright and related/neighboring rights held by the person applying CC0; it does **not** waive that person's patent or trademark rights, nor does it extinguish publicity/privacy rights or other rights belonging to third parties. The CC0 deed and legal code also disclaim warranties, including any guarantee that the affirmer has cleared all third-party rights. Consequently, a CC0 label is strong evidence about the contributor's intended copyright dedication, but it is not proof that every sentence is free of third-party claims or personal information.
+
+Tatoeba's own Terms of Use state that contributors are responsible for the rights in their contributions and that the site cannot systematically check all content. The CC0 contributor feature is limited to original sentences created by the contributor, but that rule does not independently verify authorship or eliminate possible third-party rights. Retain the CONDITIONAL disposition and require privacy/safety review and a conservative rights-provenance gate before any acquisition.
+
+Primary CC0 evidence: [CC0 1.0 deed](https://creativecommons.org/publicdomain/zero/1.0/deed.en), [CC0 1.0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en), and [Creative Commons CC0 FAQ](https://wiki.creativecommons.org/CC0_FAQ).
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
