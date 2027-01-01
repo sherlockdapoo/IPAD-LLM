@@ -1479,3 +1479,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated readiness audit, pilot validation specification, research index, rights-register section 349 and root memory. No data downloaded/copied/processed; no source approved or split-assigned. Documentation-only; no local tests run.
 - Previous exact PR #14 head `d6915e182769743661f243277913d2483173ec80`: push CI #1551 and PR CI #1552 passed; push Tests #1551 and PR Tests #1552 were still in progress at last poll. These statuses validate the previous head only.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Tatoeba sentence storage and duplicate-integrity audit — 2027-01-01
+- Inspected the pinned `sentences` database schema at Tatoeba commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`.
+- `text` is `varbinary(1500) NOT NULL` (schema comment notes support for four-byte UTF-8). The 1,500 limit is bytes, not characters. The table has a non-unique `KEY dedup_idx (text(767), lang)`, not a uniqueness constraint; duplicates can remain. The unique key is sentence ID.
+- The four-field CC0 export omits source hash, owner and creation timestamp, so these cannot be reconstructed from that export. Future approved processing should strictly decode UTF-8, report byte lengths/invalid sequences, measure exact and normalised duplicates separately, retain source IDs and avoid destructive deduplication.
+- Updated readiness audit, pilot validation specification, research index, rights-register section 349 and root memory. No dataset/export/sample acquired or processed; no source approved or split-assigned. Documentation-only; no local tests run.
+- Before this batch, exact PR #14 head `aab9e61d6f871e1d709a191a61f7c8d8356d4c1a`: push CI #1559 all three Python 3.11–3.13 quality/build jobs passed; PR CI #1560 had not yet been polled to completion. Push Tests #1559 job details were unavailable; PR Tests #1560 had all three Ubuntu jobs passed and all three Windows jobs in progress. These results validate the previous head only.
+- PR #14 remains open and unmerged; no merge is authorised.
