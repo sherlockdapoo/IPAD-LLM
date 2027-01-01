@@ -755,3 +755,16 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No legal documents, case text, legislation, dockets, personal data or dataset payloads were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
 - Documentation-only; no local tests were run. Audit file committed; index and root diary updates are being verified before concluding this batch.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Latest continuation — 2027-01-01 (multilingual web-corpus rights audit, sections 261–265)
+
+- Added `docs/dataset-multilingual-web-corpora-rights-audit-2027-01-01.md`, indexed sections 261–265 in `docs/dataset-research.md`.
+- mC4 remains HOLD: the AllenAI card labels the assembled dataset ODC-BY but says the content comes from Common Crawl and is subject to Common Crawl terms; individual source-page rights remain unresolved.
+- OSCAR remains HOLD: its official notice says the project does not own the extracted text and that CC0 covers packaging/annotations only; valid takedowns are reflected in later releases.
+- CulturaX remains HOLD: its official card says it combines mC4 v3.1.0 with OSCAR releases through 2023 and follows those datasets' licences; it warns personal/sensitive information may remain. Reported size is 16 TB Parquet / 27 TB unpacked, not viable for full local acquisition.
+- MADLAD-400 remains HOLD: its card describes 419 languages, Common Crawl provenance and an ODC-BY dataset label, but that label does not clear source-page rights. The current repository listing reports approximately 38.3 TB, also not viable for full local acquisition.
+- Common Crawl's terms state that crawled content may be subject to separate content-owner terms. Access/download availability does not grant universal rights in the underlying pages. Privacy and source-removal controls remain mandatory.
+- No web-corpus data, text records, metadata or samples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No terms were accepted, and no permission request, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
+- Documentation-only; no local tests were run. Index and diary fetch-back verification and PR description update remain to be completed.
+- PR #14 remains open and unmerged. No merge is authorised.
