@@ -156,7 +156,7 @@
 
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
-| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; do not mix general CC BY 2.0 FR sentences, translations or audio. Pin weekly snapshot; privacy/safety/quality and language-scope checks remain. |
+| 349 | Tatoeba CC0-only sentence export | CONDITIONAL — high-priority bounded text candidate | Use only the separate CC0 1.0 original-sentence export; do not mix general CC BY 2.0 FR sentences, translations or audio. CC0 does not waive third-party privacy/publicity, patent or trademark rights and carries no rights-clearance warranty; pin weekly snapshot and screen authorship/provenance, privacy/safety, quality and language scope. |
 
 
 ## Public-domain book collections and open textbooks
