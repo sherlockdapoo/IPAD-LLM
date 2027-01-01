@@ -1834,3 +1834,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - At head `657b4a244e82f4ae58aa206bc8d2181778a79e44`, comparison with main `18507ea19e5125c1e0ca87d403cd44864e35bd89` reports 552 commits ahead, zero behind, 131 changed paths; all are documentation plus root `memory.txt`.
 - Exact-head push and pull-request workflow queries returned no runs. No CI/test pass is claimed for this batch. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged. No sources approved/acquired; no model/tokenizer/app/training/infrastructure changes. No merge authorised.
+
+
+## IMF publications and statistical-content rights audit — 2027-01-01
+- Added `docs/dataset-imf-publications-and-data-rights-audit-2027-01-01.md` and indexed the findings in `docs/dataset-research.md`.
+- Added canonical source-register entry 381 and rights-triage entry 363.
+- Disposition: IMF-authored publications and website content are **EXCLUDE absent explicit permission covering LLM training**. The current official IMF Copyright and Usage policy expressly prohibits LLM training without explicit permission and prohibits automated bulk download without permission. Ordinary content reuse is limited to personal/non-commercial use; systematic copying and substantial reuse require written permission.
+- IMF statistical data has separate reuse terms for attribution and integrity, but potential commercial reuse requires permission and the general terms continue to apply. This is not an explicit LLM-training grant; keep IMF data on HOLD for training. Third-party content requires independent clearance.
+- The eLibrary describes broad publication coverage and individual PDF/ePub access, but the reviewed official pages do not establish a permitted bulk training export, reproducible English-only snapshot, complete machine-readable full-text inventory, corpus count or token count.
+- Official evidence reviewed: IMF Copyright and Usage (https://www.imf.org/en/About/copyright-and-terms), IMF eLibrary FAQ, startup guide and rights/permissions page. No IMF account, API, download, scrape, export, sample, contact, permission request, licence acceptance, acquisition, processing, approval or split assignment occurred.
+- Pre-batch PR #14 head `e97692c653f611fdc961775811836efb5452364e` had successful exact-head push CI #1737, push Tests #1737, PR CI #1738 and PR Tests #1738. This verifies the pre-batch head only, not the IMF update.
+- IMF audit file commit: `db3a1e7520d007f5897359a96719cda4c35f7dd2`. The research index, source register, rights-triage register and this diary entry are being appended next; poll checks on the final exact head. Documentation-only; no local tests run. PR #14 remains open/unmerged; no merge authorised.
