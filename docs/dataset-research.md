@@ -1018,3 +1018,10 @@ Full audit: [NERC EDS environmental data rights audit](dataset-uk-nerc-environme
 **CONDITIONAL — exact CEDA catalogue records with commercial-capable OGL/compatible licences; access class and reuse licence must be tracked separately.** CEDA says every dataset has its own licence. Access types include unrestricted, registered, embargoed, authorised-only, request-only and unavailable; these are not the same as reuse rights. OGL records may be commercially reusable, but CEDA also uses CUGL (no onward sharing), non-commercial licences and bespoke provider licences. Met Office/ECMWF and other third-party data may remain restricted. Depositor retains ownership; NERC makes data available under appropriate conditions. Catalogue metadata/DOIs are reusable discovery information, not a licence to underlying files.
 
 Full audit: [CEDA archive data rights audit](dataset-uk-centre-environmental-data-analysis-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 National Biodiversity Network Atlas rights audit
+
+**CONDITIONAL — exact occurrence datasets with CC0, CC BY or OGL only; exclude CC BY-NC; hold species lists and unclear/mixed rights.** NBN Atlas is an aggregation platform whose Data Partners retain ownership/control. A page may combine multiple datasets under different licences. The licence must be checked per dataset/record, with provider attribution and Data Partner Terms retained. Sensitive-species records are generalised publicly; enhanced-resolution data are subject to a Restricted Re-use Licence tied to demonstrable environmental benefit and are excluded from this project. Species lists may have no associated licence and remain on hold.
+
+Full audit: [NBN Atlas biodiversity data rights audit](dataset-uk-national-biodiversity-network-atlas-rights-audit-2027-01-01.md).
