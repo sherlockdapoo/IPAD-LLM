@@ -356,3 +356,8 @@ The focused review of BCcampus Open Education, Open Oregon Educational Resources
 ## 2027-01-01 World Bank and OECD open-text follow-up
 
 The focused review of the World Bank Open Knowledge Repository and OECD written publications is recorded in [dataset-worldbank-oecd-open-text-audit-2027-01-01.md](dataset-worldbank-oecd-open-text-audit-2027-01-01.md). World Bank OKR is CONDITIONAL by exact work and component: CC BY 4.0 / CC BY 3.0 IGO items may be screened further, while NC/NC-ND works are excluded under current policy. OECD written publications are CONDITIONAL by publication date and item-level copyright notice: most post-1 July 2024 written content defaults to CC BY 4.0, while pre-policy solely OECD-owned content may have commercial-use permission under separate terms. Third-party elements, OECD data, multimedia and branding require separate review. No source is approved and no data was downloaded.
+
+
+## 2027-01-01 United Nations, IMF and WTO rights follow-up
+
+The focused review is recorded in [dataset-un-imf-wto-rights-audit-2027-01-01.md](dataset-un-imf-wto-rights-audit-2027-01-01.md). UN Secretariat documents are CONDITIONAL only after item-level public-domain verification; UN Digital Library automated downloads require Library approval, and publications/reports remain HOLD without compatible item-level permission. IMF content is HOLD/EXCLUDE for training absent explicit permission specifically covering LLM training and automated acquisition. WTO unrestricted official documents/legal texts are CONDITIONAL by exact item; commercial use of other WTO material requires written permission. No source is approved and no data was downloaded.
