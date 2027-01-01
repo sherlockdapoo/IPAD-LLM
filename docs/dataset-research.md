@@ -1011,3 +1011,10 @@ Full audit: [BODC marine data rights audit](dataset-uk-british-oceanographic-dat
 **CONDITIONAL — high-priority umbrella discovery source; exact dataset Use Constraints control.** NERC EDS spans five specialist centres across marine, atmosphere/Earth observation, geoscience, polar, and terrestrial/freshwater data. EDS reuse FAQs state OGL v3.0 as the NERC dataset default, allowing commercial reuse with attribution, unless a different licence is specified in the record's Use Constraints. The NERC policy requires open availability within two years for NERC-funded data, but third-party rights, EIR exceptions, embargoes and special access conditions remain. NERC information products (e.g. tidal predictions and land-cover maps) are distinct from raw environmental data and may carry charges/restrictive terms. UKRI's new Research Data Policy was published in October 2026 but applies only to in-scope funding opportunities launched on/after 1 April 2027.
 
 Full audit: [NERC EDS environmental data rights audit](dataset-uk-nerc-environmental-data-service-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 CEDA archive data rights audit
+
+**CONDITIONAL — exact CEDA catalogue records with commercial-capable OGL/compatible licences; access class and reuse licence must be tracked separately.** CEDA says every dataset has its own licence. Access types include unrestricted, registered, embargoed, authorised-only, request-only and unavailable; these are not the same as reuse rights. OGL records may be commercially reusable, but CEDA also uses CUGL (no onward sharing), non-commercial licences and bespoke provider licences. Met Office/ECMWF and other third-party data may remain restricted. Depositor retains ownership; NERC makes data available under appropriate conditions. Catalogue metadata/DOIs are reusable discovery information, not a licence to underlying files.
+
+Full audit: [CEDA archive data rights audit](dataset-uk-centre-environmental-data-analysis-rights-audit-2027-01-01.md).
