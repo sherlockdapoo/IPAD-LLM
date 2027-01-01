@@ -266,3 +266,6 @@
 
 
 | 381 | UK British Oceanographic Data Centre (BODC) marine data | CONDITIONAL — exact records explicitly marked OGL Open Data; other holdings held/excluded | Deposit conditions require depositor ownership/authority and grant BODC perpetual dissemination rights; only exact Open Data records receive OGL. Other licences may be academic-only, require commercial permission/fees, restrict redistribution/internet use or impose royalties. Audiovisual data academic-only absent explicit waiver. Third-party ownership and originator/funder attribution remain controlling. |
+
+
+| 382 | UK NERC Environmental Data Service (EDS) and environmental data | CONDITIONAL — exact record-level OGL v3 or compatible licence; other holdings held/excluded | EDS FAQ says NERC datasets default to OGL v3 unless a different licence is specified in record Use Constraints. Five data centres; third-party/statutory data and domain-specific terms remain. NERC-funded data open within two years subject to EIR/third-party/embargo exceptions. Information products differ from environmental data and may be charged/restricted. UKRI Research Data Policy published Oct 2026 applies to new in-scope opportunities from 1 Apr 2027 only. |
