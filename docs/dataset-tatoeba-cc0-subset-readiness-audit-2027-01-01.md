@@ -127,6 +127,16 @@ This is not merely an “unknown code” case: SQL NULL is distinct from a liter
 
 Pinned evidence: [sentence table schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql), [weekly CC0 export SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql), and [API sentence schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Model/Behavior/ExposedOnApiBehavior.php).
 
+
+
+### Export-pipeline handling of null language values
+
+The pinned official `docs/cron/export.sh` adds an implementation detail that narrows the earlier TSV uncertainty. Its `split_file` function routes rows whose second tab-separated field is the MySQL null marker `\\N` or an empty string into the per-language `unknown` directory. It writes the original row unchanged, so the script does not replace the raw field with the word `unknown`; “unknown” is the per-language output directory name. The same script applies this split to `sentences_CC0.csv` and compresses the resulting per-language TSV files.
+
+This supports that the export pipeline explicitly anticipates both a null marker and an empty language field. It does not prove that every current snapshot contains such rows, nor does it independently verify the production export's exact file bytes. For a future approved snapshot, the validator should recognise MySQL's `\\N` null marker and empty field as distinct raw representations, preserve the original bytes/field, and report counts separately. Do not treat the per-language directory name as a source language value.
+
+Pinned evidence: [export pipeline](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/cron/export.sh).
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
