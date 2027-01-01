@@ -140,3 +140,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No textbooks, course materials, Common Voice sentences, Stack Exchange posts or other dataset payloads were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
 - The latest diary append will trigger new workflow runs for the updated head. Those checks must complete separately; earlier #980 runs do not validate the newer OER audit/index/diary commits.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+[2027-01-01] — Phase 3 World Bank and OECD written-content rights audit
+
+- Completed the pending current-head validation review for PR #14 at prior head `c6fa9ddc9c08b7145030e8a99b23590d452d25b8`. PR-event CI #986 passed all three Python 3.11–3.13 quality/package-build jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129735760. PR-event Tests #986 passed all six Ubuntu/Windows × Python 3.11–3.13 jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129735855.
+- Push-event CI #985 passed all three jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129729680. Push-event Tests #985 remained pending and returned no jobs at the last poll; it is not counted as passed. The complete PR-event matrix #986 is the successful full validation for the prior head.
+- Added `docs/dataset-worldbank-oecd-open-text-audit-2027-01-01.md` (commit `3647195380ef66e1a9933f108fbd40fa0bf210e9`), covering World Bank OKR work-level licence variants, mandatory attribution, third-party content and inspected CC BY 4.0 publication examples; and OECD's 1 July 2024 policy boundary, pre-policy sole-ownership terms, third-party exclusions and an inspected CC BY 4.0 publication.
+- Indexed the audit in `docs/dataset-research.md` (commit `3a93773cbbe568abc1ebdb4884c936d4c41555a1`). Sections 93–94 continue the numbered audit sequence. World Bank and OECD candidates remain CONDITIONAL by exact work/item; no source is approved.
+- No publication files or datasets were downloaded, copied, sampled or processed. No source was assigned to any split. No model, tokenizer, training configuration or infrastructure was changed.
+- The two documentation commits and this diary update create a new head; all resulting checks must be polled separately. No local test run is claimed.
+- PR #14 remains open and unmerged; no merge is authorised.
