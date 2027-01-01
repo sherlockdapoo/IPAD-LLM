@@ -263,3 +263,6 @@
 
 
 | 380 | Scotland Marine Directorate (formerly Marine Scotland) data and publications | CONDITIONAL — exact item-level OGL/compatible records; FOI/EIR and third-party held | Scottish Government Crown copyright/OGL applies except logos/third-party. Marine Directorate portal says OGL “where possible”; each dataset DOI metadata/licence controls. Salmon/sea-trout statistics 2023–25, selected SMFS reports and 2024–25 portfolio annual report carry OGL. NMPi layers require per-layer rights/attribution; proprietary inputs and underlying source data excluded. FOI/EIR releases may be non-commercial-only. No complete rights-cleared corpus inventory. |
+
+
+| 381 | UK British Oceanographic Data Centre (BODC) marine data | CONDITIONAL — exact records explicitly marked OGL Open Data; other holdings held/excluded | Deposit conditions require depositor ownership/authority and grant BODC perpetual dissemination rights; only exact Open Data records receive OGL. Other licences may be academic-only, require commercial permission/fees, restrict redistribution/internet use or impose royalties. Audiovisual data academic-only absent explicit waiver. Third-party ownership and originator/funder attribution remain controlling. |
