@@ -1118,3 +1118,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No museum records, vocabulary data, repository files, images, metadata or API responses were downloaded, copied, sampled or processed. No API terms were accepted, no key/account requested, no permission sought, no contracts or payments. No source approved or assigned to train, train-validation, dev or final-held-out.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head workflows triggered by these commits must be polled and reported separately.
+
+
+## 2027-01-01 Wellcome and UK museum/library collection rights audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Added `docs/dataset-wellcome-nms-and-royal-museums-greenwich-rights-audit-2027-01-01.md`, sections 142–145:
+  - Wellcome Collection: CONDITIONAL only for exact Public Domain/CC0 or compatible CC BY items/fields after source-work, privacy, sensitivity and takedown review. CC BY-NC content and subscription e-resources are excluded; subscription access is for non-commercial research/private study.
+  - National Museums Scotland: certain Public Task information may be commercially reusable, but exact content and an explicit compatible licence or written grant must be established; free collection access is not a blanket training licence. Third-party and sensitive/confidential material remain blocked.
+  - Royal Museums Greenwich: collection records/images marked CC BY-NC-ND are excluded under current project policy; API use is subject to terms and does not create commercial training rights. The reviewed terms copy was surfaced through an archived UK Government Web Archive mirror, so live terms require confirmation before any future access.
+- Evidence reviewed: Wellcome Collection access, privacy/terms, e-resource and copyright/takedown pages; National Museums Scotland collections access policy, Statement of Public Task and website terms; RMG terms surfaced through an archived official-site capture. Findings are preliminary screening, not legal advice or final clearance.
+- GitHub commits: audit `b6fe1bd62b0249d66afa3d8ff7d06bce392d3c45`; index `a2a6b778c07a208572b5c3e620dcdb3d3203bc4a`; register extended through section 345 in `cca1845ece6956e3e340caf9bc9e4225ea0c75bf`. Root diary append is this commit and must be fetched back for verification.
+- No collection records, research/e-resource content, API responses, digitised items, images or metadata were downloaded, copied, sampled or processed. No API terms accepted, permissions requested, contracts entered or payments made. No source approved or assigned to train, train-validation, dev or final-held-out.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after the new documentation commits.
