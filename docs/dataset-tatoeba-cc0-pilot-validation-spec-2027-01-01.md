@@ -35,6 +35,8 @@ Tatoeba's Terms of Use also state that:
 
 CC0 status does not remove the need for privacy, safety, quality or provenance controls.
 
+CC0's scope must also be stated precisely. Creative Commons describes CC0 1.0 as a public-domain dedication with a fallback public licence where a waiver is ineffective. It does not waive patent or trademark rights, nor does it remove publicity/privacy or other rights held by third parties. The CC0 legal code disclaims warranties and does not guarantee that the person applying CC0 has cleared every third-party right. Tatoeba's own Terms of Use similarly place responsibility for contributions and reuse on the relevant users and state that its content is not systematically checked. Therefore, the CC0-only export is a stronger rights-filtered candidate than the general export, but it is not a blanket privacy, provenance or third-party-rights clearance. Keep the CONDITIONAL disposition and apply the privacy/safety and provenance gates below.
+
 ### Rights decision gate
 
 Before any download:
