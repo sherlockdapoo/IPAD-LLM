@@ -193,7 +193,7 @@ The current public `main` README of the official `legislation/clml-schema` repos
 
 This confirms the spelling used in the schema repository and resolves the earlier uncertainty about the extra “u” appearing in extracted text from the older National Archives PDF. The README says the main `legislation.xsd` schema applies to UK primary/secondary datasets available from both legislation.gov.uk and this bulk-download site.
 
-The exact URL is an Amazon S3 **website endpoint** using HTTP. AWS documentation confirms that S3 website endpoints do not support HTTPS. The research browser could not retrieve it because its open attempt upgraded the URL to HTTPS, which failed; this is an expected protocol mismatch, not evidence that the bucket is offline. No direct HTTP request, bucket-listing request, index request, archive request or dataset-file request was made.
+The exact URL is an Amazon S3 **website endpoint** using HTTP. AWS documentation confirms that S3 website endpoints do not support HTTPS. The research browser could not retrieve it because its open attempt upgraded the URL to HTTPS, which failed; AWS confirms this protocol is unsupported for S3 website endpoints. A separate direct-HTTP retrieval attempt from the research runtime failed during DNS resolution (`Temporary failure in name resolution`), before an HTTP response was received. The container download attempt also failed without returning an HTTP status. These are research-environment access failures, not evidence that the bucket is offline. No successful bucket-listing, index, archive or dataset-file retrieval occurred.
 
 ### What current evidence does and does not establish
 
