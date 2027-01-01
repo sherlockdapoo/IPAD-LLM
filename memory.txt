@@ -1470,3 +1470,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated readiness audit, pilot validation specification, research index, rights-register section 349 and root memory. No export or dataset record downloaded/copied/processed; no source approved or split-assigned. Documentation-only; no local tests run.
 - Previous exact PR #14 head `8f77fe3073392e0ba8a4fb499becc53bfd540067`: push CI #1543 and Tests #1543 were queued at last check; no PR-event runs had appeared. These statuses apply to the previous head only.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Tatoeba export-pipeline null handling verification — 2027-01-01
+- Inspected official `docs/cron/export.sh` at Tatoeba commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c`.
+- Its `split_file` function checks the second TSV field (Lang) for MySQL's raw null marker `\\N` or an empty string and routes either to the per-language `unknown` directory. It writes the original row unchanged; the directory name is not substituted into the Lang field. The split applies to `sentences_CC0.csv`.
+- This confirms that the export pipeline anticipates null/empty language fields, but does not prove they occur in every current snapshot. Future validation must preserve `\\N` and empty as distinct raw values and report separately. No export/sample acquired.
+- Updated readiness audit, pilot validation specification, research index, rights-register section 349 and root memory. No data downloaded/copied/processed; no source approved or split-assigned. Documentation-only; no local tests run.
+- Previous exact PR #14 head `d6915e182769743661f243277913d2483173ec80`: push CI #1551 and PR CI #1552 passed; push Tests #1551 and PR Tests #1552 were still in progress at last poll. These statuses validate the previous head only.
+- PR #14 remains open and unmerged; no merge is authorised.
