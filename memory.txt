@@ -870,3 +870,20 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, problem statements, solutions, labels or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Math-instruction benchmarks and derivative-corpus rights audit
+
+- Continued authorised Phase 3 documentation-only research while the exact-head GitHub workflows remained active.
+- Added docs/dataset-math-instruction-benchmarks-and-derivatives-rights-audit-2027-01-01.md, sections 297–301:
+  - MathInstruct/MAmmoTH: HOLD as a full aggregate. Its top-level MIT tag does not override component licences; its own table lists CAMEL Math as CC BY-NC 4.0 and GSM8K-RFT as non-listed, and accounts for only nine licence entries despite the stated 13 source datasets.
+  - CAMEL Math: EXCLUDE under the current commercial-training-compatible policy; 50K GPT-4-generated problem-solution pairs, CC BY-NC 4.0 and research-only gated acknowledgement.
+  - MathQA: CONDITIONAL/HOLD for train-only use after AQuA-RAT source-rights verification; preserve 29,837 train / 4,475 validation / 2,985 test boundaries.
+  - TheoremQA: CONDITIONAL/HOLD for protected evaluation only; 800 expert-annotated test QA pairs across 350+ theorems, with image assets and source provenance requiring review.
+  - NumGLUE: CONDITIONAL/HOLD as a protected eight-task benchmark; preserve original train/validation/test mapping and review upstream task/source rights.
+- Added the index entry for sections 297–301 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit 8f839963e263a342932ab555e0033c0ec7c6fd8b; index updated in commit d1a3520f3e9978ae482bf471b54f4c60f14ca5f6. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face dataset cards and source revisions, the official MathInstruct subset-licence table, MathQA source/split fields, TheoremQA's test-only schema and NumGLUE's normalized split mapping. Findings are preliminary screening, not legal advice or final rights clearance.
+- No dataset files, questions, solutions, images or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
