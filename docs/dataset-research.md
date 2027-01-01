@@ -729,3 +729,7 @@ Tatoeba's language-request guidance uses individual-language ISO 639-3 codes as 
 
 ### Bulk endpoint connectivity attempt (section 160)
 The canonical S3 website endpoint is confirmed by the official schema README and is HTTP-only. The research browser's HTTPS attempt fails because S3 website endpoints do not support HTTPS; a separate HTTP attempt failed at DNS resolution in the research runtime before any HTTP response was received. No endpoint status, index or inventory was obtained, so operational availability remains unverified rather than classified as offline. No data was fetched.
+
+
+### Tatoeba community-governance and metadata audit (section 151)
+Tatoeba's published guidelines instruct contributors to submit natural complete sentences, prohibit copied copyrighted text and AI-generated sentences, prohibit references to non-public real people, and prohibit hateful/antagonistic content, spam and intentionally confusing examples. Its CC0 guide limits CC0 to original sentences created by contributors; the permission gate described there is for contributing under CC0, not a stated downstream-export access requirement. These are community rules, not proof of per-record enforcement; Tatoeba says it cannot systematically check all content. The four-field CC0 export has no owner, contributor-attestation, moderation or review fields. Detailed Sentences and experimental Users' sentence reviews contain usernames and are out of scope; do not join them without separate privacy/rights approval. Source remains CONDITIONAL.
