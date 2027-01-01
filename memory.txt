@@ -1286,3 +1286,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Latest verified head before this checkpoint: `c7e72e34460f86e0492d0533d957310745c4b7fe`; compare reported 353 commits ahead and zero behind `main`, 109 changed paths, all under `docs/` or root `memory.txt`.
 - No push or pull_request workflow runs for that exact head were returned at the latest poll. The memory checkpoint creates a new head and requires fresh exact-head checks.
 - PR #14 remains open and unmerged. No merge is authorised. No source approved or data acquired/processed; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+
+
+## 2027-01-01 EUR-Lex EU legal-documents rights audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Added `docs/dataset-eur-lex-eu-legal-documents-reuse-audit-2027-01-01.md`, section 157.
+- EUR-Lex legal notice states legal documents may be reused commercially unless otherwise specified; EU-owned editorial content, summaries and consolidated texts are CC BY 4.0; EUR-Lex metadata is CC0 1.0. Third-party content, identifiable private-person material and documents with special conditions need separate review.
+- Commission Decision 2011/833/EU covers specified Commission-produced documents and excludes third-party rights/confidential material; do not assume it covers every EUR-Lex record or every EU institution.
+- EUR-Lex bulk download currently covers in-force legal acts (CELEX sector 3) per language but requires EU Login. XML webservice requires registration; Cellar REST/SPARQL and RSS routes are documented. No account registration or data acquisition authorised/performed.
+- Disposition: CONDITIONAL, bounded multilingual legal-text candidate. Exact institution/document types, per-document notices, third-party/personal data, versioning and acquisition route must be resolved before approval.
+- Added the audit to `docs/dataset-research.md` and extended the consolidated rights register through section 357.
+- Evidence: official EUR-Lex legal notice, reuse help, webservice docs, Commission Decision 2011/833/EU and Commission legal notice. Preliminary screening only, not legal advice or final clearance.
+- No EUR-Lex documents, legal acts, bulk dumps, API responses, samples or metadata downloaded, copied, sampled or processed. No EU Login account, webservice registration, credentials, permission request, licence acceptance, contract or payment. No source approved or assigned to any split.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
