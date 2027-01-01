@@ -343,3 +343,11 @@ Primary-source review of the TCP FAQ, release lists and capture specifications r
 - NLM identifies its FTP service as the only permitted automated retrieval route for the OA subset. Its TXT/CSV file list provides title, publisher, publication date, Bookshelf ID, archive path and last-updated time, but not a substitute for per-file rights review.
 - Preserve and cross-check XML/PDF licence statements and URIs, BITS/NXML structure, title/version metadata and checksums. Exclude third-party images/components unless separately cleared; screen clinical currency and personal information. U.S. public-domain status does not settle UK territorial treatment.
 - No file list, archive, book, XML, PDF, image or data was downloaded or processed; no source approved or split-assigned. Detailed audit: docs/dataset-scholarly-metadata-registries-rights-audit-2027-01-01.md, section 237.
+
+## 364. DfE AI Content Store — 2027-01-01 recheck
+
+- **Disposition: CONDITIONAL.** Live official version 2 licence and terms remain dated 24 September 2026. The store remains in beta; the homepage says content audit coverage reflects updates available through January 2026.
+- The homepage lists DfE, Ofsted, STA, EEF and Oak National Academy; the licence page's contributor description additionally names DCMS/i.AI, while the required main-store attribution omits DCMS/i.AI. Preserve the exact required attribution and flag the mismatch for content specifically attributed to DCMS/i.AI.
+- API access requires a key through DfE's Find and Use an API process. Terms specify 100 requests/minute, prohibit excessive/aggressive scraping and direct full-export needs to contact the team rather than crawl the API. No key, account, API request, email or export request made.
+- Keep original source files, extracted elements, approximately 500-token chunks, downloadable dataset ZIPs and collections as distinct data representations with parent-file lineage. Public pages do not establish an immutable full inventory or stable schema commitment.
+- Reading Room remains separate; supplier foreground IP is not cleared by main-store OGL language. Exact project pretraining and checkpoint-distribution scope still requires legal review. No content downloaded, sampled or processed. Detailed recheck: docs/dataset-uk-education-ai-content-store-discovery-2026-12-31.md, section 69.
