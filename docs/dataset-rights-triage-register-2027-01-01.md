@@ -180,7 +180,7 @@
 
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
-| 355 | legislation.gov.uk statutory text | CONDITIONAL — high-priority structured-text candidate | Partial, multi-source corpus; OGL v3.0 except where otherwise stated; exclude or separately license EUR-Lex-derived and third-party material, exclude personal data, preserve Westlaw/BHO attributions, distinguish item/version/extent/language, account for historic OCR/PDF and Publication Log gaps. Official CLML schema and older TNA PDF reference a UK bulk-download alpha, but current endpoint/status/freshness are unverified and bulk CLML omits outstanding-effects metadata; resolve 1,500/3,000 API policy discrepancy before API access. |
+| 355 | legislation.gov.uk statutory text | CONDITIONAL — high-priority structured-text candidate | Partial, multi-source corpus; OGL v3.0 except where otherwise stated; exclude or separately license EUR-Lex-derived and third-party material, exclude personal data, preserve Westlaw/BHO attributions, distinguish item/version/extent/language, account for historic OCR/PDF and Publication Log gaps. Official CLML schema README confirms the canonical S3 website hostname, but current availability, inventory and snapshot freshness remain unverified; historical alpha status is not proof of current operation. Bulk CLML's missing unapplied-effects metadata cannot be reconstructed mechanically from effects records, which are not amendment instructions. Publication Log has pre-5 July 2023 gaps; retain the stricter 1,500/5-minute planning ceiling until the API policy discrepancy is clarified. |
 
 
 ## Wikimedia text dumps
