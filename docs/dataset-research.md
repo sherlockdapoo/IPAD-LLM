@@ -882,3 +882,9 @@ CCC website material is **CONDITIONAL — high-priority UK climate-policy and te
 ### UK Office for Budget Responsibility (OBR) publications (2027-01-01)
 OBR website information is **CONDITIONAL — high-priority UK macroeconomic and public-finance text candidate** under its express OGL statement (excluding logos), with recent report PDFs independently carrying Crown copyright/OGL v3.0 notices. Screen third-party material and item-level exceptions; preserve attribution and exact licence evidence. Separate narrative reports from forecast spreadsheets, chart data and historical datasets. Forecast vintages must remain distinct, with data cut-offs and outturn/estimate/forecast status preserved. The reviewed pages provide extensive individual reports and structured downloads but no complete bulk narrative export or full machine-readable inventory. Full audit: [UK OBR publications rights and provenance audit](dataset-uk-office-for-budget-responsibility-rights-audit-2027-01-01.md).
 
+
+
+### UK Health and Safety Executive (HSE) publications and research text (2027-01-01)
+HSE-authored Crown material is a **CONDITIONAL — high-priority UK technical/explanatory-text candidate** where the exact website page or publication is covered by OGL. HSE says most HSE-authored publications are Crown copyright/OGL; HSE Research Reports and Insight Research are open access, and HSE-led peer-reviewed papers are CC BY where the publisher offers that route. HSE Books' majority-product OGL statement has explicit exceptions: the Law Poster suite and Accident Book are not licensed for third-party reuse; some multimedia is third-party/consortium-owned. Exclude logos, third-party images/illustrations/media and uncleared contributions. Publication-level rights, ML training/weights scope, versioning and bulk inventory remain to be reviewed.
+
+Full audit: [HSE publications and research text rights audit](dataset-uk-health-safety-executive-rights-audit-2027-01-01.md).
