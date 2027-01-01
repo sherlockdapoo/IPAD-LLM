@@ -811,3 +811,9 @@ Europeana metadata remains CC0 1.0, but its goodwill guidelines request attribut
 Open Library catalogue metadata is CONDITIONAL as a bounded metadata-only candidate: library donations are described as public domain and new contributions are requested under CC0 1.0, but Open Library's separate licensing page warns that existing contribution/jurisdiction rights issues may remain. Keep bibliographic metadata separate from expressive user/community fields and from linked Internet Archive books. Internet Archive scans/OCR/ebooks and Community Texts remain HOLD/EXCLUDE without item-specific training rights; controlled digital lending is an access mechanism, not a corpus licence. Open Library directs bulk metadata users to monthly dumps, not API harvesting; exclude reading logs, ratings, lists, profiles and other personal activity. No API call or data acquisition occurred.
 
 Full audit: [Open Library and Internet Archive rights audit](dataset-open-library-and-internet-archive-rights-audit-2027-01-01.md).
+
+
+### HathiTrust Digital Library and HTRC sunset / derived-feature audit (2027-01-01)
+HathiTrust full-text books remain CONDITIONAL only for exact public-domain or open-licensed items after UK rights, vendor/source restrictions and component review; full-view/download access is not a training licence. In-copyright and limited/search-only full text is EXCLUDED absent a separate rights-holder grant. HTRC public Data Capsule/Analytics services were discontinued after 30 September 2026 and the Center closes at end-2026. Extracted Features v2.5 is a CC BY 4.0 derived dataset of page-level token/POS counts and metadata (April 2025 snapshot, 18.7m volumes); it is not ordinary ordered prose and the feature licence does not clear underlying books. No account, data request, API call or download occurred.
+
+Full audit: [HathiTrust and HTRC rights audit](dataset-hathitrust-and-htrc-rights-audit-2027-01-01.md).
