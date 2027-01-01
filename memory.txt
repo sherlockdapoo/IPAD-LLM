@@ -1147,3 +1147,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
   - PR Tests #1384 had all three Ubuntu Python 3.11–3.13 jobs passed; all three Windows jobs were still in progress during dependency installation. No failures had been reported; the matrix was not complete.
 - These workflow runs validate head `9405904...` only. This diary append creates a new head and therefore requires fresh exact-head checks.
 - PR #14 remains open and unmerged; no merge is authorised. Documentation-only; no local tests run.
+
+
+## 2027-01-01 HPLT multilingual corpus rights and suitability audit
+
+- Continued authorised Phase 3 documentation-only research on PR #14.
+- Re-polled exact preceding head `3fbb1f5eb6a194c3ed413cf5c2ccf0e9004204d9`: push CI #1385 and push Tests #1385 passed; PR CI #1386 and PR Tests #1386 passed. These checks validate the preceding head, not the new documentation commits below.
+- Added `docs/dataset-hplt-multilingual-web-corpus-rights-audit-2027-01-01.md`, sections 146–147:
+  - HPLT Monolingual Datasets 3.0: HOLD. HPLT terms state it does not own underlying extracted text and that CC0 covers the packaging. Hugging Face metadata/language cards also show CC0, but this is not a blanket grant over source works. The release has useful crawl provenance, language, PII, quality and filtering metadata, but residual rights/privacy/safety risks remain.
+  - HPLT Pool 4.0: HOLD, not training-ready. Official HPLT describes roughly 440 TiB across 194 languages and says the raw pool is not directly suitable for language engineering; cleaned/filtered language releases are pending. The reviewed v4 page does not establish a training licence. No v3 terms were carried over to v4.
+- Added the audit to `docs/dataset-research.md` and extended the consolidated rights register with section 346.
+- Primary evidence: official HPLT v3.0 page and data catalogue, HPLT v4.0 pool page, HPLT D3.2 deliverable, and official HPLT/HPLT3.0 Hugging Face dataset card. Findings are preliminary screening, not legal advice or final clearance.
+- No HPLT dataset, sample, metadata file, crawl record or source text was downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No access agreement, terms, permission or contract accepted/requested; no payments.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
