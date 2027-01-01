@@ -687,3 +687,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No metadata, records, abstracts, articles, books, files or API responses were downloaded, copied, sampled or processed. No source was assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. No local tests were run because this is documentation-only work.
 - The audit and index commits were created on the existing PR branch. Root `memory.txt` is now being appended as the final commit; fetch-back verification, PR-description update, changed-path review and exact-head workflow polling remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Verification update — 2027-01-01 (scholarly metadata batch)
+
+- Fetch-back verification succeeded for `docs/dataset-scholarly-metadata-registries-rights-audit-2027-01-01.md` (eight numbered sections and no-acquisition statement), `docs/dataset-research.md` (new index entry), and root `memory.txt` (this chronological diary entry is present; previous diary content is preserved).
+- PR #14 description was updated with the scholarly metadata batch summary. PR remains open and unmerged; no merge is authorised.
+- Reviewed the complete PR changed-path inventory after the batch: 77 paths, all under `docs/` or root `memory.txt`; no model, tokenizer, application, dataset-payload, training, evaluation or infrastructure path is changed. Compare against base `18507ea19e5125c1e0ca87d403cd44864e35bd89` showed 233 commits ahead and zero behind at head `5992b979a66e47c290e3135c95a23ff50f8bf5a4`.
+- For head `5992b979a66e47c290e3135c95a23ff50f8bf5a4`, Push CI run `53159276815` was in progress, Push Tests `53159276844` pending, PR CI `53159280308` queued and PR Tests `53159280331` queued. No failure was reported, but these checks were not complete and no pass is claimed. This diary-only append creates a new head, so all four workflows must be checked again against that exact new head.
+- No local tests were run because this is documentation-only work. No data, records, abstracts, articles, books, files or API responses were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training, evaluation or infrastructure changes occurred.
