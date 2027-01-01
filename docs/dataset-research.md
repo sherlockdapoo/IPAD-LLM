@@ -617,7 +617,7 @@ The review of HelpSteer, HelpSteer2, Nectar, PKU-SafeRLHF and Anthropic HH-RLHF 
 
 ## 2027-01-01 Consolidated rights triage register
 
-A consolidated screening register for sections 282–324 is available in [dataset-rights-triage-register-2027-01-01.md](dataset-rights-triage-register-2027-01-01.md). It groups 43 additional source/derivative candidates by domain, records their current preliminary status and principal rights/provenance/split gate, and states project-wide controls before any acquisition. The register is a navigation/decision aid only: no source is approved, and it does not replace the detailed source audits or legal review.
+A consolidated screening register for sections 282–327 is available in [dataset-rights-triage-register-2027-01-01.md](dataset-rights-triage-register-2027-01-01.md). It groups 46 additional source/derivative candidates by domain, records their current preliminary status and principal rights/provenance/split gate, and states project-wide controls before any acquisition. The register is a navigation/decision aid only: no source is approved, and it does not replace the detailed source audits or legal review.
 
 
 ## 2027-01-01 Preference-benchmark and reward-mixture rights audit
