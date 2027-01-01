@@ -853,3 +853,20 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, prompts, outputs, source snippets or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Mathematical reasoning and synthetic-math corpus rights audit
+
+- Continued authorised Phase 3 documentation-only research while current-head CI/Tests were running.
+- Added docs/dataset-mathematical-reasoning-synthetic-corpora-rights-audit-2027-01-01.md, sections 292–296:
+  - NuminaMath-CoT: HOLD. Current main revision 9d8d210 declares Apache-2.0, while earlier pinned revisions declared CC BY-NC 4.0. The 860K source mix includes exam PDFs, forums, contest problems and derivative datasets. Current card metadata reports 859,494 train + 100 test rows, while the source table totals 859,608 (14-row discrepancy); protect the 100 test records.
+  - MetaMathQA: CONDITIONAL/HOLD for a source-filtered candidate. Its 395K rows are augmented from GSM8K and MATH training subsets only, but MATH-derived records remain HOLD under the existing contest-content rights issue. A GSM8K-only subset may be reconsidered after row-level provenance.
+  - OpenMathInstruct-1: CONDITIONAL/HOLD. 1.8M pairs, approximately 8.94 GB stored size, under NVIDIA License; commercial use is permitted subject to full licence inclusion, notice retention, patent-claim termination and trademark limitations. Upstream GSM8K/MATH training-source rights remain a gate.
+  - Orca-Math Word Problems 200K: CONDITIONAL/HOLD. 200,035 MIT-labelled rows with Azure GPT-4 Turbo-generated answers; seed questions are sourced from Lila and DMath and require source-level rights review.
+  - PRM800K: HOLD. Approximately 800K step-level labels for model-generated MATH solutions. Repository MIT licence does not clearly grant dataset records/annotations; labeler UUID/timestamp fields need privacy review. Its nonstandard split places 4,500 original MATH test problems in expanded training and reserves only 500 held-out problems.
+- Added the index entry for sections 292–296 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit d78e162e566cc02af3eeebd3425fdd615b1e8143; index updated in commit dedd9412f59e4dc79b3d39f8b68b0e72d0b94080. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face dataset cards and revisions, the NVIDIA License text, Microsoft Orca-Math paper/card, OpenAI PRM800K README/LICENSE and existing project GSM8K/MATH rights audits. Findings are preliminary screening, not legal advice or final rights clearance.
+- No dataset files, problem statements, solutions, labels or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
