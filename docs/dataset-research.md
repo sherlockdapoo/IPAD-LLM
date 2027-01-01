@@ -786,3 +786,10 @@ Full audit: [England National Curriculum and STA Key Stage 2 assessment text rig
 Discovery contains catalogue descriptions from The National Archives and 2,500+ contributing archives; it is not full-text search of digitised records. The API's published terms expressly prohibit caching/storing API-returned content, making it incompatible with retaining a training corpus under current terms. General catalogue descriptions remain HOLD due multi-institution provenance; individually evidenced Crown/OGL descriptions are CONDITIONAL. Digitised records have separate non-commercial private-study/education restrictions and are not cleared for commercial training. No API call, export or permission request was made.
 
 Detailed follow-up: [UK legal and archival text discovery audit](dataset-uk-legal-archival-text-discovery-2026-12-31.md).
+
+
+### Our World in Data written-content and chart-data rights audit — 2027-01-01
+
+OWID is a CONDITIONAL candidate for individually verified OWID-authored written material, subject to page-level rights, author attribution, third-party quotation/media exclusions and resolution of the FAQ's prior-approval language for material edits. Underlying chart datasets are HOLD by default because most originate with third-party providers; each provider's licence must be checked independently. The public Chart Data API exposes useful citation/version metadata but documents a 403 for non-redistributable data. Current Grapher software is not open-source for general reuse and is outside this corpus. No API call, article download, scrape or data export was performed.
+
+Full audit: [Our World in Data written content and chart-data rights audit](dataset-our-world-in-data-rights-audit-2027-01-01.md).
