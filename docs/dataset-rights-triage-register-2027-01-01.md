@@ -195,3 +195,9 @@
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
 | 357 | EUR-Lex EU legal documents, editorial content and metadata | CONDITIONAL — bounded multilingual legal-text candidate | Legal documents reusable commercially unless otherwise specified; CC BY 4.0 editorial/summaries/consolidated texts; CC0 metadata. Per-document special conditions, third-party/personal data and authoring-institution scope need screening. Bulk in-force legal-acts dump requires EU Login; no registration/download authorised. |
+
+## USGS educational science text
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 358 | USGS Water Science School explanatory article text | CONDITIONAL — bounded candidate | U.S. public-domain status applies to USGS-authored/produced information; page-level Public Domain notice inspected on an example article. Exclude or separately clear third-party media, outside-contributor lessons, staff likeness/voice and trademarked identifier. No complete inventory, bulk export, size or snapshot cadence established; UK territorial treatment needs review. |
