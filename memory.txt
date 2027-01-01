@@ -1211,3 +1211,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No ebook files, archives, samples or OpenStax content downloaded, copied, sampled or processed. No permission request, licence acceptance, access agreement, contract or payment. No source approved or assigned to train, train-validation, dev or final-held-out.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
+
+
+## Verification checkpoint — 2027-01-01 (public-domain books and OpenStax)
+
+- Fetched back and verified the new public-domain book/OpenStax audit, research index, consolidated rights register and root `memory.txt`.
+- Verified sections 151–153 are present and indexed; register rows 350–352 are present and coverage extends through section 352.
+- Latest verified head before this checkpoint: `6a43a36277e3960a540302829b226c236dd8cee0`; compare reported 338 commits ahead and zero behind `main`, 106 changed paths, all under `docs/` or root `memory.txt`.
+- Previous head `44b3267904453da24d8e5b8c242869fc7b36edc5` passed push CI/Tests #1404 and PR CI/Tests #1405. No workflow runs for the new exact head were returned at the latest poll. This diary append creates another head and requires fresh checks.
+- PR #14 remains open and unmerged. No merge is authorised. No dataset content acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
