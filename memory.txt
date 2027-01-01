@@ -1080,3 +1080,26 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, benchmark tasks or model trajectories were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No gated access, terms, permissions, contracts or payments.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. New exact-head checks must be polled after this commit.
+
+
+## 2027-01-01 Consolidated rights register extension through section 339
+
+- Extended docs/dataset-rights-triage-register-2027-01-01.md from sections 282–327 (46 entries) to sections 282–339 (58 entries), adding 12 tool-use, software-agent, function-calling and τ-family benchmark entries:
+  - 328 ToolBench / ToolLLaMA
+  - 329 API-Bank
+  - 330 SWE-bench Verified
+  - 331 ToolAlpaca
+  - 332 ToolQA
+  - 333 ToolTalk samples
+  - 334 ToolACE
+  - 335 Berkeley Function Calling Leaderboard
+  - 336 Δ-τ Bench
+  - 337 τ-bench / τ²-bench / τ³-bench
+  - 338 τ-bench-LILT
+  - 339 AgentSuite τ-bench trajectories
+- Updated docs/dataset-research.md to record the register's 58-entry coverage.
+- The register remains preliminary screening only. No source is approved for acquisition or use; benchmark material remains excluded from training, tokenizer fitting, synthetic-data generation and tuning.
+- GitHub commits: register extension in commit 8361e41040d7e4a3868f7d3a3fafd03ee6bfca7e; index update in commit e9daa376ebeebf79284914e62b176800f90dc443. This diary append is the next write; fetch-back verification remains pending.
+- No datasets, benchmark files, user queries, audio, API descriptions, issue text, patches or model trajectories were downloaded, copied, sampled or processed. No source assigned to train, train-validation, dev or final-held-out. No gated access, terms, permissions, contracts or payments.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. New exact-head checks must be polled after this commit.
