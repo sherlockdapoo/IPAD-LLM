@@ -1329,3 +1329,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Latest verified head before this checkpoint: `57aaf52f549715d525559113454eb2785d8104c1`; compare reported 362 commits ahead and zero behind `main`, 111 changed paths, all under `docs/` or root `memory.txt`.
 - No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and requires fresh exact-head checks.
 - PR #14 remains open and unmerged. No merge is authorised. No data acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+
+
+## Tatoeba CC0 pilot validation specification — 2027-01-01
+- Added `docs/dataset-tatoeba-cc0-pilot-validation-spec-2027-01-01.md`, a pre-acquisition specification covering exact source boundaries, rights evidence, language scope, schema/integrity validation, privacy and age-appropriate safety screening, quality/duplicates, provenance manifests, split isolation and local resource measurement.
+- Important source-precision note: the official Downloads page explicitly describes the language field in the general Sentences export as ISO 639-3, but the Sentences (CC0) section lists only a `Lang` field and does not separately state its code standard. The specification therefore requires validation against an identified reference after separate acquisition approval rather than assuming the standard.
+- The official CC0 export is a distinct weekly file updated Saturdays at 06:30 UTC; the page documents four fields (sentence ID, Lang, text, last-modified date). Exact filename/snapshot, size and hash remain unverified and must not be guessed.
+- The specification is research/design only. No data downloaded, copied, sampled or processed; no source approved; no split assignment; no account, permission, terms acceptance or contract action. No model/tokenizer/app/training/evaluation/infrastructure change. Documentation-only; no local tests run.
+- Before this batch, exact head `100711d8f3e9f921f8ce11d270e5bd2bc9b19625` had PR CI run #1452 completed successfully and PR Tests #1452 completed successfully across all six Ubuntu/Windows × Python 3.11–3.13 jobs. Push-event CI/Tests #1451 were still pending at the last poll; those are not treated as the PR checks.
+- Added the new specification and indexed it in `docs/dataset-research.md`; new commits require fresh exact-head checks. PR #14 remains open and unmerged; no merge is authorised.
