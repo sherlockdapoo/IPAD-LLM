@@ -1845,3 +1845,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Official evidence reviewed: IMF Copyright and Usage (https://www.imf.org/en/About/copyright-and-terms), IMF eLibrary FAQ, startup guide and rights/permissions page. No IMF account, API, download, scrape, export, sample, contact, permission request, licence acceptance, acquisition, processing, approval or split assignment occurred.
 - Pre-batch PR #14 head `e97692c653f611fdc961775811836efb5452364e` had successful exact-head push CI #1737, push Tests #1737, PR CI #1738 and PR Tests #1738. This verifies the pre-batch head only, not the IMF update.
 - IMF audit file commit: `db3a1e7520d007f5897359a96719cda4c35f7dd2`. The research index, source register, rights-triage register and this diary entry are being appended next; poll checks on the final exact head. Documentation-only; no local tests run. PR #14 remains open/unmerged; no merge authorised.
+
+
+## IMF audit consolidation correction — 2027-01-01
+- Preflight inspection found that PR #14 already contained the canonical combined UN/IMF/WTO audit at `docs/dataset-un-imf-wto-rights-audit-2027-01-01.md`, section 96. The new focused IMF note repeated its core disposition, so the work is being consolidated into that existing audit rather than retaining two competing source documents.
+- Added a current-policy/statistical-data recheck subsection to canonical section 96. It records the express LLM-training and automated-bulk-download prohibitions, the personal/non-commercial and fair-use limits, the separate IMF statistical-data reuse clause, and why that clause is not treated as an LLM-training grant.
+- Removed the duplicate standalone IMF audit file and its duplicate index entry. Source-register entry 381 and triage entry 363 remain as chronological follow-up records pointing to canonical section 96.
+- This is a documentation-quality correction; no dataset was accessed or approved, no permission/contact/API action occurred, and no model/tokenizer/app/training/infrastructure changes were made. No local tests run.
+- The first-pass standalone IMF file commit was `db3a1e7520d007f5897359a96719cda4c35f7dd2`; subsequent register/index/diary commits are retained in Git history. Verify all consolidated files and poll exact-head checks after this correction. PR #14 remains open/unmerged; no merge authorised.
