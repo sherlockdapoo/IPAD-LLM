@@ -1132,3 +1132,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No collection records, research/e-resource content, API responses, digitised items, images or metadata were downloaded, copied, sampled or processed. No API terms accepted, permissions requested, contracts entered or payments made. No source approved or assigned to train, train-validation, dev or final-held-out.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after the new documentation commits.
+
+
+## Verification checkpoint — 2027-01-01 (museum rights research)
+
+- Fetched the Wellcome/NMS/RMG audit, research index, consolidated rights register and root diary back from GitHub.
+- Verified audit sections 142–145, the corresponding index entry, and rights-register rows 343–345. The register now contains exactly 64 sequential rows covering sections 282–345.
+- Verified root diary blob SHA: `c9533c2a220084b9f9c3765440898ddaeae55a1a` before this checkpoint append.
+- PR #14 head at this checkpoint: `9405904dedbacd20d851bd07e48de3c09f997e08`; compare confirms 320 commits ahead and zero behind base. Changed-path inventory contains documentation files and root `memory.txt` only.
+- Exact-head workflow status at last poll:
+  - Push CI #1383 passed all three Python 3.11–3.13 quality/package-build jobs.
+  - Push Tests #1383 was pending with no job details returned.
+  - PR CI #1384 was pending with no job details returned.
+  - PR Tests #1384 had all three Ubuntu Python 3.11–3.13 jobs passed; all three Windows jobs were still in progress during dependency installation. No failures had been reported; the matrix was not complete.
+- These workflow runs validate head `9405904...` only. This diary append creates a new head and therefore requires fresh exact-head checks.
+- PR #14 remains open and unmerged; no merge is authorised. Documentation-only; no local tests run.
