@@ -725,3 +725,7 @@ The official CLML schema README confirms the canonical bulk hostname `http://leg
 
 ### Tatoeba language-code clarification (section 150)
 Tatoeba's language-request guidance uses individual-language ISO 639-3 codes as the normal policy for newly supported languages, but explicitly preserves legacy exceptions; the current CC0 export list includes Arabic, Berber and Odia (names also present in the exception list), plus “Unknown language”; exact code-to-name matches must be confirmed from an approved snapshot. The CC0 Lang field itself is not explicitly documented as ISO 639-3. Preserve raw codes and, only after separately approved acquisition, validate each against a pinned reference and report standard identifiers, documented exceptions and unresolved values separately. No data was acquired or processed; status remains CONDITIONAL.
+
+
+### Bulk endpoint connectivity attempt (section 160)
+The canonical S3 website endpoint is confirmed by the official schema README and is HTTP-only. The research browser's HTTPS attempt fails because S3 website endpoints do not support HTTPS; a separate HTTP attempt failed at DNS resolution in the research runtime before any HTTP response was received. No endpoint status, index or inventory was obtained, so operational availability remains unverified rather than classified as offline. No data was fetched.
