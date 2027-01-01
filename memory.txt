@@ -1255,3 +1255,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No legislation files, API responses, bulk archives, samples or metadata downloaded, copied, sampled or processed. No API credentials/access request, licence acceptance, permission request, contract or payment. No source approved or assigned to any split.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Exact-head CI/Tests for head `5627b293558470ae1893ecd9d0142540db02a735` were pending at the last poll; fresh checks are required after these commits.
+
+
+## Verification checkpoint — 2027-01-01 (UK Parliament and legislation.gov.uk)
+
+- Fetched back and verified the UK Parliamentary OPL audit (section 154), legislation.gov.uk OGL audit (section 155), research index, consolidated rights register and root diary.
+- Verified register rows 353–355 and coverage through section 355. Both new audits are indexed; root memory contains the workflow-status correction for the preceding head.
+- Latest verified head before this checkpoint: `eede09508cec96581b98b735414a49d522fa0712`; compare reports 348 commits ahead and zero behind `main`, 108 changed paths, all under `docs/` or root `memory.txt`.
+- No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and requires fresh exact-head checks.
+- PR #14 remains open and unmerged. No merge is authorised. No data acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
