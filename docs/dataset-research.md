@@ -881,3 +881,9 @@ CCC website material is **CONDITIONAL — high-priority UK climate-policy and te
 
 ### UK Office for Budget Responsibility (OBR) publications (2027-01-01)
 OBR website information is **CONDITIONAL — high-priority UK macroeconomic and public-finance text candidate** under its express OGL statement (excluding logos), with recent report PDFs independently carrying Crown copyright/OGL v3.0 notices. Screen third-party material and item-level exceptions; preserve attribution and exact licence evidence. Separate narrative reports from forecast spreadsheets, chart data and historical datasets. Forecast vintages must remain distinct, with data cut-offs and outturn/estimate/forecast status preserved. The reviewed pages provide extensive individual reports and structured downloads but no complete bulk narrative export or full machine-readable inventory. Full audit: [UK OBR publications rights and provenance audit](dataset-uk-office-for-budget-responsibility-rights-audit-2027-01-01.md).
+
+
+### International Monetary Fund (IMF) publications and statistical content (2027-01-01)
+IMF-authored publications and website content are **EXCLUDE** from the current corpus absent explicit permission covering LLM training: the current IMF Copyright and Usage policy expressly prohibits LLM training without permission, prohibits automated bulk downloading without permission, and restricts ordinary content reuse to personal/non-commercial use. IMF statistical data has separate reuse terms for attribution and integrity, but commercial reuse requires permission and the general terms continue to apply; do not treat that carve-out as an LLM-training grant. Third-party content requires independent clearance. eLibrary access and downloadable PDF/ePub formats do not confer training rights or establish a bulk corpus route.
+
+Full audit: [IMF publications and data rights audit](dataset-imf-publications-and-data-rights-audit-2027-01-01.md).
