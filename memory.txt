@@ -173,3 +173,15 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - The push-event six-job matrix is fully green for head c96a8e3. The PR-event test matrix remains outstanding, so validation is not fully green across both event types.
 - No local tests were run in this continuation. No dataset files were downloaded, copied, sampled or processed; no source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
 - This entry is appended to the existing root-level diary; all earlier content is preserved. The resulting diary commit will create a new PR #14 head and trigger new checks, which must be polled separately.
+
+
+[2027-01-01] — Phase 3 ILO and UNICEF rights audit
+
+- Continued source-rights research after verifying the preceding head's push-event Tests matrix was green (6/6) and PR-event CI was green (3/3); PR-event Tests #996 remained pending with zero jobs and is not counted as a pass.
+- Added `docs/dataset-ilo-unicef-rights-audit-2027-01-01.md` in commit `8add8568d4dc2bedf57d218980d9d87edfdcc007`, covering sections 98–99.
+- ILO: CONDITIONAL for exact ILO-authored text in knowledge products published on/after 3 May 2023 and carrying CC BY 4.0, with item-level copyright-page verification, attribution and third-party-component exclusion. Pre-policy publications and other media require separate licence review. Official rights source: https://www.ilo.org/global/copyright/lang--en/index.htm
+- UNICEF: HOLD absent prior written permission expressly covering commercial LLM training and bulk acquisition. UNICEF's website and publication terms reserve rights; platform-specific educational/non-commercial restrictions are not a general training licence. Official sources: https://www.unicef.org/legal and https://www.unicef.org/reports/about-unicef-publications
+- Indexed the audit in `docs/dataset-research.md` in commit `773f8a5514c9f0255fa9ed48c4f3b65e95c9b32d`.
+- No UNICEF or ILO content was downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
+- Appending this entry preserves the complete existing diary. The resulting commit will trigger new workflow runs; those must be checked against the new head before validation is claimed.
+- PR #14 remains open and unmerged. No merge is authorised.
