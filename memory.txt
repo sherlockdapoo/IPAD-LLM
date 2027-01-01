@@ -1301,3 +1301,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No EUR-Lex documents, legal acts, bulk dumps, API responses, samples or metadata downloaded, copied, sampled or processed. No EU Login account, webservice registration, credentials, permission request, licence acceptance, contract or payment. No source approved or assigned to any split.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
+
+
+## Verification checkpoint — 2027-01-01 (EUR-Lex)
+
+- Fetched back and verified the EUR-Lex reuse audit (section 157), research index, consolidated rights register and root diary. Verified register row 357 and coverage through section 357.
+- Latest verified head before this checkpoint: `1fcc1010d981399e54ee4a6f84b4723f202561a9`; compare reported 358 commits ahead and zero behind `main`, 110 changed paths, all under `docs/` or root `memory.txt`.
+- No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and requires fresh exact-head checks.
+- PR #14 remains open and unmerged. No merge is authorised. No source approved or data acquired/processed; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
