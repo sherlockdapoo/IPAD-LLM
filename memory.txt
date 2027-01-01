@@ -819,3 +819,20 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Exact-head push CI run #1261 (ID `53165159736`) is in progress and Tests run #1261 (ID `53165159698`) is queued. Neither is yet a pass. Previous head's CI #1256 passed, but its Tests run was still in progress at the last poll; it does not replace checks for the current head.
 - No local tests were run because all changes are documentation/research only. No dataset data was downloaded, copied, sampled, processed, approved or assigned to any split. No gated terms were accepted, permissions requested, agreements entered or payments made. No model, tokenizer, app, training configuration, evaluation material or infrastructure changed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## 2027-01-01 Additional code corpora and programming-benchmark rights audit
+
+- Re-fetched PR #14, root memory.txt, docs/dataset-research.md and the existing code-generation benchmark audit before editing. PR #14 was open and unmerged; no merge is authorised.
+- Added docs/dataset-code-corpora-and-benchmarks-rights-audit-2027-01-01.md, sections 282–286:
+  - CodeSearchNet: CONDITIONAL/HOLD only for a per-record filtered subset; its repository MIT licence covers code/docs, while source-code licences are supplied per language in _licenses.pkl. Preserve repository-level train/validation/test separation.
+  - MBPP: HOLD pending original dataset-content rights. The Google Research README describes crowd-sourced problems and exact task-ID splits but no dataset-content licence; the secondary Hugging Face CC BY 4.0 label needs reconciliation. Keep test and few-shot prompt tasks protected.
+  - APPS: HOLD pending problem-level source rights. The 10,000-row mirror has 5,000 train and 5,000 test rows, source URLs (including Codeforces), and an MIT label, but the reviewed sources do not establish complete rights for all upstream statements, solutions and tests. Protect the test half.
+  - DS-1000: HOLD for training; the paper identifies Stack Overflow as source, and rights/terms remain unresolved. Protect all 1,000 benchmark items from training and tokenizer data.
+  - CommitPackFT: CONDITIONAL/HOLD for a future record-filtered subset. The card reports 702,062 records and 1,545.02 MB across 277 languages, with per-row repository and licence fields. The top-level MIT metadata does not override source repository licences; verify exact commits and exclude unknown/incompatible rows.
+- Added the index entry for sections 282–286 in docs/dataset-research.md.
+- GitHub commits: audit file created in commit a3337fae2d466d16e2f59fe945df712ce31e04dc; index updated in commit dd8238922121c01525308ce92e5f7e90b6797a80. The diary update is the next repository write; fetch-back verification is still pending.
+- Research evidence was limited to public primary repositories, dataset cards and the DS-1000 paper. Findings are preliminary screening, not legal advice or final rights clearance.
+- No dataset files, source repositories, problem statements, patches, code samples or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
