@@ -1,7 +1,7 @@
 # Dataset rights triage register
 
 **As of:** 2027-01-01  
-**Coverage:** New rights audits, sections 282–354, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
+**Coverage:** New rights audits, sections 282–355, across code, mathematics, instruction/chat, preference, tool-use and agent-benchmark corpora.  
 **Purpose:** Consolidate screening outcomes so future dataset work does not mistake a promising source, mirror licence tag or research note for acquisition approval.
 
 > **Important:** Every status below is preliminary rights/provenance screening, not legal clearance or permission to acquire, process or train. No source in this register has been approved for acquisition or model use.
@@ -110,7 +110,7 @@
 
 ## Current outcome
 
-- No source in sections 282–354 is approved for acquisition or training.
+- No source in sections 282–355 is approved for acquisition or training.
 - No datasets or metadata were downloaded, copied, sampled, processed or assigned to any split.
 - No access terms, gated agreements, licences or contracts were accepted.
 - No permissions were requested and no payments made.
@@ -174,3 +174,10 @@
 |---:|---|---|---|
 | 353 | UK Parliament OPL-labelled records / contemporary Hansard | HOLD | OPL v3.0 permits commercial adaptation with attribution, but excludes personal data and third-party rights Parliament cannot license; confirm exact record/dataset coverage and screen text, not just metadata. API access is not a licence. |
 | 354 | Historic Hansard archive (1803 onward) | HOLD — do not assume OPL | Archive landing page states all Parliamentary copyrights are reserved; require explicit applicable licence or written permission for exact material and intended use. |
+
+
+## UK statutory text and legal material
+
+| Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
+|---:|---|---|---|
+| 355 | legislation.gov.uk statutory text | CONDITIONAL — high-priority structured-text candidate | OGL v3.0 except where otherwise stated; exclude or separately license EUR-Lex-derived and third-party material, screen personal data, preserve Westlaw/BHO attributions, distinguish versions and use official bulk/feed route rather than large one-off crawl. |
