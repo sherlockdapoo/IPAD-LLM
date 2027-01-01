@@ -970,3 +970,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No preference records, prompts, responses or sensitive examples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Consolidated dataset rights triage register
+
+- Created docs/dataset-rights-triage-register-2027-01-01.md, consolidating sections 282–324 (43 source/derivative candidates) into a domain-grouped register with preliminary status, main rights/provenance/split gate and project-wide acquisition controls.
+- The register distinguishes CONDITIONAL/HOLD, HOLD, EXCLUDE and purpose-limited sources. It explicitly states that no source is approved and that the register does not replace detailed audits or legal review.
+- Indexed the triage register in docs/dataset-research.md.
+- GitHub commits: register created in commit bc23fc9946f000a92b6fe52463a1d36b1e28cf6b; index updated in commit 387ef6aa08af1b3ac4cc69dc26534e10e01d3dec. Root diary update is the next repository write; fetch-back verification remains pending.
+- This is documentation-only consolidation. No dataset content or metadata was acquired, downloaded, copied, sampled, processed or assigned to any split. No terms were accepted, permissions requested, contracts entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. No local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Exact-head CI/Tests and final fetch-back verification remain pending after these commits.
