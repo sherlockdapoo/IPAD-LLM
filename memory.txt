@@ -1338,3 +1338,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - The specification is research/design only. No data downloaded, copied, sampled or processed; no source approved; no split assignment; no account, permission, terms acceptance or contract action. No model/tokenizer/app/training/evaluation/infrastructure change. Documentation-only; no local tests run.
 - Before this batch, exact head `100711d8f3e9f921f8ce11d270e5bd2bc9b19625` had PR CI run #1452 completed successfully and PR Tests #1452 completed successfully across all six Ubuntu/Windows × Python 3.11–3.13 jobs. Push-event CI/Tests #1451 were still pending at the last poll; those are not treated as the PR checks.
 - Added the new specification and indexed it in `docs/dataset-research.md`; new commits require fresh exact-head checks. PR #14 remains open and unmerged; no merge is authorised.
+
+
+## Tatoeba CC0 residual-rights review — 2027-01-01
+- Reviewed Creative Commons' official CC0 1.0 deed/legal code and CC0 FAQ alongside Tatoeba's current Terms of Use.
+- Clarified in the Tatoeba readiness audit and pre-acquisition pilot specification that CC0 is a public-domain dedication with fallback public licence, but it does not waive patent/trademark rights or publicity/privacy and other rights held by third parties. The CC0 legal code disclaims warranties and does not guarantee that an affirmer has cleared third-party rights. Tatoeba also states that it cannot systematically check all content and makes contributors responsible for their contributions.
+- Updated section 349 of the consolidated rights register and the research index. Tatoeba remains CONDITIONAL; the CC0 label is not a blanket privacy, provenance or third-party-rights clearance.
+- No Tatoeba content acquired, downloaded, sampled or processed; no source approved or split-assigned. No model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. The latest changes require fresh exact-head CI/Tests verification.
