@@ -1610,3 +1610,9 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No API call, dump, book, scan, OCR, sample or user data downloaded; no account, registration, contact, permission request, licence acceptance, source approval or split assignment. No model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
 - Before this batch, exact head `c614c3ab3703781924b5f9c86bd95af7947494fa` passed all four workflows: push CI #1621 (3/3), push Tests #1621 (6/6), PR CI #1622 (3/3), PR Tests #1622 (6/6). Job-level inspection found every Python 3.11–3.13 quality/build job and every Ubuntu/Windows test job successful, with no failed steps. This audit creates a new head and fresh checks; the prior pass does not validate the new head.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Exact-head workflow checkpoint — Open Library audit — 2027-01-01
+- New research head before this checkpoint: `a93edc263c4d97615365a108b9432067a822833b`. Compare against main `18507ea19e5125c1e0ca87d403cd44864e35bd89`: 482 commits ahead, zero behind; 118 changed paths, all under `docs/**` plus root `memory.txt`.
+- Exact-head push CI #1627 (run 53205366436) was in progress; push Tests #1627 (run 53205366375) was queued. PR-event CI #1628 (run 53205374243) and Tests #1628 (run 53205374255) were queued. These are pending, not passed; poll the exact current head and supersede this note if the branch advances.
+- PR #14 description was updated with the Open Library/Internet Archive audit. PR remains OPEN and UNMERGED. No merge is authorised.
