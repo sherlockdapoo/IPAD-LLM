@@ -1393,3 +1393,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - AWS confirms that S3 static website endpoints use HTTP and do not support HTTPS. The browser's HTTPS-upgraded failure is therefore an expected protocol mismatch, not evidence that the legislation bulk bucket is offline.
 - Added the AWS primary-source citation and corrected the explanation in section 160 of the legislation.gov.uk audit. No HTTP request, bucket listing, index request or dataset-file request was made.
 - No dataset acquired/processed; no source approved or split-assigned. Documentation-only; no local tests run.
+
+
+## Tatoeba CC0 language-code policy clarification — 2027-01-01
+- Reviewed Tatoeba's current Downloads page and official language-request guidance plus its language-exceptions article.
+- Tatoeba's normal policy for newly supported corpus languages is three-letter ISO 639-3 identifiers for individual languages, not macrolanguages. However, the policy explicitly preserves legacy exceptions; its exceptions article documents historical non-standard cases, and the current CC0 export list includes Toki Pona and “Unknown language”.
+- Therefore, ISO 639-3 is the normal policy but is not a guarantee that every CC0 Lang value is a valid current ISO 639-3 code. Updated the CC0 readiness audit, pilot validation specification, research index and rights-register section 349. Preserve raw codes and, only after separately approved acquisition, validate each against a pinned reference with explicit categories for standard codes, documented legacy exceptions and unresolved values. No language was approved.
+- No Tatoeba export or sample downloaded, copied or processed; no source approved or split-assigned. Documentation-only; no local tests run.
