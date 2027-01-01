@@ -717,3 +717,15 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, records, passages, questions, labels or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training, evaluation or infrastructure changes occurred.
 - Documentation-only; no local tests were run. Fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Latest continuation — 2027-01-01 (multilingual QA and parallel-text rights audit, sections 245–251)
+
+- Re-fetched PR #14, the current research index and root `memory.txt` before editing. PR #14 remains open and unmerged; no merge is authorised.
+- Added `docs/dataset-multilingual-qa-and-parallel-text-rights-audit-2027-01-01.md`, sections 245–251, covering TyDi QA, MLQA, XQuAD, FLORES-200, NLLB-Seed, NLLB-MD and Belebele. Confirmed these dataset names did not already appear in the research index before adding this distinct source group.
+- TyDi QA remains HOLD: the official repository exposes an Apache-2.0 repository/code licence, but the reviewed material does not clearly grant that licence to dataset content; underlying Wikipedia passages also need source rights review.
+- MLQA is CC BY-SA 3.0 and Wikipedia-derived; XQuAD is CC BY-SA 4.0 and derives from SQuAD v1.1 plus professional translations; FLORES-200 is CC BY-SA 4.0 in an archived release; NLLB-Seed is CC BY-SA 4.0; Belebele benchmark data is CC BY-SA 4.0 and uses FLORES-200 passages. These remain conditional/hold candidates with attribution, source/translation provenance, ShareAlike and benchmark isolation gates. The separate Belebele training set is mostly CC BY-NC and is not cleared by the benchmark dataset licence.
+- NLLB-MD is CC BY-NC 4.0 and EXCLUDED under the current commercial-training-compatible source policy. Successor Open Language Data Initiative releases require independent release/licence checks; no rights are inferred from the archived repository.
+- No files, examples, translations, passages, questions, answers or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
+- Documentation-only; no local tests were run. Fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
+- PR #14 remains open and unmerged. No merge is authorised.
