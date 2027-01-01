@@ -1035,3 +1035,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No data, API specifications, issue text, patches or agent traces were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No terms accepted, permissions requested, contracts entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Latest workflow checks were green before these commits; new head checks must be polled after this update.
+
+
+## 2027-01-01 ToolAlpaca, ToolQA and ToolTalk rights audit
+
+- Continued authorised Phase 3 documentation-only research while PR #14 checks were running.
+- Added docs/dataset-toolalpaca-toolqa-and-tooltalk-rights-audit-2027-01-01.md, sections 331–333:
+  - ToolAlpaca: CONDITIONAL/HOLD for future tool-use SFT. Official repository is Apache-2.0 and paper describes 3,938 simulated instances from 426 tools/50 categories. Public API catalogue rights and model-provider output terms need review. The third-party Hugging Face mirror has no dataset licence declaration and reports 4,046 train + 68 test rows, which does not match the paper's 3,938 instances; reconcile before any consideration. Protect evaluation material.
+  - ToolQA: CONDITIONAL/HOLD for protected evaluation only after component-level rights review. Official project/paper declares Apache-2.0, but benchmark includes 1,530 questions across eight domains and source corpora such as flight, coffee, Yelp, Airbnb, GSM8K, DBLP and SciREX. Keep all assembled benchmark questions/answers and benchmark-derived material out of training.
+  - ToolTalk samples: HOLD. Public listing is gated (auto), audio/text, and tagged licence other; recording/participant consent, privacy/deletion controls and third-party tool/content rights are not established. No access request or term acceptance.
+- Added the audit index entry to docs/dataset-research.md.
+- Evidence reviewed includes official repositories/papers, Hub cards and schemas. Findings are preliminary rights screening, not legal advice or final clearance.
+- GitHub commits: audit file created in commit 2729fec09fc338eb9d62130c2c2c49e9205c5ef1; index updated in commit 726986dafce66fc183e762d5fd9add7e83309ffa. This diary append is the next repository write; fetch-back verification remains pending.
+- No dataset rows, audio, API descriptions or benchmark examples were downloaded, copied, sampled or processed. No source approved or assigned to train, train-validation, dev or final-held-out. No gated access, terms, permissions, contracts or payments.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Earlier latest-head checks were in progress/pending; fresh exact-head checks must be polled after this commit.
