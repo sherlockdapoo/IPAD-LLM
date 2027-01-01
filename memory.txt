@@ -1187,3 +1187,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No Tatoeba export or sentence downloaded, copied, sampled or processed. No source approved or assigned to any split. No contributor access request, licence acceptance, permission, contract or payment.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
 - PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head CI/Tests must be polled after these commits.
+
+
+## Verification checkpoint — 2027-01-01 (HPLT, CC-100, OPUS-100 and Tatoeba)
+
+- Fetched back and verified the HPLT audit, CC-100/OPUS-100 audit, Tatoeba CC0-only audit, research index, consolidated rights register and root diary.
+- Verified the consolidated rights register has rows 346–349 and coverage through section 349. The three new audits are indexed and their section headings are present.
+- Latest verified pre-checkpoint head: `9507a2f1beff1a1d42496ea17b2dc05596d453b8`; compare reports 333 commits ahead and zero behind `main`, with 105 changed paths, all under `docs/` or root `memory.txt`.
+- No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and therefore requires fresh exact-head checks.
+- PR #14 remains open and unmerged. No merge is authorised. No dataset content was acquired, processed or approved; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
