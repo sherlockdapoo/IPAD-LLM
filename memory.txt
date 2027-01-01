@@ -1309,3 +1309,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Latest verified head before this checkpoint: `1fcc1010d981399e54ee4a6f84b4723f202561a9`; compare reported 358 commits ahead and zero behind `main`, 110 changed paths, all under `docs/` or root `memory.txt`.
 - No push or pull_request workflow runs for that exact head were returned at the latest poll. This diary append creates a new head and requires fresh exact-head checks.
 - PR #14 remains open and unmerged. No merge is authorised. No source approved or data acquired/processed; no model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+
+
+## 2027-01-01 Phase 3 candidate shortlist
+
+- Reviewed the exact source audits for Tatoeba CC0-only export (section 150), legislation.gov.uk (155), EUR-Lex (157), UK Parliament OPL/Hansard (154) and Wikimedia/Wikipedia dumps (156).
+- Added `docs/dataset-priority-candidate-shortlist-2027-01-01.md` and indexed it in `docs/dataset-research.md`.
+- Research-priority order for the next rights/engineering readiness step (not approval): (1) Tatoeba CC0-only original-sentence export as a bounded pilot; (2) legislation.gov.uk statutory text; (3) EUR-Lex legal documents; (4) UK Parliament OPL/Hansard HOLD; (5) Wikimedia/Wikipedia HOLD pending ShareAlike/model-training legal review.
+- The shortlist explicitly keeps all sources unapproved and identifies remaining rights, privacy/safety, quality, provenance, split-isolation and local-hardware gates. No sizes, token counts or processing performance have been measured.
+- Exact preceding head `bc852d51d4eb729f84b7958276e5ade1063fc82e`: push CI #1444 and push Tests #1444 were pending; PR CI #1445 was pending and PR Tests #1445 was queued at the latest poll. No checks are claimed as passed for that head.
+- No dataset content downloaded, copied, sampled or processed; no source approved or assigned to a split. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. Fresh exact-head checks are required after this batch.
