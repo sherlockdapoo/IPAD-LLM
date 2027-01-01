@@ -201,3 +201,5 @@
 | Section | Source | Screening status | Main unresolved gate / allowed scope if resolved |
 |---:|---|---|---|
 | 358 | USGS Water Science School explanatory article text | CONDITIONAL — bounded candidate | U.S. public-domain status applies to USGS-authored/produced information; page-level Public Domain notice inspected on an example article. Exclude or separately clear third-party media, outside-contributor lessons, staff likeness/voice and trademarked identifier. No complete inventory, bulk export, size or snapshot cadence established; UK territorial treatment needs review. |
+
+| 359 | U.S. Government Accountability Office (GAO) reports | CONDITIONAL — high-priority long-form candidate | GAO expressly states products are uncopyrighted under U.S. law; UK/international and ML/downstream-weight scope unresolved. Limit to publicly released, unclassified GAO-authored report text; exclude third-party components, identifiable-person imagery, restricted products and other GAO genres. RSS is discovery only; GovInfo archive is historical/incomplete; no current complete bulk full-text route established. |
