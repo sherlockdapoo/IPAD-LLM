@@ -125,3 +125,18 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset payloads, posts, course materials, Common Voice sentences, audio or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
 - The two documentation commits trigger fresh workflow runs. CI #973 and Tests #973 above validate the prior head only; the new head's checks must be completed separately.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+[2027-01-01] — Further Phase 3 expansion: institutional OER and Pressbooks sources
+
+- Added `docs/dataset-institutional-oer-pressbooks-audit-2027-01-01.md` (commit `9b6661f9a9053fb21841e98352fbe31d8a91aeea`) and indexed it in `docs/dataset-research.md` (commit `7b8a2ca239d266e9392a45d00ddfafa45465c86e`).
+- Reviewed BCcampus Open Education, Open Oregon Educational Resources and the Pressbooks Directory:
+  - BCcampus is CONDITIONAL for exact book-level CC BY 4.0 text, with third-party and adaptation-lineage checks.
+  - Open Oregon is CONDITIONAL/EXCLUDE by title: exact CC BY 4.0 books may be reconsidered; CC BY-SA requires separate copyleft review; NC-licensed examples are excluded.
+  - Pressbooks Directory is a discovery catalogue only; every title requires clearance at its canonical publisher page.
+- Earlier current-head PR-event CI #980 passed all three Python 3.11–3.13 quality/package-build jobs, and Tests #980 passed all six Ubuntu/Windows × Python 3.11–3.13 jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129380529 and https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129380507. These runs validated head `eb6797edb0fa88a82380fb1c052ea24f41c41351`, before this additional OER audit/index update.
+- The duplicate push-event CI #979 passed all three jobs: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53129376324. Push-event Tests #979 had one Windows/Python 3.13 failure while downloading `torch==2.7.1+cpu`: uv reported a response-body decoding/stream error and failed hash verification. This occurred during dependency download, before test execution; it does not indicate a code assertion failure. The other five matrix jobs passed.
+- Retried the failed Windows/Python 3.13 job once; the retry was cancelled after subsequent branch updates superseded it. The successful full PR-event matrix #980 on the same preceding code head is the authoritative complete validation for that head. No source-code changes were made to address the transient download failure.
+- No textbooks, course materials, Common Voice sentences, Stack Exchange posts or other dataset payloads were downloaded, copied, sampled or processed. No source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
+- The latest diary append will trigger new workflow runs for the updated head. Those checks must complete separately; earlier #980 runs do not validate the newer OER audit/index/diary commits.
+- PR #14 remains open and unmerged; no merge is authorised.
