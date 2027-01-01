@@ -900,3 +900,9 @@ Full audit: [FSA publications, research and data rights audit](dataset-uk-food-s
 DfT-owned/Crown explanatory and research text is **CONDITIONAL** under the department's express OGL reuse statement, subject to exact item-level ownership and third-party checks. DfT publishes research and analysis reports but commissions external organisations and distinguishes research by its agencies. Funding/hosting does not itself establish Crown ownership. Keep STATS19 and other transport datasets separate from narrative; only the explicitly released open subset may be considered in a distinct structured-data track. No complete machine-readable narrative inventory or bulk full-text export was established.
 
 Full audit: [DfT research, publications and transport text rights audit](dataset-uk-department-for-transport-rights-audit-2027-01-01.md).
+
+
+### UK devolved executive publications and open data (2027-01-01)
+Scottish Government and Welsh Government policy/publication text, Northern Ireland Office material, and exact Northern Ireland Executive departmental material are **CONDITIONAL** where the relevant authority's own OGL notice applies. These are separate administrations and must not be collapsed into a generic UK-government licence assumption. Scottish Government Crown text is OGL subject to accuracy/attribution and graphic-asset exceptions; Welsh Government states OGL v3.0 by default except where stated; NIO and NI Executive notices distinguish Crown-owned from third-party material. Hwb is mixed-rights and remains on hold pending item-level review. OpenDataNI and Data about Scotland are structured-data portals, not prose licences; each dataset needs its own licence and privacy review.
+
+Full audit: [UK devolved executive publications and open-data rights audit](dataset-uk-devolved-executive-publications-rights-audit-2027-01-01.md).
