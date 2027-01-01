@@ -375,3 +375,11 @@ Primary-source review of the TCP FAQ, release lists and capture specifications r
 - Internet Archive full-text books, scans, OCR and lending-library files are separate from catalogue metadata. Controlled digital lending or public reading access is not a training licence. Require item-specific UK rights review and exclude uncleared third-party components, translations and uploads.
 - U.S. Copyright Office summary of *Hachette v. Internet Archive* records a Second Circuit ruling against the fair-use defence for the challenged full-book lending; this is U.S. law, not a UK determination or a blanket decision on every item.
 - No API call, dump download, book/scan/OCR access, sample, account registration, contact, licence acceptance or permission request. No source approved or split-assigned. Detailed evidence: docs/dataset-open-library-and-internet-archive-rights-audit-2027-01-01.md.
+
+
+## 368. HathiTrust Digital Library and HathiTrust Research Center — 2027-01-01
+
+- HathiTrust full-text books are CONDITIONAL only for exact public-domain or explicitly open-licensed items after UK territorial, item-level, vendor/source and third-party component checks. Full-view status and download availability are access controls, not a blanket model-training grant. In-copyright/limited-search-only text is EXCLUDED absent a separate rights-holder grant.
+- HTRC public-facing Data Capsule, Analytics Algorithms and Analytics Gateway login were discontinued after 30 September 2026; the transition guide says HTRC will formally close at the end of 2026. The Digital Library remains available for public-domain/open-licensed material under existing restrictions.
+- Extracted Features v2.5 is CC BY 4.0 as a derived dataset, but its 18,725,868 April 2025 volume files contain page-level word/POS counts and statistics, not ordinary ordered prose. It includes features from 9,969,251 in-copyright volumes; the dataset licence does not license underlying book text. It is not an LM pretraining corpus.
+- No account, membership, API, dataset request, file transfer, book/OCR/EF download, sample, licence acceptance, rights-holder contact or permission request. No source approved or split-assigned. Detailed audit: docs/dataset-hathitrust-and-htrc-rights-audit-2027-01-01.md.
