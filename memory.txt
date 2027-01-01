@@ -10,3 +10,80 @@ Earlier entries must be preserved.
 
 [2027-01-01 00:26 UTC]
 Created the repository-hosted project diary at memory.txt so future entries can be appended through GitHub commits and reviewed in the repository.
+
+
+[2027-01-01 10:51 UTC] — Consolidated project activity record
+
+This entry records the IPAD LLM project work and verified milestones available in the project history up to this time. It is a chronological record of known work, not a claim that every individual chat message or unverified local action is reproduced.
+
+PROJECT RESET AND GOVERNANCE
+- Established IPAD LLM as a fresh project. Earlier Sherlock AI code, credentials, datasets and infrastructure are historical references only and are not assumed reusable.
+- Set the GitHub repository to https://github.com/sherlockdapoo/IPAD-LLM, owner sherlockdapoo, with main as the source of truth.
+- Established Apache License 2.0, copyright notice "Copyright 2026 Sherlock.", Python 3.11 minimum and PyTorch as the initial framework.
+- Agreed on an inspect-first workflow: inspect repository state, create a branch, implement within approved scope, review the complete diff, run relevant tests, open/update a PR, resolve failures, merge only with explicit user approval, then verify main.
+- Set project safeguards: no invented completion claims, no exposed credentials, no paid infrastructure without approval, no production training changes without explicit approval, and no merge without permission.
+- Defined the initial roadmap: Phase 1 foundations; Phase 2 model; Phase 3 dataset engineering; Phase 4 training infrastructure; Phase 5 training and evaluation; Phase 6 scaling and deployment.
+- The user prefers local-first development and training on the laptop rather than relying on cloud training. Desktop control-panel design is planned for later; its framework is not yet selected.
+
+PHASE 1 — FOUNDATIONS
+- Completed the foundation work and merged PR #1.
+- Verified merge commit: ecfaa94cee7a260ba51fbc915ccac41c355e397b.
+- The PR added 18 foundation files. The recorded CI and Tests checks passed.
+- Foundation work established the initial project structure, packaging/development conventions and testable base needed for model implementation.
+
+PHASE 2 — BASELINE MODEL
+- Implemented the approved decoder-only Transformer baseline in PyTorch.
+- Approved architecture: byte-level BPE tokenizer; vocabulary 8,192; 4 Transformer layers; hidden width 256; 4 attention heads with 64 dimensions per head; SwiGLU intermediate width 704; maximum context 512; Pre-RMSNorm; RoPE positional encoding; tied input/output embeddings; FP32 baseline; no projection biases.
+- The baseline has approximately 5.31 million parameters.
+- The model is an untrained baseline. No model training has been started, and no trained-model improvement is claimed.
+- A seed value of 42 was discussed, but it was not represented as a reproducible saved checkpoint because exact environment and original checkpoint/tokenizer artifacts were not preserved at that stage.
+- Phase 2 did not include external dataset acquisition, paid compute or deployment.
+
+BASELINE INTEGRITY SAFEGUARDS
+- Worked on safeguards to ensure miniature test models are not mistaken for the official baseline. In particular, 1-layer/8-wide test configurations must remain test-only and must not be reported as the approved 5.31M-parameter baseline.
+- PR #3 was merged on 2026-12-26 at 00:08 UTC.
+- Merge commit: a7a2bec0fe6fc7399293290231ff851ab404bd48.
+- All six recorded post-merge jobs passed.
+- Added docs/desktop-control-panel.md describing the desktop control-panel direction and requirements.
+
+PHASE 3 — DATASET DISCOVERY AND ENGINEERING
+- Began a research and documentation phase covering ten intended categories: modern English, books, encyclopaedic material, science, mathematics, coding, dialogue, instruction, reasoning and education.
+- Established source-level screening criteria: provenance, exact licence and commercial-training compatibility, redistribution implications, revision/version pinning, privacy, quality, duplicates, corruption, data leakage, benchmark contamination, split isolation and integrity verification.
+- Required separate manifests/splits for training, training-validation, development and final held-out evaluation data. Held-out benchmark material must remain protected from training and tuning leakage.
+- Required generated datasets, model checkpoints and other generated outputs to remain outside Git.
+- Reviewed a broad range of candidate sources, including public-sector and official text, books and literature, encyclopaedic material, educational resources, science and biomedical publications, mathematics/reasoning benchmarks, dialogue corpora, instruction datasets, programming documentation, web corpora and historical news.
+- Recorded conservative source-specific dispositions such as HOLD, CONDITIONAL and EXCLUDE. These are preliminary screening outcomes, not final legal determinations or approvals to acquire/train.
+- Examples of documented distinctions include: OGL/OPL material only where the exact item is covered and third-party content is excluded; metadata licences do not clear linked full text; arXiv bulk access does not grant blanket training rights; Common Crawl access does not clear the rights in crawled pages; CC BY-SA/GFDL sources need legal review for attribution and model/checkpoint distribution implications; and non-commercial or research-only permissions do not satisfy the project's commercial-training policy.
+- Recorded specific findings for sources including PLOS and eLife (conditional, article-level checks); Wikipedia (conditional, per-revision provenance and ShareAlike/GFDL review); Wikinews (conditional historical corpus with publication-date-specific licence terms); OpenAssistant OASST1 (conditional with privacy, safety, language-subset and split controls); Databricks Dolly 15k (conditional pending a reported row-count discrepancy and ShareAlike review); MIT OpenCourseWare, OpenLearn, Khan Academy and CK-12 (excluded under the current commercial-training policy absent compatible express permission); COCA and NOW (hold pending suitable commercial AI-training permission); and Common Crawl bulk training (hold).
+- Additional 2026-12-31 research assessed Royal Society material (HOLD), Elsevier open-access material and NLM LitArch (CONDITIONAL), PleIAs Common Corpus (HOLD), and Cambridge Speak & Improve, ICE and ETS Non-Native Written English (EXCLUDE under the reviewed policy/evidence).
+- Added the 97-line expanded audit at docs/dataset-scientific-learner-english-corpora-expanded-audit-2026-12-31.md and indexed it in the dataset research documentation.
+- Associated commits recorded for this addition: a519928ee81b0c5d60f43e10eb564c8562a19fb8 and b6bf3f6039f368218f15d02ecdcdf6178ba3810f.
+- PR #14 remains the active Phase 3 dataset-discovery research PR. It is open and unmerged, based on main, and has 37 changed files with 2,117 additions and 2 deletions at the latest inspection in this session. Its contents are documentation/research work. No source is approved for acquisition or training.
+- Earlier PR #14 workflow runs #927, #928 and #943 were recorded as passing in the prior diary/handover context. The latest previously recorded run #961 was not yet reflected as a current PR-event run in the later lookup; do not infer a result from missing workflow records. No local test run is claimed for the dataset research work.
+- Throughout Phase 3, no dataset files were downloaded or processed, no examples were assigned to splits, no model/tokenizer changes were made, no training was started, and no paid infrastructure was activated.
+
+OTHER VERIFIED PROJECT MILESTONE
+- PR #9 was squash-merged on 2026-12-30.
+- Merge commit and verified main HEAD at that time: 8057f394e3360d3c0d15911dc49bcaec22ae5f03.
+- Its CI #777 and Tests #777 checks passed, including the recorded Ubuntu/Windows Python 3.11–3.13 matrix and dataset scalability workflow. This entry records the previously verified result; current main was not re-established from that historical SHA during this diary update.
+
+LOCAL DEVELOPMENT HARDWARE AND ENVIRONMENT PLANNING
+- The user moved development toward a local Windows laptop workflow.
+- Recorded laptop: HP Laptop 15-fd1xxx, Intel Core 7 150U, 16 GB DDR4-3200 RAM (one 16 GB module; Windows reported one of two slots in use), Intel integrated graphics, 512 GB Samsung NVMe storage, Windows 11 Home.
+- Recorded development environment versions: Python 3.11.9, pip 24.0, Git 2.56.1, VS Code 1.151.1 and WinGet 1.9.25200.
+- The reported apparently available second memory slot was not treated as proof of upgrade compatibility; exact motherboard and supported memory still require verification before recommending an upgrade.
+- Hardware planning is not a claim that training or a benchmark has been run on this laptop.
+
+PROJECT DIARY IMPLEMENTATION — 2027-01-01
+- The user clarified that memory.txt should be a chronological, append-only diary, not a handover summary. Existing entries must be preserved.
+- The Project Sources copy could be read but could not be directly overwritten through the available Project file interface. This limitation was explained after earlier incorrect assurances that direct editing would be possible.
+- Chose a repository-hosted file so changes can be committed through GitHub and inspected by the user.
+- Created branch chore/project-diary-2027-01-01 from main.
+- Created root-level memory.txt, preserving the prior test content and adding a note about establishing the repository diary.
+- Initial diary commit: 785f6153f0043d4b24bf77f870b61d775b706612.
+- Opened PR #15, "Add repository-hosted chronological project diary": https://github.com/sherlockdapoo/IPAD-LLM/pull/15.
+- PR #15 initially changed only memory.txt (12 additions, 0 deletions). The file was fetched back from GitHub and its contents verified.
+- Initial PR #15 CI run #962 passed all three quality/package-build jobs on Python 3.11, 3.12 and 3.13.
+- Initial PR #15 Tests run #962 passed all six combinations: Windows and Ubuntu on Python 3.11, 3.12 and 3.13. Unit tests, integration tests and runtime-environment checks completed successfully in each job.
+- This consolidated entry is being appended to the same PR branch; the new commit will trigger another CI/test run. Do not treat the earlier run #962 as validation of this later diary update.
+- The diary is intended to be updated by appending dated entries through GitHub commits. Each update should preserve earlier text and make the diff inspectable. No direct Project Sources overwrite is claimed.
