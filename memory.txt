@@ -1642,3 +1642,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 ## Workflow checkpoint correction — 2027-01-01
 - Correction to the immediately preceding entry: exact-head PR Tests #1637 (run 53205658669) had **two** jobs passed (Python 3.11 Ubuntu and Python 3.13 Ubuntu) and **four** jobs in progress (Python 3.12 Ubuntu; Python 3.11, 3.12 and 3.13 Windows). The prior sentence duplicated Python 3.11 Ubuntu and overstated the passed count.
 - The memory checkpoint advanced PR #14 to `533bc815f43842580a852fac4c07dc1b2199649d`. Exact-SHA push and PR workflow queries for this new head returned no runs yet. Compare against main `18507ea19e5125c1e0ca87d403cd44864e35bd89`: 489 commits ahead, zero behind, 119 changed paths, all documentation and root memory only. PR remains open/unmerged; no merge is authorised.
+
+
+## Europarl, DCEP, TED and ParaCrawl rights audit — 2027-01-01
+- Added docs/dataset-europarl-dcep-ted-paracrawl-rights-audit-2027-01-01.md, indexed it in docs/dataset-research.md, and added source-register entry 369.
+- Europarl 1996–2011 remains HOLD: the corpus page does not show a clear corpus-wide content licence; the EP legal notice is conditional and does not prove rights for all extracted sentences/translations.
+- DCEP remains HOLD for IPAD LLM's intended commercial-capable use: the specific EP grant is free and worldwide but for research purposes, with source/ownership attribution. The EUPL applies to accompanying software, not automatically to corpus text.
+- TED talks/transcripts are EXCLUDE absent separate written AI/ML permission: current TED Terms explicitly exclude dataset incorporation and ML/AI training, evaluation, fine-tuning and operation, including non-commercial/academic research.
+- ParaCrawl remains HOLD/EXCLUDE for underlying text: CC0 covers packaging only; ParaCrawl disclaims ownership of extracted text and has a takedown process.
+- No corpus, transcript, media, API or sample accessed/downloaded; no account, licence acceptance, permission request or rights-holder contact. No source approved, processed or split-assigned. No model, tokenizer, app, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+- At the start of this batch, exact head 61ad0a45f65785ac0e013176d850382f93260311 had all four workflows fully passed: push CI #1640 (3/3), push Tests #1640 (6/6), PR CI #1641 (3/3), PR Tests #1641 (6/6); all jobs concluded success, with no failed steps. This batch creates a new head; these checks do not validate the new head.
