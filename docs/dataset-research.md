@@ -773,3 +773,10 @@ Pinned evidence: [sentence schema](https://github.com/Tatoeba/tatoeba2/blob/0f5e
 A bounded educational-science prose candidate covering water-cycle, water-quality, surface-water, groundwater and water-use topics. USGS-authored information is described as U.S. public domain, but third-party images/media, outside-contributor lessons, staff likeness/voice and trademarked identifiers require exclusion or separate review. One inspected article carries an explicit page-level Public Domain notice; this is not a blanket clearance for the whole School. No complete inventory, stable bulk export, corpus size or snapshot cadence was established. UK territorial treatment remains unresolved. Disposition: CONDITIONAL for individually verified USGS-authored article prose only; external contributions and mixed media remain HOLD. No acquisition or processing.
 
 Full audit: [USGS Water Science School rights and corpus-suitability audit](dataset-usgs-water-science-school-rights-audit-2027-01-01.md).
+
+
+### England National Curriculum and national assessment rights audit (sections 95–96)
+
+DfE National Curriculum framework and subject documents are CONDITIONAL at exact-item level: DfE's publication scheme and GOV.UK terms describe the OGL route but preserve item-level exceptions and third-party rights. STA's 2026 KS2 copyright report identifies OGL-covered Crown material, third-party English-reading extracts/images, and no third-party material in the specified maths and grammar/punctuation/spelling tests. Assessment papers are HOLD OUT of training by default to protect evaluation integrity. No files acquired or processed.
+
+Full audit: [England National Curriculum and STA Key Stage 2 assessment text rights audit](dataset-england-national-curriculum-assessment-rights-audit-2027-01-01.md).
