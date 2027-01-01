@@ -30,3 +30,26 @@
 - DfE, [Generative artificial intelligence (AI) in education](https://www.gov.uk/government/publications/generative-artificial-intelligence-in-education/generative-artificial-intelligence-ai-in-education) — education-specific intellectual-property, privacy, accuracy and safety considerations.
 
 **Disposition summary:** The main DfE AI Content Store is a strong CONDITIONAL candidate for English educational explanations and instruction-oriented text because its current licence page expressly applies OGL v3.0 to all store content except stated exceptions, and the service is designed for AI applications. Its beta status, dynamic API, absent public corpus inventory and required attribution prevent it from being marked APPROVED. Reading Room supplier outputs remain separately on HOLD. No API key was requested, no export was requested, and no data was downloaded or processed.
+
+## 69. DfE AI Content Store — current licence, attribution and beta-operational recheck (2027-01-01)
+
+**Disposition remains CONDITIONAL.** A fresh review of the live official homepage, licence page and Terms of Service found the same published version 2 notices dated 24 September 2026. The main Content Store page still says its content audit reflects updates available up to January 2026; that editorial cutoff is not a live guarantee that every linked source remains current.
+
+### Attribution scope discrepancy
+
+- The homepage's contributor summary names DfE, Ofsted, STA, EEF and Oak National Academy. The licence page's broader contributor description additionally names DCMS / Incubator for AI as Crown-copyright contributors, and separately identifies Oak National Academy.
+- The required short-form attribution for the main AI Content Store specifically names DfE, Ofsted, STA, EEF and Oak National Academy; it does not name DCMS / Incubator for AI. The page permits a short-form link to the licence page instead.
+- Preserve the exact required attribution as published and retain the licence-page version. For any specific file attributed to DCMS / Incubator for AI, flag the difference between the contributor description and required attribution for clarification rather than silently inventing an attribution variant. Do not apply the Reading Room attribution to main-store content or vice versa.
+
+### Access and corpus reproducibility
+
+- The current homepage says all users need a 32-character API key issued through DfE's Find and Use an API process; the subscription form requires a subscription name and reason and uses a GOV.UK One account. No key, account or API access was requested or created.
+- The current Terms of Service remain version 2 (24 September 2026): beta/trial status, 100 requests per minute, no excessive/aggressive scraping, and a full-export route by contacting the team rather than crawling the API. No contact or export request was made.
+- The homepage's example endpoint is the files endpoint. It distinguishes original files (not downloadable from the store), extracted elements, approximately 500-token chunks, downloadable ZIP datasets and collections. These are different representations; a future approved acquisition must identify which representation is being used and preserve the parent source-file identity for every element/chunk.
+- The current public pages do not establish a complete immutable corpus inventory, snapshot ID, full dataset release, stable schema commitment or current token count. API fields/endpoints may change without extensive notice, and the service can be withdrawn. Treat any future snapshot as versioned, capture retrieval time and schema, and reconcile all records to the published file-level rights notices.
+
+### Rights interpretation and next gate
+
+The OGL v3.0 default remains conditional on stated exceptions and third-party rights. The service's AI-application purpose and general invitation to train an AI application do not replace a project-specific review of whether the intended base-model pretraining, transformations and downstream checkpoint distribution fit the exact grant and all exclusions. The Reading Room remains separate: the Terms of Service say prototype suppliers own foreground IP, so free access does not establish a training licence for those outputs.
+
+Primary pages rechecked: https://aicontentstore.education.gov.uk/ ; https://aicontentstore.education.gov.uk/licence/ ; https://aicontentstore.education.gov.uk/terms-of-service/ ; https://aicontentstore.education.gov.uk/contact-us/ . No API request, account/key creation, email, export request, file download or content sampling occurred.
