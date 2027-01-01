@@ -1616,3 +1616,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - New research head before this checkpoint: `a93edc263c4d97615365a108b9432067a822833b`. Compare against main `18507ea19e5125c1e0ca87d403cd44864e35bd89`: 482 commits ahead, zero behind; 118 changed paths, all under `docs/**` plus root `memory.txt`.
 - Exact-head push CI #1627 (run 53205366436) was in progress; push Tests #1627 (run 53205366375) was queued. PR-event CI #1628 (run 53205374243) and Tests #1628 (run 53205374255) were queued. These are pending, not passed; poll the exact current head and supersede this note if the branch advances.
 - PR #14 description was updated with the Open Library/Internet Archive audit. PR remains OPEN and UNMERGED. No merge is authorised.
+
+
+## HathiTrust Digital Library and HTRC rights audit — 2027-01-01
+- Added docs/dataset-hathitrust-and-htrc-rights-audit-2027-01-01.md, indexed it in docs/dataset-research.md, and added source-register entry 368.
+- HathiTrust full text remains CONDITIONAL only for exact public-domain or open-licensed items after UK rights, vendor/source restrictions and third-party review; full-view/download status is not a training licence. In-copyright and limited/search-only text is EXCLUDED absent a separate rights-holder grant.
+- The official transition guide says HTRC Data Capsules, Analytics Algorithms and Analytics Gateway logins were discontinued after 30 September 2026, with HTRC formally closing at end-2026. HathiTrust Digital Library reading/download remains for public-domain/open-licensed works under existing restrictions.
+- EF v2.5 is a CC BY 4.0 derived-feature dataset (April 2025 snapshot: 18,725,868 volumes; 6,867,699,164 pages; 3,255,304,293,468 tokens represented). Its page-level token/POS counts and metadata are not ordered prose and cannot serve as ordinary next-token pretraining text. It includes features from in-copyright volumes; its licence does not clear underlying books.
+- No account, membership, API, dataset request, file transfer, book/OCR/EF download, sample, licence acceptance, contact, permission request, acquisition, processing or split assignment. No model, tokenizer, application, training, evaluation or infrastructure changes. Documentation-only; no local tests run.
+- PR #14 remains open and unmerged; no merge is authorised. The previous exact head and its workflow statuses are recorded in the preceding checkpoint; this batch creates a new head and requires fresh exact-SHA checks.
