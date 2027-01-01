@@ -1779,3 +1779,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Repository inspection clarified that there are two distinct registers: `docs/dataset-rights-triage-register-2027-01-01.md` (its own numbering, previously through 358) and the canonical `docs/dataset-source-register.md` (previously through 376).
 - The GAO audit was appended as entry 359 in the rights-triage register and has now also been appended as **entry 377** in the canonical source register. The earlier diary/comment wording that referred to entry 359 as the source-register entry was imprecise; 359 is the triage-register entry, 377 is the canonical source-register entry.
 - Canonical source-register update commit: `307fbea9fe2ecccd7a9cbcb0e6f6f087eb3de6c2`. Fetch back and verify this update, then update the PR comment to report both identifiers accurately.
+
+
+## GAO audit final register and workflow checkpoint — 2027-01-01
+- Re-fetched and verified the canonical source-register entry 377, separate rights-triage entry 359, updated PR comment 8292756327 and the audit/index files. The distinction between the two register sequences is explicit in this diary.
+- At head `e1f478a6277ce259063c75e928e62dc7748d3002`, compare against main `18507ea19e5125c1e0ca87d403cd44864e35bd89` reports 534 commits ahead, zero behind, 128 changed paths; all changed paths are under `docs/` plus root `memory.txt`.
+- Exact-head push CI #1696 (run 53211271292) was pending and push Tests #1696 (run 53211271299) was queued; no pull-request-event runs were returned. These are not completed checks and no pass is claimed. This diary commit will supersede the head; poll its exact SHA.
+- PR #14 remains open and unmerged. No local tests run (documentation-only); no merge authorised.
