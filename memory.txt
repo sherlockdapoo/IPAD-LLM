@@ -742,3 +742,16 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No dataset files, code, problem statements, issues, patches, tests or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
 - Documentation-only; no local tests were run. The new audit and index were committed to the existing PR branch. Fetch-back verification, PR description update, changed-path review and exact-head workflow polling remain to be completed.
 - PR #14 remains open and unmerged. No merge is authorised.
+
+
+## Latest continuation — 2027-01-01 (international case-law and legal-text audit, sections 256–260)
+
+- Added `docs/dataset-international-case-law-and-legal-text-rights-audit-2027-01-01.md`, indexed sections 256–260 in `docs/dataset-research.md`.
+- CourtListener is CONDITIONAL only for carefully scoped primary opinion text after source-class and privacy filtering; the provider's documentation says its data are free of known copyright restrictions, but dockets, RECAP/PACER records, attachments, third-party documents and personal information need separate handling. No bulk access was initiated.
+- CanLII is EXCLUDED from bulk/systematic acquisition absent prior written permission; its official announcement states the terms prohibit bulk or systematic downloading.
+- BAILII is EXCLUDED as a bulk source: its terms prohibit storage of search results/HTML judgments, unauthorised automated indexing and bulk downloading. Crown-copyright permission is not a blanket grant for third-party judgments or BAILII's presentation layer.
+- ECHR/HUDOC is EXCLUDED for commercial training absent prior written permission; non-official-language translations have separate copyright restrictions, and electronic judgment versions may differ from authentic signed texts.
+- Supreme Court of Canada decisions/reasons are CONDITIONAL only for exact text covered by the Reproduction of Federal Law Order, with accuracy and non-official-version conditions. Headnotes/editorial features and other website materials are not covered by that same permission and require separate review.
+- No legal documents, case text, legislation, dockets, personal data or dataset payloads were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No permission request, licence acceptance, registration, contract or payment occurred. No model, tokenizer, application, training configuration, evaluation material or infrastructure changed.
+- Documentation-only; no local tests were run. Audit file committed; index and root diary updates are being verified before concluding this batch.
+- PR #14 remains open and unmerged. No merge is authorised.
