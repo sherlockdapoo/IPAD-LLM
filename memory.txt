@@ -953,3 +953,20 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No conversation payloads, prompts, completions, user records or metadata were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No gated terms were accepted, access requested, permissions sought, agreements entered or payments made.
 - No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
 - PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
+
+
+## 2027-01-01 Preference and reward-model corpus rights audit
+
+- Continued authorised Phase 3 documentation-only research while current-head GitHub workflows were active.
+- Added docs/dataset-preference-and-reward-model-corpora-rights-audit-2027-01-01.md, sections 320–324:
+  - HelpSteer: CONDITIONAL/HOLD for a later preference/reward-model workflow; CC BY 4.0, 37,120 examples, prompts from templates/Scale AI, responses from an in-house model and Scale AI human ratings. Not a baseline pretraining corpus.
+  - HelpSteer2: CONDITIONAL/HOLD; CC BY 4.0, 21,362 examples, but prompts are mostly ShareGPT-derived, so the earlier ShareGPT rights/consent blocker remains.
+  - Nectar: EXCLUDE because its Apache-2.0 label is explicitly conditional on not competing with OpenAI; the card also describes a non-commercial research-preview use and inherits multiple source restrictions.
+  - PKU-SafeRLHF: EXCLUDE under CC BY-NC 4.0.
+  - Anthropic HH-RLHF: CONDITIONAL/HOLD for preference-model research only. The card says not to use preference pairs for supervised dialogue training and not to use the separate red-team transcript subset for fine-tuning or preference modelling.
+- Added the index entry for sections 320–324 to docs/dataset-research.md.
+- GitHub commits: audit file created in commit 310f95fb1f05716e8151181b5fbbee768635afd4; index updated in commit 681e07bcf2d9d0de530e399a6c16426afa226178. Root diary update is the next repository write; fetch-back verification remains pending.
+- Evidence reviewed includes exact Hugging Face cards and revisions, dataset schemas, source and annotation descriptions, licences and intended-use boundaries. Findings are preliminary screening, not legal advice or final rights clearance.
+- No preference records, prompts, responses or sensitive examples were downloaded, copied, sampled or processed. No source was approved or assigned to train, train-validation, dev or final-held-out manifests. No access terms were accepted, permissions requested, agreements entered or payments made.
+- No model, tokenizer, application, training configuration, evaluation material or infrastructure changed. Documentation-only; no local tests were run.
+- PR #14 remains open and unmerged. No merge is authorised. Exact-head CI/tests and fetch-back verification remain pending after these commits.
