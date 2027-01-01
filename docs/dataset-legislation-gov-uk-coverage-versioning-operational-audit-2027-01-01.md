@@ -107,7 +107,7 @@ However, the legacy https://www.legislation.gov.uk/fair-use-policy page still su
 
 The policy can change and the service may reduce limits or block access to protect availability. The documentation recommends contacting The National Archives before activity that may affect service performance. This audit makes no contact and authorises no requests.
 
-**Access decision:** do not implement a crawler or initiate bulk access yet. The official API supports retrieval and feeds, but the specific suitable bulk route, scope and operational constraints for this project's intended volume remain unconfirmed.
+**Access decision (updated by section 159 below):** do not implement a crawler or initiate bulk access yet. A public bulk-download alpha route is referenced by the official CLML schema repository and described in an older National Archives technical PDF; its present availability, freshness, exact inventory and current operational terms have not been verified.
 
 ## 7. Narrow pilot candidate and acceptance gates
 
@@ -143,6 +143,8 @@ Legislation is specialised, formal, repetitive and structurally unlike ordinary 
 - legislation.gov.uk, [Contributors and reuse statement](https://www.legislation.gov.uk/contributors) — Westlaw and British History Online source attribution and EUR-Lex provenance.
 - The National Archives, [Legislation document data model](https://legislation.github.io/data-documentation/model/legislation.html) — item/version/manifestation, point-in-time and jurisdiction semantics.
 - The National Archives, [Legislation API overview](https://legislation.github.io/data-documentation/api/overview.html) — formats, metadata, feeds, pagination and API access.
+- The official [legislation/clml-schema repository](https://github.com/legislation/clml-schema) — current README reference to the bulk-download site and schema compatibility.
+- The National Archives, [Legislation Data Access, Formats & Completeness](https://cdn.nationalarchives.gov.uk/documents/cas-82049-legislation-date.pdf) — historical description of the public bulk-download alpha, dataset families, formats and the missing outstanding-effects metadata in bulk document versions.
 - The National Archives, [Publication Log](https://legislation.github.io/data-documentation/api/publication-log.html) — update/withdrawal events, filters, paging and historical log limitations.
 - The National Archives, [Fair Use Policy documentation](https://legislation.github.io/data-documentation/fair-use.html) and legacy [legislation.gov.uk Fair Use Policy](https://www.legislation.gov.uk/fair-use-policy) — User-Agent, robots, rate-limit discrepancy and bulk-access guidance.
 - The National Archives, [Accessibility statement](https://www.legislation.gov.uk/accessibility) — HTML/XML/PDF coverage, image-only elements and OCR/scanned historical material.
@@ -150,3 +152,32 @@ Legislation is specialised, formal, repetitive and structurally unlike ordinary 
 - The National Archives, [Legislation Publishing overview](https://publishing.legislation.gov.uk/aboutus) — publisher and UK jurisdictional coverage.
 
 **No data was acquired or processed. This document does not approve acquisition, processing, split assignment, training or any infrastructure change.**
+
+
+## 159. Bulk-download route discovered; current operational state remains unverified
+
+A bulk route does exist in the official technical record, so the earlier statement that no specific route had been identified is superseded. The evidence has important age and completeness caveats:
+
+- The official legislation/clml-schema GitHub repository's README identifies a public Amazon S3 website endpoint for the bulk-download site and says the main legislation.xsd schema applies to UK primary/secondary datasets available from both legislation.gov.uk and that site.
+- A National Archives technical PDF, “Legislation Data Access, Formats & Completeness”, describes the bulk site as a publicly accessible **alpha**. At the time of that document, the site was said to be recently updated but still under testing, with possible missing links and periodic updates until the service became fully live. This is historical evidence, not proof of the site's current operational status.
+- The PDF's hostname spelling differs from the spelling in the current CLML-schema README (the PDF text contains an additional “u”). The exact canonical endpoint therefore needs to be confirmed before any future access. The endpoint was not opened or tested in this research pass.
+
+The historical technical PDF describes these UK bulk dataset families:
+- Enacted — original electronically published text, not reflecting later amendments.
+- Revised, latest version only — the latest revised version available for each item.
+- Revised, all historical versions — available revised point-in-time versions.
+- Legislative amendments — structured amendment/effect data, downloadable by affected document class and year.
+
+It lists CLML XML, XHTML, Akoma Ntoso XML, HTML5, complete plaintext, operative-only plaintext and print PDFs. The PDF states that the bulk site covers UK data; the website API also serves EU-origin content, but EU data is not included in the described bulk-download site. It also says EU-origin effects are not included in the UK bulk amendment datasets.
+
+### Critical bulk/API semantic difference
+
+The technical PDF explicitly warns that outstanding/unapplied-effects metadata is present in CLML XML from the website API but **not included in the bulk-download document versions** described there. This means a bulk “revised latest” file alone may not be sufficient to determine whether a text fully reflects every amendment that should apply. Any future current-law-oriented pipeline would need a separately approved reconciliation strategy using the Changes to Legislation/Publication Log data, or it must explicitly accept and report this limitation. Do not assume the bulk dataset and API representations are semantically interchangeable.
+
+The plaintext formats also trade away structure: “complete” plaintext removes XML tagging and semantic markup; “operative” plaintext additionally removes material such as headings and preambles. For IPAD LLM, structured CLML should remain the preferred source representation. Plaintext may be useful as a derived view only if its transformation is documented and the source XML/metadata are preserved.
+
+### Current acquisition decision
+
+The existence of a bulk route improves the technical feasibility assessment, but it does not approve use. Before any acquisition, the project would still need to verify the canonical endpoint, whether the alpha site is currently maintained, its latest snapshot date, exact directory/index inventory, completeness by type/year, file sizes/checksums, update cadence, licensing notices, and whether the current fair-use rules apply to the bulk host. No endpoint, index, archive or API resource was fetched in this audit.
+
+For a future small pilot, a bounded UK Public General Acts year/type subset in CLML may be more manageable than the full collection, but the exact scope and version family must be approved first. Avoid the bulk plaintext-operative dataset as the sole training source because it intentionally removes non-operative language and structural context.
