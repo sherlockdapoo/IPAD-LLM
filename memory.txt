@@ -1354,3 +1354,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Documentation precision correction only. No data downloaded, sampled or processed; no source approved or split-assigned; no model/tokenizer/app/training/evaluation/infrastructure changes. No local tests run.
 - Previous exact head `d59342aae5c50c78c4309aa062ed4eeeef03e72e`: push Tests #1463 was in progress; push CI #1463 and PR CI #1464 were pending. No completed check was claimed for that head. This correction creates a new head and requires fresh exact-head checks.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+## legislation.gov.uk coverage, versioning and operational audit — 2027-01-01
+- Added `docs/dataset-legislation-gov-uk-coverage-versioning-operational-audit-2027-01-01.md`, section 158, and indexed it in `docs/dataset-research.md`.
+- The deeper review records the official corpus as partial and heterogeneous (more than 300,000 items, mixed provenance and formats, gaps by category/year), clarifies item/version/extent/language and point-in-time semantics, records aggregate currency estimates and historical base-date limitations, and documents Publication Log gaps and the need for an initial pinned inventory.
+- Rights distinctions are explicit: OGL v3.0 excludes personal data and third-party rights; EUR-Lex-origin content is subject to dual terms; Westlaw and British History Online contributions carry their own required attribution and historical-version caveats; associated documents need separate review.
+- The review documents XML/CLML parsing and OCR/image-only risks, and a live policy discrepancy: the current GitHub-hosted fair-use documentation says 3,000 requests per five minutes, while the legacy legislation.gov.uk policy page says 1,500. No access plan should use the higher ceiling until clarified; any future plan must follow robots.txt and User-Agent requirements and use an appropriate bulk route.
+- Proposed first pilot boundary is only modern UK primary legislation with structured CLML XML, exact approved jurisdiction/year range and one selected temporal view. This is a proposal, not approval. Disposition remains CONDITIONAL.
+- Updated section 355 of the consolidated rights register. No legislation text, metadata, API response, sample or bulk archive downloaded, copied or processed; no API request, account, permission/contact, licence acceptance, contract or payment. No source approved or split-assigned. No model/tokenizer/app/training/evaluation/infrastructure changes. Documentation-only; no local tests run.
+- Previous exact head `6fec079d286a600f88e28d8bb49c407d373063e3`: push CI #1467 and Tests #1467 passed; PR CI #1468 and Tests #1468 passed. CI passed all three Python 3.11–3.13 quality/build jobs; Tests passed all six Ubuntu/Windows × Python 3.11–3.13 jobs. These checks validate the previous head only; this batch creates a new head requiring fresh checks.
+- PR #14 remains open and unmerged; no merge is authorised.
