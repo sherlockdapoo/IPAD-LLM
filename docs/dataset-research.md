@@ -721,3 +721,7 @@ The official CLML schema repository references a public bulk-download site, and 
 
 ### Current endpoint and API reconciliation follow-up (section 160)
 The official CLML schema README confirms the canonical bulk hostname `http://leggovuk.s3-website-eu-west-1.amazonaws.com`, but current availability, index, snapshot date and inventory remain unverified; the web research client could not retrieve the HTTP-only website endpoint, which is not evidence of retirement. Current TNA API documentation provides paginated CLML feeds, a Publication Log and effect metadata, but the Publication Log has pre-5 July 2023 gaps and effect records are not machine-readable amendment instructions. The current API guide and legacy Fair Use Policy still disagree on rate ceilings/measurement. Disposition remains CONDITIONAL; no access request or data acquisition was made.
+
+
+### Tatoeba language-code clarification (section 150)
+Tatoeba's language-request guidance uses individual-language ISO 639-3 codes as the normal policy for newly supported languages, but explicitly preserves legacy exceptions; the current CC0 export list includes Toki Pona and “Unknown language”. The CC0 Lang field itself is not explicitly documented as ISO 639-3. Preserve raw codes and, only after separately approved acquisition, validate each against a pinned reference and report standard identifiers, documented exceptions and unresolved values separately. No data was acquired or processed; status remains CONDITIONAL.
