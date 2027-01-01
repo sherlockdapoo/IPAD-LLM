@@ -218,3 +218,6 @@
 
 
 | 365 | UK Food Standards Agency (FSA) publications, research and data | CONDITIONAL — exact FSA/Crown/OGL narrative only; structured datasets separate | food.gov.uk material is Crown copyright unless otherwise stated; reviewed FSA publication examples carry OGL v3.0. Research and Evidence is not a blanket licence: third-party/contractor-owned reports require item-level rights. Keep Data Catalog datasets separate and screen privacy/confidentiality; exclude FSA/FHRS logos, imagery and third-party media. No complete bulk narrative inventory established. |
+
+
+| 366 | UK Department for Transport (DfT) research, publications and transport text | CONDITIONAL — exact DfT-owned/Crown/OGL narrative; external research rights checked separately | DfT publication scheme expressly permits reuse of DfT content under OGL but is a class description, not a full item inventory; sensitive commercial/personal, security and legal-advice material excluded. DfT commissions external research and agencies publish their own research, so verify copyright ownership and each report notice. Keep STATS19/open transport datasets separate; only released open subset is a future structured-data candidate. |
