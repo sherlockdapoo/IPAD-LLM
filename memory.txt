@@ -161,3 +161,15 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No UN, IMF or WTO content was downloaded, copied, sampled or processed. No source was assigned to any split. No model, tokenizer, training configuration or infrastructure was changed.
 - These documentation/index changes are followed by this diary append; the new head's CI/test runs must be checked separately. No local tests are claimed.
 - PR #14 remains open and unmerged; no merge is authorised.
+
+
+[2027-01-01] — Verified PR #14 validation status and continued project handover
+
+- Re-polled PR #14 at the previously recorded head `c96a8e3711ce522bad4af8867d6e8f622b0f4e70`. PR remains open and unmerged; no merge was performed or authorised.
+- Push-event CI run #995 completed successfully (3/3 jobs): https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130830803.
+- Push-event Tests run #995 completed successfully (6/6 jobs across Ubuntu and Windows, Python 3.11–3.13). All unit tests, integration tests and runtime-environment checks passed: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130830869.
+- PR-event CI run #996 completed successfully (3/3 jobs): https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130838152.
+- PR-event Tests run #996 remained pending and returned zero jobs when inspected: https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53130838125. This run is not counted as passed; the reason for the pending/no-jobs state is not established from the available job listing.
+- The push-event six-job matrix is fully green for head c96a8e3. The PR-event test matrix remains outstanding, so validation is not fully green across both event types.
+- No local tests were run in this continuation. No dataset files were downloaded, copied, sampled or processed; no source was approved or assigned to a split. No model, tokenizer, training configuration or infrastructure was changed.
+- This entry is appended to the existing root-level diary; all earlier content is preserved. The resulting diary commit will create a new PR #14 head and trigger new checks, which must be polled separately.
