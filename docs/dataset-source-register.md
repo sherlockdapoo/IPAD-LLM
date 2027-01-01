@@ -321,3 +321,10 @@ Primary-source review of the TCP FAQ, release lists and capture specifications r
 - Digitised archival record copies are HOLD/EXCLUDE from commercial training absent separate rights: TNA's copyright guidance limits downloaded copies to non-commercial private study/research or education, and underlying works may remain third-party copyright even if public records.
 - CSV export limits are inconsistent across reviewed contexts: March 2025 FOI says up to 10,000 search results; current search-help page describes export for result sets under 1,000. Do not infer a bulk route or use a limit until current terms are clarified.
 - No API call, catalogue export, archival record/image download, access request, email, licence acceptance or permission request; no source approval or split assignment. Detailed evidence in docs/dataset-uk-legal-archival-text-discovery-2026-12-31.md.
+
+
+## 361. World Bank Open Knowledge Repository and OECD written publications — 2027-01-01
+
+- World Bank OKR is CONDITIONAL by exact work/component. Only individually verified CC BY 4.0 or CC BY 3.0 IGO works may proceed to further screening; NC and NC-ND works are excluded under current project policy. Preserve exact IGO licence identity, full attribution fields, translation/adaptation notices and third-party component exclusions.
+- OECD written publications are CONDITIONAL by publication date and exact copyright page. Post-1 July 2024 items may use the CC BY 4.0 default only where the individual notice confirms it; pre-policy material requires verification of sole OECD ownership and applicable terms/attribution. Third-party components, data, multimedia, logos and branding are outside the written-text clearance.
+- No repository-wide licence is inferred for either source. No source is approved, acquired, sampled, processed or split-assigned. Detailed evidence and gates: docs/dataset-worldbank-oecd-open-text-audit-2027-01-01.md.
