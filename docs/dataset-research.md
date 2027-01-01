@@ -1025,3 +1025,10 @@ Full audit: [CEDA archive data rights audit](dataset-uk-centre-environmental-dat
 **CONDITIONAL — exact occurrence datasets with CC0, CC BY or OGL only; exclude CC BY-NC; hold species lists and unclear/mixed rights.** NBN Atlas is an aggregation platform whose Data Partners retain ownership/control. A page may combine multiple datasets under different licences. The licence must be checked per dataset/record, with provider attribution and Data Partner Terms retained. Sensitive-species records are generalised publicly; enhanced-resolution data are subject to a Restricted Re-use Licence tied to demonstrable environmental benefit and are excluded from this project. Species lists may have no associated licence and remain on hold.
 
 Full audit: [NBN Atlas biodiversity data rights audit](dataset-uk-national-biodiversity-network-atlas-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 Global Biodiversity Information Facility rights audit
+
+**CONDITIONAL — exact GBIF publisher datasets under CC0 or CC BY; exclude CC BY-NC.** GBIF is a biodiversity data network, not the owner/custodian of its mediated data. The Data User Agreement (updated 15 September 2026) requires retaining ownership identifiers with every record shared onward, citing publishers and complying with each publisher's licence. Multi-dataset downloads must be decomposed into publisher/dataset rights units. Images may not share the occurrence-data licence. Sensitive/withheld locations must not be reconstructed.
+
+Full audit: [GBIF biodiversity data rights audit](dataset-global-biodiversity-information-facility-rights-audit-2027-01-01.md).
