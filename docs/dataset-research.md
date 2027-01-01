@@ -829,3 +829,9 @@ Full audit: [Europarl, DCEP, TED and ParaCrawl rights audit](dataset-europarl-dc
 DGT-Acquis is a CONDITIONAL, high-priority multilingual legal-text candidate: the Commission's specific terms grant non-exclusive, worldwide, free rights for uses complying with Decision 2011/833/EU, which generally permits commercial/non-commercial reuse with attribution/no-distortion and excludes third-party rights/personal-data cases. It covers OJ materials mid-2004–2011 in up to 23 languages; preserve document/CELEX/source and segment provenance. JRC-Acquis remains HOLD for commercial-capable training because OP controls distribution and its non-commercial research-partner wording is not a clear commercial training grant; it is an approximate, non-authoritative corpus with preliminary/mislabelled translation quality issues. Exclude EuroVoc text pending separate OP permission. No data accessed.
 
 Full audit: [DGT-Acquis and JRC-Acquis rights audit](dataset-dgt-acquis-and-jrc-acquis-rights-audit-2027-01-01.md).
+
+
+### DGT-TM, EAC-TM and ECDC-TM translation-memory rights audit (2027-01-01)
+DGT-TM is CONDITIONAL: the Commission grants non-exclusive, free, worldwide rights for uses complying with Decision 2011/833/EU; it is a 24-language, EURAMIS-derived collection of fragments with preprocessing, automatic post-2011 alignment, duplicates and non-Acquis records. EAC-TM is HOLD pending rights-chain confirmation for National Agency translations; its small 2012 Forms/Reference TMX files are labels/values, not prose. ECDC-TM is CONDITIONAL under its explicit perpetual, worldwide, royalty-free commercial/non-commercial licence; pin the October 2012 package and keep the separate English full-text package on hold pending scope verification. No data accessed.
+
+Full audit: [DGT-TM, EAC-TM and ECDC-TM rights audit](dataset-dgt-eac-ecdc-translation-memory-rights-audit-2027-01-01.md).
