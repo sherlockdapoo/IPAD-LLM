@@ -5,7 +5,7 @@
 
 ## 150. Tatoeba CC0-only export — CONDITIONAL, strongest bounded sentence-level candidate pending final checks
 
-Tatoeba publishes a separate weekly export containing only sentences available under CC0 1.0. Its official downloads page distinguishes this file from the general sentence export, which is released under CC BY 2.0 FR. The CC0-only file contains sentence ID, language code, text and last-modified date. Weekly exports are updated on Saturdays.
+Tatoeba publishes a separate weekly export containing only sentences available under CC0 1.0. Its official downloads page distinguishes this file from the general sentence export, which is released under CC BY 2.0 FR. The CC0-only file contains sentence ID, language code, text and last-modified date. Weekly exports are updated on Saturdays. The CC0 section does not explicitly identify the standard used by its Lang field.
 
 Tatoeba's contributor guidance says sentences are CC BY by default, while CC0 is an explicit contributor choice that requires access to the CC0 contribution feature. The same guidance limits CC0 to original sentences created by the contributor; translations are derivative works and cannot be independently marked CC0 under the current feature. Audio is separately licensed and is not included in the text-only CC0 subset.
 
@@ -32,6 +32,14 @@ Tatoeba's own Terms of Use state that contributors are responsible for the right
 
 Primary CC0 evidence: [CC0 1.0 deed](https://creativecommons.org/publicdomain/zero/1.0/deed.en), [CC0 1.0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en), and [Creative Commons CC0 FAQ](https://wiki.creativecommons.org/CC0_FAQ).
 
+
+
+### Language-code policy clarification
+
+Tatoeba's own language-request guidance says newly supported corpus languages should use three-letter ISO 639-3 identifiers and be individual languages rather than macrolanguages. However, the same guidance explicitly allows legacy exceptions, and Tatoeba's language-exceptions article documents historical exceptions (including CycL and Toki Pona) and explains that earlier language codes were not always assigned under the current policy. The current CC0 export's language list includes Toki Pona and “Unknown language”.
+
+This establishes ISO 639-3 as Tatoeba's normal policy for newly supported languages, but it does **not** establish that every value in the CC0 export is a valid, current ISO 639-3 code. Preserve the raw Lang value. For any separately approved snapshot, build a versioned per-value mapping/validation report that distinguishes standard ISO 639-3 identifiers, documented legacy exceptions, unknown/unresolved values and any macrolanguage/individual-language issues. Do not silently normalise, discard or relabel exceptional values. The candidate remains CONDITIONAL.
+
 ## Project relevance
 
 This is a more practical bounded candidate than multi-terabyte web crawls: the official export is a sentence-level text file with stable sentence IDs, language codes and modification dates. It may provide a small supplementary text source after privacy, quality and language-distribution checks. It is not sufficient by itself to establish a diverse general-purpose training corpus, and its size/token count has not been measured by IPAD LLM.
@@ -39,6 +47,8 @@ This is a more practical bounded candidate than multi-terabyte web crawls: the o
 ## Primary evidence
 
 - Tatoeba, [Downloads — sentence exports and CC0-only export](https://tatoeba.org/en/downloads).
+- Tatoeba, [Language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request) — normal ISO 639-3 policy for newly supported individual languages, with explicit legacy exceptions.
+- Tatoeba, [Language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) — historical code exceptions and changes to language policy.
 - Tatoeba, [How to contribute under CC0](https://en.wiki.tatoeba.org/articles/show/cc0-contributions).
 - Tatoeba, [Terms of Use — reusing website content](https://tatoeba.org/en/terms_of_use).
 
