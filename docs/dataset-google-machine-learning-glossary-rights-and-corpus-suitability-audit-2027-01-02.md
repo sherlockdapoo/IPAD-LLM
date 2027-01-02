@@ -76,3 +76,14 @@ The Machine Learning Education Help FAQ was also reopened on 2027-01-02 and stil
 The live page is not a clean text-only glossary: it includes generated page-summary/navigation material, scope tags, formulas, tables, illustrative numeric examples, images/diagrams, interactive “click for details” controls, and links to external courses, papers and datasets. A future allowlist should include only English term headings, prose definitions, scope tags and essential explanatory notes; exclude the page summary/navigation, interactive controls, images/diagrams, code, external course material, linked papers/datasets, branding and other media. Preserve attribution to the original page and identify modifications under whichever CC version is authoritatively confirmed.
 
 **Disposition unchanged:** HIGH-PRIORITY CONDITIONAL; acquisition and training remain on HOLD. No permission was requested, no licence accepted, and no glossary content downloaded or extracted. The live-page recheck confirms the discrepancy persists; it does not resolve it.
+
+
+## Google site-policy hierarchy recheck — 2027-01-02
+
+A closer reading of the official Google Developers Site Policies clarifies the apparent licence-version discrepancy. The policy says that many pages carry a CC BY 4.0 notice, and that the notice itself applies to the content of that page; it also says the general rule is subject to exceptions and excludes trademarks/brand features and, unless specifically noted, images, audio, video and external linked content. The Machine Learning Education Help FAQ's CC BY 3.0 statement is itself framed as a domain-level default applying except where otherwise noted. The glossary's own footer gives a page-specific CC BY 4.0 notice (and Apache 2.0 for code samples). The most coherent reading is therefore that CC BY 3.0 is the broader ML-domain default, while the glossary's explicit CC BY 4.0 footer is a page-specific exception. This is a reasoned interpretation of the published hierarchy, not written rights-holder confirmation.
+
+Accordingly, do not describe the glossary's licence as an unresolved direct contradiction: for this exact glossary page, the visible page-level CC BY 4.0 notice appears to control. Do not generalise that conclusion to other pages in the Machine Learning domain; check each page's own footer and exclusions. Preserve the exact glossary page snapshot/date, attribution, and the exclusions for media, external links, branding and code. Legal review remains required for LLM training and model-weight distribution.
+
+**Disposition: HIGH-PRIORITY CONDITIONAL; acquisition/training remain on HOLD pending exact page snapshot/provenance, component exclusions and legal review.** No glossary content was downloaded or sampled.
+
+Official policy: https://developers.google.com/terms/site-policies (last updated 2025-08-06 UTC; explains page-level notices and exclusions).
