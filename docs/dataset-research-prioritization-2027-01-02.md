@@ -163,3 +163,8 @@ OpenStax Terms of Use state that accessing/using the service constitutes accepta
 ## NIST source-452 official catalogue cross-check — 2027-01-02
 
 A second official AIRC page, the Technical Reports catalogue, was checked against the live glossary landing page. It still lists NIST AI 100-3 and explicitly says a final glossary release will be published later; the glossary page continues to call the spreadsheet beta. This corroborates the unresolved final-release gate but does not establish spreadsheet content rights. Keep the methodology report separate from the spreadsheet. No spreadsheet/download link was opened, no records were retrieved, and source 452 remains HIGH-PRIORITY CONDITIONAL / HOLD.
+
+
+## NumPy source-454 documentation-vs-packaging licence boundary — 2027-01-02
+
+A current official recheck confirms the NumPy stable rendered manual is 2.5 and its licence page reproduces the BSD 3-Clause notice. The repository's `doc/source/license.rst` expressly applies BSD 3-Clause to source code and documentation. Do not use the moving development `pyproject.toml` SPDX expression (currently previewed as 2.7.0.dev0 / Python >=3.13 with enumerated vendored licences) as a substitute for the glossary's documentation licence. Similarly, wheel-bundled native libraries have their own notices and are outside the glossary-only boundary. Preserve the documentation BSD notice/conditions/disclaimer and no-endorsement condition; keep third-party examples/material excluded unless separately cleared. This refines the scope boundary but does not change source 454's HIGH-PRIORITY CONDITIONAL / HOLD status or authorise acquisition/training.
