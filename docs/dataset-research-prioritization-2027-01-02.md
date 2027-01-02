@@ -123,3 +123,8 @@ ONS now documents a central glossary in Wagtail reused across new supporting-met
 ## NHS source-447 terms-precedence recheck — 2027-01-02
 
 The Terminology Server agreement lists NHS Data Model and Dictionary under OGL but requires agreement acceptance even for public, non-authenticated read access. The current dictionary website terms exclude Information Standards from OGL and prohibit adapting, amending or decompiling them without prior consent; TRUD separately requires an open account for content under its OGL licence. The exact content/release boundary and terms precedence remain unresolved. Do not access either service or acquire content. Keep source 447 HOLD pending legal review.
+
+
+## PyTorch v2.16.0 source pin follow-up — 2027-01-02
+
+The official source tag `v2.16.0` is now pinned to commit `27e20e8715c941909a0fabc8d9efb408936a04b1` (2026-12-11T19:31:21Z). This resolves the release commit identity only. Per-page documentation-to-source/docstring mapping, source-file hashes and contributor/third-party notice reconciliation remain open. The candidate remains conditional/hold; no page or data is approved.
