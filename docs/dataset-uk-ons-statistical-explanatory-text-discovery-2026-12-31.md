@@ -1,0 +1,33 @@
+# Dataset discovery addendum — UK Office for National Statistics explanatory text (2026-12-31)
+
+**Scope:** Research-only review of Office for National Statistics (ONS) statistical publications, explanatory material and open data services. Public licensing and API documentation were inspected; no API requests or data downloads were made.
+
+## 69. Office for National Statistics explanatory publications and datasets
+
+| Source | Coverage / provenance | Rights evidence and limitations | Disposition |
+|---|---|---|---|
+| [ONS website — statistical bulletins, articles, methodology and guidance](https://www.ons.gov.uk/) | Contemporary English explanations of the UK economy, population, society, geography, labour market, prices, health and social statistics; statistical bulletins, analytical articles, methodology documents, definitions and release commentary. These contain useful natural-language explanations alongside tables, charts and structured data. | ONS Terms and Conditions, last updated 8 May 2026, state that most website content is Crown copyright and published under the Open Government Licence (OGL); some content is exempt. ONS specifically excludes some third-party photographs, illustrations and videos from OGL, and points to further exemptions. The ONS also warns that content changes or is removed without notice and that feeds may serve cached/edited copies. | **CONDITIONAL / high-priority modern-English and general-knowledge prose candidate.** Select ONS-authored explanatory HTML and methodology text where the page carries Crown copyright/OGL or an explicit compatible notice. Exclude third-party images/media, separately credited external content, personal data and any item on the exemption list. Preserve release ID, title, URL, publication/update date, source department, exact licence notice, revision/supersession state and content hash. Prefer narrative explanation over raw tables for the language-text corpus; treat structured data as a separate source class. |
+| [ONS Developer Hub and API](https://developer.ons.gov.uk/) | Programmatic access to datasets and observations. The v1 beta API exposes dataset metadata, editions, versions, dimensions, observations and filtered CSV/XLSX outputs; a separate Search and Release API can retrieve articles, publications and datasets. | The ONS Developer Hub says the v1 API is open and requires no API key, but is in beta and may have breaking changes. Datasets have editions and versions; new versions can reflect corrections, revisions or new data. ONS bot guidance specifies rate limits and requires clients to respect the Retry-After response header; exceeding limits can cause a temporary block. API availability is not itself a licence grant: the website OGL terms and each item's exemptions/third-party notices still govern reuse. | **CONDITIONAL for structured statistical knowledge and metadata; not a standalone prose corpus.** If separately approved, pin dataset ID, edition, version, dimensions, geography/time coverage and API schema; preserve release metadata and correction history. Do not treat every observation as an independent language example. Do not collect personal-level microdata or attempt re-identification; use only published, appropriately aggregated outputs. For language training, prioritise ONS narrative pages and attach their underlying official statistics as structured evidence rather than flattening tables into prose without context. |
+
+### ONS-specific quality, privacy and version controls
+
+- The ONS licence is a majority-content default, not a blanket statement that every image, chart, document or linked resource is OGL. Check page-level notices and the current exemption list.
+- The ONS says its content changes frequently and may be removed without notice. Retain immutable snapshots and hashes only after rights approval; record publication, update and retrieval timestamps.
+- Official statistics are revised. Preserve edition/version identifiers, status, release date, correction history and relevant methodology. Do not combine values from different versions as if they were simultaneous.
+- Keep narrative text, metadata, tables and observations in separate data classes. Tables require schema-aware treatment of units, dimensions, time periods, geography, confidence intervals, suppression and footnotes.
+- Use published aggregate statistics only. Avoid individual-level records and any processing that could enable identification of people or households, especially in small geographic/population groups.
+- The API has explicit rate limits. Any future authorised acquisition must follow the current official bot guidance and honour Retry-After; do not aggressively crawl the website or API.
+- The ONS Developer Hub documents a beta service and endpoint retirement/migration notices. Pin the API version and schema; do not hard-code assumptions from older v0 or deprecated endpoints.
+- ONS material is authoritative but not infallible or necessarily current after retrieval. Keep source dates and methodology context, and exclude superseded or corrected passages where the older version would mislead.
+- No ONS-wide corpus size, prose document count, token count or rights-cleared subset count was established in this review.
+
+## Primary evidence reviewed
+
+- ONS, [Terms and conditions](https://www.ons.gov.uk/help/terms-conditions), last updated 8 May 2026 — OGL default, exemptions, third-party media and changing-content warning.
+- ONS, [Licences](https://www.ons.gov.uk/methodology/geography/licences) — OGL commercial/private reuse and attribution requirement for ONS content; third-party IPR caveats.
+- ONS Developer Hub, [Introduction](https://developer.ons.gov.uk/) — open, no-key v1 beta API, dataset/edition/version model and breaking-change caveat.
+- ONS Developer Hub, [Guide to rate limiting and bot development](https://developer.ons.gov.uk/bots/) — rate limits and Retry-After requirements.
+- ONS Developer Hub, [Search API](https://developer.ons.gov.uk/search/) — search and retrieval of datasets, articles and publications.
+- The National Archives, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) — licence terms and exclusions.
+
+**Disposition summary:** ONS narrative statistical bulletins, analytical articles and methodology explanations are CONDITIONAL high-priority English prose candidates under the OGL default, subject to item-level notices and exclusions. ONS API datasets are CONDITIONAL structured-knowledge sources, not automatically language-text training examples. No API was called and no data was downloaded or approved.
