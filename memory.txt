@@ -2236,3 +2236,8 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - At NORA exact head `4faf4944a81407760278e9f9035a16b88d56e168`, PR #14 was open/unmerged, base `main` `18507ea19e5125c1e0ca87d403cd44864e35bd89`, 728 commits and 164 changed paths, all docs and root `memory.txt`.
 - Exact-head workflow runs: push Tests `53274436692` pending (jobs not exposed); push CI `53274436773` with Python 3.12 passed and Python 3.11/3.13 in progress; PR CI `53274438250` with Python 3.11/3.12 in progress and Python 3.13 queued; PR Tests `53274438262` with Windows Python 3.11/3.12 in progress, Windows 3.13 in progress, Ubuntu 3.12 in progress, Ubuntu 3.11/3.13 queued. No full test suite pass at this head yet. Poll after this memory commit; do not transfer statuses to a new head.
 - Documentation-only; no local tests run. No NORA search, OAI harvest, robot/crawler, download, contact, permission, licence acceptance, acquisition, processing or split assignment. PR #14 remains open/unmerged; no merge authorised.
+
+
+## NORA exact-head workflow poll — 2027-01-02
+- At exact head `6aecc5ecfab0bcfd189553bf6351e6873f33a40e`, push Tests `53274478032` remained pending with no jobs exposed; push CI `53274478047` had Python 3.11 and 3.13 quality/package jobs passed and Python 3.12 in progress; PR CI `53274481782` had all three quality/package jobs in progress; PR Tests `53274481819` had Ubuntu Python 3.11 and 3.12 plus Windows Python 3.13 in progress, with Ubuntu Python 3.13 and Windows Python 3.11/3.12 queued. No full test suite pass at this head yet.
+- PR #14 remains open/unmerged, with no merge authorised. This workflow note will create a new exact head; poll its checks separately and do not transfer previous-head statuses.
