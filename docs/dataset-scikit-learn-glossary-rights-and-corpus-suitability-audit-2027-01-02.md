@@ -67,3 +67,28 @@ No repository clone, source-file retrieval, API call, bulk download, sample rete
 ## Research conclusion
 
 The scikit-learn Glossary of Common Terms and API Elements is a **HIGH-PRIORITY CONDITIONAL** candidate for English classical ML, estimator/API and statistical-learning terminology. The rendered documentation page carries a BSD licence notice and the repository identifies BSD 3-Clause, which permits redistribution and modification subject to retaining notices and avoiding endorsement. The glossary is framework-specific and version-sensitive, with community and institutional contributors and external references. Pin exact releases, preserve version/API context and exclude third-party material. Legal review remains necessary for LLM training and model-weight distribution. No source is approved for acquisition or training.
+
+
+## Release, Python compatibility and provenance recheck — 2027-01-02
+
+The official documentation selector now identifies **1.10.0** as stable and **1.11.dev0** as the development documentation. The 1.10.0 project metadata requires Python **>=3.12**, while the versioned 1.9.1 project metadata requires Python **>=3.11**. Both metadata snapshots identify the project licence as BSD-3-Clause and list `COPYING` as the licence file. For IPAD LLM's Python 3.11 minimum, 1.9.1 is the compatible release baseline if package/example execution is ever needed; 1.10.0 is a distinct 3.12+ documentation/API snapshot. Do not combine 1.9.1, 1.10.0 or 1.11.dev0 definitions without explicit version labels. For text-only glossary use, the Python runtime minimum does not itself change the prose licence or make 1.10.0 unusable as a source; it matters for executing examples or tooling.
+
+Read-only GitHub inspection also retrieved the current main-branch glossary source and repository metadata:
+
+- `doc/glossary.rst` main-branch blob SHA: **`898ff2df8e1d53b7c3c14f46356a768461f129cf`**.
+- `COPYING` main-branch blob SHA: **`3d7ee432c15b685eaa654b6abe8f8e3ea8126a8d`**, with BSD 3-Clause and copyright attribution to the scikit-learn developers (2007–2026).
+- `pyproject.toml` main-branch blob SHA: **`22b873fa76d03bbc661071dc04833c87119002c7`**, declaring Python >=3.12 and BSD-3-Clause.
+- Version 1.9.1 `pyproject.toml` blob SHA: **`741b76f330584973b5822fe048d01a88a6f83a99`**, declaring Python >=3.11 and BSD-3-Clause.
+- Version 1.10.0 `pyproject.toml` blob SHA: **`bae7922602206a355f5acef12d569157a268e2f2`**, declaring Python >=3.12 and BSD-3-Clause.
+- `README.rst` main-branch blob SHA: **`fee88bc7dc5bbc622f124bfc80a62c836d7dac56`**, identifying the project as community-maintained and distributed under the 3-Clause BSD licence.
+
+The current glossary source begins with Sphinx directives and the glossary content, not a standalone file-level copyright header. The repository's `COPYING` file is the baseline licence evidence; preserve the exact version's notices and check file history/contributor records before any future redistribution. The scikit-learn project blog explains that historical per-file author lines were often incomplete or misleading and that the project is standardising notices to “The scikit-learn developers” with SPDX BSD-3-Clause. This reinforces the need to retain repository-level attribution rather than infer sole authorship from old inline names. The About page confirms that INRIA holds copyright over work by people employed there at the time of their contribution, alongside a broad community contributor base.
+
+The glossary source file was read-only retrieved through GitHub during this follow-up for blob/provenance verification. It was not cloned, saved locally, transformed into a dataset or tokenised. This supersedes the earlier statement that no source-file retrieval had occurred; no bulk corpus acquisition or processing occurred. The candidate remains **HIGH-PRIORITY CONDITIONAL**. Exact release source commit, file-history attribution and LLM training/model-weight interpretation remain open; no approval or split assignment is implied.
+
+Additional official evidence:
+- [scikit-learn 1.10.0 stable documentation](https://scikit-learn.org/stable/) and [1.11.dev0 development documentation](https://scikit-learn.org/dev/).
+- [scikit-learn 1.9.1 installation documentation](https://scikit-learn.org/1.9/install.html) and [1.9.1 glossary](https://scikit-learn.org/1.9/glossary.html).
+- [1.10.0 About/copyright page](https://scikit-learn.org/1.10/about.html) — INRIA employment-based copyright and community contributors.
+- [scikit-learn authorship notice update](https://blog.scikit-learn.org/updates/authorship-info/) — explanation of standardised developer attribution.
+- [scikit-learn COPYING](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING) and [pyproject.toml](https://github.com/scikit-learn/scikit-learn/blob/main/pyproject.toml).
