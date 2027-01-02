@@ -2424,3 +2424,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Official sources reviewed: https://www.saylor.org/OpenContent ; https://saylor.org/LicensingInformation ; https://github.com/saylordotorg/course_backups ; https://learn.saylor.org/mod/page/view.php?id=9932 ; https://learn.saylor.org/mod/page/view.php?id=16753 .
 - Audit file was created on branch from prior verified head `7afa7ae9268a078f1de2575814efb902f2f1ddfb` (creation commit `93d23dd1cc9e459b707c6dfcaf52f1b94e4123d7`) and fetched back. Index/register/triage updates and this diary checkpoint follow; exact resulting head and CI must be verified separately.
 - Documentation-only; no local tests run. No merge authorised.
+
+
+## Washington State Open Course Library rights audit — 2027-01-02
+- Added source 423, audit `docs/dataset-open-course-library-rights-and-corpus-suitability-audit-2027-01-02.md`, research-index entry, source-register entry 423 and rights-triage entry 405 on PR #14.
+- SBCTC's official OER page says the Open Course Library redesigned 81 high-enrolment/gatekeeper/pre-college courses using largely OER. OCL's own homepage states a default CC BY 3.0 Unported notice unless otherwise specified. The official OCL project guide says course development/maintenance was complete in March 2013 and documents component-level distinctions including CC-SA, permission-granted and link-only/no-distribution resources. SBCTC's current CC BY policy/website notice is not retroactive clearance for older OCL item notices.
+- Disposition: CONDITIONAL for exact original OCL/SBCTC-authored material with clear compatible item-level rights; HOLD composite course packages until a component rights manifest is reconciled; exclude third-party NC/ND, permission-only, link-only or unclear materials. Assessments need separate rights and evaluation-leakage controls.
+- No OCL search, package/resource download, API request, account, contact, permission request, licence acceptance, acquisition, sampling, processing, tokenisation, source approval or split assignment. No model/tokenizer/training/evaluation/app/infrastructure changes.
+- Official sources reviewed: https://www.sbctc.edu/colleges-staff/programs-services/educational-technology-open-education/open-educational-resources.aspx ; https://opencourselibrary.org/ ; https://d2leuf3vilid4d.cloudfront.net/-/media/Global-Site/Content/ETA-Webinars/20150618/Best_Practice_in_Creating_and_Managing_OER.ashx ; https://www.openwa.org/terms-of-use ; https://www.openwa.org/learn .
+- Audit file created at commit `697d6653dfaa0a988ae8075951b3997daa1fbfd4`; index/register/triage updates and this diary checkpoint follow. Exact resulting head and CI must be verified separately.
+- Documentation-only; no local tests run. No merge authorised.
