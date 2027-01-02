@@ -261,3 +261,32 @@ Pinned official evidence:
 - [Tatoeba languages table](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/languages.sql) (blob `c2194fabe1b8587e652716712cd9f19feaf322d8`).
 - [Tatoeba sentences table](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql) (blob `c71e87f6c2bcc59da2df4b3cc21471eede940418`).
 - [Tatoeba language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) and [language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request).
+
+## ISO 639-3 registry source, terms and non-redistribution control — 2027-01-02
+
+The language-code validator depends on an external reference registry. A further rights and provenance check found an important distribution constraint.
+
+### What is established
+
+- ISO identifies SIL International as the Language Coding Agency responsible for Set 3, which covers individual languages, including living, extinct and ancient languages. The ISO overview says the language-code sets are free to use, but that statement should not be stretched into a blanket permission to redistribute SIL's downloadable code-table files.
+- SIL's published ISO 639-3 code-table terms state that the code set may be incorporated into commercial or non-commercial software, web systems and devices when the source is attributed to `www.iso639-3.sil.org`, identifiers are not modified or extended (except the tightly restricted private-use arrangement), and the product does not provide a means to redistribute the code set. The terms also identify SIL's site as the authorised distribution site.
+- The SIL download page and its current downloadable artifact could not be retrieved in this research pass. The terms text was surfaced in an archived capture of SIL's download page, not freshly verified from the live official page. Accordingly, treat the above as a strong lead requiring a fresh official-page confirmation before acquisition or product distribution decisions, not as final legal clearance.
+- A third-party `python-iso639` package page reports its bundled SIL data as last updated 2026-10-15, but this is not the official SIL release artifact or an immutable source pin. Do not use that package metadata as proof of the current official registry revision or checksum.
+
+### IPAD LLM controls
+
+1. Do not commit SIL's raw code-table archive or extracted tables to this public repository; doing so could redistribute the code set contrary to the stated terms.
+2. If later separately approved, retrieve the exact archive from SIL's official distribution site, record the retrieval time, exact URL, archive filename, release date if stated, byte size and SHA-256 in a private provenance record, and keep the archive outside Git.
+3. Reconfirm the live SIL terms and record the exact terms version/capture before use. Preserve required attribution in any application or documentation that incorporates the identifiers.
+4. Do not modify or extend the official identifiers. Keep Tatoeba's legacy exceptions in a separate project-owned policy file, with their independent source, date and rationale; do not merge exceptions into or relabel them as ISO identifiers.
+5. A local validator may consume a separately supplied registry snapshot, but must fail closed if the snapshot's provenance/revision/checksum is absent. Do not silently fetch or refresh a registry during validation.
+6. Keep the ISO registry's legal status separate from the Tatoeba corpus rights decision. A permissive language-code reference does not clear sentence text, contributor rights, privacy or training use.
+
+**Unresolved:** exact current official SIL release filename/date/checksum, fresh confirmation of live SIL terms, and an immutable revision of Tatoeba's exception page. No registry or corpus was downloaded. No code tables were committed. Tatoeba remains CONDITIONAL; acquisition and processing remain unauthorised.
+
+Primary references:
+- ISO, [ISO 639 — Language code](https://www.iso.org/iso-639-language-code) — identifies SIL as the Set 3 Language Coding Agency and describes free-of-charge use of ISO language codes.
+- SIL, [ISO 639-3 code tables and downloads](https://iso639-3.sil.org/code_tables/download_tables) — official distribution endpoint; inaccessible to the web reader during this review.
+- SIL terms surfaced in an archived capture of the download page: [archived page](https://archive.ph/XAALL). This is secondary archival evidence pending fresh official-page verification.
+- Tatoeba, [Language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request) — normal policy for newly supported languages.
+- Tatoeba, [Language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) — historical exceptions and explicit non-exhaustiveness warning.
