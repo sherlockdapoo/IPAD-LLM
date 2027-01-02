@@ -103,3 +103,12 @@ A versioned repository tag `jax-v0.9.0` resolves to commit `2de5b8b070b3cfb31c0c
 This provides a reproducible versioned candidate for the glossary file itself: the `jax-v0.9.0` tag and exact blob SHA. It is not asserted to be the latest stable JAX release because a complete tag/release inventory was not established. If the source is later approved, use the tag-pinned glossary blob, record the separate documentation build identity, and exclude XLA/OpenXLA and other linked or nested third-party content unless separately cleared.
 
 Only Git ref, commit and tree metadata were inspected in this recheck; no source file or glossary content was retrieved. The candidate remains HIGH-PRIORITY CONDITIONAL / HOLD pending legal review of Apache 2.0 use for LLM training/model weights and source/third-party attribution.
+
+
+## 2027-01-02 pinned JAX glossary history and AI-assistance metadata check
+
+A read-only GitHub path-history query was run against `docs/glossary.rst` at the pinned JAX release commit `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1`. The API returned 15 path-history records. None of the returned commit messages contained explicit AI-assistant/co-author markers matching Claude, Copilot, OpenAI, ChatGPT, Gemini, GPT or Anthropic. The visible history includes the initial glossary addition and subsequent documentation refactors, terminology additions and reference/heading corrections.
+
+This is limited metadata evidence only. It does not prove AI tools were never used or establish complete contributor, translation or third-party provenance. The source remains an evolving documentation file with links to external XLA/OpenXLA and other materials; those linked sources are not covered merely because the glossary links to them. Retain the pinned glossary blob and release/build identity separately, and exclude external XLA/OpenXLA text, linked pages, logos, images and uncleared examples from any future text-only candidate.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. Apache 2.0 remains the repository-level starting point subject to file-level and third-party notices; legal review is still needed for LLM training, tokenisation, derived-corpus and model-weight implications. No source approval or acquisition is implied. No glossary payload was acquired or processed.
