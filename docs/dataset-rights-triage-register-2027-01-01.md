@@ -354,3 +354,6 @@
 
 
 | 419 | NCI Dictionary of Cancer Terms — biomedical terminology and explanatory definitions | HIGH-PRIORITY CONDITIONAL for English text-only entries; item-level rights, provenance and medical-currency checks plus legal review required | NCI says text in NCI products is reusable without permission unless otherwise indicated, with NCI attribution and original-product link. Dictionary reports 9,416 terms. Exclude graphics/audio, logos, PDQ trademark, third-party links and contrary item notices; preserve canonical entry URLs and alternate-name relationships. LLM training/model weights and international database rights are not expressly addressed. |
+
+
+| 420 | NLM Medical Subject Headings (MeSH) — controlled biomedical vocabulary | HIGH-PRIORITY CONDITIONAL structured terminology candidate; HOLD acquisition pending explicit approval before accepting NLM download terms and legal review | U.S. Government-produced MeSH records are reusable in the U.S. with NLM attribution; third-party material may be protected. NLM FTP download terms state that downloading indicates acceptance, require conspicuous NLM credit, non-endorsement and current-version maintenance or staleness disclosure. No acceptance or data access occurred. Preserve hierarchy, record identifiers, production year and schema; review international/database rights and LLM training/model weights. |
