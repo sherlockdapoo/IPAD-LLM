@@ -2452,3 +2452,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Exact-head PR Tests run 53277261198, push Tests run 53277257183 and push CI run 53277257176 had status pending with no jobs exposed when queried. No exact-head checks passed or failed were reported; no local tests run because changes are documentation-only.
 - PR #14 remains open/unmerged. No review submissions or inline review threads. No merge authorised.
 - No OER Commons search/download/metadata harvest, no OCL/Saylor course files/backups, no source approved or split-assigned, and no processing/tokenisation/training/model/tokenizer/app/infrastructure changes.
+
+
+## Internet Archive / Open Library rights audit — 2027-01-02
+- Added source 425, audit `docs/dataset-internet-archive-open-library-rights-and-corpus-suitability-audit-2027-01-02.md`, research-index entry, source-register entry 425 and rights-triage entry 407 on PR #14.
+- Official Internet Archive Rights guidance states that the Archive does not guarantee copyright status or accuracy of uploader-supplied rights metadata, requires users to ensure lawful/non-infringing use, and notes many holdings are non-commercial only. Open Library's FAQ describes controlled, time-limited borrowing/read access; this is not a licence for corpus copying, retention, redistribution or commercial model training. Open Library's collaborative catalogue does not establish a blanket licence for all metadata.
+- Disposition: HOLD as a general corpus; CONDITIONAL only for individually verified public-domain or exact item-level compatible CC0/CC BY works with licensor authority, jurisdiction/edition and component clearance. EXCLUDE borrow-only/controlled-lending editions and incompatible restricted works; HOLD metadata and mixed-rights collections. The Terms of Use landing page was reachable but its JS-dependent text could not be inspected; re-check it before any future separately authorised acquisition.
+- No Archive/Open Library search, catalogue query, API call, metadata harvest, item retrieval, borrowing, download, sample, account, contact, permission request, licence acceptance, acquisition, processing, tokenisation, source approval or split assignment. No model/tokenizer/training/evaluation/app/infrastructure changes.
+- Official sources reviewed: https://archivesupport.zendesk.com/hc/en-us/articles/360014759692-Rights ; https://openlibrary.org/help/faq/borrow ; https://openlibrary.org/help/faq/about ; https://archive.org/about/terms .
+- Audit document created at commit `8bb9f2d4c0f0eefd612caccf48b8be2bc2856d28`; index/register/triage updates and this diary checkpoint follow. Exact resulting branch head and Actions status must be verified separately.
+- Documentation-only; no local tests run. No merge authorised.
