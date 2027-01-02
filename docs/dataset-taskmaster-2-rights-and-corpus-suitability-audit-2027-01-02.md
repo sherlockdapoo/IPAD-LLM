@@ -81,3 +81,18 @@ If the source is separately approved, a future validation plan must:
 - [Creative Commons Attribution 4.0 legal code](https://creativecommons.org/licenses/by/4.0/).
 
 **Audit date:** 2027-01-02.
+
+
+## 2027-01-02 Taskmaster-2 collection-methodology and participant-notice recheck
+
+The archived Google Research Datasets repository's TM-2-2020 README was reopened. It confirms the dataset's stated 17,289-dialogue count and CC BY 4.0 notice. It also adds material detail to the participant-rights HOLD:
+
+- TM-2 consists of spoken two-person dialogues collected using a Wizard-of-Oz setup. Crowdsourced workers played the user role and trained call-centre operators played the assistant role.
+- The README says users were led to believe they were interacting with an automated system using text-to-speech, although a human operator was behind the interaction. It separately says workers and agents received instructions before connection to establish the role-play scenario and explain additional details. The README does not reproduce the exact participant-facing notice, clarify whether users were told the true human-operated nature before or after the interaction, or provide a debriefing statement.
+- User turns are transcriptions of spoken recordings; assistant turns were originally written and then played using TTS. The repository describes transcription correction but says residual typos, misspellings and ungrammatical sequences may remain. The public dataset files are described as text; no audio files were accessed.
+- The README schema describes conversation IDs and instruction IDs but does not document participant IDs, an anonymisation protocol, a PII screening process, a withdrawal/removal mechanism or an ethics/IRB approval. The absence of these details from the README is not proof that they never existed; they remain unverified.
+- The repository was archived on 2026-04-19 and is read-only. The linked 2019 Taskmaster paper is for Taskmaster-1, not TM-2, and cannot be used as consent/ethics evidence for TM-2.
+
+The explicit Wizard-of-Oz misdirection raises a stronger participant-notice concern than the earlier generic absence of consent documentation. CC BY 4.0 is useful copyright permission evidence but does not establish valid informed consent, data-protection compliance, permission to disclose transcribed speech, or a withdrawal process.
+
+**Disposition strengthened to HOLD for acquisition and training.** Require the exact participant instructions/consent/debriefing text, any ethics/IRB determination, data-protection and withdrawal/removal evidence, and a privacy review of the text-only transcripts before reconsideration. No dialogue records, samples or audio were retrieved or inspected in this recheck.
