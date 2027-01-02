@@ -1354,3 +1354,10 @@ Full audit: [Python Documentation Glossary rights and corpus-suitability audit](
 **HIGH-PRIORITY CONDITIONAL candidate for English ML/LLM engineering terminology; HOLD acquisition/training pending revision pinning, contributor/third-party review and legal confirmation of model-training scope.** The official glossary defines machine-learning and Transformers concepts including attention masks, causal language modelling, decoder models, input/token IDs, tokenization, position IDs, pretraining, inference, self-supervised learning and distributed training. Its source file is in the `huggingface/transformers` repository under Apache License 2.0, which permits derivative works and distribution subject to licence, notice and attribution conditions. Pin an exact commit; preserve scope and cross-references; exclude code examples unless separately cleared, video embeds, images, logos and third-party linked material. Legal review remains necessary for training/model weights.
 
 Full audit: [Hugging Face Transformers Glossary rights and corpus-suitability audit](dataset-hugging-face-transformers-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 Google Machine Learning Glossary rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for English ML/LLM terminology; HOLD acquisition/training pending resolution of an official licence-version discrepancy and item-level third-party exclusions.** The current glossary footer (last updated 2026-12-11) states page content is CC BY 4.0 and code samples Apache 2.0. Google Developers Site Policies describe CC BY 4.0 and its attribution/exclusion rules. However, the Machine Learning Education Help FAQ specifically says the Machine Learning domain is CC BY 3.0. Resolve this discrepancy before acquisition. Exclude third-party images/media, external linked material, branding and code unless separately cleared.
+
+Full audit: [Google Machine Learning Glossary rights and corpus-suitability audit](dataset-google-machine-learning-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
