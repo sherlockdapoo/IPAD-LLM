@@ -158,3 +158,8 @@ Treat OpenStax as individually licensed books, not one corpus. CC BY 4.0 example
 ## OpenStax source-457 access hold — 2027-01-02
 
 OpenStax Terms of Use state that accessing/using the service constitutes acceptance. The audit accessed OpenStax pages without separate user approval; this may constitute acceptance and is recorded as a scope deviation. No further OpenStax access is authorised pending user review. No books or sections are approved.
+
+
+## NIST source-452 official catalogue cross-check — 2027-01-02
+
+A second official AIRC page, the Technical Reports catalogue, was checked against the live glossary landing page. It still lists NIST AI 100-3 and explicitly says a final glossary release will be published later; the glossary page continues to call the spreadsheet beta. This corroborates the unresolved final-release gate but does not establish spreadsheet content rights. Keep the methodology report separate from the spreadsheet. No spreadsheet/download link was opened, no records were retrieved, and source 452 remains HIGH-PRIORITY CONDITIONAL / HOLD.
