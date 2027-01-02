@@ -1174,3 +1174,10 @@ Full audit: [Open Course Library rights and corpus-suitability audit](dataset-op
 **HIGH-PRIORITY CONDITIONAL discovery index, not a blanket corpus licence.** OER Commons assigns resource-level usage-rights labels and requires exact item terms to be checked. CC0/public-domain and CC BY items are the clearest candidates; hold CC BY-SA/GFDL for compatibility review; exclude NC/ND; hold “Read the Fine Print”, custom educational permissions, untagged items and catalogue metadata without a separate rights basis. Its collection policy includes educational resources with explicit educational reuse permissions, but those permissions do not automatically establish commercial AI-training rights. Its 2026 AI-use guidance expects disclosure and meaningful human review of AI-created resources; that is provenance information, not a training licence. The collection is dynamic and resources may be deaccessioned.
 
 Full audit: [OER Commons rights and corpus-suitability audit](dataset-oer-commons-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 Internet Archive / Open Library rights and corpus-suitability audit
+
+**HOLD as a general text-corpus source; CONDITIONAL only for individually identified public-domain or explicitly compatible openly licensed works whose rights and access conditions are independently verified.** Internet Archive expressly disclaims guarantees about copyright status and uploader-provided rights metadata; users must ensure lawful, non-infringing use. Many holdings are non-commercial only. Open Library lending is a time-limited reading service, not a corpus-reuse licence. Borrowed/controlled-lending books must not be treated as permission to copy, retain, redistribute or train. Catalogue metadata also needs a separate rights review. The current Internet Archive Terms page was reachable but not readable in this review, so it remains a follow-up verification item.
+
+Full audit: [Internet Archive and Open Library rights and corpus-suitability audit](dataset-internet-archive-open-library-rights-and-corpus-suitability-audit-2027-01-02.md).
