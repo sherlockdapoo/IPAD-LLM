@@ -3544,3 +3544,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated the existing scikit-learn audit, source register, dataset research index, Tier A prioritisation addendum and project diary. Source 453 remains HIGH-PRIORITY CONDITIONAL / HOLD; no approval, acquisition or processing.
 - No glossary text, patches, datasets or other corpus payloads were retrieved in this history check. No further page/source payload access, processing, tokenisation, split assignment, training, evaluation, paid service, provider contact, licence acceptance or merge occurred.
 - Exact final head and CI/Tests status will be recorded after the sequential documentation updates and post-push verification.
+
+
+## Verification of scikit-learn provenance batch — 2027-01-02
+
+- The documentation batch ending at commit `27d3c1d65c63d924149523edcc2364c3d14da4b0` was fetched back from GitHub and checked. The five changed paths were exactly the scikit-learn audit, dataset source register, dataset research index, Tier A prioritisation document and root memory diary; the full incremental compare from the pre-batch head contained only those five paths. All 224 PR paths remain under `docs/` or root `memory.txt`.
+- Exact-head PR workflow verification for `27d3c1d65c63d924149523edcc2364c3d14da4b0`: CI run `53309153194` completed successfully (Python 3.11, 3.12 and 3.13 quality/package-build jobs); Tests run `53309153182` completed successfully (Ubuntu and Windows on Python 3.11, 3.12 and 3.13). No local test run is claimed.
+- PR #14 remained OPEN and UNMERGED, on `phase-3/dataset-discovery-2026-12-31`, based on `main` at `18507ea19e5125c1e0ca87d403cd44864e35bd89`. No review submissions or inline review threads were present. No merge was performed or authorised.
+- This entry records verification of the preceding documentation head. Appending this verification entry creates a new diary-only commit and triggers fresh exact-head CI/Tests; those checks must be verified separately before final reporting.
