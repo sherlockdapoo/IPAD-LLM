@@ -1188,3 +1188,10 @@ Full audit: [Internet Archive and Open Library rights and corpus-suitability aud
 **HIGH-PRIORITY CONDITIONAL candidate for exact ACL-authored / ACL-licensed papers published in or after 2016 under CC BY 4.0; EXCLUDE pre-2016 ACL materials under CC BY-NC-SA 3.0 for the project's commercial-training-compatible policy; HOLD non-ACL venue papers, third-party components, supplementary files and metadata until their exact rights basis is established.** The ACL Anthology FAQ says its ACL-material policy applies CC BY-NC-SA 3.0 before 2016 and CC BY 4.0 from 2016 onward, but explicitly excludes third-party materials. The Anthology hosts non-ACL venues as well, and its submitter guidance says proceedings may be ingested without copyright-transfer forms on file; hosting and publication year therefore do not prove a uniform licence. Bulk BibTeX/XML exports provide access formats, not a blanket metadata/abstract licence.
 
 Full audit: [ACL Anthology rights and corpus-suitability audit](dataset-acl-anthology-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 CORE rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL discovery/metadata infrastructure; HOLD aggregated full text until the underlying work's exact licence, rights-holder authority and provider restrictions are verified.** CORE's 2023 dataset paper describes its data dumps as ODC-BY, but also states that CORE claims no rights in the aggregated content itself and that its rights relate to the sui generis database. The database licence does not grant copyright permission for the individual papers, theses, reports or abstracts. CORE's harvesting guidelines describe technical provider requirements, not a downstream licence. Current dataset documentation and API/service terms could not be inspected; historical descriptions must not be treated as current access entitlements.
+
+Full audit: [CORE rights and corpus-suitability audit](dataset-core-rights-and-corpus-suitability-audit-2027-01-02.md).
