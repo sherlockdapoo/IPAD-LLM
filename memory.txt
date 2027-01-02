@@ -3354,3 +3354,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated the detailed glossary audit, source register entry 451 and rights-triage entry 433 to replace the claim of a direct unresolved contradiction with this scoped page-level interpretation. The glossary remains HIGH-PRIORITY CONDITIONAL and acquisition/training HOLD pending exact page snapshot/provenance, third-party exclusions and legal review of LLM training/model-weight distribution. No glossary text or assets were acquired or sampled.
 - Official policy: https://developers.google.com/terms/site-policies (last updated 2025-08-06 UTC). Existing glossary footer record: 2026-12-11 UTC. Domain FAQ remains the default-policy source; its page-level exception clause is material.
 - Changes were fetched back from GitHub for verification. No source approval, data acquisition, processing, split assignment, training, code change, paid infrastructure or merge occurred.
+
+
+## Exact-head CI checkpoint after source-rights documentation updates — 2027-01-02
+
+- At exact head `40a19d14b4249b591a2c6c8ce258e62f8ff0147b`, all three quality/package-build jobs passed in both push run `53300211576` and PR-event run `53300215583` (6/6 combined).
+- The six-job test matrix was still running at the last poll: push Tests run `53300211545` had 2/6 passed (both completed jobs successful; four still running); PR Tests run `53300215558` had 2/6 passed (both completed jobs successful; four still running). No failed jobs had been reported. Do not call the test matrix passed until all six jobs in each run complete successfully.
+- The exact-head run links are `https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53300211576`, `https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53300211545`, `https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53300215583`, and `https://github.com/sherlockdapoo/IPAD-LLM/actions/runs/53300215558`.
+- These workflow runs validate the documentation-only commits on this head; no local tests were run. PR #14 remains open and unmerged. No merge authorised.
