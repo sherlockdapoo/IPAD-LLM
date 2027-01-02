@@ -2773,3 +2773,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Latest verified PR #14 head: `5e519a36b7c942d3bdc1db002e4918a8220bd596`; base/main `18507ea19e5125c1e0ca87d403cd44864e35bd89`; comparison 961 commits ahead, zero behind, 209 changed paths, all under `docs/**` or root `memory.txt`. PR #14 remains open and unmerged; no merge is authorised.
 - For exact head `5e519a36b7c942d3bdc1db002e4918a8220bd596`, PR CI run 53284409173 passed. Push Tests run 53284407237 and PR Tests run 53284409175 were in progress; push CI run 53284407277 was pending. Do not claim the complete check matrix passed.
 - Phase 3 research/workflow progress is now approximately 98%; this is not dataset acquisition, processing, legal approval, training or evaluation progress. All candidates remain unapproved for acquisition/training.
+
+
+## Glossary source prioritisation — 2027-01-02
+- Added `docs/dataset-research-prioritization-2027-01-02.md`, a research-only ranking of sources 445–456 into Tier A (versioned technical docs and Carpentries Glosario), Tier B (government/statistical and AI glossary sources requiring item-level rights checks), Tier C (NHS Data Model and Dictionary blocked pending legal review/possible consent) and Tier D (OECD 2008 glossary excluded from current training candidates).
+- Linked the prioritisation document from `docs/dataset-research.md`. This is not dataset approval or acquisition permission. All sources remain unapproved for acquisition/training; no download, processing, tokenisation, split assignment, licence acceptance or provider contact occurred.
+- Latest verified head before this synthesis: `5e519a36b7c942d3bdc1db002e4918a8220bd596`, with PR CI passed, push Tests and PR Tests in progress, push CI pending. The synthesis commit is a new head; poll its exact-head checks before reporting.
+- Re-fetch and verify the new prioritisation document, index link and memory entry. PR #14 remains open and unmerged; no merge is authorised.
