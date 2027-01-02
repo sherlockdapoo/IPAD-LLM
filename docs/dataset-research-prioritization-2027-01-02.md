@@ -143,3 +143,8 @@ NumPy `v2.6.0` resolves to commit `58ae584403051dcd2056843dab10787c4647df74` (20
 ## scikit-learn source-453 release-tag pin — 2027-01-02
 
 Pinned 1.9.1 to commit `866c0f51e7560ef0303cbcc5f159df5382ea9e3f` and 1.10.0 to `6bc0bbcca5e0d30fec68ec4be8363e5a1a787516`. The glossary source blobs differ between releases, while both share the same COPYING blob; 1.10.0 matches current main. Keep 1.9.1 (Python >=3.11) and 1.10.0 (Python >=3.12) as separate source snapshots. This pins release provenance, not item-level contributor history or LLM training rights. Candidate remains conditional/hold.
+
+
+## Python source-449 release-tag pin — 2027-01-02
+
+Pinned CPython 3.11.18, 3.12.16 and 3.13.18 to exact commits and `Doc/glossary.rst` / `Doc/license.rst` blobs. The glossary blobs differ across all three releases; 3.13 also has distinct copyright/root licence blobs. Keep the snapshots separate, retain code examples as a distinct Zero-Clause BSD component, and continue legal review of PSF License Version 2 for LLM training/model weights. Candidate remains conditional/hold; only Git metadata was inspected in this pinning step.
