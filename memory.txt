@@ -3249,3 +3249,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - The register separates CONDITIONAL, HOLD, EXCLUDE and NOT APPROVED. It also records the EEBO F ∩ R ∩ P gate, the manual confirmation flag limitation, and the prohibition on running --download until release eligibility is implemented and separately approved.
 - For superseded diary head `01141b509eaa2962c3949dcebabe3adac2ba0b4d`: push CI run `53297272097` passed 3/3; push Tests run `53297272065` passed all three Ubuntu jobs, Windows Python 3.12 was cancelled, and Windows Python 3.11/3.13 remained in progress at last poll. PR CI run `53297276746` passed 3/3; PR Tests run `53297276744` passed all three Ubuntu jobs, Windows Python 3.11/3.13 were cancelled, and Windows Python 3.12 remained in progress. These results do not validate the later source-gate register commits.
 - Documentation-only; no local tests run. Poll fresh exact-head push and PR workflows after this diary update. PR #14 remains open/unmerged; no merge authorised.
+
+
+## Phase 3 source-gate backlog expansion — 2027-01-02
+
+- Expanded `docs/phase-3-pre-acquisition-source-gate-register-2027-01-02.md` with the remaining wider discovery leads: Go, Rust, PostgreSQL, legislation.gov.uk, EUR-Lex, Wikipedia/Wikibooks/MDN, Common Crawl, arXiv full-text bulk, and explicit exclusions for MIT OpenCourseWare/OpenLearn/Khan Academy/CK-12. These are recorded as unpinned research leads, conditional/hold/exclude, not exact acquisition approvals.
+- Register update commit: `847c00a909a87141116daaff213759998b1bc694`. No source-specific approval, download, provider contact or processing was performed.
+- For superseded diary head `272e8224c821bb7c8f9f04a78e5dae13337f80a7`: push CI run `53297448134` passed 3/3; push Tests run `53297448092` was cancelled across all six matrix jobs when superseded; PR CI run `53297453480` passed 3/3; PR Tests run `53297453505` had five jobs cancelled and Windows Python 3.13 still in progress at last poll. These checks do not validate the later register expansion.
+- Documentation-only; no local tests run. Poll fresh exact-head push and PR workflows after this diary update. PR #14 remains open/unmerged; no merge authorised.
