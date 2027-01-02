@@ -417,3 +417,6 @@
 
 
 | 440 | Official Hugging Face Datasets Documentation — dataset schemas, loading, transformations, caching, streaming, Arrow and reproducible dataset engineering | HIGH-PRIORITY CONDITIONAL; pin immutable release/source revision, verify page-level provenance and obtain legal review of commercial LLM-training/model-weight scope | Official repository publishes Apache License 2.0 and contains documentation under docs/source. Preserve licence/NOTICE and modification notices; repository licence does not clear third-party embedded content or Hub-hosted datasets. Exclude dataset payloads, user content, code/notebooks/tutorials/media and external material unless separately cleared. |
+
+
+| 441 | Python Packaging User Guide — Python distribution packaging, build metadata, dependency declarations and publishing workflows | CONDITIONAL / HOLD; CC BY-SA 3.0 ShareAlike implications for corpus and model/checkpoint distribution require legal review | Official PyPA repository README states CC BY-SA 3.0. Pin immutable revision, preserve attribution/change notices, and exclude third-party quotations, linked standards, code/configuration examples, package metadata and external assets unless separately cleared. |
