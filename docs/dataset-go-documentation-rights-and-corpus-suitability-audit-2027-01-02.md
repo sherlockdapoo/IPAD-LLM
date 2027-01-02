@@ -48,3 +48,14 @@ No pages were enumerated, downloaded, sampled, extracted or retained. No licence
 - Contributor guidance: https://go.dev/doc/contribute
 
 Preliminary source screening only; not legal advice or final rights clearance.
+
+
+## Official website licence clarification recheck — 2027-01-02
+
+The current official Go copyright page makes the website-level distinction explicit: except where otherwise noted, Go site contents are licensed CC BY 4.0, while code is licensed under a BSD licence. This is more precise than relying only on the Go source repository's root BSD-style licence. It supports a potential CC BY 4.0 basis for Go-authored explanatory website prose, but the phrase "except as noted" and the separate code rule still require page/element-level checks. It does not automatically clear the Gopher image, diagrams, embedded third-party material, linked package documentation or external standards.
+
+For any future subset, retain two separate provenance paths: (1) the rendered go.dev page and its site-level CC BY 4.0 notice; and (2) the exact source file/revision and any file-level notice. Do not treat a source-repository commit alone as a snapshot of the generated website. Exclude code and the Gopher image unless their separate licence and attribution requirements are deliberately handled.
+
+**Disposition unchanged: HIGH-PRIORITY CONDITIONAL / acquisition and training HOLD.** No pages, source files, examples or assets were downloaded or sampled.
+
+Official reference: https://go.dev/copyright (current page states CC BY 4.0 for site contents except as noted and BSD for code).
