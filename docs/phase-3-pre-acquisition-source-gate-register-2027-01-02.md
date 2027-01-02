@@ -97,3 +97,12 @@ See [Go, Rust and PostgreSQL documentation source audit](dataset-go-rust-postgre
 | EUR-Lex (462) | Legal documents generally reusable commercially/non-commercially under Decision 2011/833/EU unless special conditions; editorial content/summaries/consolidated texts CC BY 4.0; metadata CC0; IAS and third-party material have separate restrictions. | CONDITIONAL | Pin exact CELEX/ELI acts, Official Journal versions, languages, corrigenda and consolidation dates; exclude special-condition and third-party content; legal review. |
 
 See [UK legislation and EUR-Lex rights audit](dataset-uk-legislation-eurlex-rights-and-corpus-suitability-audit-2027-01-02.md). No legal records or bulk files were retrieved; neither source is approved.
+
+
+## EEBO-TCP metadata inspection update — 2027-01-02
+
+**Status remains HOLD / not approved.** Project-owner approval was received for read-only metadata inspection only. The current official TCP FAQ links the current EEBOdat all-received file, DTD 4.0 and released-only MARC file, but the exact linked files were inaccessible through the available reader. The historical official GitHub mirror contains DTD 3.0 and an older EEBOdat snapshot, not the exact current files.
+
+Observed in the historical DTD 3.0: `D` is a proofing disposition, `DDAT` is delivery to ETS, and `ODAT` is the online-availability date. Historical sample records demonstrate that delivery/proofing fields may exist without an online date, and some records lack production fields entirely. The current `TCP.csv` index is a broad 2015 list with a `Status` field (sampled value `Free`) but no dedicated released/pipeline field; it is not the official released-only MARC manifest.
+
+**Remaining release-evidence blockers:** current `mdata4.dtd`, current `eebodat.allreceived.sgm`, current `eebo_MARC.mtxt`, and the released-title XML body have not been obtained. The F ∩ R ∩ P design remains unchanged; do not map historical DTD 3.0 fields onto the current schema, do not infer release from `D` or `DDAT`, and do not run acquisition. No corpus text, page images, dataset samples, or bulk data were retrieved. See `docs/eebo-tcp-release-manifest-reconciliation-design-2027-01-02.md` for exact source identities and findings.
