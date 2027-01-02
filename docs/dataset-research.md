@@ -1382,3 +1382,10 @@ Full audit: [scikit-learn Glossary rights and corpus-suitability audit](dataset-
 **HIGH-PRIORITY CONDITIONAL candidate for English numerical-computing and array-programming terminology; HOLD acquisition/training pending exact-version pinning, third-party-content review and legal confirmation of model-training scope.** The official glossary defines ndarray/array-like, shape, axes, broadcasting, indexing, strides, contiguous memory, views/copies, dtypes, casting, byte order, ufuncs and vectorization. NumPy states its source code and documentation are licensed under BSD 3-Clause, permitting modification and redistribution subject to notices, conditions, disclaimer and non-endorsement. Pin exact 1.26 and 2.x versions; preserve framework/version context and exclude third-party linked content, branding and separately licensed material.
 
 Full audit: [NumPy Glossary rights and corpus-suitability audit](dataset-numpy-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 JAX Glossary rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for English numerical-computing, automatic-differentiation and ML-systems terminology; HOLD acquisition/training pending exact-revision pinning, file-level provenance and legal review.** The official glossary defines arrays/devices, CPU/GPU/TPU, functional and pure functions, JIT, jaxpr, primitives, pytrees, transformations, tracers, JVP/VJP, SPMD and XLA. Its source file is in the `jax-ml/jax` repository under Apache License 2.0; the docs configuration also carries an Apache 2.0 header. Pin an exact commit, preserve notices and scope, and exclude linked XLA/OpenXLA material, third-party packages and branding.
+
+Full audit: [JAX Glossary rights and corpus-suitability audit](dataset-jax-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
