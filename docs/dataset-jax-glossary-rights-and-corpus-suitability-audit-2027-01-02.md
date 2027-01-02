@@ -66,3 +66,24 @@ No repository clone, source-file retrieval, API call, bulk download, sample rete
 ## Research conclusion
 
 The official JAX Glossary is a **HIGH-PRIORITY CONDITIONAL** candidate for numerical-computing and ML-systems terminology. The documentation source is in a repository licensed under Apache 2.0, which permits derivative works and distribution subject to notice and attribution requirements. The glossary is concise, framework-specific and continuously updated; pin an exact revision and exclude linked third-party material and branding. Legal review remains necessary for model training and model-weight implications. No source is approved for acquisition or training.
+
+
+## Source revision and provenance recheck — 2027-01-02
+
+A read-only GitHub inspection identified candidate commit **`ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c`**. At that commit:
+
+- `docs/glossary.rst` has blob SHA **`0c36792ad1461f4824d0fe358cf12917ea8727a4`**. The same blob SHA was returned when the file was fetched from `main` during this review, so the inspected source content matched the floating branch at that time.
+- Root `LICENSE` has blob SHA **`d645695673349e3947e8e5ae42332d0ac3164cd7`** and contains Apache License 2.0.
+- `docs/conf.py` has blob SHA **`e9894072cb91a56560c2104d5260335c3a47ab67`** and carries an explicit Apache License 2.0 header.
+- `README.md` has blob SHA **`bac7ffa43b5916a4df3960bc884d90083f3ba6fd`** and expressly describes JAX as a research project, not an official Google product. Do not imply Google endorsement or use branding for endorsement.
+- A root `NOTICE` path lookup returned 404. This does not rule out nested or alternate attribution notices; the applicable repository tree and any NOTICE material still require inspection before redistribution.
+
+The glossary source itself begins with the Sphinx glossary directive and term definitions; no explicit Apache header appears at the start of that file. The repository licence and documentation configuration provide the reviewed baseline, but retain the exact source path and check any file-level or contributor notices before any future use. The source file was retrieved read-only through GitHub to verify its blob identity and structure; it was not cloned, saved locally, transformed into a dataset or tokenised.
+
+This pins a reproducible candidate source file but does not clear the linked OpenXLA/XLA documentation, papers, external guides or third-party libraries. Those remain outside the glossary boundary. The candidate remains **HIGH-PRIORITY CONDITIONAL**; Apache 2.0's permissions and conditions do not resolve LLM training or model-weight distribution. No acquisition or training approval is implied.
+
+Pinned references:
+- [JAX glossary source at inspected commit](https://github.com/jax-ml/jax/blob/ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c/docs/glossary.rst)
+- [JAX LICENSE at inspected commit](https://github.com/jax-ml/jax/blob/ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c/LICENSE)
+- [JAX documentation configuration at inspected commit](https://github.com/jax-ml/jax/blob/ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c/docs/conf.py)
+- [JAX README at inspected commit](https://github.com/jax-ml/jax/blob/ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c/README.md)
