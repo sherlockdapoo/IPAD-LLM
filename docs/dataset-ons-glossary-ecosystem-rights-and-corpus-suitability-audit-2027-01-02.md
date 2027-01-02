@@ -69,3 +69,19 @@ No ONS glossary enumeration, search interaction, API call, export, download, sam
 ## Research conclusion
 
 The ONS glossary ecosystem is a **HIGH-PRIORITY CONDITIONAL** candidate for English official-statistics terminology. ONS's current terms say most site content is Crown copyright published under OGL, and OGL 3.0 permits commercial reuse and adaptation of information expressly covered by the licence. The source is distributed across publications and methodology pages, so each glossary component needs page-level OGL, authorship and provenance checks. Third-party assets/content, personal data, external links and contrary notices must be excluded. Legal review is still required for training transformations and model-weight distribution. No source is approved for acquisition or training.
+
+
+## 2027-01-02 ONS glossary architecture and CMS-transition recheck
+
+The current ONS Service Manual provides a more specific description of where definitions live:
+
+- Bulletin guidance says a bulletin glossary should contain three to six relevant terms, with each definition up to 50 words. This is a short, publication-contextualised layer rather than a comprehensive terminology database.
+- Methodology guidance explicitly lists glossaries (concepts and definitions) as a methodology page type. It says a glossary page is a collection of topic-specific definitions that can be linked from bulletins and articles to avoid repetition.
+- New supporting methodology articles and quality/methods guides use a central ONS glossary in the Wagtail CMS, with definitions reused across publications. The guidance distinguishes older Florence-CMS content, where definitions must still be supplied within each publication, from the new centralised approach.
+- The transformation programme is ongoing: new methodology publications have used the new content types since the end of April 2026, while transformed existing methodology publications are planned for publication in Wagtail during 2027. Older and newer publication structures will therefore coexist during migration.
+
+This changes the future discovery boundary: treat central glossary entries and legacy page-embedded definitions as potentially duplicated representations, not independent examples. Preserve central term identity/key, source page, topic, definition revision, publication version and whether a definition is centrally sourced or locally supplied. Do not count repeated reuse of one central definition across several pages as independent unique definitions. The public guidance does not identify a standalone, versioned public export/API for the Wagtail glossary, so its inventory, schema, revision history and item-level attribution remain unverified.
+
+The current ONS Terms and Conditions page still reports 8 May 2026 as its last update and says most ONS content is under OGL, with exemptions for specified third-party material. No glossary page, central glossary entry, export, API or data payload was accessed in this recheck.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD pending exact page/entry OGL applicability, central-versus-legacy lineage, source attribution, third-party exclusions and legal review. No source approved or acquired.
