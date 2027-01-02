@@ -69,3 +69,21 @@ No glossary extraction, API call, bulk download, file download, sample retention
 ## Research conclusion
 
 The official Python documentation glossary is a **HIGH-PRIORITY CONDITIONAL** candidate for English programming-language and software-engineering terminology. The documentation is expressly licensed under PSF License Version 2, which permits reproduction, derivative works and distribution worldwide subject to retaining notices and summarising changes; code examples also have a Zero-Clause BSD licence. Version-specific definitions and any third-party material must be separated. Legal review remains necessary for LLM training and model-weight distribution. No source is approved for acquisition or training.
+
+
+## Version and licence recheck — 2027-01-02
+
+The official versioned documentation endpoints were re-opened on 2027-01-02. The current documentation builds identify themselves as Python **3.11.18**, **3.12.16** and **3.13.18**. Their copyright pages each state that the documentation is licensed under the Python Software Foundation License Version 2 and that examples, recipes and other code are additionally licensed under the Zero Clause BSD License. The versioned pages report last-updated dates of 26 October 2026 (3.11), 9 December 2026 (3.12) and 10 December 2026 (3.13).
+
+The 3.11.18 licence page publishes the exact version-specific PSF agreement. Its grant is non-exclusive, royalty-free and worldwide, and expressly lists reproduction, analysis, testing, public performance/display, derivative works, distribution and other use, subject to retaining the PSF agreement and copyright notice. Where a derivative work based on or incorporating Python 3.11.18 is made available to others, the agreement requires a brief summary of changes made to that Python version. The 3.12.16 and 3.13.18 licence pages display the same core PSF License Version 2 grant and the same change-summary condition. These provisions are relevant to the glossary as associated documentation, but they do not expressly resolve LLM training or model-weight status; legal review remains required.
+
+A direct version comparison confirms that glossary content must remain version-qualified. For example, the 3.11.18 and 3.12.16 glossaries describe “asynchronous generator” as a function that returns an asynchronous generator iterator and note that the term can refer to either function or iterator depending on context. The 3.13.18 glossary uses “asynchronous generator” as an umbrella term and provides a separate “asynchronous generator function” entry. Wording and cross-reference structure also differ. This is a concrete reason not to flatten or deduplicate entries across Python releases.
+
+**Operational consequence:** for any later approved corpus, pin the exact patch-level documentation build as well as the major/minor documentation path; preserve the term, version, canonical page URL, retrieval timestamp, definition, related links and code/prose classification. Treat prose and code examples as separately licensed components. Do not ingest external PEPs or linked package documentation merely because glossary entries link to them.
+
+The source remains **HIGH-PRIORITY CONDITIONAL**. This recheck does not approve acquisition, extraction, processing, tokenisation, split assignment or training. No glossary file or corpus content was downloaded, copied or processed.
+
+Official versioned evidence:
+- [Python 3.11.18 glossary](https://docs.python.org/3.11/glossary.html), [copyright](https://docs.python.org/3.11/copyright.html) and [licence](https://docs.python.org/3.11/license.html).
+- [Python 3.12.16 glossary](https://docs.python.org/3.12/glossary.html), [copyright](https://docs.python.org/3.12/copyright.html) and [licence](https://docs.python.org/3.12/license.html).
+- [Python 3.13.18 glossary](https://docs.python.org/3.13/glossary.html), [copyright](https://docs.python.org/3.13/copyright.html) and [licence](https://docs.python.org/3.13/license.html).
