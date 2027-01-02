@@ -2110,3 +2110,9 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - The new crosswalk explicitly separates existing tooling from real-data execution and defines Phase 3 exit gates: exact source approval, rights/provenance, immutable release/file manifest, acquisition/integrity, deterministic parsing, privacy/safety/quality/deduplication, local resource measurement, tokenizer token accounting and protected split manifests.
 - No accounts, APIs, downloads, samples, provider contacts, permissions, licence acceptance, agreements, paid infrastructure, processing, split assignments, training or model/tokenizer/application/infrastructure changes.
 - Pre-update PR #14 was open/unmerged, base `main` SHA `18507ea19e5125c1e0ca87d403cd44864e35bd89`, head `ae2274965348632799ad239935c01a926ea511eb`, 674 commits ahead, zero behind, 153 docs/memory-only changed paths. Push/PR CI had passed all Python 3.11–3.13 jobs; Push/PR Tests were in progress. New crosswalk/reconciliation commits supersede that head; poll exact-head checks. New crosswalk commit: `cd1a2b1e806dd34c96af9d04ba10e01214906a6d`. Four existing documents updated sequentially; fetch all updated docs and root `memory.txt` back from GitHub and verify. Documentation-only; no local tests run. PR #14 remains open/unmerged; no merge authorised.
+
+
+## GBIF licence-version precision correction — 2027-01-01
+- Corrected the GBIF rights audit table to avoid assuming CC BY 4.0 or CC BY-NC 4.0 where GBIF's network-level terms describe the licence families without fixing a version for every dataset. The audit now requires the exact version in each dataset's metadata.
+- Verified the corrected audit file was fetched back from the PR branch. No source decision or acquisition scope changed; GBIF remains CONDITIONAL for exact CC0/CC BY datasets and CC BY-NC remains excluded under current project policy.
+- Documentation-only correction; no tests run locally. PR #14 remains open/unmerged; no merge authorised.
