@@ -65,3 +65,22 @@ No repository clone, source-file retrieval, API call, bulk download, sample rete
 ## Research conclusion
 
 The Hugging Face Transformers Glossary is a **HIGH-PRIORITY CONDITIONAL** candidate for English ML/LLM engineering terminology. Its source is within a repository licensed under Apache 2.0, which permits derivative works and distribution subject to notice and attribution requirements. The glossary's continuous updates, code examples, video embeds and third-party links require a pinned revision and narrow text-only boundary. Legal review remains necessary for model training and model-weight implications. No source is approved for acquisition or training.
+
+
+## Source revision and file-level licence recheck — 2027-01-02
+
+A read-only GitHub API inspection was used to verify the source file's own licence header and an immutable repository revision. The inspected candidate commit is **`bca8e2bce57fcb10b418a54c37b8585d35449c16`** (commit dated 2026-12-31; message concerns serving stop-sequence handling). At that commit:
+
+- `docs/source/en/glossary.md` has Git blob SHA **`ac893e3fbfb472e2f6f60f7150c6dcf6565337c2`** and begins with a file-level copyright notice for 2020 The Hugging Face Team and an explicit Apache License 2.0 header.
+- Root `LICENSE` has Git blob SHA **`68b7d66c97d66c58de883ed0c451af2b3183e6f3`** and contains Apache License 2.0.
+- The same glossary blob SHA was returned when the file was fetched from `main` during this review, so the inspected source file content matched the pinned commit at that time. This pins the file content, not a promise that the floating branch will remain unchanged.
+- A root `NOTICE` path lookup returned 404. This only establishes that no root file at that exact path was available; it is not a claim that no nested or other attribution notices exist. A future approved redistribution review must inspect the relevant repository tree and preserve any applicable NOTICE material.
+
+The raw glossary source includes doc-builder-specific syntax, a YouTube embed component and code examples. A future text-only candidate must explicitly exclude embedded media, navigation/build syntax, code blocks unless separately reviewed, and linked third-party resources. The source file was retrieved read-only through GitHub for header/blob verification; it was not cloned, written to local storage, transformed into a dataset or tokenised.
+
+This improves provenance reproducibility but does not change the disposition: **HIGH-PRIORITY CONDITIONAL**; acquisition/training remain on HOLD pending contributor/third-party checks and legal review of LLM training and model-weight distribution. No source approval or processing is implied.
+
+Pinned references:
+- [Glossary source at the inspected commit](https://github.com/huggingface/transformers/blob/bca8e2bce57fcb10b418a54c37b8585d35449c16/docs/source/en/glossary.md)
+- [Repository LICENSE at the inspected commit](https://github.com/huggingface/transformers/blob/bca8e2bce57fcb10b418a54c37b8585d35449c16/LICENSE)
+- [Apache License 2.0 text](https://www.apache.org/licenses/LICENSE-2.0)
