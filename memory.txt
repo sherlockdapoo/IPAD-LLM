@@ -3535,3 +3535,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Retrieval transparency: the Carpentries metadata Contents-API request unexpectedly returned glossary payload body (recorded in its audit); no local copy or processing occurred and further access stopped. The scikit-learn glossary source file had previously been read-only retrieved for blob/provenance verification. In this batch the published scikit-learn glossary HTML was opened for version identity and returned with body content; it was not saved, extracted, sampled, transformed or tokenised. No further payload access was performed.
 - Updated existing documentation rather than creating duplicates: scikit-learn audit, dataset source register (correcting retrieval-status statements for sources 453 and 456), dataset research index, prioritisation addendum and this diary. No application/model/tokenizer/infrastructure changes; no datasets acquired, processed or split; no training/evaluation, paid services, provider contact, licence acceptance or merge.
 - Exact final commit SHA and post-push CI/Test results will be recorded after all file updates and exact-head verification.
+
+
+## scikit-learn glossary contributor-history metadata check — 2027-01-02
+
+- Queried GitHub's path-scoped commit history for `scikit-learn/scikit-learn/doc/glossary.rst` at exact tags 1.10.0 and 1.9.1. The API returned 99 records / 53 distinct commit-author display names at 1.10.0 and 96 records / 51 names at 1.9.1; both returned histories extend to 2018-01-02.
+- Inspected commit message subjects, bodies and trailers across the returned histories. No explicit Claude, Copilot, OpenAI, ChatGPT, Gemini, Anthropic, GPT, Cursor, Codeium or Cody co-author/tool/vendor markers were present. This is limited commit metadata only; it does not prove no AI assistance, identify every rights holder, or establish originality/ownership of every definition.
+- Updated the existing scikit-learn audit, source register, dataset research index, Tier A prioritisation addendum and project diary. Source 453 remains HIGH-PRIORITY CONDITIONAL / HOLD; no approval, acquisition or processing.
+- No glossary text, patches, datasets or other corpus payloads were retrieved in this history check. No further page/source payload access, processing, tokenisation, split assignment, training, evaluation, paid service, provider contact, licence acceptance or merge occurred.
+- Exact final head and CI/Tests status will be recorded after the sequential documentation updates and post-push verification.
