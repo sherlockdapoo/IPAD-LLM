@@ -92,3 +92,17 @@ Additional official evidence:
 - [1.10.0 About/copyright page](https://scikit-learn.org/1.10/about.html) — INRIA employment-based copyright and community contributors.
 - [scikit-learn authorship notice update](https://blog.scikit-learn.org/updates/authorship-info/) — explanation of standardised developer attribution.
 - [scikit-learn COPYING](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING) and [pyproject.toml](https://github.com/scikit-learn/scikit-learn/blob/main/pyproject.toml).
+
+
+## 2027-01-02 scikit-learn release-tag and glossary-source pin
+
+Read-only Git reference and tree inspection now resolves the versioned tags:
+
+- **1.9.1** tag object `f0668270731746c1b4517f0e9e2cd5b8c2ba3784`, commit `866c0f51e7560ef0303cbcc5f159df5382ea9e3f`, dated 2026-09-10T05:14:20Z.
+- **1.10.0** tag object `9b47141cead04005d3454bb7e6ccf04bcdd6d50b`, commit `6bc0bbcca5e0d30fec68ec4be8363e5a1a787516`, dated 2026-12-09T15:26:28Z.
+
+At 1.9.1, `doc/glossary.rst` is blob `718428a94d3af0b1e1946f3f6790888a3de3cb51` (96,868 bytes), `COPYING` is `3d7ee432c15b685eaa654b6abe8f8e3ea8126a8d`, and `pyproject.toml` is `741b76f330584973b5822fe048d01a88a6f83a99`.
+
+At 1.10.0, `doc/glossary.rst` is blob `898ff2df8e1d53b7c3c14f46356a768461f129cf` (97,234 bytes), `COPYING` is the same blob `3d7ee432c15b685eaa654b6abe8f8e3ea8126a8d`, and `pyproject.toml` is `bae7922602206a355f5acef12d569157a268e2f2`. The 1.10.0 glossary blob matches the previously inspected current-main glossary blob; the 1.9.1 glossary is a distinct snapshot. This confirms the need to keep the two releases version-separated rather than merge their definitions.
+
+This pins exact release source files and licence-file identity, but does not complete the contributor-history or page/section-level third-party provenance review. The repository's COPYING file is identical across both releases; no new legal conclusion is made about commercial LLM training or model-weight distribution. Only Git ref/commit/tree metadata was inspected in this step; no glossary or licence file content was retrieved. The candidate remains HIGH-PRIORITY CONDITIONAL / HOLD.
