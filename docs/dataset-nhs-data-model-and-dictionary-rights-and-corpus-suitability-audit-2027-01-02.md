@@ -67,3 +67,14 @@ No dictionary record was opened or retrieved; no Terminology Server access, acco
 ## Research conclusion
 
 The NHS Data Model and Dictionary is a **HIGH-PRIORITY CONDITIONAL discovery candidate** for structured healthcare information terminology, but it is not cleared for training. The NHS terms specifically permit copying/reuse of Information Standards while prohibiting adaptation, amendment or decompilation without prior consent; the Terminology Server also requires acceptance of its agreement for access. Separate terminology resources have independent licences. Do not acquire or train on this material until legal review resolves these restrictions and any required consent is separately authorised. No source is approved for acquisition or training.
+
+
+## 2027-01-02 NHS Information Standard / Terminology Server licence-boundary recheck
+
+The current NHS England Terminology Server Content Licences Agreement was reopened. It identifies itself as version 2.0, published 1 February 2023, and last edited 3 June 2025. It expressly lists the NHS Data Model and Dictionary under OGL for both authenticated and non-authenticated access. However, non-authenticated access is limited to public content and still requires the user to agree to be legally bound by the agreement every time they access the server. No access occurred and no agreement was accepted.
+
+The current NHS Data Dictionary Terms and Conditions separately state that NHS England content is generally under OGL but explicitly exclude Information Standards from OGL. They permit copying and reuse of Information Standards, including commercially, while prohibiting adaptation, amendment or decompilation without prior consent. The terms also state that they take precedence in case of conflict. The TRUD OGL licence page independently says an open TRUD account is required to use content released under that licence.
+
+These pages do not resolve whether every NHS Data Model and Dictionary component offered through the Terminology Server is treated as an OGL-licensed item, an Information Standard subject to the no-adaptation restriction, or a mixture whose exact release/item classification controls. Do not assume the Terminology Server's OGL table entry removes the separate Information Standards restriction, and do not assume the website restriction automatically governs every separately licensed TRUD release. The precise scope and precedence require legal clarification against the exact item/release and its applicable terms.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL discovery lead; HOLD acquisition and training. No Terminology Server or TRUD account, access, release enumeration, content retrieval, terms acceptance, contact or permission request occurred. Do not access either service until separately authorised after legal review.
