@@ -1564,3 +1564,8 @@ JAX current `main` at this check is `ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c` (
 ## 2027-01-02 NumPy 2.6.0 glossary source pin
 
 The annotated `v2.6.0` tag object `45bb8e9c7e0683ac0664b42b226f689145e2086f` resolves to commit `58ae584403051dcd2056843dab10787c4647df74` (2026-12-28T17:32:03Z). At that release, `doc/source/glossary.rst` is blob `5d3fa78e6fcd6da56e16b31a1fbafea46c609630` (18,888 bytes), `doc/source/license.rst` is `087753cc31f6d6bb327a00a9e64a640cca107988`, and root `LICENSE.txt` is `25784aa10df37635b7f6a1f87781b767dabcff4d`. These glossary/licence blobs match current main at the time of review; `pyproject.toml` differs. The release tag carries a PGP signature block, not cryptographically verified. This pins source files but not a rendered 2.6.0 documentation build. See [NumPy glossary audit](dataset-numpy-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 scikit-learn release-tag glossary pins
+
+Official tags now resolve as follows: 1.9.1 commit `866c0f51e7560ef0303cbcc5f159df5382ea9e3f` (2026-09-10), glossary blob `718428a94d3af0b1e1946f3f6790888a3de3cb51`; 1.10.0 commit `6bc0bbcca5e0d30fec68ec4be8363e5a1a787516` (2026-12-09), glossary blob `898ff2df8e1d53b7c3c14f46356a768461f129cf`. Both releases share COPYING blob `3d7ee432c15b685eaa654b6abe8f8e3ea8126a8d`; their pyproject metadata remains version-specific. The 1.10.0 glossary matches current main; 1.9.1 is a separate snapshot. No glossary content was retrieved. See [scikit-learn glossary audit](dataset-scikit-learn-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
