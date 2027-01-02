@@ -396,3 +396,6 @@
 
 
 | 433 | Google Machine Learning Glossary — machine learning, deep learning, LLM, NLP, evaluation, fairness and agentic-system terminology | HIGH-PRIORITY CONDITIONAL; resolve CC BY 3.0 vs CC BY 4.0 discrepancy and clear third-party components before acquisition | Current glossary footer says page content is CC BY 4.0 and code samples Apache 2.0; Google ML Education Help FAQ says the Machine Learning domain is CC BY 3.0. Resolve discrepancy. Exclude images/media, external links, branding and code unless separately cleared; preserve attribution and version. |
+
+
+| 434 | NIST “The Language of Trustworthy AI” Glossary — trustworthy/responsible AI, risk, assurance and interdisciplinary terminology | HIGH-PRIORITY CONDITIONAL; wait for final release and verify item-level provenance/rights before acquisition | Beta spreadsheet; 2023 methodology report describes 511 terms, 218 multi-definition terms and 379 citations. NIST general web policy permits reuse of unmarked NIST information, but report has mixed authorship and definitions draw from ISO/IEEE/ANSI standards, journals, books, arXiv, journalism and other glossaries. Preserve each definition's source lineage; exclude third-party items without clearance. No spreadsheet access/download. |
