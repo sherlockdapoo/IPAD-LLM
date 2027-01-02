@@ -1037,3 +1037,10 @@ Full audit: [GBIF biodiversity data rights audit](dataset-global-biodiversity-in
 ## 2027-01-01 Phase 3 readiness and priority crosswalk
 
 Added [Phase 3 readiness and candidate-priority crosswalk](phase-3-readiness-and-priority-crosswalk-2027-01-01.md) to reconcile the Tatoeba bounded engineering-pilot ranking with the EEBO-TCP long-form historical-English ranking. It records existing merged acquisition/token-audit tooling, the current zero-approved/zero-acquired/zero-processed state, and the evidence gates required to exit Phase 3. Neither priority track is approved for acquisition.
+
+
+## 2027-01-02 Defra research publications and evidence rights audit
+
+**CONDITIONAL — exact Defra-group-funded research outputs with verified OGL v3.0 or CC BY, plus individually verified Crown/OGL GOV.UK material.** Defra's 2024 open-access policy covers peer-reviewed articles, conference papers and final R&D reports funded by Defra group. OGL is the default for Civil Service authors; CC BY is the default for non-Civil-Service Defra-group authors. CC BY-ND may be permitted exceptionally; policy exemptions also exist for commercial, IP, confidentiality, security, legal and ethical reasons. The policy expressly excludes datasets, books/chapters, images, audio/video, websites and software from its own scope. Funding, repository presence or open access alone is not sufficient; verify the exact file/version, licence, third-party components, privacy and rights chain. The Defra publication-URN catalogue is OGL metadata only, with a 2018 revision date; it is not a current full-text inventory. Request-log data are not proposed dialogue-training material.
+
+Full audit: [Defra research publications and evidence rights audit](dataset-uk-defra-research-publications-rights-audit-2027-01-02.md).
