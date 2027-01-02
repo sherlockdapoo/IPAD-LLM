@@ -1422,3 +1422,10 @@ Full audit: [Hugging Face Datasets Documentation rights and corpus-suitability a
 **CONDITIONAL / HOLD under the current commercial-capable training policy.** The official PyPA repository README expressly licenses the guide under CC BY-SA 3.0. It is highly relevant to Python packaging, build metadata, distribution formats, dependencies and reproducible environments, but ShareAlike implications for a derived corpus and resulting model/checkpoints require legal review. Pin an immutable revision; preserve attribution and change notices; exclude third-party quotations, linked standards, code/configuration examples, package metadata and external assets unless independently cleared.
 
 Full audit: [Python Packaging User Guide rights and corpus-suitability audit](dataset-python-packaging-user-guide-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 Go and Rust official documentation rights/corpus-suitability audits
+
+**Sources 460–461 — HIGH-PRIORITY CONDITIONAL candidates, both on HOLD pending file-level provenance and legal review of commercial LLM-training/model-weight scope.** The Go project identifies a BSD-style licence for project source files unless otherwise noted; separately licensed artwork and third-party inclusions must be excluded. The Rust Book repository's COPYRIGHT file identifies Apache 2.0 or MIT at the user's option, with contributor-retained copyright and per-file notices. Pin stable revisions, preserve required notices, and exclude code, diagrams, logos, translations, external resources and community content unless independently cleared.
+
+Full audits: [Go documentation](dataset-go-documentation-rights-and-corpus-suitability-audit-2027-01-02.md); [Rust Book](dataset-rust-book-rights-and-corpus-suitability-audit-2027-01-02.md).
