@@ -1249,3 +1249,10 @@ Full audit: [USGS Water Science School rights and corpus-suitability audit](data
 **HIGH-PRIORITY CONDITIONAL discovery source for stable English NWS-authored educational prose.** The NWS disclaimer states that NWS web information is public domain unless specifically noted, but imposes attribution, non-endorsement and no-misrepresentation conditions and says third-party information/imagery remain subject to provider rights. Restrict any future candidate to static educational explanations; exclude forecasts, warnings, live observations, third-party links/media and content with unclear provenance. International rights and page-level exclusions remain to be reviewed.
 
 Full audit: [NWS Education / JetStream rights and corpus-suitability audit](dataset-nws-education-and-jetstream-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 EPA Terminology Services and EPA Enterprise Vocabulary rights audit
+
+**CONDITIONAL discovery source for a narrow English environmental/scientific terminology supplement; HOLD acquisition and training pending record-level rights checks and legal review.** EPA's specific Terms of Use states that Terminology Services and the EPA Enterprise Vocabulary are U.S. Government works in the public domain within the United States, that most terms have no copyright restrictions, and that any restrictions will be noted. EPA requires acknowledgement and says bracketed source citations attached to definitions must not be removed or modified. The Enterprise Vocabulary contains scientific, technical and regulatory terms with definitions, provenance and relationships. This is not a general EPA website reuse grant: the broader EPA disclaimer warns commercial use of EPA-hosted documents may be protected. Exclude restricted items and third-party definitions unless independently cleared; preserve source citations and vocabulary provenance. International rights, commercial LLM training, tokenisation and model-weight implications remain unresolved.
+
+Full audit: [EPA Terminology Services and EPA Enterprise Vocabulary rights audit](dataset-epa-terminology-services-and-enterprise-vocabulary-rights-audit-2027-01-02.md).
