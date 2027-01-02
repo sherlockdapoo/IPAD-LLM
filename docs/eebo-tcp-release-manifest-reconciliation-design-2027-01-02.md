@@ -322,3 +322,19 @@ Only the first 20 lines of the historical `eebodat0.sgm` were inspected. They de
 No complete metadata list was downloaded; no metadata was committed to the IPAD-LLM repository; no corpus payload, TEI XML, page image or sample transcript was retrieved; no parsing/counting of the 76 MB historical EEBOdat file or 29 MB catalogue CSV was performed. No acquisition, processing, tokenisation, split assignment, training or model change occurred. Do not run `--download`.
 
 **Next required evidence:** obtain the exact current official `mdata4.dtd`, `eebodat.allreceived.sgm`, released-only `eebo_MARC.mtxt`, and the machine-readable released-title XML bytes through a working official endpoint or direct project-owner-supplied files. If those cannot be obtained, request an authoritative TCP clarification of the current field semantics and release-list relationship. Only after those exact sources are available should a parser/schema mapping and tests be designed. This approval was read-only and does not authorise further retrieval outside the stated metadata scope, corpus acquisition, or processing.
+
+
+## Refreshed official FAQ and metadata-link audit — 2027-01-02
+
+The live official FAQ was reopened at https://www.textpartnership.net/pages/faq.html. Its current metadata section (question 20, page lines 159–178) provides a more precise description of the current linked sources:
+
+- The production .dat file is described as SGML-encoded, with one record per line. Its fields record successive workflow events, including selection, keying, proof-reading, editing and placement online.
+- The extracted EEBOdat file is explicitly described as listing texts actually transcribed, but it includes both texts completed and released online and texts never completed or never placed online that nevertheless appear in bulk downloads. This confirms that the extracted file is not an allowlist.
+- The current FAQ links EEBOdat at https://www.textpartnership.net/code/eebodat.allreceived.sgm, its DTD at https://www.textpartnership.net/code/mdata4.dtd, and the released-only MARC export at https://www.textpartnership.net/code/eebo_MARC.mtxt. The MARC export is explicitly described as excluding unreleased pipeline files.
+- The FAQ says P4/P5 XML headers are derived from MARC records and are less comprehensive than the MARC source. Some metadata must be traced back through MARC to the production .dat file.
+
+The links were followed from the live FAQ. The web reader returned an inaccessible-resource response for each of the three exact target URLs. Therefore this refresh confirms the official link targets and their stated purpose, but still provides no bytes from the current DTD, EEBOdat or MARC export. No parser schema, status mapping, identifier field or per-ID result is established.
+
+The separate official human-readable released-title lists index remains a useful discovery route, but the XML bodies have not been retrieved or inspected. It is not substituted for the released-only MARC export. The F ∩ R ∩ P gate remains unchanged; the current source remains HOLD/not approved, and acquisition remains prohibited.
+
+Official evidence: [TCP FAQ, question 20](https://www.textpartnership.net/pages/faq.html#20), especially the production .dat and released-MARC descriptions (lines 159–178 in the page reader).
