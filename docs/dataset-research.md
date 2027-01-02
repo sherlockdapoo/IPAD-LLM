@@ -1202,3 +1202,10 @@ Full audit: [CORE rights and corpus-suitability audit](dataset-core-rights-and-c
 **EXCLUDE OpenStax textbook content from LLM training absent separate explicit permission from OpenStax.** Current OpenStax guidance identifies its books as CC BY-NC-SA 4.0, but more decisively says that OpenStax books may not be used to train LLMs or otherwise ingested into LLM/generative-AI offerings without OpenStax permission. The guidance distinguishes non-commercial educational AI assistance from model training. The general textbook licence is not sufficient for this project. Book-level licences and third-party components still require item-specific review; service branding and account-gated educator resources are outside the corpus.
 
 Full audit: [OpenStax rights and AI-training suitability audit](dataset-openstax-rights-and-ai-training-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 W3C technical-report rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL discovery source for English technical standards prose; HOLD full-text training acquisition pending legal review.** The W3C Document License (2023, effective 1 January 2023) grants copying/distribution for any purpose with URL, copyright and status attribution, but grants no general right to create modifications or derivatives except narrow software-implementation/supporting-documentation cases. Clearly marked code components are separately under the W3C Software License; test suites and Community/Business Group drafts can have distinct terms. The licence does not expressly address TDM, LLM training, tokenisation or model weights, so the copy grant cannot be assumed to settle the no-derivatives issue.
+
+Full audit: [W3C technical-report rights and corpus-suitability audit](dataset-w3c-technical-reports-rights-and-corpus-suitability-audit-2027-01-02.md).
