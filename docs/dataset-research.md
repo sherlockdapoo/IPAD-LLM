@@ -1644,3 +1644,8 @@ No metadata or corpus files were downloaded or parsed, and no code/tests changed
 ## 2027-01-02 scikit-learn stable-docs rights and AI-policy recheck — source 453
 
 The 1.10.0 FAQ confirms documentation-generated images may be used under BSD 3-Clause but the logo has separate branding terms. The AI-tools notice in the contributing guide governs contribution quality/review and disclosure; it is not an express training grant or prohibition. PyPI package provenance does not establish the rendered documentation build identity. Keep the candidate text-only, release-pinned and CONDITIONAL / HOLD pending page-to-source provenance, third-party review and legal assessment. See [scikit-learn glossary audit](dataset-scikit-learn-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 NumPy AI-policy scope clarification — source 454
+
+The current NumPy AI Policy governs contributions to NumPy repositories (AI-use disclosure, contributor responsibility, code quality/copyright and human review/submission of AI-assisted changes). It does not state permission or prohibition for third-party LLM training on NumPy documentation. It is served from mutable `devdocs` (2.7.dev0), not proven to be part of the pinned v2.6.0 release. Keep it as contribution-policy context only; the BSD 3-Clause documentation licence remains the direct glossary rights evidence, with LLM-training/model-weight scope still requiring legal review. Source 454 remains CONDITIONAL / HOLD. See [NumPy glossary audit](dataset-numpy-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
