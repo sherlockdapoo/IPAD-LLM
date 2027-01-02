@@ -75,6 +75,6 @@ No account creation, catalogue search/export, API call, file download, sample, e
 - Natural England, [Access to Evidence: Additional information](https://publications.naturalengland.org.uk/paper).
 - Natural England, [Research at Natural England](https://www.gov.uk/government/organisations/natural-england/about/research).
 - Natural England, [How to access Natural England's maps and data](https://www.gov.uk/guidance/how-to-access-natural-englands-maps-and-data), updated 23 October 2026.
-- Natural England, [Evidence review of the impact of solar farms on birds, bats and general ecology (NEER012)](https://publications.naturalengland.org.uk/publication/4851960970842112), 2017.
+- Natural England, [Evidence review of the impact of solar farms on birds, bats and general ecology (NEER012)](https://publications.naturalengland.org.uk/publication/6384664523046912), 2017.
 - The National Archives, [Open Government Licence](https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/open-government-licence/).
 - The National Archives, [Non-Commercial Government Licence](https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/non-commercial-government-licence/).
