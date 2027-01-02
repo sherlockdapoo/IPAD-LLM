@@ -283,3 +283,42 @@ No page-image rights are conveyed: the FAQ says the underlying EEBO images belon
 Official pages reviewed:
 - https://www.textpartnership.net/pages/faq.html (especially FAQ 5, 8, 10, 11 and 20)
 - https://www.textpartnership.net/pages/eebo-tcp.html (Phase I/II production and release history)
+
+
+## 13. Metadata-only inspection results — 2027-01-02
+
+Project-owner approval was received in chat for read-only retrieval and inspection of EEBO-TCP release metadata only. Scope was limited to catalogue/index metadata, EEBOdat production metadata and DTD/schema material. No TEI corpus XML, transcript text, page images, bulk corpus archives or training data were retrieved.
+
+### Sources actually inspected
+
+1. **Official TCP FAQ and project page.** The FAQ links the current metadata targets as `eebodat.allreceived.sgm`, `mdata4.dtd`, and `eebo_MARC.mtxt`. The FAQ explains that EEBOdat includes completed/released and never-completed/unreleased records, while the released-only MARC list excludes unreleased pipeline records. The official page links themselves were attempted through the web reader but returned inaccessible-resource errors. No bytes were obtained from those exact current URLs.
+2. **Official TCP GitHub repository `textcreationpartnership/TCPTools`, historical snapshot at commit `6f2cc9ab6d3744fbdbbbeb8e76bcef3bd06524f0` (2014-11-05).** Inspected only the metadata DTD `SGML/mdata3.dtd` and the first 20 lines of `SGML/eebodat0.sgm`. The repository tree contains `mdata3.dtd` and `eebodat0.sgm`, but not the currently linked `mdata4.dtd` or `eebodat.allreceived.sgm`. The historical EEBOdat file is 76,108,445 bytes; it was not downloaded as a whole.
+3. **Official TCP GitHub repository `textcreationpartnership/Texts`.** Inspected repository metadata, its short README, CC0 repository licence, the CSV header and first nine data rows only, and file history. `TCP.csv` is described by the repository README as “The list of EEBO TCP texts, in CSV form”; its blob SHA is `ba29bea810ab67cf684fd3d6a700c9f0ecf63350`, size 29,286,409 bytes, and latest path commit is `738a553aa6102261bdae52267919da2a1b66fef9` dated 2015-01-04. The header fields are `TCP, EEBO, VID, STC, Status, Author, Date, Title, Terms, Pages`. The sampled `Status` values include `Free`; there is no dedicated released/pipeline field in this CSV schema. This is an old broad catalogue/index, not the separately linked released-only MARC allowlist and not a current per-ID release proof.
+
+### DTD 3.0 schema facts observed
+
+The historical `mdata3.dtd` declares an `mdata` root containing `E` records; each `E` represents a unique combination of VID, BIBNO and STC identifiers. Its `IDG` contains STC identifiers, a bibliographic record number, VID and an internal ID. The processing `revision` can contain `ADAT`, `KB`, `V`, `VDAT`, `PDAT`, `D`, `RDAT`, `DDAT`, `ODAT` and related fields.
+
+The DTD's own usage comments define:
+- `D` as a proofing/quality disposition (“Doom”, “decision” or “disposition”), with examples such as `3R` rejected, `3A` accepted and `3Y` pardoned under a proofing regime. It is not itself a public-release flag.
+- `DDAT` as the delivery date for post-processing completion and delivery to ETS; its `TCP` attribute distinguishes project batches such as EEBO-1 and EEBO-2. Delivery is not the same event as online publication.
+- `ODAT` as the date a file became available online.
+- `IDG/@ID` as the arbitrary unique identifier used to name processed files and headers.
+
+### Historical record observations
+
+Only the first 20 lines of the historical `eebodat0.sgm` were inspected. They demonstrate why a simple presence check or a single field is unsafe: one record (`A00001`) has a `DDAT` value but no `D` or `ODAT`; another (`A00002`) has `D=3A`, `DDAT` and `ODAT`; another (`B07105`) has identifiers but no production workflow fields. Other sampled records contain both `D` and `ODAT`, including `3Y` dispositions. These are historical examples from the 2014 snapshot, not proof of current values or a validated current release predicate.
+
+### Reconciliation consequences
+
+- `Status=Free` in `TCP.csv` must not be interpreted as the same thing as “released online”; it is a broad catalogue status field, and the CSV lacks a dedicated release-state field.
+- `D=3A`/`3Y` is a proofing disposition, not release membership. `DDAT` indicates delivery to ETS, not online availability. The historical DTD defines `ODAT` as online date, making it a candidate corroborating field, but it is not safe to code a current `P` predicate from DTD 3.0 without the currently linked DTD 4.0 and current EEBOdat file.
+- The old `TCP.csv` is not a substitute for the released-only MARC list. The current official `eebo_MARC.mtxt` bytes and its actual MARC record structure remain unavailable in this inspection.
+- The current official `mdata4.dtd`, `eebodat.allreceived.sgm`, `eebo_MARC.mtxt`, and machine-readable released-title XML body remain uninspected because their exact public resources were inaccessible through the available readers. The GitHub historical snapshot does not close that gap.
+- Therefore the existing conservative `E = F ∩ R ∩ P` gate remains correct as a design, but `R` and the current version of `P` cannot yet be implemented from verified current metadata. No status mapping, field normalization or per-ID eligibility count is approved.
+
+### Scope and stop conditions
+
+No complete metadata list was downloaded; no metadata was committed to the IPAD-LLM repository; no corpus payload, TEI XML, page image or sample transcript was retrieved; no parsing/counting of the 76 MB historical EEBOdat file or 29 MB catalogue CSV was performed. No acquisition, processing, tokenisation, split assignment, training or model change occurred. Do not run `--download`.
+
+**Next required evidence:** obtain the exact current official `mdata4.dtd`, `eebodat.allreceived.sgm`, released-only `eebo_MARC.mtxt`, and the machine-readable released-title XML bytes through a working official endpoint or direct project-owner-supplied files. If those cannot be obtained, request an authoritative TCP clarification of the current field semantics and release-list relationship. Only after those exact sources are available should a parser/schema mapping and tests be designed. This approval was read-only and does not authorise further retrieval outside the stated metadata scope, corpus acquisition, or processing.
