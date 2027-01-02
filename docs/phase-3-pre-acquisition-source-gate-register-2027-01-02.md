@@ -76,3 +76,14 @@ These sources remain part of the wider Phase 3 discovery backlog. Their current 
 | MIT OpenCourseWare / OpenLearn / Khan Academy / CK-12 | EXCLUDE under the current commercial-training policy absent clear separate permission. | Do not acquire or process without a separately documented permission and policy decision. |
 
 These are not exact source approval proposals yet: release identities, file-level notices and/or rights evidence remain incomplete. No downloads, provider contact, permission requests or acquisition actions are authorised by this queue.
+
+
+## Technical documentation release-pin update — sources 458–460
+
+| Source | Exact source identity now pinned | Status | Remaining gates |
+|---|---|---|---|
+| Go documentation (458) | Go 1.27.5, commit `f5502b774a978526436e7e00b1ddcdd37467d183`; root LICENSE and selected doc source blobs recorded. | CONDITIONAL | Separate Go website build, exact licence scope, page-to-source mapping, vendored/third-party exclusions and legal review. |
+| Rust documentation (459) | Rust 1.101.0 tag object `cfbec056cdf4b17b769577b37d38d1d6be234a55`, target commit `4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25`; rustdoc guide and root COPYRIGHT metadata recorded. | CONDITIONAL | Rust documentation spans separate repositories (Reference, Book, Cargo Book, standard library); pin and review each separately. Recursive tree was truncated; third-party notices remain open. |
+| PostgreSQL documentation (460) | PostgreSQL 19.0 tag `REL_19_0`, commit `5c839a2a08b9b87a349be97371fac6c5a2873b10`; root COPYRIGHT and SGML source tree recorded. | CONDITIONAL | Pin generated manual build/translations, map pages to SGML, inspect third-party images/links and legal scope for training/weights. |
+
+See [Go, Rust and PostgreSQL documentation source audit](dataset-go-rust-postgresql-documentation-rights-audit-2027-01-02.md). These source pins do not approve acquisition.
