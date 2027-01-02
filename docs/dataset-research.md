@@ -1216,3 +1216,10 @@ Full audit: [W3C technical-report rights and corpus-suitability audit](dataset-w
 **HIGH-PRIORITY CONDITIONAL discovery source for English networking/Internet-standards prose; HOLD full-text training pending per-RFC legal review.** TLP 5.0 allows full unmodified reproduction for any purpose and unmodified portions with attribution/notices, but does not grant general modification/derivative rights outside the standards process except translations and separately licensed Code Components. It applies only to documents within its date/stream scope; earlier documents and alternate streams have separate rules. The successor IPMC's TLP 6.0 page still labels the available materials as drafts and says the proposed cut-over date is not officially set. Neither TLP 5.0 nor the reviewed FAQ expressly resolves TDM, LLM training, tokenisation or model weights.
 
 Full audit: [IETF RFC rights and corpus-suitability audit](dataset-ietf-rfc-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 Kubernetes documentation rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for English cloud-native and systems-engineering prose under CC BY 4.0.** The Kubernetes website repository's LICENSE and live English footer identify documentation as CC BY 4.0. Exact-file provenance, attribution and third-party review remain essential: the content guide confirms third-party project material can appear, and code/configuration examples, images, diagrams, translations and externally sourced content must be handled separately. Pin a repository commit and documentation release before any future acquisition.
+
+Full audit: [Kubernetes documentation rights and corpus-suitability audit](dataset-kubernetes-documentation-rights-and-corpus-suitability-audit-2027-01-02.md).
