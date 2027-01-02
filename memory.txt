@@ -2961,3 +2961,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated the EEBO release-manifest design, Tatoeba CC0 pilot validation spec, Tatoeba subset readiness audit, dataset research index and Phase 3 readiness crosswalk. No datasets, metadata exports, corpus text, MARC, DTD, XML or language-code tables were downloaded, sampled, copied or processed.
 - No source approved or split-assigned; no code, model, tokenizer, training, evaluation, app, infrastructure or paid compute changes; no provider contact, licence acceptance or contract. Documentation-only; no local tests run.
 - PR #14 remains open/unmerged. Fresh push and PR CI/Tests checks must be polled for the final post-diary head. No merge is authorised.
+
+
+## Python documentation glossary revalidation — 2027-01-02
+- Reopened the official Python 3.11.18, 3.12.16 and 3.13.18 glossary, copyright and licence pages. The copyright pages confirm PSF License Version 2 for documentation and Zero Clause BSD for examples/recipes/code. The versioned licence pages confirm the non-exclusive, royalty-free, worldwide reproduction/analysis/testing/public display/derivative/distribution grant, retention of licence/copyright notices, and brief change-summary condition for derivative works made available to others.
+- Compared glossary structure across versions. The 3.11.18 and 3.12.16 “asynchronous generator” entries combine function/iterator meanings; 3.13.18 uses an umbrella entry and a separate “asynchronous generator function” entry. Wording and cross-references vary, confirming that version-specific definitions must not be flattened or silently deduplicated.
+- Current documentation builds identify patch versions 3.11.18, 3.12.16 and 3.13.18, with last-updated dates 2026-10-26, 2026-12-09 and 2026-12-10 respectively. Updated the Python glossary rights audit and dataset research index with the exact versioned evidence.
+- Disposition remains HIGH-PRIORITY CONDITIONAL. LLM training/model-weight interpretation and third-party component review remain unresolved. No glossary page/file was downloaded, extracted or processed; no source approved or split-assigned.
+- This was public-page research and documentation only. No code, model, tokenizer, training, evaluation, application, infrastructure or paid compute changes; no licence acceptance or provider contact. Local tests not run.
+- PR #14 remains open/unmerged. The previous final-head checks are superseded by this new diary commit; poll all four workflows for the resulting exact head before concluding. No merge authorised.
