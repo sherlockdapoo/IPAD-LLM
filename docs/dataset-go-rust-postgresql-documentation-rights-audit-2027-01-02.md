@@ -61,3 +61,10 @@ The documentation source is versioned with the server repository, but the genera
 - Do not scrape entire repositories or documentation sites. Exclude code, images, logos, external links and third-party content unless separately reviewed.
 - Preserve exact version, source commit, documentation build, file blobs, attribution, licence and third-party provenance in any later source manifest.
 - No source is approved for acquisition or training.
+
+
+## Primary official references
+
+- Go [release history](https://go.dev/doc/devel/release), [Go 1.27 release notes](https://go.dev/doc/go1.27), and [go1.27.5 source tag](https://github.com/golang/go/tree/go1.27.5).
+- Rust [official release announcements](https://blog.rust-lang.org/releases/) and [1.101.0 source tag](https://github.com/rust-lang/rust/tree/1.101.0).
+- PostgreSQL [current documentation versions](https://www.postgresql.org/docs/), [PostgreSQL 19 release announcement](https://www.postgresql.org/about/news/postgresql-19-released-3449/), [licence/version FAQ](https://www.postgresql.org/about/press/faq/) and [REL_19_0 source tag](https://github.com/postgres/postgres/tree/REL_19_0).
