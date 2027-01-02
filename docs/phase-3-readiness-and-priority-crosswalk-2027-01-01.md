@@ -195,3 +195,11 @@ The pinned Tatoeba API schema allows lowercase alphabetic language codes of leng
 The future validator must preserve raw values; pin an ISO 639-3 registry and Tatoeba exception-list snapshot separately; classify SQL NULL, empty, literal placeholders, valid ISO codes, documented exceptions and unresolved codes distinctly; and quarantine unrecognised non-ISO values. Regex shape alone is insufficient. Do not use a strict three-letter ISO-only filter, and do not treat `unknown` as a code. Actual export language frequencies and null/unknown counts remain unmeasured because no export has been acquired.
 
 Detailed requirements and source blobs are in the updated Tatoeba pilot validation spec and subset readiness audit. Source remains CONDITIONAL; no data acquisition, sampling or split assignment authorised.
+
+## ISO 639-3 reference-registry rights and provenance — 2027-01-02
+
+SIL's ISO 639-3 code-table terms (found in an archived capture; live SIL page was inaccessible during this review) state that the identifiers may be incorporated into commercial or non-commercial software if attribution is given, identifiers are not modified/extended, and the product does not provide a means to redistribute the code set. ISO identifies SIL as the Set 3 Language Coding Agency and says ISO language codes are free to use; this does not eliminate the separate SIL code-table distribution conditions.
+
+Do not commit SIL's raw code-table archive or extracted tables to the public repository. If acquisition is separately approved later, obtain it only from SIL's official distribution site, record exact artifact provenance and SHA-256 privately, keep it outside Git, and reconfirm the live terms. Keep Tatoeba's legacy exceptions as a separate policy layer; never relabel them as ISO codes. A validator must fail closed when its local registry snapshot lacks a recorded revision and checksum, and must not silently fetch/refresh it.
+
+The live official SIL release filename/date/checksum and current terms remain unverified; the third-party package's reported 2026-10-15 data date is not an authoritative pin. No registry or corpus downloaded. Tatoeba remains CONDITIONAL; acquisition/processing unauthorised.
