@@ -331,3 +331,6 @@
 
 
 | 410 | OpenStax — peer-reviewed open textbooks and educational material | EXCLUDE textbook content from LLM training absent separate explicit OpenStax permission; standard CC BY-NC-SA 4.0 also conflicts with commercial-training-compatible policy | Official OpenStax AI guidance expressly requires permission for LLM training/large-scale ingestion and distinguishes classroom AI assistance from model training. Each work has its own associated licence; third-party figures/components and service assets have separate rights. No account-gated resources or content were accessed. |
+
+
+| 411 | W3C — web standards, technical reports and accessibility specifications | HIGH-PRIORITY CONDITIONAL discovery; HOLD full-text training pending legal review of copy/distribution grant versus no-general-derivatives restriction | W3C Document License 2023 permits copying/distribution for any purpose with URL, copyright and status attribution, but grants no general derivative right. It does not expressly address TDM, LLM training, tokenisation or model weights. Code components, test suites, Community/Business Group drafts and third-party components can have distinct terms. Exact linked notice/status/version required. |
