@@ -194,3 +194,16 @@ A second retrieval attempt was made against both exact official combined-list XM
 The web reader returned an inaccessible-resource error for both exact URLs. A direct read-only HTTPS retrieval attempt from the available execution environment also failed before receiving an HTTP response because DNS resolution was unavailable. No response headers, bytes, content length, checksum, XML nodes or identifiers were obtained. This is an environment/access limitation, not evidence that the official files are absent or malformed.
 
 The XML route therefore remains unverified. Do not infer schema, completeness, list equality or identifier semantics; do not replace the released-only MARC membership gate. Revisit only when an approved read-only metadata retrieval route can obtain the exact official artefacts. No corpus payload was accessed and no implementation/acquisition is authorised.
+
+
+## Release-list index recheck — 2027-01-02
+
+The official release-list index was reopened successfully at `https://www.textpartnership.net/docs/filelists/release_lists.html`. Its page text explicitly says the human-readable title lists are XML files rendered with CSS and remain machine-readable. It describes author (MARC 100/110), title (245), uniform title (130/240), publication date and identifiers including TCP ID, Bib ID, VID and catalogue numbers. It exposes separate Phase 1, Phase 2 and combined-phase lists, each in four sort orders (STC/Wing/Thomason, publication year, title, and interfiled author/title).
+
+The exact combined-list links were followed again:
+- STC/Wing/Thomason-sorted XML: `https://www.textpartnership.net/docs/filelists/eebolist_combined.stcSort.xml`
+- title-sorted XML: `https://www.textpartnership.net/docs/filelists/eebolist_combined.titleSort.xml`
+
+Both link targets again returned an inaccessible-resource error in the web reader. This does not establish that the files are missing or invalid. No XML body, HTTP headers, byte count, checksum, element names, stable identifier fields, list completeness or equivalence between sort orders could be inspected. No direct runtime retrieval succeeded either; that earlier attempt failed before HTTP response due to unavailable DNS.
+
+The index-page description makes this route more concrete as a potential released-membership cross-check, but does not change the reconciliation policy: do not replace the released-only MARC gate, do not assume combined equals Phase 1 ∪ Phase 2, and do not infer an XML parser schema from MARC field labels on the HTML index. Keep DTD-proven EEBOdat completion corroboration until its field semantics are actually inspected. No metadata or corpus file was downloaded or parsed.
