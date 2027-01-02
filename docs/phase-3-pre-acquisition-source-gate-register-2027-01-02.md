@@ -111,3 +111,8 @@ Observed in the historical DTD 3.0: `D` is a proofing disposition, `DDAT` is del
 ## EEBO-TCP official metadata link refresh — 2027-01-02
 
 The live TCP FAQ was re-opened. It confirms that extracted EEBOdat contains both completed/released and never-completed/never-online records, while the separate released-only MARC export excludes unreleased pipeline files. It describes the production .dat format as SGML with one record per line and workflow fields, and warns that XML headers are reduced projections of the underlying MARC/production data. Exact official links to EEBOdat, DTD 4.0 and released-only MARC were followed, but all three target bodies remain inaccessible to the available reader. No current metadata bytes or per-ID release evidence were obtained. EEBO-TCP remains HOLD / not approved; no acquisition or --download is authorised. See docs/eebo-tcp-release-manifest-reconciliation-design-2027-01-02.md for the full evidence record.
+
+
+## Released-title XML endpoint follow-up — 2027-01-02
+
+The official [released-title index](https://www.textpartnership.net/docs/filelists/release_lists.html) is readable and identifies machine-readable XML lists for EEBO Phase 1, Phase 2 and combined phases, with four sort orders per group. Four exact official XML URLs were followed (Phase 1 STC sort, Phase 2 STC sort, combined STC sort, combined date sort); all four XML bodies returned inaccessible-resource errors. No XML bytes or identifier schema were obtained. These lists remain uninspected metadata candidates, not an allowlist and not a substitute for the released-only MARC export. EEBO-TCP remains HOLD / not approved; no acquisition or --download is authorised.
