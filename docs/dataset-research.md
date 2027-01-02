@@ -1223,3 +1223,16 @@ Full audit: [IETF RFC rights and corpus-suitability audit](dataset-ietf-rfc-righ
 **HIGH-PRIORITY CONDITIONAL candidate for English cloud-native and systems-engineering prose under CC BY 4.0.** The Kubernetes website repository's LICENSE and live English footer identify documentation as CC BY 4.0. Exact-file provenance, attribution and third-party review remain essential: the content guide confirms third-party project material can appear, and code/configuration examples, images, diagrams, translations and externally sourced content must be handled separately. Pin a repository commit and documentation release before any future acquisition.
 
 Full audit: [Kubernetes documentation rights and corpus-suitability audit](dataset-kubernetes-documentation-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 NIST Technical Series rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for English NIST-authored technical prose; hold each item for authorship, version and third-party rights verification.** NIST's Technical Series notice grants a worldwide, perpetual, royalty-free right to reprint and prepare derivative works to the extent NIST may assert rights outside the United States, while expressly warning that some publications contain third-party-authored material. The catalogue distinguishes draft, final, errata and revised editions, each with its own DOI; the general publications index is non-exhaustive and can link to external publisher copies. Prioritise exact NIST-authored final reports, preserve the requested NIST attribution, and review third-party material, English status, PDF extraction quality and version lineage.
+
+Full audit: [NIST Technical Series rights and corpus-suitability audit](dataset-nist-technical-series-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+## 2027-01-02 NASA STI / NTRS rights and corpus-suitability audit
+
+**CONDITIONAL discovery source; HOLD full-text training for item-level rights review.** Public NTRS records include scientific and technical information created or funded by NASA, but the separate registered collection includes NASA and non-NASA material and is restricted to NASA personnel/contractors/grantees. NASA's general STI terms require acknowledgement, prohibit endorsement implications and provide no indemnity; NASA's media guidance warns that third-party material on NASA sites is not cleared for downstream reuse. Consider only clearly NASA-authored public English reports with item-specific rights evidence; exclude registered-only records, branding, media and unclear third-party/publisher content.
+
+Full audit: [NASA STI / NTRS rights and corpus-suitability audit](dataset-nasa-sti-rights-and-corpus-suitability-audit-2027-01-02.md).
