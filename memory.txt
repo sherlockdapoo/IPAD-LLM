@@ -3226,3 +3226,17 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated Taskmaster-2 audit and dataset research index. Commits: audit `d46cb2e930cae685c16966e8e49fb81b9d1472da`; index `66b6279fc141123556ddcc46e56474a9123bc58a`. No dialogue records, samples or audio accessed.
 - For superseded diary head `aa270bbaef46a8a2a73a88a7221c581b139f5442`: push CI run `53296852717` passed 3/3; push Tests run `53296852671` passed all three Ubuntu jobs, two Windows jobs were cancelled and Python 3.13 Windows remained in progress. PR CI run `53296857770` passed 3/3; PR Tests run `53296857720` passed all three Ubuntu jobs, Python 3.11 Windows remained in progress, and the other two Windows jobs were cancelled. These results do not validate the later Taskmaster documentation commits.
 - Documentation-only; no local tests run. Poll fresh exact-head push and PR workflows after this diary update. PR #14 remains open/unmerged; no merge authorised.
+
+
+## EEBO-TCP acquisition-code eligibility gate audit — 2027-01-02
+
+- Read-only inspection of main at `18507ea19e5125c1e0ca87d403cd44864e35bd89` covered:
+  - `src/ipad_llm/eebo_acquisition.py` blob `2f7f1d0778d9012666cefe343d328e86b5ec8add`
+  - `scripts/acquire_eebo_tcp.py` blob `9d257851e5a385f7b64107939d290cef83503ff9`
+  - `tests/unit/test_eebo_acquisition.py` blob `7b54e56f591f89fccf078e75b15fb67265bde70c`
+- The loader filters only Status=Free and enforces EXPECTED_FREE_COUNT=32,853; it does not intersect the released-only MARC set or verify EEBOdat/DTD production completion. If the manual confirmation flag is set, the acquisition function schedules every Free-status record.
+- The CLI separates --catalog-only and --download. --catalog-only fetches/inspects the pinned catalogue metadata and reports count/first/last IDs without XML download. --download calls the acquisition function with a manual --confirm-approved-source boolean. The unit test checks that false confirmation raises before acquisition. This is a basic accidental-execution guard, not an approved-source register or release eligibility gate.
+- **Do not run --download.** The official FAQ confirms the Free/bulk set may include never-edited or partly edited files. Implement and test E=F∩R∩P, fail closed on unknown statuses, and persist exact release manifests before any separately approved acquisition. No command, catalogue fetch, XML download, code change or test run occurred in this read-only review.
+- Updated EEBO release-manifest design, acquisition documentation and dataset research index. Commits: design `237be007a35fc55600206cdc9a7c78e738f178c5`; acquisition doc `fd118d007e7a7767c26c676e98d777e7efc551ba`; index `f0c91f363c134f2250e149c6e5da66c65bacf8d7`.
+- For superseded diary head `61bbb56700e27703a96dd181de9af0df90813760`: push CI run `53297025181` passed 3/3; push Tests run `53297025170` passed all three Ubuntu jobs and Windows Python 3.12, with Windows Python 3.11 and 3.13 cancelled; PR CI run `53297030423` passed 3/3; PR Tests run `53297030351` passed all six jobs (Ubuntu and Windows Python 3.11–3.13), with no failures. These checks do not validate the later EEBO code-audit documentation commits.
+- Documentation-only; no local tests run. Poll fresh exact-head push and PR workflows after this diary update. PR #14 remains open/unmerged; no merge authorised.
