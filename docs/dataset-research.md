@@ -1595,3 +1595,8 @@ The NeurIPS 2023 paper says contributors were informed their work would enter a 
 ## 2027-01-02 OpenStax book-level licence audit — source 457
 
 OpenStax is not a uniformly licensed corpus. Its Terms of Use say each individual work has its own Creative Commons licence and reserve other site content such as logos, covers and general website copy. Representative books vary: Principles of Economics 3e and College Algebra with Corequisite Support show CC BY 4.0; Principles of Data Science and Foundations of Information Systems show CC BY-NC-SA 4.0; Medical-Surgical Nursing and World History Volume 1 expressly prohibit LLM training without prior written permission. The Economics 3e front matter also identifies third-party-derived material under a separate CC BY 4.0 source. Only individually reviewed CC BY books without an explicit AI restriction remain conditional candidates; no catalogue-wide approval. See [OpenStax textbook rights audit](dataset-openstax-textbook-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+ 
+### OpenStax source-457 access restriction
+
+The OpenStax Terms of Use state that access/use constitutes acceptance. Pages were accessed during the initial audit without separate project-owner approval; this may constitute acceptance under the posted terms and is recorded as a scope deviation in the audit. No account, separate permission form, download or corpus processing occurred. Stop further OpenStax access pending user review. The candidate family is now HOLD, not approved.
