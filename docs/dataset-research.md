@@ -1600,3 +1600,8 @@ OpenStax is not a uniformly licensed corpus. Its Terms of Use say each individua
 ### OpenStax source-457 access restriction
 
 The OpenStax Terms of Use state that access/use constitutes acceptance. Pages were accessed during the initial audit without separate project-owner approval; this may constitute acceptance under the posted terms and is recorded as a scope deviation in the audit. No account, separate permission form, download or corpus processing occurred. Stop further OpenStax access pending user review. The candidate family is now HOLD, not approved.
+
+
+## 2027-01-02 Taskmaster-2 Wizard-of-Oz participant-notice recheck
+
+The archived Google Research Datasets TM-2 README confirms 17,289 dialogues under CC BY 4.0, but also states that crowdsourced workers played users while trained call-centre operators played assistants and users were led to believe the assistant was automated/TTS. Workers and agents received role-play instructions, but the exact participant-facing notice, debriefing, ethics/IRB determination, privacy protocol and withdrawal/removal process are not documented in the reviewed README. User turns are transcribed from spoken recordings; no audio was accessed. The linked 2019 paper is for Taskmaster-1, not TM-2. This strengthens the participant-rights concern: keep Taskmaster-2 HOLD for acquisition/training pending exact consent/debriefing and privacy evidence. No dialogue records or audio accessed. See [Taskmaster-2 audit](dataset-taskmaster-2-rights-and-corpus-suitability-audit-2027-01-02.md).
