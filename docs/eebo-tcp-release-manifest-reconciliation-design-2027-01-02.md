@@ -264,3 +264,22 @@ Observed behaviour:
 **Readiness conclusion:** the current guard prevents a default/accidental download without an explicit flag, but it is not a release-eligibility gate. Running --download after setting the flag would still acquire the Free-status set, which the official TCP FAQ says can include never-edited or partly edited bulk files. Do not run --download. Before any separately approved acquisition, implementation must intersect F, R and P, fail closed on unknown statuses, persist the exact release manifest and source hashes, and add tests proving that unreleased/incomplete records cannot be scheduled. This is a documented blocker, not an authorised code-change request.
 
 No command was run, no catalogue CSV or XML was downloaded, and no code or tests were changed in this review.
+
+
+## 12. Reconciliation of FAQ release wording with the EEBO-TCP project page — 2027-01-02
+
+A further read-only review of the two current official TCP pages identifies wording that must be handled conservatively rather than resolved by aggregate counts:
+
+- The FAQ says Phase II produced nearly 40,000 texts and that all texts belonging to Phase II (both prospective texts and those already released) were opened to the public on 1 August 2020. It also says Phase I/II together comprise about 65,000 works.
+- The dedicated “About EEBO-TCP” page says Phase II funded nearly 40,000 titles, of which about 35,000 had been released, with the remainder still in the production pipeline; it separately reports 34,963 available Phase II books since 2020 and says several thousand additional titles may or may not appear online, available “as is” for the asking. It also says the project is in hiatus rather than fully finished.
+- The same FAQ explicitly warns that bulk folders contain files never edited or only partly edited, including a 4,080-file unedited/partly edited tranche without bibliographic headers. Its metadata section says EEBOdat includes both completed/released and never-completed/unreleased texts, while the separately linked “MARC for released EEBO-TCP files” excludes unreleased pipeline files.
+
+These statements use different scopes and/or imprecise aggregate descriptions. The FAQ's public-release statement is strong evidence for the reuse status of actual released TCP transcriptions, but it is not safe to interpret it as making every Phase II planned, selected, prospective, pipeline or bulk-folder identifier eligible. The dedicated page's figures are also approximate and not a per-ID release manifest. Do not infer that all Phase II records are released, or that a bulk archive file is released merely because it has a TCP ID.
+
+**Per-ID decision remains unchanged:** require membership in the pinned Free catalogue set F, the official released-only MARC set R, and an EEBOdat/DTD state P whose actual documented fields prove the record completed and released; E = F ∩ R ∩ P. Treat R as the primary positive release-membership evidence because TCP explicitly describes it as excluding unreleased pipeline files. Treat P as independent production-state corroboration; if actual DTD semantics cannot establish a reliable release predicate, stop and seek an authoritative interpretation rather than inventing a status mapping. Unknown or conflicting evidence fails closed. The machine-readable release-title XML index may be an additional cross-check only after exact XML bytes and schema are verified.
+
+No page-image rights are conveyed: the FAQ says the underlying EEBO images belong to ProQuest and are not redistributable by TCP. Keep transcript-only scope. No metadata bytes, corpus files, page images or samples were downloaded or parsed; no code or tests changed.
+
+Official pages reviewed:
+- https://www.textpartnership.net/pages/faq.html (especially FAQ 5, 8, 10, 11 and 20)
+- https://www.textpartnership.net/pages/eebo-tcp.html (Phase I/II production and release history)
