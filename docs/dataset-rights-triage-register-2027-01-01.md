@@ -372,3 +372,6 @@
 
 
 | 425 | BEA Glossary — national-accounting, macroeconomics, trade and economic-measurement terminology | HIGH-PRIORITY CONDITIONAL English terminology candidate; verify policy currency, item-level exceptions, international rights and LLM-training/model-weight implications | BEA states that, unless otherwise noted, website information is public domain and may be reproduced without specific permission, with BEA attribution. Exclude logo/branding, external linked material and separately restricted entries. Preserve account/programme qualifiers and version metadata; official rights pages were last modified in 2018. |
+
+
+| 426 | Federal Reserve Board Payment Systems Glossary — specialised financial-services terminology | EXCLUDE from current training-candidate pool; historical reference only | Board website content is public domain unless otherwise indicated, with attribution, but non-Board graphics/external material and Board seals/logos are restricted. Payment-systems glossary last updated 2013-08-02; related Regulatory Reform glossary last updated 2012-12-13. Scope is narrow and dated; do not treat as current or combine with Federal Reserve Bank content. |
