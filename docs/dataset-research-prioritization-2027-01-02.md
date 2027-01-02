@@ -153,3 +153,8 @@ Pinned CPython 3.11.18, 3.12.16 and 3.13.18 to exact commits and `Doc/glossary.r
 ## OpenStax source-457 book-level selection gate — 2027-01-02
 
 Treat OpenStax as individually licensed books, not one corpus. CC BY 4.0 examples (Principles of Economics 3e, College Algebra with Corequisite Support) remain conditional pending third-party lineage and LLM/model-weight legal review. CC BY-NC-SA books are on hold for the commercial model project. Books with explicit LLM-training prohibitions (including Medical-Surgical Nursing and World History Volume 1) are excluded absent prior written permission. No book or section is approved.
+
+ 
+## OpenStax source-457 access hold — 2027-01-02
+
+OpenStax Terms of Use state that accessing/using the service constitutes acceptance. The audit accessed OpenStax pages without separate user approval; this may constitute acceptance and is recorded as a scope deviation. No further OpenStax access is authorised pending user review. No books or sections are approved.
