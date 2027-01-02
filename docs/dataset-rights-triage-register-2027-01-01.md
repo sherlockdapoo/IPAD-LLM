@@ -275,3 +275,6 @@
 
 
 | 384 | UK National Biodiversity Network (NBN) Atlas occurrence records | CONDITIONAL — exact CC0/CC BY/OGL records; CC BY-NC excluded; missing/other/mixed held | Data Partners retain ownership; a page can combine datasets under different licences. Record/dataset licence and Data Partner Terms control. CC BY-NC is non-commercial only and NBN warns that commercial viewing/indirect use can be covered. Sensitive-species public records are generalised; enhanced-resolution access uses Restricted Re-use Licence tied to environmental benefit and is excluded. Species lists may have no licence. |
+
+
+| 385 | Global Biodiversity Information Facility (GBIF) mediated biodiversity data | CONDITIONAL — exact CC0/CC BY datasets; CC BY-NC excluded; mixed/missing rights held | GBIF is not owner/custodian; publishers warrant upstream authority. User agreement updated 15 Sep 2026 requires ownership IDs per record, publisher acknowledgement/DOI and compliance with publisher licence. Aggregate downloads must be split by publisher/dataset. Images may have separate rights. GBIF does not guarantee quality/completeness; sensitive/withheld locations must not be reconstructed. |
