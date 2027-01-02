@@ -3515,3 +3515,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated source-449 audit and dataset research index. No source approved.
 - Read-only commit metadata review only. No glossary content acquired, extracted, processed or tokenised; no split assignment, training, model/tokenizer/app/infrastructure change, or local tests. No licence accepted or provider contacted.
 - PR #14 remains open/unmerged; no merge authorised. Exact-head CI/Tests require rechecking after these commits.
+
+
+## JAX glossary pinned-history metadata check — 2027-01-02
+- Queried GitHub path history for `jax-ml/jax/docs/glossary.rst` at pinned release commit `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1`.
+- The API returned 15 path-history records; none contained explicit AI-assistant/co-author markers matching Claude, Copilot, OpenAI, ChatGPT, Gemini, GPT or Anthropic. Visible history includes initial glossary creation, terminology additions, documentation refactors and reference/heading fixes.
+- This is limited commit-message metadata, not proof AI tools were never used or complete contributor/third-party clearance. Source 455 remains HIGH-PRIORITY CONDITIONAL / HOLD; Apache 2.0 remains the repository-level starting point, with file-level notices and external XLA/OpenXLA exclusions to preserve. LLM training/model-weight implications remain for legal review.
+- Updated source-455 audit and dataset research index. No source approved.
+- Read-only commit metadata only; no glossary payload acquisition/processing, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change, or local tests. No licence accepted or provider contacted.
+- PR #14 remains open/unmerged; no merge authorised. Exact-head CI/Tests require rechecking after these commits.
