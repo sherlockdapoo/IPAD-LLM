@@ -2434,3 +2434,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Official sources reviewed: https://www.sbctc.edu/colleges-staff/programs-services/educational-technology-open-education/open-educational-resources.aspx ; https://opencourselibrary.org/ ; https://d2leuf3vilid4d.cloudfront.net/-/media/Global-Site/Content/ETA-Webinars/20150618/Best_Practice_in_Creating_and_Managing_OER.ashx ; https://www.openwa.org/terms-of-use ; https://www.openwa.org/learn .
 - Audit file created at commit `697d6653dfaa0a988ae8075951b3997daa1fbfd4`; index/register/triage updates and this diary checkpoint follow. Exact resulting head and CI must be verified separately.
 - Documentation-only; no local tests run. No merge authorised.
+
+
+## OER Commons rights audit — 2027-01-02
+- Added source 424, audit `docs/dataset-oer-commons-rights-and-corpus-suitability-audit-2027-01-02.md`, research-index entry, source-register entry 424 and rights-triage entry 406 on PR #14.
+- OER Commons' official usage-rights guidance assigns each resource its own rights label and directs users to exact licence/terms. CC0/public-domain and CC BY are clearest candidates; hold CC BY-SA/GFDL; exclude NC/ND; hold “Read the Fine Print”, custom educational permissions, untagged items and metadata without a separate rights basis. The collection policy allows some items under express educational-use permissions, which is not blanket commercial AI-training permission. The collection is dynamic and resources may be deaccessioned.
+- OER Commons' AI-use guidance effective 1 August 2026 expects disclosure of AI use, verifiable human attribution and thorough human review. Preserve these disclosures as provenance/quality metadata; they do not grant downstream model-training rights.
+- Disposition: HIGH-PRIORITY CONDITIONAL discovery index only. No OER Commons search, metadata harvest, resource query/download, sample, account, contact, permission request, licence acceptance, acquisition, processing, tokenisation, source approval or split assignment. No model/tokenizer/training/evaluation/app/infrastructure changes.
+- Official sources reviewed: https://help.oercommons.org/support/solutions/articles/42000120234-usage-rights ; https://help.oercommons.org/support/solutions/articles/42000120235-what-is-oer- ; https://help.oercommons.org/support/solutions/articles/42000107074-oer-commons-collection-policy ; https://help.oercommons.org/support/solutions/articles/42000118367 .
+- Audit file created at commit `948f537f7d60e4583985eb1e27ae6ceef73e0bda`; index/register/triage updates and this diary checkpoint follow. Exact resulting head and CI must be verified separately.
+- Documentation-only; no local tests run. No merge authorised.
