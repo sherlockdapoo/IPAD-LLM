@@ -87,3 +87,13 @@ These are not exact source approval proposals yet: release identities, file-leve
 | PostgreSQL documentation (460) | PostgreSQL 19.0 tag `REL_19_0`, commit `5c839a2a08b9b87a349be97371fac6c5a2873b10`; root COPYRIGHT and SGML source tree recorded. | CONDITIONAL | Pin generated manual build/translations, map pages to SGML, inspect third-party images/links and legal scope for training/weights. |
 
 See [Go, Rust and PostgreSQL documentation source audit](dataset-go-rust-postgresql-documentation-rights-audit-2027-01-02.md). These source pins do not approve acquisition.
+
+
+## Legal-text source rights recheck — sources 461–462
+
+| Source | Updated rights evidence | Status | Remaining gates |
+|---|---|---|---|
+| legislation.gov.uk (461) | Default OGL v3.0 except otherwise stated; site also includes EUR-Lex-derived material. Westlaw and British History Online contributions have specific attribution requirements; historical original enactments may not represent current law. | CONDITIONAL | Pin exact acts/versions and effective dates; separate statutory text, consolidated text, explanatory notes, correction slips, historical material and third-party assets. |
+| EUR-Lex (462) | Legal documents generally reusable commercially/non-commercially under Decision 2011/833/EU unless special conditions; editorial content/summaries/consolidated texts CC BY 4.0; metadata CC0; IAS and third-party material have separate restrictions. | CONDITIONAL | Pin exact CELEX/ELI acts, Official Journal versions, languages, corrigenda and consolidation dates; exclude special-condition and third-party content; legal review. |
+
+See [UK legislation and EUR-Lex rights audit](dataset-uk-legislation-eurlex-rights-and-corpus-suitability-audit-2027-01-02.md). No legal records or bulk files were retrieved; neither source is approved.
