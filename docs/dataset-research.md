@@ -1072,3 +1072,10 @@ Full audit: [Natural England research publications and evidence rights audit](da
 **CONDITIONAL — exact Environment Agency research reports and GOV.UK text with item-specific OGL v3.0 notices.** A reviewed EA annual report explicitly carries OGL v3.0 with third-party exceptions, while an EA climate-adaptation report says all rights reserved and requires prior permission; the agency name or research collection does not determine rights. The Defra Data Services Platform's December 2026 FAQ distinguishes OGL datasets from Environment Agency Conditional Licence datasets. Conditional Licence records may have a one-year permitted-use period and personal/confidential-data conditions; their suitability for persistent training-corpus storage and derived artefact retention remains unresolved and is HOLD pending legal review. Dataset metadata and full conditions control.
 
 Full audit: [Environment Agency research and data rights audit](dataset-uk-environment-agency-research-and-data-rights-audit-2027-01-02.md).
+
+
+## 2027-01-02 Met Office research publications, library/archive content and data rights audit
+
+**CONDITIONAL — exact Met Office-originated website and Library & Archive content within its OGL v3.0 grant, with item-level exclusions and provenance checks.** The website terms grant a worldwide, royalty-free, perpetual OGL v3.0 licence for Licensed Content, but exclude third-party material, separately licensed/registered/paid content and underlying web services. They also prohibit robots, spiders and page-scraping except via APIs the Met Office provides or expressly authorises. Library & Archive Met Office information is OGL; other publications are limited to private study/non-commercial research copying and are not corpus licences. The Open Data Policy separates Open/OGL from Managed and Internal data; Managed data may have research-only, private-use, bespoke or chargeable conditions. Exact record category and licence control.
+
+Full audit: [Met Office research publications and data rights audit](dataset-uk-met-office-research-publications-and-data-rights-audit-2027-01-02.md).
