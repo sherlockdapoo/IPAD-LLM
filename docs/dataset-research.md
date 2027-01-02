@@ -1554,3 +1554,8 @@ The current Terminology Server agreement (v2.0, published 2023-02-01; last edite
 ## 2027-01-02 PyTorch v2.16.0 source revision pin
 
 The official `pytorch/pytorch` tag `v2.16.0` resolves to commit `27e20e8715c941909a0fabc8d9efb408936a04b1` (2026-12-11T19:31:21Z; tree `ce6ce77aab9f54f6975b4449b434bca1fdc40ecf`). This pins the release source, but page-to-docstring source paths and file hashes remain open; the generated `pytorch/docs` site is not the source of truth. No source file/page was retrieved in this metadata-only step. See [PyTorch documentation audit](dataset-pytorch-documentation-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 JAX glossary tag and provenance reconciliation
+
+JAX current `main` at this check is `ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c` (2027-01-02T08:05:55Z), updating the pinned XLA dependency to `39bb7fba399237e5c6ab9b74945a8f5a98399a43`. The versioned tag `jax-v0.9.0` resolves to `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1` (2026-01-20); its `docs/glossary.rst` blob is identical to current main (`0c36792ad1461f4824d0fe358cf12917ea8727a4`, 4,587 bytes), and the root LICENSE blob is also identical. `docs/conf.py` differs, so the build identity remains separate. Current tree metadata shows nested third-party licence files but no NOTICE path. Only metadata was inspected; no glossary content retrieved. See [JAX glossary audit](dataset-jax-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
