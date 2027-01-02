@@ -1,0 +1,115 @@
+# Phase 3 dataset readiness and candidate-priority crosswalk — 2027-01-01
+
+## Purpose and decision
+
+This document reconciles the current Phase 3 research shortlist, provenance matrix, acquisition-readiness record and merged acquisition/audit tooling. It distinguishes a small engineering pilot from a long-form corpus candidate so that different uses of the word “priority 1” do not conflict.
+
+**Decision: Phase 3 is not complete. No source is approved. No real dataset files have been acquired, processed, tokenised, counted or assigned to splits.** Public rights research and local tooling are substantial, but the remaining data-engineering gates have not been executed.
+
+Research and candidate ranking are not legal clearance. A source marked CONDITIONAL remains blocked until its exact immutable release, rights, upstream provenance, privacy/safety, quality and intended use are reviewed and the project owner explicitly approves that exact subset.
+
+## 1. Two separate priority tracks
+
+### Track A — first bounded engineering pilot: Tatoeba CC0-only original sentences
+
+**Priority 1 for pilot engineering; CONDITIONAL, not approved.** Tatoeba's separate CC0-only original-sentence export is the clearest bounded candidate for validating a sentence-level ingestion and manifest workflow. It is not a sufficient standalone general-purpose training corpus.
+
+Required before proposal for approval:
+- Pin the exact weekly CC0-only export snapshot, source URL, retrieval date and file hash.
+- Preserve the raw `Lang` values; verify the language-code standard and approve an English allowlist before normalisation.
+- Exclude the general sentence export, translations, sentence pairs, audio, tags and other files not covered by the CC0-only scope.
+- Complete privacy, safety, language, malformed-record, duplicate and quality review under a separately approved bounded inspection plan.
+- Measure compressed/uncompressed size, peak RAM, temporary disk and processing time on the local laptop only after acquisition is separately approved.
+- Keep the pilot separate from any training decision; no training or tokenizer update follows automatically.
+
+Existing specification: [Tatoeba CC0 pilot validation spec](dataset-tatoeba-cc0-pilot-validation-spec-2027-01-01.md). Existing rights and subset analysis: [Tatoeba CC0 subset readiness audit](dataset-tatoeba-cc0-subset-readiness-audit-2027-01-01.md).
+
+### Track B — first long-form English corpus candidate: EEBO-TCP Phase I / II
+
+**Priority 1 for long-form historical English; CONDITIONAL, not approved.** EEBO-TCP is the strongest current long-form candidate in the provenance matrix. The TCP public-release statement concerns released text transcriptions, not ProQuest page images. The project pipeline is deliberately scoped to the pinned TCP catalogue and rows whose status is exactly `Free`.
+
+The merged acquisition design currently pins catalogue repository `textcreationpartnership/Texts` at commit `c8ff5cf9a08a7b003032bf63f6b91cabec4254bb` and expects 32,853 unique Free identifiers. It writes to a private data directory outside Git, streams files, validates UTF-8/TEI, records SHA-256 and response metadata, and distinguishes explicit English from other or unverified language evidence. This expected allowlist count is a code-level fail-closed invariant, not a verified count of English works or a claim that 32,853 files have been acquired.
+
+Outstanding before any source approval:
+- Reconcile the official released-file lists and production status against the pinned catalogue; verify exact identifiers and exclusions.
+- Confirm English at document/section level; optional language tags and mixed-language divisions mean missing tags do not establish English.
+- Preserve only released, completed/edited transcriptions; exclude unedited/partly edited records, unreleased/pipeline records, and all page images.
+- Review upstream/third-party content, privacy, historical personal data, and downstream model-distribution rights.
+- Create an immutable selected-file manifest and obtain qualified legal review of material rights questions.
+- Obtain explicit project-owner approval before any download command is run.
+
+Existing pipeline specification: [EEBO-TCP acquisition pipeline](eebo-tcp-acquisition.md). The command requires an explicit `--download --confirm-approved-source` flag. It must not be run merely because the code is merged or tests pass.
+
+### Track C — subsequent expansion candidates
+
+- **legislation.gov.uk:** CONDITIONAL formal UK statutory prose; exact item notices, third-party components, personal data and bulk route still need scope-specific review.
+- **EUR-Lex:** CONDITIONAL multilingual legal text; per-document rights, versions, third-party content and access route remain.
+- **Taskmaster-2:** HOLD until participant consent/privacy evidence and exact release provenance are obtained. CC BY 4.0 documentation alone does not establish all participant-related rights.
+- **Dolly 15K / ShareAlike datasets:** remain conditional/held pending component provenance and qualified review of ShareAlike implications for training and model distribution.
+- **Wikipedia/Wikimedia:** HOLD pending qualified review of CC BY-SA/GFDL, attribution, imported page-level content and model-distribution implications.
+
+### Auxiliary structured-data sources
+
+Recent NBN Atlas, GBIF, BODC, NERC EDS and CEDA audits concern biodiversity/environmental records and structured scientific data. These are useful potential future domain-specific resources, but they are **not first-priority English prose corpora** for the text-only language-model baseline. Keep them in a separate structured-data track; do not inflate the readiness of the primary text corpus because more structured-data rights audits have been completed.
+
+## 2. Existing engineering capability (implemented, not exercised on real data)
+
+| Capability | Repository evidence | Actual status |
+|---|---|---|
+| Corpus manifest and token audit | `scripts/audit_corpus.py`, `src/ipad_llm/corpus_audit.py`, unit tests; merged PR #9 | **Implemented and tested on fixtures.** Refuses unapproved sources, unverified language/rights, missing approval evidence, path traversal and tokenizer revision mismatch. No real corpus counted. |
+| EEBO-TCP controlled acquisition | `scripts/acquire_eebo_tcp.py`, `src/ipad_llm/eebo_acquisition.py`, `docs/eebo-tcp-acquisition.md`; merged PR #10 | **Implemented and tested with mocked networking/fixtures.** No live catalogue reconciliation or corpus download performed. |
+| EEBO-TCP retry/identifier fixes | merged PR #12 | **Implemented and tests passed** for interrupted-read retries and dotted identifiers. No live acquisition performed. |
+| Provenance matrix and source shortlist | `docs/dataset-provenance-matrix.md`, `docs/dataset-priority-candidate-shortlist-2027-01-01.md` | **Documented.** Exact source-level approvals and file manifests remain absent. |
+| Tatoeba pilot validation design | `docs/dataset-tatoeba-cc0-pilot-validation-spec-2027-01-01.md` | **Specified only.** No export inspected or measured. |
+
+Workflow evidence on merged tooling PRs:
+- PR #9 commit `f7bf39318574584ac0e6863dcaba46f8886cf7da`: push CI and Tests passed; PR Dataset scalability, CI and Tests passed.
+- PR #10 commit `7bc9530faf0c7da8025d89cb807d49f685b3afd1`: push CI and Tests passed; PR Dataset scalability, CI and Tests passed.
+- PR #12 commit `72c78be415cc0f36843af9368da3c1c161525014`: PR Dataset scalability, CI and Tests passed.
+
+These checks validate code against fixtures and CI environments; they do not validate a real dataset, legal clearance, local laptop performance or training behaviour.
+
+## 3. Phase 3 exit gates
+
+| Gate | Required evidence | Current state |
+|---|---|---|
+| Source choice | One exact source, version, scope and intended use selected | **Not approved** |
+| Rights and provenance | Licence/terms, upstream authority, attribution, third-party rights and legal review | **Public research substantial; source-level clearance outstanding** |
+| Release identity | Immutable source revision, exact file list, checksums and language evidence | **Partial for EEBO catalogue; no selected corpus manifest** |
+| Acquisition | Approved retrieval, private storage, resumability, checksums and reconciled counts | **Not started** |
+| Parsing/normalisation | Versioned schema and deterministic transformations with source lineage | **Not started on real data** |
+| Privacy/safety/quality | Documented screening plus measured error, duplicate, language and content reports | **Not started on real data** |
+| Local resource profile | Actual disk/RAM/time measurements on the HP laptop | **Not measured** |
+| Token accounting | Exact project tokenizer and canonical serialization, split/source counts | **No real counts** |
+| Split isolation | Train, train-validation, dev and final-held-out manifests; duplicate-group isolation; protected held-out access | **Policy specified; no assignments** |
+| Reproducibility | Immutable manifests, checksums, configuration, transformation lineage and recovery evidence | **Tooling exists; no real dataset run** |
+
+Phase 3 should not be marked complete until at least one exact source has passed all applicable gates and the owner has explicitly approved the source and the completed processing/split evidence. Training is a later phase and is not authorised by Phase 3 completion.
+
+## 4. Current verified state
+
+- Source register contains 403 entries; rights-triage register contains 385 entries. These counts measure research records, not approved sources or corpus coverage.
+- No source is approved.
+- No dataset has been downloaded, acquired, sampled, processed or tokenised.
+- No real token count, quality report, duplicate report, local RAM/disk/time benchmark or split manifest exists.
+- No train, train-validation, dev or final-held-out assignment has been made.
+- No training, model, tokenizer, application or infrastructure change has been made as part of the current documentation-only research batch.
+- No access account, API key, permission request, licence acceptance, contract, paid service or external compute has been initiated.
+
+## 5. Next authorised work
+
+Continue read-only work to resolve the two priority tracks: (1) verify the exact Tatoeba CC0-only snapshot and its language/field semantics from public primary sources; (2) reconcile the EEBO-TCP official released-file lists, production status and English-language evidence against the pinned catalogue. Prepare a precise approval proposal for the user, but do not create accounts, contact providers, download, sample, process, assign splits or train without separate explicit approval.
+
+## 6. Scope and authority
+
+This document records readiness, not permission. Current work is documentation/research only. No dataset acquisition, processing, split assignment, training, model/tokenizer/application/infrastructure modification, paid compute, credential creation or legal agreement acceptance is authorised. PR #14 remains open and unmerged; merge requires explicit user approval.
+
+## Source documents
+
+- [Dataset research index](dataset-research.md)
+- [Priority candidate shortlist](dataset-priority-candidate-shortlist-2027-01-01.md)
+- [Provenance and licence matrix](dataset-provenance-matrix.md)
+- [Acquisition readiness and corpus audit](dataset-acquisition-readiness.md)
+- [Tatoeba pilot validation spec](dataset-tatoeba-cc0-pilot-validation-spec-2027-01-01.md)
+- [EEBO-TCP acquisition pipeline](eebo-tcp-acquisition.md)
+
