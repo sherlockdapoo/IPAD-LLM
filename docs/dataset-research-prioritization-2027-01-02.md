@@ -80,3 +80,19 @@ This prioritisation does not authorise dataset download, bulk extraction, API ac
 ## Conclusion
 
 The next sensible stage is a separate, explicitly authorised pre-acquisition review of Tier A, followed by Tier B where its added coverage justifies the extra rights work. Tier C remains blocked and Tier D remains excluded. Dataset approval must be a separate evidence-backed decision; a permissive-looking licence or a high-priority label is not itself approval to train.
+
+
+## Tier A / Tier B release and source-boundary recheck — 2027-01-02
+
+The latest framework/documentation rechecks refine version selection and source boundaries without changing any source's approval status:
+
+- **Python documentation:** current version-specific glossary/release review covers Python 3.11.18, 3.12.16 and 3.13.18. Keep definitions version-scoped; do not blend moving main content with tagged docs.
+- **NumPy:** latest release 2.6.0 and stable documentation 2.5 are not the same version snapshot. Keep them separate until the matching stable documentation is published and pinned; do not silently label 2.5 docs as 2.6.
+- **JAX:** glossary source is pinned to a repository commit and Apache 2.0 repository/docs configuration evidence was found. The README describes JAX as a research project rather than an official Google product. File-level and nested third-party notices remain to be reconciled; external XLA/OpenXLA references stay excluded.
+- **scikit-learn:** release metadata confirms 1.9.1 requires Python >=3.11 and 1.10.0 requires Python >=3.12; both are BSD-3-Clause. For IPAD LLM's Python 3.11 floor, 1.9.1 is the compatible execution baseline if examples/tooling are ever run. Keep 1.10.0 and development docs as separate snapshots; retain contributor/institutional attribution and source-file provenance checks.
+- **PyTorch:** stable 2.16.0 requires Python >=3.11. The published docs site is generated from source docstrings; its site repository is generated output with BSD-3-Clause terms, but contributors retain copyright and exceptions can exist. Trace each future page to source files and notices; package composite licensing/NOTICE is not blanket docs clearance.
+- **Hugging Face Datasets:** stable docs v5.2.0 source/index and Apache 2.0 repository evidence were pinned. Exclude embedded logos, code, examples, Hub dataset cards/payloads and linked third-party material; docs rights do not license datasets.
+- **Google ML Glossary:** the page-specific CC BY 4.0 footer and domain-level CC BY 3.0 FAQ conflict remains unresolved. Keep on hold pending authoritative clarification.
+- **Tatoeba language validation:** ISO 639-3/SIL tables remain a separate validation dependency, not training content. Current Ethnologue general terms identify a table-specific annex, but the annex and current official SIL download page remain inaccessible; do not embed or redistribute a table snapshot yet.
+
+These checks are evidence refinement, not a promotion of candidates to APPROVED. All Tier A sources remain conditional pending exact component-level provenance and legal review of commercial LLM training, dataset redistribution and model-weight release. No data source was acquired, processed or split; no implementation or training is authorised by this prioritisation document.
