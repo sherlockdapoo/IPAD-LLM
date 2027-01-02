@@ -393,3 +393,6 @@
 
 
 | 432 | Hugging Face Transformers Glossary — ML, NLP, tokenization, transformer architecture, inference and distributed-training terminology | HIGH-PRIORITY CONDITIONAL; pin repository revision, review contributor/third-party content and obtain legal review of model-training scope | Source file is in `huggingface/transformers` under Apache License 2.0, which permits derivative works/distribution subject to licence, notice and attribution conditions. Pin exact commit; exclude video, images, branding, external linked content and code examples unless separately cleared. Preserve scope, cross-references and version metadata. |
+
+
+| 433 | Google Machine Learning Glossary — machine learning, deep learning, LLM, NLP, evaluation, fairness and agentic-system terminology | HIGH-PRIORITY CONDITIONAL; resolve CC BY 3.0 vs CC BY 4.0 discrepancy and clear third-party components before acquisition | Current glossary footer says page content is CC BY 4.0 and code samples Apache 2.0; Google ML Education Help FAQ says the Machine Learning domain is CC BY 3.0. Resolve discrepancy. Exclude images/media, external links, branding and code unless separately cleared; preserve attribution and version. |
