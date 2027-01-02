@@ -1,7 +1,7 @@
 # Phase 3 acquisition readiness and corpus audit
 
-**Research snapshot:** 2026-12-30  
-**Repository baseline:** `main` at `7796c736f26e83ac9457e90490ff71d34ec25f59`.  
+**Research snapshot:** 2027-01-01  
+**Repository baseline:** `main` at `18507ea19e5125c1e0ca87d403cd44864e35bd89`.  
 **Decision:** No source is approved for acquisition or ingestion.  
 **Scope:** Public evidence review, unresolved evidence gates, and local audit tooling. No datasets downloaded, private access requested, agreements accepted, or training started.
 
@@ -140,7 +140,7 @@ The command is not to be run against unapproved or gated sources. It writes the 
 
 ## 7. Current state
 
-- Public-source research: completed to the limit of publicly available evidence.
+- Public-source research: broad and ongoing; rights evidence remains source-specific and legal clearance is outstanding.
 - Private DataHive full-release terms: not obtained.
 - Taskmaster participant consent evidence: not obtained.
 - EEBO official release-file reconciliation: not run against local files.
@@ -149,4 +149,5 @@ The command is not to be run against unapproved or gated sources. It writes the 
 - Token audit utility: implemented, tests added; no real data counted.
 - Dataset approvals: zero.
 - Dataset downloads/processing: zero.
+- Tatoeba CC0 is the first bounded engineering-pilot candidate; EEBO-TCP is the first long-form historical-English candidate. These are separate priority tracks, not contradictory rankings. Neither is approved.
 - Model training: not started.
