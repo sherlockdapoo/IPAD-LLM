@@ -357,3 +357,6 @@
 
 
 | 420 | NLM Medical Subject Headings (MeSH) — controlled biomedical vocabulary | HIGH-PRIORITY CONDITIONAL structured terminology candidate; HOLD acquisition pending explicit approval before accepting NLM download terms and legal review | U.S. Government-produced MeSH records are reusable in the U.S. with NLM attribution; third-party material may be protected. NLM FTP download terms state that downloading indicates acceptance, require conspicuous NLM credit, non-endorsement and current-version maintenance or staleness disclosure. No acceptance or data access occurred. Preserve hierarchy, record identifiers, production year and schema; review international/database rights and LLM training/model weights. |
+
+
+| 421 | CDC NERD Academy Glossary — public-health educational vocabulary | CONDITIONAL discovery only; HOLD acquisition/training pending legal review of no-substantive-change, commercial-training and international-rights issues | CDC's public-domain reuse conditions require agency attribution, prominent non-endorsement, no substantive changes and a statement that the material is available free on CDC's website. The dated English/Spanish glossary defines terms in the NERD Academy curriculum context. Contractor/grantee, third-party and foreign rights require review; preserve entry and module context. |
