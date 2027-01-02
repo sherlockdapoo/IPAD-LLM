@@ -387,3 +387,6 @@
 
 
 | 430 | OECD Glossary of Statistical Terms (2008) — historical statistical concepts, terminology and acronyms | EXCLUDE from current training-candidate pool; historical reference only pending rights clearance and current replacement | Publication-specific notice permits personal use and excerpts in user's own materials but directs public/commercial use and translation requests to OECD. Most definitions are quoted from underlying international standards and third-party publications, requiring per-entry rights review. The printed edition is a spring-2007 snapshot; no extraction or access occurred. |
+
+
+| 431 | Official Python Documentation Glossary (3.11–3.13) — programming-language, runtime and software-engineering terminology | HIGH-PRIORITY CONDITIONAL; legal review of training/model-weight scope and third-party provenance required | Python documentation is licensed under PSF License Version 2, permitting worldwide reproduction, derivative works and distribution subject to retaining licence/copyright notice and summarising changes to derivatives made available to others. Examples/recipes/code are additionally dual licensed under Zero-Clause BSD. Keep versions separate; exclude external PEP/package content and branding. |
