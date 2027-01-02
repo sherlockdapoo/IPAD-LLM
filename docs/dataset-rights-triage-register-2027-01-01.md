@@ -369,3 +369,6 @@
 
 
 | 424 | BLS Glossaries — labor-market, economics, productivity, prices, employment and statistical-methods terminology | HIGH-PRIORITY CONDITIONAL English terminology candidate; component-level exclusions, international rights and LLM-training legal review required | BLS states everything it publishes is public domain except previously copyrighted photographs and illustrations, and requests BLS attribution. Exclude the registered BLS emblem, external/third-party material and visual assets. Preserve survey/programme context, methodological notes, cross-references and revision/retrieval metadata. LLM training/model-weight and international database rights are not expressly addressed. |
+
+
+| 425 | BEA Glossary — national-accounting, macroeconomics, trade and economic-measurement terminology | HIGH-PRIORITY CONDITIONAL English terminology candidate; verify policy currency, item-level exceptions, international rights and LLM-training/model-weight implications | BEA states that, unless otherwise noted, website information is public domain and may be reproduced without specific permission, with BEA attribution. Exclude logo/branding, external linked material and separately restricted entries. Preserve account/programme qualifiers and version metadata; official rights pages were last modified in 2018. |
