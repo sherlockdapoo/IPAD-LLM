@@ -51,3 +51,14 @@ No chapters were enumerated, downloaded, sampled, extracted or retained. No lice
 - Rust licensing policy: https://rust-lang.org/policies/licenses/
 
 Preliminary source screening only; not legal advice or final rights clearance.
+
+
+## Official Rust licensing-policy clarification recheck — 2027-01-02
+
+The current Rust licensing policy states that the Rust Programming Language and official projects, including the website, are generally dual-licensed under Apache 2.0 and MIT, and directs users to each project's GitHub repository for project-specific details. It explicitly warns that third-party logos may have separate copyright/trademark status; the policy page itself attributes its icons to Freepik under CC BY 3.0.
+
+This is consistent with the book repository's own COPYRIGHT evidence, but the general policy is not a substitute for the exact book repository revision, file notices or third-party-content review. It also must not be generalized to every Rust documentation project: the Rust Reference, Rust Book, Cargo Book, rustdoc guide and standard-library documentation have distinct repositories/builds and need separate source pins. The Rust compiler repository's release tag does not pin the Book repository or its generated website.
+
+**Disposition unchanged: HIGH-PRIORITY CONDITIONAL / acquisition and training HOLD.** The exact Book commit/build and per-chapter provenance remain to be pinned. No chapters, code, images or assets were downloaded or sampled.
+
+Official reference: https://rust-lang.org/policies/licenses/ (general dual-licence policy and third-party-logo exception).
