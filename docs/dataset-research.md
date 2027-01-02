@@ -1610,3 +1610,8 @@ The archived Google Research Datasets TM-2 README confirms 17,289 dialogues unde
 ## 2027-01-02 EEBO acquisition-code eligibility gap
 
 Read-only review of main commit `18507ea19e5125c1e0ca87d403cd44864e35bd89` confirms the current loader filters only Status=Free and checks the 32,853 expected count; the download path requires a manual `--confirm-approved-source` boolean but does not verify a source-approval register or the released-only MARC/DTD completion intersection. If that flag is set, all Free-status records are scheduled. The catalogue-only CLI path reports IDs/count without XML download. Do not run `--download`; implement/test F ∩ R ∩ P before any separately approved acquisition. No command or data fetch was run. See [EEBO-TCP release-manifest reconciliation design](eebo-tcp-release-manifest-reconciliation-design-2027-01-02.md).
+
+
+## Phase 3 pre-acquisition gate register
+
+The current researched high-priority candidates and their exact pins, rights/privacy blockers, holds, exclusions and scope deviations are consolidated in [the Phase 3 pre-acquisition source-gate register](phase-3-pre-acquisition-source-gate-register-2027-01-02.md). No source is approved for acquisition or training.
