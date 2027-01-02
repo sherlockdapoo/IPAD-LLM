@@ -3506,3 +3506,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated the source-450 audit and dataset research index. Source 450 remains HIGH-PRIORITY CONDITIONAL / HOLD; no source approved. Apache 2.0/file-level notice remains the rights baseline; LLM training and model-weight implications require legal review.
 - Read-only GitHub provenance inspection only. No corpus download, local retention, extraction, processing, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change, or local tests. No licence accepted and no provider contacted.
 - PR #14 remains open/unmerged; no merge authorised. Exact-head CI/Tests require rechecking after these commits.
+
+
+## Python glossary pinned-history metadata check — 2027-01-02
+- Queried GitHub path history for `Doc/glossary.rst` at each exact pinned CPython commit: 3.11.18 `26badd80b6dc7786cd8fb63c3608a31f04754219`, 3.12.16 `2c2462afc5d978d31f3d073001fc202d269917ff`, and 3.13.18 `0d4bd512fc429e3d4eacdd113c975e161f21644d`.
+- The API returned the 100 most recent path-history entries for each release pin. No explicit AI-assistant/co-author markers matching Claude, Copilot, OpenAI, ChatGPT, Gemini, GPT or Anthropic appeared in those 300 commit messages.
+- This is bounded metadata evidence only: it cannot prove AI tools were never used, establish complete contributor provenance, or clear every passage. Source 449 remains HIGH-PRIORITY CONDITIONAL / HOLD; PSF License Version 2 applies to documentation, with Zero-Clause BSD additionally applying to code examples/recipes from Python 3.8.6 onward. LLM training and model-weight interpretation remain for legal review.
+- Updated source-449 audit and dataset research index. No source approved.
+- Read-only commit metadata review only. No glossary content acquired, extracted, processed or tokenised; no split assignment, training, model/tokenizer/app/infrastructure change, or local tests. No licence accepted or provider contacted.
+- PR #14 remains open/unmerged; no merge authorised. Exact-head CI/Tests require rechecking after these commits.
