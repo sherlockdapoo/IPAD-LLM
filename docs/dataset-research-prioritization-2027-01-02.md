@@ -113,3 +113,8 @@ The official AIRC landing page still describes the glossary as beta and says a f
 ## Eurostat source-445 service restoration gate — 2027-01-02
 
 The official CODED metadata page remains available, but the Euro SDMX Registry concept-scheme endpoint and Statistics Explained are within the announced 23 December–4 January service interruption. A cached CODED2 v1.0 search result is not accepted as current release evidence. Recheck after restoration; do not download, enumerate or infer a schema during this audit. Candidate status remains conditional/hold.
+
+
+## ONS source-446 central glossary and CMS migration recheck — 2027-01-02
+
+ONS now documents a central glossary in Wagtail reused across new supporting-methodology and quality/methods pages, while older Florence content may retain local definitions. Existing methodology publications are due to be transformed and published in Wagtail during 2027. Bulletin glossaries are short (3–6 terms, up to 50 words each). This favours a narrow, structured terminology subset with central-key deduplication, not bulk publication text. No public glossary export/API or record-level rights schedule was verified. Keep source conditional/hold.
