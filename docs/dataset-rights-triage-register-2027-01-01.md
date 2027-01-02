@@ -328,3 +328,6 @@
 
 
 | 409 | CORE — global open-access research aggregation, database and full-text records | HIGH-PRIORITY CONDITIONAL discovery/metadata infrastructure; HOLD full text pending exact work-level licence, licensor authority and provider terms; ODC-BY applies to CORE database rights as described, not underlying content | CORE's 2023 paper states its database dumps are ODC-BY but CORE claims no rights in aggregated content itself; underlying papers, theses and abstracts require independent rights clearance. Harvesting guidelines are technical, not downstream grants. API/service terms in the paper distinguish personal/unfunded research from commercial service access; current terms/docs were not inspectable. |
+
+
+| 410 | OpenStax — peer-reviewed open textbooks and educational material | EXCLUDE textbook content from LLM training absent separate explicit OpenStax permission; standard CC BY-NC-SA 4.0 also conflicts with commercial-training-compatible policy | Official OpenStax AI guidance expressly requires permission for LLM training/large-scale ingestion and distinguishes classroom AI assistance from model training. Each work has its own associated licence; third-party figures/components and service assets have separate rights. No account-gated resources or content were accessed. |
