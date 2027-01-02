@@ -138,3 +138,8 @@ The `jax-v0.9.0` tag resolves to `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1`; its
 ## NumPy source-454 2.6.0 release-source pin — 2027-01-02
 
 NumPy `v2.6.0` resolves to commit `58ae584403051dcd2056843dab10787c4647df74` (2026-12-28T17:32:03Z); the release glossary and documentation-licence source blobs are now pinned and match current main. The generated stable documentation still identifies as 2.5, while 2.6 release notes are served from a 2.7.dev0 manual; keep source and rendered-build identities separate. The tag signature block was not cryptographically verified. Candidate remains conditional/hold; no source content was retrieved or approved.
+
+
+## scikit-learn source-453 release-tag pin — 2027-01-02
+
+Pinned 1.9.1 to commit `866c0f51e7560ef0303cbcc5f159df5382ea9e3f` and 1.10.0 to `6bc0bbcca5e0d30fec68ec4be8363e5a1a787516`. The glossary source blobs differ between releases, while both share the same COPYING blob; 1.10.0 matches current main. Keep 1.9.1 (Python >=3.11) and 1.10.0 (Python >=3.12) as separate source snapshots. This pins release provenance, not item-level contributor history or LLM training rights. Candidate remains conditional/hold.
