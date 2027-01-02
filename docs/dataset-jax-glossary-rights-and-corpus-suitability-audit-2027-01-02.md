@@ -1,0 +1,68 @@
+# JAX Glossary of Terms — rights and corpus-suitability audit
+
+**Audit date:** 2027-01-02  
+**Source number:** 455  
+**Scope:** The official JAX documentation glossary at `docs.jax.dev/en/latest/glossary.html`, its source file `docs/glossary.rst` in the `jax-ml/jax` repository, and the repository's Apache License 2.0. This audit excludes the broader JAX guides, notebooks, API reference, XLA documentation, external papers and third-party libraries.
+
+## Executive disposition
+
+**HIGH-PRIORITY CONDITIONAL candidate for English numerical-computing, automatic-differentiation, functional-programming, JIT-compilation, array-transformation and accelerator/distributed-computing terminology; HOLD acquisition/training pending exact-revision pinning, file-level provenance and legal review of model-training scope.**
+
+The official JAX glossary defines a compact set of framework-specific and general systems terms: arrays, devices, CPU/GPU/TPU, functional programming, pure functions, JIT, jaxpr, primitives, pytrees, transformations, tracers, forward- and reverse-mode automatic differentiation (JVP/VJP), SPMD and XLA. These terms are useful for understanding how numerical functions are traced, transformed, compiled, differentiated, batched and executed across accelerators.
+
+The JAX documentation is built from the official `jax-ml/jax` repository. The repository is licensed under Apache License 2.0, and the documentation configuration file carries an Apache 2.0 header. Apache 2.0 permits reproduction, derivative works and distribution subject to its conditions, including providing the licence, marking modified files, retaining notices and preserving applicable NOTICE material. The glossary page is maintained on a floating `latest` documentation route, so an exact source commit must be pinned before any future acquisition.
+
+## Rights and provenance evidence
+
+1. **Repository licence.** The official `jax-ml/jax` repository is identified as Apache-2.0 and contains the Apache License, Version 2.0. The glossary source file is part of the repository's `docs/` tree.
+2. **Documentation source notice.** The JAX documentation configuration file `docs/conf.py` carries an Apache License 2.0 copyright header. This supports the repository licence as the baseline for the documentation source, subject to file-specific notices and third-party exclusions.
+3. **Apache copyright grant.** Apache 2.0 grants a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright licence to reproduce, prepare derivative works, publicly display, publicly perform, sublicense and distribute the licensed work, subject to the licence conditions.
+4. **Redistribution conditions.** Recipients must receive a copy of the licence; modified files must carry prominent notices stating that changes were made; applicable copyright, patent, trademark and attribution notices must be retained; and any required NOTICE attributions must be reproduced as specified.
+5. **Third-party references.** Glossary entries link to external XLA documentation and other JAX materials. A link does not license the linked content. Exclude external OpenXLA/XLA documentation, papers, third-party packages and other linked resources unless independently reviewed and cleared.
+6. **Branding and endorsement.** Apache 2.0 does not grant trademark rights to use JAX or Google marks to endorse a product. The JAX repository itself notes that JAX is a research project and not an official Google product. Exclude logos/branding and do not imply endorsement by JAX contributors or Google.
+7. **Versioning and contribution provenance.** The documentation is continuously maintained and the `latest` URL can change. Pin the exact repository commit, source file path, documentation build/version and retrieval timestamp. Review any file-specific copyright or contributor notices at that revision.
+8. **LLM-specific questions.** Apache 2.0 permits derivatives and distribution but does not expressly address LLM training, tokenisation, derived corpora or model-weight distribution. Legal review should confirm the intended use and notice requirements. No legal conclusion is made about model weights.
+
+## Corpus suitability and quality
+
+- The glossary is compact and highly focused on numerical computation and program transformation.
+- It covers automatic differentiation, including forward-mode JVP and reverse-mode VJP; JIT compilation; function purity; tracing; jaxpr intermediate representation; primitives; pytrees; SPMD; device placement; CPU/GPU/TPU execution; and XLA.
+- Several entries are explicitly JAX-specific. Preserve the framework namespace and avoid presenting JAX API meanings as universal definitions.
+- Terms such as pure function, functional programming, device, GPU and TPU also have broader meanings. Preserve the source's own definition and distinguish generic meaning from JAX-specific semantics.
+- The glossary is short, so its standalone token yield is likely modest. Its value is as a precision terminology supplement rather than a major text corpus.
+- The page links to more detailed JAX guides for JVP/VJP, jaxpr, pytrees and XLA. Preserve those references as metadata, but do not ingest linked pages as part of this source audit.
+- Pin the exact `docs/glossary.rst` revision; do not rely on a floating `latest` URL.
+- Validate duplicate terms, cross-reference targets, version-specific API names and changes to JAX/XLA semantics.
+
+## Candidate boundary
+
+**Potential future candidate:** English glossary term labels and prose definitions from `jax-ml/jax/docs/glossary.rst`, pinned to an exact repository commit, with framework scope, cross-references, source path, commit SHA and retrieval timestamp retained.
+
+**Exclude:** external XLA/OpenXLA pages, linked papers, third-party packages, images, logos, branding and any file-level content carrying a different licence.
+
+## Operational and legal gates before any future acquisition
+
+1. Pin the exact `jax-ml/jax` commit SHA and verify the glossary source file and its file-level notices at that revision.
+2. Review the root Apache 2.0 licence and any applicable NOTICE or attribution files; preserve required notices and change records.
+3. Extract only glossary prose and term labels; keep linked guides and external resources separate.
+4. Preserve framework-specific scope, cross-references, exact source path, commit SHA, documentation version and retrieval timestamp.
+5. Compare the pinned glossary against prior revisions and flag changes to API names and definitions.
+6. Obtain legal review of commercial LLM training, text-and-data mining, transformations, derived dataset distribution and model-weight release under Apache 2.0.
+7. Measure eligible term count and token yield only after separately approved acquisition and processing.
+
+## Actions not taken
+
+No repository clone, source-file retrieval, API call, bulk download, sample retention, account action, licence acceptance, permission request, acquisition, processing, tokenisation, source approval or split assignment occurred. The public glossary, repository directory listing, documentation configuration and repository licence pages were viewed for rights and suitability research only. No training, model/tokenizer, evaluation, application or infrastructure work occurred.
+
+## Official sources reviewed
+
+- JAX Glossary of Terms: https://docs.jax.dev/en/latest/glossary.html
+- JAX glossary source: https://github.com/jax-ml/jax/blob/main/docs/glossary.rst
+- JAX repository LICENSE: https://github.com/jax-ml/jax/blob/main/LICENSE
+- JAX documentation configuration: https://github.com/jax-ml/jax/blob/main/docs/conf.py
+- Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+- JAX repository README: https://github.com/jax-ml/jax/blob/main/README.md
+
+## Research conclusion
+
+The official JAX Glossary is a **HIGH-PRIORITY CONDITIONAL** candidate for numerical-computing and ML-systems terminology. The documentation source is in a repository licensed under Apache 2.0, which permits derivative works and distribution subject to notice and attribution requirements. The glossary is concise, framework-specific and continuously updated; pin an exact revision and exclude linked third-party material and branding. Legal review remains necessary for model training and model-weight implications. No source is approved for acquisition or training.
