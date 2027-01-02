@@ -334,3 +334,6 @@
 
 
 | 411 | W3C — web standards, technical reports and accessibility specifications | HIGH-PRIORITY CONDITIONAL discovery; HOLD full-text training pending legal review of copy/distribution grant versus no-general-derivatives restriction | W3C Document License 2023 permits copying/distribution for any purpose with URL, copyright and status attribution, but grants no general derivative right. It does not expressly address TDM, LLM training, tokenisation or model weights. Code components, test suites, Community/Business Group drafts and third-party components can have distinct terms. Exact linked notice/status/version required. |
+
+
+| 412 | IETF RFC Series — networking and Internet-standards prose | HIGH-PRIORITY CONDITIONAL discovery; HOLD full-text training pending per-RFC review of applicable rights and training transformations | TLP 5.0 permits full unmodified reproduction and certain attributed unmodified portions, but no general derivative right outside the standards process except translations/code. Publication date, RFC stream, special legends and pre-5378 material change the rights analysis. TLP 6.0 remains draft on the IPMC site; no explicit TDM/LLM-training/model-weight grant was found. |
