@@ -143,6 +143,17 @@ The remaining rendered-page-to-source question was investigated against the offi
 - The pinned `push_doc.sh` (blob `f959b8b65c85c88c6a646940e9d749a7854e4ae7`) maps a release branch such as `1.10.X` to the website directory `1.10`, copies the generated HTML there, and constructs the deployment commit message using the source `CIRCLE_SHA1`.
 - The source tag resolves to commit `6bc0bbcca5e0d30fec68ec4be8363e5a1a787516`; at that commit, `doc/glossary.rst` is blob `898ff2df8e1d53b7c3c14f46356a768461f129cf`. The published website's `1.10/glossary.html` identifies itself as the scikit-learn 1.10.0 glossary page. The site repository's `stable` pointer targets `1.10` (commit `d3037da7eccdb897059f4f8a934eed26804eba5b`).
 
+
+### Contributor-history metadata review
+
+A path-scoped GitHub commit-history query was run against `doc/glossary.rst` at each pinned release tag (metadata only; no file patch or glossary text was retrieved):
+
+- 1.10.0: 99 path-history records returned, with 53 distinct commit-author display names; the oldest returned record is dated 2018-01-02.
+- 1.9.1: 96 path-history records returned, with 51 distinct commit-author display names; the oldest returned record is dated 2018-01-02.
+- The inspected commit messages/bodies/trailers contained no explicit co-author or AI-tool/vendor markers for Claude, Copilot, OpenAI, ChatGPT, Gemini, Anthropic, GPT, Cursor, Codeium or Cody.
+
+This is bounded Git metadata evidence, not a complete human-contributor roster, a copyright assignment ledger, proof that AI tools were never used, or proof that every definition is original. Git commit authorship does not by itself establish copyright ownership or authority to license embedded third-party passages. Retain the institutional/community ownership caveat, BSD-3-Clause notices and record/section-level third-party review requirements.
+
 ### Limit of the evidence
 
 The website repository's path history for `1.10/glossary.html` currently exposes only commit `5d53489aa3ee6fe32e3f5e3f180c9a9bc4afd27c`, whose message says “Initial commit after purging history”. Therefore the deployment commit message that the source-side script is designed to create, including `CIRCLE_SHA1`, is not preserved in the currently visible website history. The process-level mapping is corroborated (release branch → Sphinx build from `doc/` → `1.10` deployment directory), and the release tag/file blob are pinned, but the exact published HTML artifact cannot be cryptographically tied to that source commit from the surviving public history alone. Do not describe this as a complete build attestation.
