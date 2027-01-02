@@ -3019,3 +3019,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated PyTorch documentation audit and dataset research index. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests run.
 - At prior exact head `3c825a5776681cfce6d4babc4ba8d25d8e5b866a`, push Tests run `53292301055` was in progress and push CI run `53292301056` pending; no PR runs were returned at that poll. This diary commit supersedes that head; poll fresh exact-head push/PR CI and Tests.
 - PR #14 remains open/unmerged; no merge authorised.
+
+
+## Hugging Face Datasets documentation v5.2.0 provenance recheck — 2027-01-02
+- Official documentation identifies v5.2.0 as latest stable; moving main docs require installation from source. Keep stable v5.2.0 and moving main separate.
+- At repository ref/tag `5.2.0`, `docs/source/index.mdx` blob SHA `27d5b252948e3e6da8ce4fb6a2a139c654c34e6d` (same blob returned from main); `src/datasets/__init__.py` blob `f837b8fb118472ed44c5a0aa5a2bde754adf6836` (Apache 2.0 header and version 5.2.0); `setup.py` blob `c0f30a15c6b24200d3ee0ffff9b7c6c9d697e733` (version 5.2.0, Apache 2.0); root LICENSE blob `d645695673349e3947e8e5ae42332d0ac3164cd7` (Apache 2.0). Root NOTICE lookup returned 404 at both 5.2.0 and main, but this does not rule out nested/embedded notices.
+- The documentation index embeds a logo image from an external documentation-images Hub repository. Exclude logos/images, code, notebooks, sample dataset records, dataset cards, Hub payloads, discussions, external quotations and linked pages unless independently cleared. Documentation rights do not license any Hub dataset or underlying source work.
+- Index, setup metadata and package version file were retrieved read-only through GitHub for provenance/version verification; not saved locally, transformed or tokenised. No Hub dataset or payload accessed, enumerated, downloaded, sampled or processed. Candidate remains HIGH-PRIORITY CONDITIONAL; no source approval or split assignment; commercial LLM-training/model-weight legal review remains open.
+- Updated Datasets documentation audit and research index. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes, no licence acceptance/provider contact, no local tests.
+- At prior exact head `1e63adaef33875d1eb4aeba7684553fa3d7de5a2`, push CI run `53292431614` was pending, push Tests run `53292431619` was in progress, PR Tests run `53292436380` was pending and PR CI run `53292436424` was queued. This diary commit supersedes that head; poll fresh exact-head workflows.
+- PR #14 remains open/unmerged; no merge authorised.
