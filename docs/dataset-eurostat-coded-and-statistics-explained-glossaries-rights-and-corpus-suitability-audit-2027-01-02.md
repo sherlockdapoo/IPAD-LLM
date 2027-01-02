@@ -80,3 +80,12 @@ No CODED registry search, API call, record enumeration, export, download, sample
 ## Research conclusion
 
 Eurostat CODED and Statistics Explained glossaries are a **HIGH-PRIORITY CONDITIONAL** candidate for broad English official-statistics and statistical-methods terminology. The current Eurostat policy expressly provides CC BY 4.0 for EU-owned editorial content and commercial/non-commercial reuse for covered statistical data and metadata with attribution, while listing important third-party, non-Eurostat, co-publication, country and trade exceptions. CODED's record-level lineage must be verified, and Statistics Explained page-level review must be repeated after the temporary outage. Legal review is still required for LLM training, transformations, database/contributor rights and model-weight distribution. No source is approved for acquisition or training.
+
+
+## 2027-01-02 Eurostat service-availability recheck
+
+The official Eurostat CODED concepts-and-definitions page remains available and continues to describe CODED as the ESS repository for variable, concept and terminology definitions, with the Euro SDMX Registry as the public download route. However, opening the official registry concept-scheme endpoint during this recheck redirected to Eurostat's temporary-shutdown notice, which states that the affected service is unavailable from 23 December through 4 January. Eurostat's current maintenance/help notices separately confirm that Statistics Explained and Census Hub are unavailable over the same period.
+
+A search-indexed registry page had previously displayed a CODED2 concept scheme entry, but that cached result was not treated as a current registry response or as evidence of the current CODED release/schema. No current CODED2 version, record count, export schema, or record-level rights/provenance was verified. No registry interaction beyond opening the landing endpoint occurred; no search, export, API request, record retrieval or download was performed.
+
+**Disposition unchanged:** CODED remains HIGH-PRIORITY CONDITIONAL pending a current registry release/schema and record-level originating-institution/source-rights review. Statistics Explained remains HOLD for page-level review until service restoration; recheck after 4 January rather than relying on cached search snippets.
