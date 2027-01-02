@@ -1620,3 +1620,8 @@ The current researched high-priority candidates and their exact pins, rights/pri
 ## Dataset split isolation and manifest design
 
 The four-way train / train-validation / dev / final-held-out split contract, group-isolation rules, private manifest schema, leakage tests and approval boundary are defined in [Dataset split isolation and manifest design](dataset-split-isolation-and-manifest-design-2027-01-02.md). This is design only: no ratios, seed or split assignments have been created.
+
+
+## 2027-01-02 Go, Rust and PostgreSQL documentation release pins — sources 458–460
+
+Go 1.27.5 is pinned to `f5502b774a978526436e7e00b1ddcdd37467d183`; Rust 1.101.0 to `4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25`; PostgreSQL 19.0 to `5c839a2a08b9b87a349be97371fac6c5a2873b10`. Go's root LICENSE and selected spec docs, Rust's root COPYRIGHT and rustdoc guide, and PostgreSQL's root COPYRIGHT and SGML documentation tree are pinned by blob metadata. Rust's Reference/Book/Cargo Book remain separate repositories; Go site builds and PostgreSQL generated manuals require separate identity. No source content was retrieved. See [Go, Rust and PostgreSQL documentation audit](dataset-go-rust-postgresql-documentation-rights-audit-2027-01-02.md).
