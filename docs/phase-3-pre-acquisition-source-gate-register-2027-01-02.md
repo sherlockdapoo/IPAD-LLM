@@ -116,3 +116,7 @@ The live TCP FAQ was re-opened. It confirms that extracted EEBOdat contains both
 ## Released-title XML endpoint follow-up — 2027-01-02
 
 The official [released-title index](https://www.textpartnership.net/docs/filelists/release_lists.html) is readable and identifies machine-readable XML lists for EEBO Phase 1, Phase 2 and combined phases, with four sort orders per group. Four exact official XML URLs were followed (Phase 1 STC sort, Phase 2 STC sort, combined STC sort, combined date sort); all four XML bodies returned inaccessible-resource errors. No XML bytes or identifier schema were obtained. These lists remain uninspected metadata candidates, not an allowlist and not a substitute for the released-only MARC export. EEBO-TCP remains HOLD / not approved; no acquisition or --download is authorised.
+
+## NIST source-452 final-release cross-check — 2027-01-02
+
+The official AIRC Technical Reports catalogue independently still lists NIST AI 100-3 and says a final glossary release will be published at a later date. The glossary landing page continues to describe the spreadsheet as beta. This confirms the final-release gate remains open; no spreadsheet/download link was opened and no item-level rights evidence was obtained. Source 452 remains HOLD pending final release and definition-level source/author/licence mapping.
