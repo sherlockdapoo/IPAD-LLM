@@ -65,3 +65,14 @@ No glossary bulk extraction, API call, download, sample retention, account actio
 ## Research conclusion
 
 The Google Machine Learning Glossary is a **HIGH-PRIORITY CONDITIONAL** candidate for broad English ML/LLM terminology. Its current page footer states CC BY 4.0 for page content and Apache 2.0 for code samples, but a domain-specific Google Help FAQ states CC BY 3.0 for the Machine Learning site. Resolve this licence-version discrepancy before any acquisition. Exclude third-party media, linked material, branding and separately licensed code unless individually cleared. Legal review remains necessary for LLM training and model-weight distribution. No source is approved for acquisition or training.
+
+
+## Current-page licence discrepancy recheck — 2027-01-02
+
+The live English glossary was reopened on 2027-01-02. Its footer still states that page content is licensed under **CC BY 4.0**, code samples under **Apache 2.0**, and gives **2026-12-11 UTC** as the last-updated date. The current Google Developers Site Policies page (last updated 2025-08-06 UTC) describes CC BY 4.0 as the standard notice for many Google Developers pages, provides attribution requirements, and explicitly excludes Google trademarks/brand features and, unless otherwise noted, images, audio, video and externally linked content.
+
+The Machine Learning Education Help FAQ was also reopened on 2027-01-02 and still states that, except as otherwise noted, all content within `developers.google.com/machine-learning` is under **CC BY 3.0**. This is the same unresolved discrepancy recorded in the original audit. The glossary footer is a page-specific CC BY 4.0 notice, while the Help FAQ is a domain-level CC BY 3.0 statement; neither the FAQ nor Site Policies explicitly explains how this particular page-specific notice interacts with the domain-level FAQ. Do not resolve the conflict by silently preferring either version. Obtain written clarification from the rights holder or legal review before any acquisition.
+
+The live page is not a clean text-only glossary: it includes generated page-summary/navigation material, scope tags, formulas, tables, illustrative numeric examples, images/diagrams, interactive “click for details” controls, and links to external courses, papers and datasets. A future allowlist should include only English term headings, prose definitions, scope tags and essential explanatory notes; exclude the page summary/navigation, interactive controls, images/diagrams, code, external course material, linked papers/datasets, branding and other media. Preserve attribution to the original page and identify modifications under whichever CC version is authoritatively confirmed.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL; acquisition and training remain on HOLD. No permission was requested, no licence accepted, and no glossary content downloaded or extracted. The live-page recheck confirms the discrepancy persists; it does not resolve it.
