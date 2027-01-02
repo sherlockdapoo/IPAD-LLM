@@ -243,3 +243,10 @@ Primary references:
 - SIL terms surfaced in an archived capture of the download page: [archived page](https://archive.ph/XAALL). This is secondary archival evidence pending fresh official-page verification.
 - Tatoeba, [Language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request) — normal policy for newly supported languages.
 - Tatoeba, [Language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) — historical exceptions and explicit non-exhaustiveness warning.
+
+
+## Current SIL terms follow-up — 2027-01-02
+
+The current [Ethnologue Terms of Service](https://shop.ethnologue.com/policies/terms-of-service) says website content requires an express exception or separate licence for reuse and that commercial/production uses require an appropriate licence. It also identifies Language Code Download Tables as an area that may carry a separate annex, with the annex controlling in case of conflict. The specific annex and the official SIL ISO 639-3 download page were not retrievable, so this does not establish the precise licence for the SIL code-table artefact. The archived code-table terms remain secondary evidence and must not be treated as current official confirmation.
+
+Keep the ISO/SIL reference snapshot gate closed: no acquisition, redistribution, public-Git inclusion or training-data use until the exact artifact, release revision, checksum and applicable current terms are verified. No registry or Tatoeba export was downloaded or processed; Tatoeba remains CONDITIONAL.
