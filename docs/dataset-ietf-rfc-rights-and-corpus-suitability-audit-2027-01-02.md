@@ -89,3 +89,21 @@ No model, tokenizer, training, evaluation, application, infrastructure or paid-s
 - https://mailarchive.ietf.org/arch/msg/ietf-announce/JUb1qnbfdrhoggEkKEtbIyJbJK0/
 - https://www.rfc-editor.org/rfc/rfc5378.html
 - https://www.rfc-editor.org/info/rfc5378/
+
+
+## Successor IPMC FAQ and archived Trust policy cross-check — 2027-01-02
+
+A fresh read of the successor IETF IPMC FAQ and the former IETF Trust's archived policy index confirms the existing conservative disposition and adds useful provenance about which policy page is current versus historical:
+
+- The current IPMC FAQ says original RFC authors generally retain copyright unless rights are explicitly transferred; whole-RFC reproduction is allowed and encouraged; modified non-code extracts outside the standards process require permission from the original authors; and qualifying Code Components are separately licensed under the Revised BSD License. It expressly says not all RFCs originate in the IETF stream and cautions that alternate-stream and pre-IETF cases may need independent review.
+- The current IPMC TLP page still says it contains TLP 6.0 drafts, and that the proposed 1 December 2026 cut-over is only a working date that has not officially been set. As of this 2 January 2027 check, do not infer that TLP 6.0 became operative merely because the proposed date has passed.
+- The former Trust website now states that it transferred its responsibilities and assets to the IPMC and remains for historical purposes. Its archived TLP index still lists corrected TLP 5.0 with an effective date of 25 March 2015 and no obsolescence date in that archive table. Read this as historical-policy provenance, not as evidence that the old Trust remains the current rights steward.
+- The IPMC FAQ describes RFC 5378 as the inbound contributor-rights policy and the TLP as the outbound licence framework; RFC 8721 supplies community guidance to the rights steward. These should not be collapsed into a single generic open licence.
+
+The result is unchanged: TLP 5.0's specified outside-process grant covers full unmodified reproduction, translations and attributed/noticed unmodified portions, but not general modification/derivative works outside the standards process. The FAQ's whole-RFC reproduction permission is not an express grant for a corpus pipeline that segments, normalises, tokenises or otherwise transforms text, nor does it resolve model-weight or output status. Keep all RFC prose on HOLD for training pending legal review of the exact stream, date, notice, transformations and distribution plan. Code Components remain a separate Revised BSD class with required notices. No RFC content, metadata, Internet-Draft or code component was downloaded or sampled.
+
+Official pages rechecked:
+- https://www.ietf-ipm.org/faq/
+- https://www.ietf-ipm.org/tlp/
+- https://trustee.ietf.org/documents/trust-legal-provisions/
+- https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/
