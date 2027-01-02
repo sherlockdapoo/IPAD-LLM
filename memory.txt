@@ -2241,3 +2241,8 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 ## NORA exact-head workflow poll — 2027-01-02
 - At exact head `6aecc5ecfab0bcfd189553bf6351e6873f33a40e`, push Tests `53274478032` remained pending with no jobs exposed; push CI `53274478047` had Python 3.11 and 3.13 quality/package jobs passed and Python 3.12 in progress; PR CI `53274481782` had all three quality/package jobs in progress; PR Tests `53274481819` had Ubuntu Python 3.11 and 3.12 plus Windows Python 3.13 in progress, with Ubuntu Python 3.13 and Windows Python 3.11/3.12 queued. No full test suite pass at this head yet.
 - PR #14 remains open/unmerged, with no merge authorised. This workflow note will create a new exact head; poll its checks separately and do not transfer previous-head statuses.
+
+
+## Final exact-head workflow poll — 2027-01-02
+- At exact head `9922ebd9eedd81786206b44af82098ecf80aba9f`, push Tests `53274521760` pending, push CI `53274521717` queued, PR Tests `53274525563` pending, and PR CI `53274525566` in progress. Commit check-runs show six quality/package jobs across push/PR: push Python 3.11/3.13 in progress, push Python 3.12 in progress; PR Python 3.13 in progress and Python 3.11/3.12 queued. No test matrix result is complete at this exact head yet.
+- This entry will trigger another head; final exact-head CI status must be rechecked. PR #14 remains open/unmerged and no merge is authorised.
