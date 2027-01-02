@@ -3054,3 +3054,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated EEBO reconciliation design and dataset research index. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests.
 - Prior exact head `7a732cbbf49dccf2dc0c422fbda733a439dea5aa`: push CI `53292742140` 3/3 passed; push Tests `53292742039` 6/6 passed; PR CI `53292749317` 3/3 passed; PR Tests `53292749262` 6/6 passed. All four workflows completed successfully. This diary commit supersedes that head; poll fresh exact-head checks.
 - PR #14 remains open/unmerged; no merge authorised.
+
+
+## SIL / ISO 639-3 table-specific terms checkpoint — 2027-01-02
+- Opened current Ethnologue Store Terms of Service and inspected operative sections. General terms identify SIL International as platform contracting party; prohibit reuse/republication without express exception or separate licence; prohibit mirroring/scraping/copying/derivatives absent written consent; and state commercial/production use requires an appropriate licence.
+- Section 5 explicitly identifies Language Code Download Tables as an area that may have a separate annex and says the annex governs conflicts for covered content. The annex itself and current official SIL download page could not be retrieved. Therefore current table-specific terms remain unknown; neither general terms alone nor old archived permissive table terms settle the rights position. Do not assume ISO's free-of-charge code-use statement permits copying/redistributing the SIL table artifact.
+- Keep the registry snapshot out of training corpus and public Git pending exact annex, exact current artifact/release identity and checksum. Tatoeba validator remains design-only, validation-only and separate from training data. No registry or Tatoeba export downloaded or processed; no licence accepted or acquisition authorised.
+- Updated Tatoeba validation spec, subset-readiness audit, dataset research index and memory. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests.
+- Prior exact head `0f6f4575383e96bec1d0a633c6441fbd1dcee573`: push CI/Tests and PR CI/Tests were queued/in progress. This diary commit supersedes that head; poll exact-head checks.
+- PR #14 remains open/unmerged; no merge authorised.
