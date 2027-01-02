@@ -152,3 +152,16 @@ Primary evidence rechecked:
 | Reproducible real-data run and recovery evidence | **Not exercised** |
 
 **Decision remains: Phase 3 is not complete.** The next research task is to reconcile the pinned EEBO catalogue against official release/production evidence and to prepare (not execute) a precise Tatoeba snapshot/language-scope approval proposal. Any acquisition, sampling, processing, tokenisation, split assignment or training requires separate explicit project-owner approval.
+
+### EEBO-TCP released-file reconciliation — additional blocker identified 2027-01-02
+
+A closer read of the official TCP FAQ reveals a necessary gate that must be explicit in the acquisition specification:
+
+- The EEBO bulk folder contains Phase I/II files plus an unedited tranche; some bulk files were never edited or only partly edited and are not present online.
+- TCP identifies 4,080 unedited/partly edited EEBO-TCP files without bibliographic headers.
+- The extracted EEBOdat list includes completed/released texts and also records never completed or never placed online but present in bulk downloads.
+- TCP separately links a “MARC for released EEBO-TCP files” list and explicitly says unreleased pipeline files are not included there.
+
+Consequently, the acquisition tool's current exact-Free catalogue filter and 32,853-ID count are not sufficient evidence that every candidate is a released, completed text. Before any download, selected TCP IDs must be reconciled against the released-only MARC list and the EEBOdat production fields. Explicitly exclude the unedited/partly edited tranche and unreleased/pipeline records. The source lists themselves were not downloaded in this review because they are not needed to establish the gate; their contents and exact per-ID reconciliation remain outstanding.
+
+The existing acquisition code was not changed. The acquisition specification now records this as a required implementation/test gate. The EEBO-TCP candidate remains CONDITIONAL, not approved; no source files were acquired. The next practical research/engineering proposal should specify the release-manifest reconciliation and tests before any acquisition is considered.
