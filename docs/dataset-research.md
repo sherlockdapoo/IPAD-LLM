@@ -1051,3 +1051,10 @@ Full audit: [Defra research publications and evidence rights audit](dataset-uk-d
 **CONDITIONAL — exact UKHSA-authored/Crown-owned GOV.UK scientific publications and explicitly published aggregate health information carrying applicable OGL v3.0 terms.** UKHSA's copyright guidance says Crown-body material and GOV.UK material are generally OGL unless otherwise stated, but journal authorship/affiliation does not prove Crown ownership or publisher rights. NHS Licence Plus is limited copying for specified purposes and expressly grants no rights associated with generative-AI/LLM training; subscription/library copies are excluded absent a separate explicit grant. UKHSA distinguishes anonymous public aggregate products from protected personal/special-category or re-identification-risk data. Protected/patient-level/clinical records and data-sharing-agreement routes are excluded. Third-party media, publisher material and mixed-rights components require separate clearance.
 
 Full audit: [UKHSA scientific publications and open health information rights audit](dataset-uk-health-security-agency-rights-audit-2027-01-02.md).
+
+
+## 2027-01-02 UK Health and Safety Executive research publications rights audit
+
+**CONDITIONAL — exact Crown-owned HSE website and research-report content with the HSE OGL notice, plus exact CC BY open-access papers.** HSE's copyright page states Crown-owned website/print information is OGL v3.0 unless otherwise indicated. HSE's research FAQs describe open access for HSE-led peer-reviewed papers where publisher options permit, with CC BY for open-access articles; Research Reports and Insight Research are open access. The report series page provides year-based discovery and an archive for reports older than six years, but does not establish a complete bulk manifest. Contractor/joint-funded/publisher versions need item-level rights-chain checks. Exclude the specified poster suite, Accident Book, HSE logo and third-party images/multimedia.
+
+Full audit: [HSE research publications rights audit](dataset-uk-health-safety-executive-rights-audit-2027-01-02.md).
