@@ -1569,3 +1569,8 @@ The annotated `v2.6.0` tag object `45bb8e9c7e0683ac0664b42b226f689145e2086f` res
 ## 2027-01-02 scikit-learn release-tag glossary pins
 
 Official tags now resolve as follows: 1.9.1 commit `866c0f51e7560ef0303cbcc5f159df5382ea9e3f` (2026-09-10), glossary blob `718428a94d3af0b1e1946f3f6790888a3de3cb51`; 1.10.0 commit `6bc0bbcca5e0d30fec68ec4be8363e5a1a787516` (2026-12-09), glossary blob `898ff2df8e1d53b7c3c14f46356a768461f129cf`. Both releases share COPYING blob `3d7ee432c15b685eaa654b6abe8f8e3ea8126a8d`; their pyproject metadata remains version-specific. The 1.10.0 glossary matches current main; 1.9.1 is a separate snapshot. No glossary content was retrieved. See [scikit-learn glossary audit](dataset-scikit-learn-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 CPython documentation release pins
+
+The versioned CPython tags are now pinned: 3.11.18 commit `26badd80b6dc7786cd8fb63c3608a31f04754219`; 3.12.16 commit `2c2462afc5d978d31f3d073001fc202d269917ff`; 3.13.18 commit `0d4bd512fc429e3d4eacdd113c975e161f21644d`. Each has a distinct `Doc/glossary.rst` blob and version-specific `Doc/license.rst`; 3.13 also differs in `Doc/copyright.rst` and root LICENSE. Preserve release-specific glossary and licence provenance; no source content was retrieved in this metadata-only pinning step. See [Python glossary audit](dataset-python-documentation-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
