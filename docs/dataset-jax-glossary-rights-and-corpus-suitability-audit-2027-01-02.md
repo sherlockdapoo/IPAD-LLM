@@ -87,3 +87,19 @@ Pinned references:
 - [JAX LICENSE at inspected commit](https://github.com/jax-ml/jax/blob/ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c/LICENSE)
 - [JAX documentation configuration at inspected commit](https://github.com/jax-ml/jax/blob/ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c/docs/conf.py)
 - [JAX README at inspected commit](https://github.com/jax-ml/jax/blob/ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c/README.md)
+
+
+## 2027-01-02 JAX glossary release-tag and tree-metadata reconciliation
+
+The existing candidate main commit `ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c` is confirmed as the current `main` head at this check (2027-01-02T08:05:55Z). Its commit message updates the pinned OpenXLA dependency to XLA commit `39bb7fba399237e5c6ab9b74945a8f5a98399a43`; this reinforces that external XLA/OpenXLA material remains a separate source and must not be pulled into the glossary corpus.
+
+A versioned repository tag `jax-v0.9.0` resolves to commit `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1` (2026-01-20T17:45:40Z). Git tree metadata comparison shows:
+
+- `docs/glossary.rst` has the same blob SHA at the tag and current main: `0c36792ad1461f4824d0fe358cf12917ea8727a4` (4,587 bytes).
+- Root `LICENSE` is also identical at both revisions: `d645695673349e3947e8e5ae42332d0ac3164cd7`.
+- `docs/conf.py` differs between the tag and current main, so the documentation build configuration is not identical even though the glossary source file is.
+- The complete current-main Git tree contains no path named `NOTICE` or `NOTICE.txt`. It does contain nested licence files at `jax/_src/third_party/scipy/LICENSE.txt`, `jaxlib/tools/LICENSE.txt` and `tests/third_party/scipy/LICENSE`. Their contents were not inspected and they are not presumed to apply to the glossary; they signal that the wider repository includes separately licensed components.
+
+This provides a reproducible versioned candidate for the glossary file itself: the `jax-v0.9.0` tag and exact blob SHA. It is not asserted to be the latest stable JAX release because a complete tag/release inventory was not established. If the source is later approved, use the tag-pinned glossary blob, record the separate documentation build identity, and exclude XLA/OpenXLA and other linked or nested third-party content unless separately cleared.
+
+Only Git ref, commit and tree metadata were inspected in this recheck; no source file or glossary content was retrieved. The candidate remains HIGH-PRIORITY CONDITIONAL / HOLD pending legal review of Apache 2.0 use for LLM training/model weights and source/third-party attribution.
