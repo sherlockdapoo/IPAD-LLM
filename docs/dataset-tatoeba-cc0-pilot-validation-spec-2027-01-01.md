@@ -311,3 +311,22 @@ The current Ethnologue Store [Terms of Service](https://shop.ethnologue.com/poli
 Crucially, section 5 (line 302) explicitly identifies “Language Code Download Tables” as a platform area that may have an additional annex, and says that where the annex conflicts with the general terms, the annex governs the covered content. The specific annex was not linked or retrieved in this review. Therefore the general terms alone cannot be treated as the final terms for the ISO 639-3 code-table files. Nor should the historical table-use permission found in old archived captures be assumed to remain current without the annex.
 
 This clarifies the legal research state but does not authorize acquisition. Keep the registry snapshot outside the training corpus and outside public Git until the exact current annex, exact current table artifact/release identity, and checksum are obtained and reviewed. The Tatoeba validator can remain a design-only validation component; do not embed a copied table or package containing it until terms are resolved. No registry or Tatoeba export was downloaded or processed, and no licence was accepted.
+
+
+## Current French Terms of Use and language-table annex recheck — 2027-01-02
+
+### Tatoeba's authoritative French terms
+
+The English Terms of Use page was reopened and still reports that the terms entered into force on **24 April 2022**. Tatoeba states that where translated versions differ, the most recently updated French version prevails. A search-indexed Tatoeba language-fallback route exposed the original French Conditions Générales d'Utilisation, also reporting an effective date of 24 April 2022 and the same rule that the latest French version prevails. The direct `/fr/terms_of_use` route could not be opened by the web reader; the French original was surfaced through an untranslated-language fallback page instead. No newer effective date or amendment was found in this recheck, but this does not prove that no unindexed update exists.
+
+The French text reinforces the existing safeguards: contributors are responsible for rights in their sentences; Tatoeba cannot systematically verify all content; it does not guarantee factual truth or translation accuracy; and content can be offensive, erroneous or problematic. It also says that terms changes take effect on publication and are not retroactive. Keep the French original as the authoritative legal text in any later rights review; the English page is a translation/reference only. Before any source-specific approval, preserve the exact French text and its retrieval date, and have the project owner/legal reviewer assess the applicable wording. No terms were accepted.
+
+### Current Ethnologue language-table annex status
+
+The current Ethnologue Store Terms of Service was reopened. The page's product terms say individual digital downloads are individually licensed and may not be redistributed, including by ingesting them into a shared database or posting them online. Its general terms prohibit republishing, reproducing or reusing platform content without an express exception or separate licence; restrict mirroring, scraping, copying, modification, derivative works and distribution without written consent; and require an appropriate licence for use in products, services or commercial/production purposes. The general fair-use section limits research/educational copying to 1,000 words per project.
+
+Section 5 explicitly says that access to Language Code Download Tables may require an additional annex and that the annex governs if it conflicts with the general terms. The current page does not expose or link the specific annex. The annex and current official SIL download artifact remain unavailable in this review. This confirms that the general terms alone cannot clear the ISO 639-3 table for copying, embedding, redistribution or use in IPAD LLM.
+
+**Required handling unchanged:** do not acquire, copy, commit, embed or redistribute the SIL/ISO table; do not accept any Ethnologue/SIL terms or contact the provider. Keep the language validator design-only and dependent on a separately approved, privately supplied registry snapshot after the exact current annex, release identity and checksum are reviewed. Keep Tatoeba's legacy exception mapping as a separate project-owned policy record, not merged into the ISO registry.
+
+**Status:** no Tatoeba corpus or ISO/SIL registry downloaded, sampled, copied, committed or processed; no account or terms acceptance; no source approval; no split assignment. Tatoeba remains CONDITIONAL.
