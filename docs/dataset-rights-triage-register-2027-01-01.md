@@ -411,3 +411,6 @@
 
 
 | 438 | The Carpentries Glosario — multilingual computing, data-science and data-engineering terminology | HIGH-PRIORITY CONDITIONAL; validate record-level source rights, translation quality, contributor attribution and exact release | Repository-specific LICENSE.md states CC BY 4.0, permitting commercial sharing/adaptation with attribution, licence link and change indication. Master YAML schema preserves slug, related terms, language, term, acronym and definition. Exclude third-party definitions without compatible rights, unreviewed translations, assets and external linked content; pin commit/DOI version. |
+
+
+| 439 | Official PyTorch Documentation — tensor computing, autograd, neural networks, optimisation and ML-systems terminology | HIGH-PRIORITY CONDITIONAL; pin stable release and immutable docs-source revision, verify page/file provenance and obtain legal review of commercial LLM-training/model-weight scope | PyTorch docs site repository states documentation is BSD licensed and carries BSD 3-Clause; PyTorch governance retains contributor copyright and permits approved alternative-licence exceptions. Preserve notices/attribution and version; exclude examples, notebooks, tutorials, diagrams, third-party and external content unless separately cleared. |
