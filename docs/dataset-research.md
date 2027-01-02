@@ -1032,3 +1032,8 @@ Full audit: [NBN Atlas biodiversity data rights audit](dataset-uk-national-biodi
 **CONDITIONAL — exact GBIF publisher datasets under CC0 or CC BY; exclude CC BY-NC.** GBIF is a biodiversity data network, not the owner/custodian of its mediated data. The Data User Agreement (updated 15 September 2026) requires retaining ownership identifiers with every record shared onward, citing publishers and complying with each publisher's licence. Multi-dataset downloads must be decomposed into publisher/dataset rights units. Images may not share the occurrence-data licence. Sensitive/withheld locations must not be reconstructed.
 
 Full audit: [GBIF biodiversity data rights audit](dataset-global-biodiversity-information-facility-rights-audit-2027-01-01.md).
+
+
+## 2027-01-01 Phase 3 readiness and priority crosswalk
+
+Added [Phase 3 readiness and candidate-priority crosswalk](phase-3-readiness-and-priority-crosswalk-2027-01-01.md) to reconcile the Tatoeba bounded engineering-pilot ranking with the EEBO-TCP long-form historical-English ranking. It records existing merged acquisition/token-audit tooling, the current zero-approved/zero-acquired/zero-processed state, and the evidence gates required to exit Phase 3. Neither priority track is approved for acquisition.
