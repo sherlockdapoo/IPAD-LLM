@@ -69,3 +69,20 @@ The current Dataset Viewer reports 15,011 rows in one train split, while the Ten
 - TensorFlow Datasets, [Databricks Dolly catalogue and example count](https://www.tensorflow.org/datasets/catalog/databricks_dolly).
 
 **No source in this addendum is approved for acquisition or training.** OASST1 is conditional with relatively strong Apache-2.0 evidence but requires privacy, safety, provenance and tree-level leakage controls. Dolly remains conditional under CC BY-SA 3.0 and its unresolved row-count discrepancy. No files or records were downloaded or processed.
+
+
+## OASST1 paper-based participant notice, moderation and count reconciliation — 2027-01-02
+
+The NeurIPS 2023 paper was reopened to check the public evidence behind the earlier consent/privacy HOLD. It adds material detail:
+
+- The paper says contributors were informed that their work would form part of a public dataset. This is positive participant-notice evidence and narrows the earlier gap, but the paper does not reproduce the actual participant-facing notice, consent wording, privacy policy or downstream withdrawal/removal procedure. It is not a substitute for reviewing the exact terms presented to contributors.
+- The collection workflow included prompt/reply labelling for spam, guideline adherence and quality. The guideline labels included personally identifiable information, hate speech, sexual content and inappropriate content; flagged messages were routed to human moderation. The paper says deleted messages are retained in the system but marked deleted and not exported for training, and that children of deleted messages must also be removed. Any future processing must preserve this exclusion rule and verify it against the pinned export's schema/semantics.
+- The paper explicitly warns that moderation is not infallible and residual unsafe material may remain. Automated toxicity scores alone are not sufficient to decide suitability. Independent human review and a conservative quarantine process remain required.
+- The paper reports the full dataset as 161,443 messages across 66,497 trees, including 8,576 synthetic messages and 152,867 human-submitted messages. It reports 10,968 complete trees containing 92,365 messages. The pinned Hugging Face Dataset Viewer/card reports a distinct ready-for-export subset of 10,364 trees and 88,838 messages. Do not equate the paper's "complete" trees with the Hub's "ready_for_export" subset or silently reconcile the differing counts; keep the variant and revision labels exact.
+- The paper recommends academic-research-only use of the released models in its limitations discussion. The separate official OpenAssistant FAQ says the **data** is Apache-2.0 and permits commercial use. Do not conflate a cautionary recommendation about released models with the dataset's stated licence, but preserve both pieces of evidence for legal review of this project's intended use.
+
+### Updated rights/privacy assessment
+
+The evidence for public-dataset participant notice is stronger than the README alone: the research paper explicitly says contributors were informed. The remaining blockers are the absence of the actual notice/consent text in the reviewed materials, lack of a documented dataset-specific withdrawal/removal mechanism, residual PII and unsafe-content risk, and the need to verify deletion/child-propagation semantics against the exact pinned export. The Apache-2.0 dataset licence and FAQ commercial-use statement remain positive rights evidence; they do not settle privacy, data-protection or participant-rights questions.
+
+**Disposition unchanged:** CONDITIONAL — high-priority dialogue candidate; HOLD acquisition/training pending independent privacy/participant-rights review, exact consent/notice evidence, deletion semantics and project-owner approval. No dataset rows, samples or files were retrieved in this paper/FAQ recheck.
