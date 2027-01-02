@@ -120,3 +120,8 @@ The official [released-title index](https://www.textpartnership.net/docs/filelis
 ## NIST source-452 final-release cross-check — 2027-01-02
 
 The official AIRC Technical Reports catalogue independently still lists NIST AI 100-3 and says a final glossary release will be published at a later date. The glossary landing page continues to describe the spreadsheet as beta. This confirms the final-release gate remains open; no spreadsheet/download link was opened and no item-level rights evidence was obtained. Source 452 remains HOLD pending final release and definition-level source/author/licence mapping.
+
+
+## Source 454 NumPy licence-boundary recheck — 2027-01-02
+
+Current official NumPy evidence distinguishes the BSD 3-Clause documentation licence (including the glossary) from moving package metadata, vendored components and native libraries bundled in binary wheels, which have separate notices. The stable rendered manual remains labelled 2.5. Use the source-file/documentation licence for the glossary; do not infer its rights from the development tree's package SPDX expression. Keep third-party material out, preserve BSD notices and no-endorsement condition. Source 454 remains HIGH-PRIORITY CONDITIONAL / HOLD; no acquisition or processing.
