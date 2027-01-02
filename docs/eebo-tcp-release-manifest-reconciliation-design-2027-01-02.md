@@ -126,3 +126,38 @@ Add regression tests around the current public acquisition entry points so no ca
 - [ ] Project owner separately approves the exact source/subset and any acquisition.
 
 **Current result:** none of these implementation/approval gates is being claimed complete. This is a documentation-only design proposal. No official metadata lists or XML files were downloaded; no code or tests were changed or run. EEBO-TCP remains CONDITIONAL, not approved. Do not run `--download`.
+
+## 8. Further official FAQ review — metadata relationships and unresolved evidence (2027-01-02)
+
+A fresh review of the live TCP FAQ clarifies the metadata model and strengthens the release gate, but it does **not** resolve the underlying field-level schema questions.
+
+### Additional facts established by the official FAQ
+
+- The production-history `.dat` files are described as SGML-encoded, one record per line. The production process was recorded in separate fields as items were selected, keyed, proof-read, edited and placed online.
+- The extracted `EEBOdat` list includes both records completed and released online **and** records never completed or never placed online that still appear in bulk downloads. Its mere membership is therefore not a positive release signal.
+- The separate `MARC for released EEBO-TCP files` is explicitly described as excluding unreleased pipeline files. TCP stores these bibliographic records in MarcEdit text form (`.mrk` or `.mtxt`); the FAQ says they can be transformed to binary MARC or MARCXML using MarcEdit's MARCmaker.
+- The P4 and P5 XML headers are derived from MARC records through an XSLT/MARCXML step. The FAQ explicitly warns that these headers are less comprehensive than the underlying MARC and that some information requires tracing from XML header back to MARC and then to the production `.dat` file.
+- The bulk download folders contain some files absent from the online collection because they were never edited or only partly edited. The FAQ identifies a 4,080-file EEBO tranche in SGML and XML without bibliographic headers. Bulk-folder membership and presence of an XML file are not release evidence.
+- TCP says the transcription texts themselves are public domain and unrestricted for reuse; that does not make every item in the bulk folder a completed/released text, nor does it grant rights to redistribute the underlying commercial page images. This project is considering transcript text only, not page images.
+
+### Links and retrieval outcome
+
+The current official FAQ links the following resources:
+- EEBOdat: `https://textpartnership.net/code/eebodat.allreceived.sgm`
+- Production-history DTD: `https://textpartnership.net/code/mdata4.dtd`
+- Released-only EEBO-TCP MARC: `https://textpartnership.net/code/eebo_MARC.mtxt`
+
+The FAQ page was readable, but all three linked metadata/DTD resources returned inaccessible responses to the web reader. Their contents were not inspected, downloaded, sampled or parsed. No field names, field order, controlled status values, record terminators, MARC identifier tags/subfields, or per-ID evidence may be inferred from this FAQ description.
+
+### Revised implementation implications
+
+1. Treat EEBOdat as a production-history ledger, not an allowlist. Its fields may provide completion/release corroboration only after the DTD and actual data prove exactly how to interpret them.
+2. Treat the released-only MARC list as the primary positive release-membership source, but still inspect its real record grammar, TCP identifier field(s), alternate identifiers and duplicate behaviour.
+3. Do not infer that every record in the released MARC list is present in the current pinned `TCP.csv` catalogue or that the exact same identifier appears in the same form in all three sources. The reconciliation must measure and explain unmatched records.
+4. Do not use the XML TEI header as a substitute for the full MARC or `.dat` evidence; TCP states that the header is a reduced projection of those sources.
+5. Preserve transcript-only scope. Never acquire or redistribute ProQuest page images as part of this dataset workflow.
+6. The source URLs are mutable HTTP endpoints, not immutable revisions. Any future approved inspection must retain private byte-level snapshots, UTC retrieval metadata, response validators, sizes and SHA-256 digests.
+
+The proposed intersection `E = F ∩ R ∩ P` remains a conservative design, not a validated schema mapping. The actual DTD and metadata bytes are still a hard blocker. No downloads, code changes, parser implementation, or dataset acquisition are authorised by this research update.
+
+Official source: [TCP FAQ, questions 5 and 20](https://www.textpartnership.net/pages/faq.html), especially paragraphs on bulk contents (lines 45–70) and metadata provenance/format (lines 159–177).
