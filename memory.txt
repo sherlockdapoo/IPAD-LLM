@@ -2489,3 +2489,8 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - All four CORE audit/index/register/triage files were fetched back from GitHub and checked for expected content. Compare against main `18507ea19e5125c1e0ca87d403cd44864e35bd89` reported 819 commits ahead, zero behind, and 180 changed paths, all under `docs/**`; root `memory.txt` is also part of the PR. No non-documentation paths were present.
 - No PR-event or push workflow runs had appeared for exact pre-diary head `e59c00df236a93d0ddd1ad56785db6f45ca5abbd` at the latest query. No checks are claimed passed. Documentation-only; no local tests run.
 - No model/tokenizer/training/evaluation/app/infrastructure changes, paid services, credentials or licence acceptance. PR #14 remains open and unmerged; no merge authorised.
+
+
+## CORE audit — Actions checkpoint — 2027-01-02
+- Follow-up poll for exact pre-checkpoint head `a2845b7c72166dc4f3c3f131b6ca1bf27ae9a5ba`: PR-event CI run 53278476546 was in progress with all three Python 3.11–3.13 quality/package-build jobs in progress; PR-event Tests run 53278476538 was pending with no jobs exposed. Push CI run 53278470896 was pending with no jobs exposed; push Tests run 53278470897 was queued, with five of six Linux/Windows × Python 3.11–3.13 jobs in progress and one Ubuntu Python 3.12 job queued. No conclusions were available; no checks are claimed passed or failed.
+- This checkpoint is for head `a2845b7c72166dc4f3c3f131b6ca1bf27ae9a5ba`. This diary append creates a new head; poll the new exact head separately. No local tests run because the changes are documentation-only.
