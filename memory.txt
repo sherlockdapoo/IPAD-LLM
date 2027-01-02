@@ -2989,3 +2989,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No NumPy glossary/corpus file was downloaded, extracted or processed. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests run.
 - At prior exact head `f682e6d32b7a66d25c9b29fb6404218bb28ce197`, push CI run `53291966078` passed 3/3 quality/build jobs; push Tests run `53291966120` had no job details at poll; PR CI run `53291970871` was pending; PR Tests run `53291970876` was in progress. These validate only the prior head and are superseded by this diary commit. Poll new exact-head push/PR CI and Tests runs.
 - PR #14 remains open/unmerged; no merge authorised.
+
+
+## JAX glossary source-pin recheck — 2027-01-02
+- Read-only GitHub inspection identified candidate commit `ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c`. At that commit, `docs/glossary.rst` blob SHA is `0c36792ad1461f4824d0fe358cf12917ea8727a4`, matching the blob fetched from `main` during this review. Root `LICENSE` blob SHA is `d645695673349e3947e8e5ae42332d0ac3164cd7` (Apache 2.0); `docs/conf.py` blob SHA is `e9894072cb91a56560c2104d5260335c3a47ab67` and carries an Apache 2.0 header.
+- The glossary source itself has no Apache header at its start; check file-level/contributor notices before any future use. README blob `bac7ffa43b5916a4df3960bc884d90083f3ba6fd` states JAX is a research project, not an official Google product. Root `NOTICE` lookup returned 404; this does not rule out nested or alternate attribution notices.
+- Updated the JAX rights audit and dataset research index. The source file was retrieved read-only through GitHub for blob/structure verification, not cloned, saved locally, transformed or tokenised. Linked OpenXLA/XLA material, papers and third-party libraries remain excluded. Candidate remains HIGH-PRIORITY CONDITIONAL; LLM training/model-weight review remains open.
+- No source approved or split-assigned; no corpus acquired or processed. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes, no licence acceptance or provider contact, and no local tests run.
+- At prior exact head `cee6c1882ec1b0e5f1e55259a0ae4e5547b7a694`, push CI run `53292070321` and push Tests run `53292070302` had no job details at poll; PR Tests run `53292074599` had five matrix jobs in progress and one queued; PR CI run `53292074748` was pending. These validate only the prior head and are superseded by this diary commit. Poll new exact-head push/PR CI and Tests runs.
+- PR #14 remains open/unmerged; no merge authorised.
