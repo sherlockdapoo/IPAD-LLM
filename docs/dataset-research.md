@@ -1209,3 +1209,10 @@ Full audit: [OpenStax rights and AI-training suitability audit](dataset-openstax
 **HIGH-PRIORITY CONDITIONAL discovery source for English technical standards prose; HOLD full-text training acquisition pending legal review.** The W3C Document License (2023, effective 1 January 2023) grants copying/distribution for any purpose with URL, copyright and status attribution, but grants no general right to create modifications or derivatives except narrow software-implementation/supporting-documentation cases. Clearly marked code components are separately under the W3C Software License; test suites and Community/Business Group drafts can have distinct terms. The licence does not expressly address TDM, LLM training, tokenisation or model weights, so the copy grant cannot be assumed to settle the no-derivatives issue.
 
 Full audit: [W3C technical-report rights and corpus-suitability audit](dataset-w3c-technical-reports-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 IETF RFC rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL discovery source for English networking/Internet-standards prose; HOLD full-text training pending per-RFC legal review.** TLP 5.0 allows full unmodified reproduction for any purpose and unmodified portions with attribution/notices, but does not grant general modification/derivative rights outside the standards process except translations and separately licensed Code Components. It applies only to documents within its date/stream scope; earlier documents and alternate streams have separate rules. The successor IPMC's TLP 6.0 page still labels the available materials as drafts and says the proposed cut-over date is not officially set. Neither TLP 5.0 nor the reviewed FAQ expressly resolves TDM, LLM training, tokenisation or model weights.
+
+Full audit: [IETF RFC rights and corpus-suitability audit](dataset-ietf-rfc-rights-and-corpus-suitability-audit-2027-01-02.md).
