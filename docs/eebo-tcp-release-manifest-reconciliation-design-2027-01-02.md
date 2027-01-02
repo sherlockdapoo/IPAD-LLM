@@ -163,3 +163,22 @@ The FAQ page was readable, but all three linked metadata/DTD resources returned 
 The proposed intersection `E = F ∩ R ∩ P` remains a conservative design, not a validated schema mapping. The actual DTD and metadata bytes are still a hard blocker. No downloads, code changes, parser implementation, or dataset acquisition are authorised by this research update.
 
 Official source: [TCP FAQ, questions 5 and 20](https://www.textpartnership.net/pages/faq.html), especially paragraphs on bulk contents (lines 45–70) and metadata provenance/format (lines 159–177).
+
+
+## 9. Additional official release-list route discovered (2027-01-02)
+
+A further official TCP page, [Human-readable lists of titles released by the Text Creation Partnership](https://www.textpartnership.net/docs/filelists/release_lists.html), states that its displayed lists are XML files rendered with CSS and remain machine-readable. It describes the displayed fields as author (MARC 100/110), title (MARC 245), uniform title (MARC 130/240), publication date, and several identifiers including TCP ID, Bib ID, VID and catalogue numbers. It offers separate lists for EEBO Phase 1, Phase 2 and combined phases, each with multiple sort orders.
+
+This is a newly identified candidate route to positive released-title membership evidence, potentially useful as an independent cross-check or practical alternative if the raw .mtxt remains inaccessible. However, the browser reader could open the index page but not the linked XML files. No XML bytes, element names, identifier mappings, completeness guarantees, duplicate behaviour or exact relation to the released-only MARC export were inspected. The XML list must therefore **not** replace the released-only MARC gate or be used to infer a parser schema yet.
+
+Required next investigation, still read-only and subject to the existing approval boundary:
+1. Obtain the exact linked XML artefacts from the official TCP host through an approved, non-corpus metadata inspection route.
+2. Record each phase/sort URL, retrieval timestamp, response headers, byte size and SHA-256; verify whether the differently sorted files are content-equivalent.
+3. Inspect the actual XML structure and identify stable TCP IDs from observed fields, not assumptions based on the page's MARC field descriptions.
+4. Compare IDs across phase 1, phase 2 and combined lists; quantify duplicates, missing IDs and whether the combined list equals the union of the phase lists.
+5. Compare the resulting ID set with the released-only .mtxt once both are actually available. Any mismatch must be investigated, not silently unioned or intersected.
+6. Keep the EEBOdat/DTD production-completion corroboration gate until the actual production fields are inspected and their semantics established.
+
+This discovery improves the available metadata research path but does not clear the schema blocker. No metadata XML, MARC list, DTD, transcript, image or corpus content was downloaded or parsed; no implementation or acquisition is authorised.
+
+Official source: https://www.textpartnership.net/docs/filelists/release_lists.html (index page; linked XML bodies inaccessible to this reader during this review).
