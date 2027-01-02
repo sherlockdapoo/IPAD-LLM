@@ -1415,3 +1415,10 @@ Full audit: [PyTorch Documentation rights and corpus-suitability audit](dataset-
 **HIGH-PRIORITY CONDITIONAL candidate for a narrowly allowlisted English Datasets-library documentation subset; HOLD acquisition/training pending immutable revision pinning, page-level provenance and legal review of commercial LLM-training/model-weight scope.** The official `huggingface/datasets` repository is Apache-2.0 licensed and contains the documentation source under `docs/source`. The docs explain dataset schemas/features, loading, splits, streaming, caching, transformations, Arrow storage and versioning. Apache 2.0 permits derivative works subject to notices, licence and modification conditions, but repository-level licensing does not clear embedded third-party content or Hub-hosted datasets. Preserve exact release/revision and per-file provenance; exclude Hub datasets, user content, examples, notebooks, media and external material unless separately cleared.
 
 Full audit: [Hugging Face Datasets Documentation rights and corpus-suitability audit](dataset-hugging-face-datasets-documentation-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 Python Packaging User Guide rights and corpus-suitability audit
+
+**CONDITIONAL / HOLD under the current commercial-capable training policy.** The official PyPA repository README expressly licenses the guide under CC BY-SA 3.0. It is highly relevant to Python packaging, build metadata, distribution formats, dependencies and reproducible environments, but ShareAlike implications for a derived corpus and resulting model/checkpoints require legal review. Pin an immutable revision; preserve attribution and change notices; exclude third-party quotations, linked standards, code/configuration examples, package metadata and external assets unless independently cleared.
+
+Full audit: [Python Packaging User Guide rights and corpus-suitability audit](dataset-python-packaging-user-guide-rights-and-corpus-suitability-audit-2027-01-02.md).
