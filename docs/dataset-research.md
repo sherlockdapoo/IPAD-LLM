@@ -1462,3 +1462,10 @@ Full requirements and source links are in the updated Tatoeba pilot validation s
 SIL International maintains ISO 639-3 Set 3. The SIL code-table terms surfaced in an archived capture state that the identifiers can be incorporated into commercial or non-commercial software with attribution, no modification/extension of official identifiers, and no mechanism for redistributing the code set. The official SIL download page was inaccessible during this review, so the terms and current release artifact need fresh official verification before any acquisition or distribution decision. A third-party package's reported 2026-10-15 embedded-data date is not an official release pin.
 
 For IPAD LLM, do not commit the SIL raw code-table archive or extracted tables to the public repository. If later approved, keep the exact downloaded registry snapshot outside Git, record its source URL, revision/date, retrieval time, byte size and SHA-256 privately, and reconfirm current SIL terms. Keep Tatoeba legacy exceptions separate from the ISO registry. No registry downloaded; no Tatoeba data acquired or processed.
+
+
+## 2027-01-02 EEBO-TCP machine-readable released-title lists — additional metadata route
+
+The official TCP released-title index states that its human-readable title lists are XML documents rendered with CSS and remain machine-readable. Separate EEBO Phase 1, Phase 2 and combined-phase lists are offered in multiple sort orders; displayed identifiers include TCP ID, Bib ID, VID and catalogue numbers. This is a useful additional candidate for positive release-membership cross-checking alongside the released-only MARC export.
+
+The index page was readable, but the linked XML bodies could not be retrieved by the research reader. No schema, identifier field, list completeness, duplicate behaviour or equivalence to the .mtxt export has been verified. Do not use these lists as an allowlist or replace the MARC gate until exact XML artefacts have been inspected and reconciled. No metadata or corpus was downloaded or parsed. See [EEBO-TCP release-manifest reconciliation design](eebo-tcp-release-manifest-reconciliation-design-2027-01-02.md).
