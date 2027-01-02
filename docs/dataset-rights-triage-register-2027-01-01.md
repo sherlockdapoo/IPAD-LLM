@@ -405,3 +405,6 @@
 
 
 | 436 | NumPy Glossary — numerical computing, array programming, tensor/data representation and memory-layout terminology | HIGH-PRIORITY CONDITIONAL; pin exact version, verify file-level provenance and obtain legal review of training/model-weight scope | NumPy expressly licenses source code and documentation under BSD 3-Clause, permitting modification/redistribution subject to retaining notices, conditions and disclaimer and avoiding endorsement. Preserve 1.26/2.x version context; exclude third-party linked content, branding and separately licensed material. |
+
+
+| 437 | Official JAX Glossary of Terms — numerical-computing, autodiff, functional-programming, JIT and accelerator terminology | HIGH-PRIORITY CONDITIONAL; pin exact revision, verify file-level provenance and obtain legal review of training/model-weight scope | JAX docs source is in `jax-ml/jax` under Apache License 2.0; docs configuration carries an Apache 2.0 header. Preserve licence/NOTICE and modification notices; exclude external XLA/OpenXLA material, third-party packages and branding. Preserve JAX-specific scope and revision. |
