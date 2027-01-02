@@ -148,3 +148,8 @@ Pinned 1.9.1 to commit `866c0f51e7560ef0303cbcc5f159df5382ea9e3f` and 1.10.0 to 
 ## Python source-449 release-tag pin — 2027-01-02
 
 Pinned CPython 3.11.18, 3.12.16 and 3.13.18 to exact commits and `Doc/glossary.rst` / `Doc/license.rst` blobs. The glossary blobs differ across all three releases; 3.13 also has distinct copyright/root licence blobs. Keep the snapshots separate, retain code examples as a distinct Zero-Clause BSD component, and continue legal review of PSF License Version 2 for LLM training/model weights. Candidate remains conditional/hold; only Git metadata was inspected in this pinning step.
+
+
+## OpenStax source-457 book-level selection gate — 2027-01-02
+
+Treat OpenStax as individually licensed books, not one corpus. CC BY 4.0 examples (Principles of Economics 3e, College Algebra with Corequisite Support) remain conditional pending third-party lineage and LLM/model-weight legal review. CC BY-NC-SA books are on hold for the commercial model project. Books with explicit LLM-training prohibitions (including Medical-Surgical Nursing and World History Volume 1) are excluded absent prior written permission. No book or section is approved.
