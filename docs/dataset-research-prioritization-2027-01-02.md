@@ -96,3 +96,10 @@ The latest framework/documentation rechecks refine version selection and source 
 - **Tatoeba language validation:** ISO 639-3/SIL tables remain a separate validation dependency, not training content. Current Ethnologue general terms identify a table-specific annex, but the annex and current official SIL download page remain inaccessible; do not embed or redistribute a table snapshot yet.
 
 These checks are evidence refinement, not a promotion of candidates to APPROVED. All Tier A sources remain conditional pending exact component-level provenance and legal review of commercial LLM training, dataset redistribution and model-weight release. No data source was acquired, processed or split; no implementation or training is authorised by this prioritisation document.
+
+
+## Glosario source-456 version and provenance recheck — 2027-01-02
+
+The candidate remains HIGH-PRIORITY CONDITIONAL / HOLD for acquisition and training. Pinning `main` to commit `7211b30b130948974159893cc880130ee37be495` (2026-10-05) gives a reproducible repository revision whose `LICENSE.md` states CC BY 4.0. The distinct Zenodo v6 archive (DOI `10.5281/zenodo.19327267`, 2026-03-30) contains `glossary_2026-03-20.yml` with MD5 `6fe8e30d64a7a2ecdf06833af85d678d`; it predates the pinned repository revision. The rendered record's Rights / License field showed no value, and its API metadata/archive-to-commit mapping were not verified. Do not substitute a later repository licence for the unverified archive metadata.
+
+The repository README/help confirm the YAML structure and that the project accepts both new definitions and translations in many languages. That does not prove per-entry authorship, source lineage, translation review or correctness. Any future allowlist must retain language and translation lineage, preserve related-term references, and exclude uncleared external-source text. The audit also records an accidental retrieval of the glossary payload by a metadata endpoint; no local copy, corpus processing, tokenisation, training or split assignment resulted, and further payload access is stopped. No approval status changes.
