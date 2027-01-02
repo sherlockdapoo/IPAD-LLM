@@ -1147,3 +1147,9 @@ Full audit: [OpenStax rights and corpus-suitability audit](dataset-openstax-righ
 **HIGH-PRIORITY CONDITIONAL discovery source.** The University of Minnesota Open Textbook Library is a referatory, not a single corpus licensor. Its inclusion criteria require openly licensed complete textbooks, portable formats, higher-education use/affiliation and original content. Exact book-level CC BY 4.0 titles are the clearest full-text candidates; hold CC BY-SA for compatibility review; exclude NC/ND; review GNU/bespoke/mixed licences individually. OTL catalogue metadata is CC0 and is a separate corpus from the book text. Third-party content and book-specific licences must be checked title by title.
 
 Full audit: [Open Textbook Library rights and corpus-suitability audit](dataset-open-textbook-library-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+## 2027-01-02 BCcampus B.C. Open Collection rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL educational-text source.** BCcampus says most resources, including its published open textbooks, use CC BY 4.0, permitting commercial reuse subject to attribution; however, exact licence must be verified in each book's Metadata section. CC BY is the clearest candidate; hold CC BY-SA for compatibility review; exclude NC/ND; review public-domain and mixed licences individually. BCcampus's collection requires accessible, editable, copyright-compliant textbooks with structured learning features and independent copy-editing. Third-party images and media may have separate licences and must be checked item by item.
+
+Full audit: [BCcampus B.C. Open Collection rights and corpus-suitability audit](dataset-bccampus-open-collection-rights-and-corpus-suitability-audit-2027-01-02.md).
