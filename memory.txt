@@ -3323,3 +3323,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Documentation commit: 67f5e449ba14e37fa41c6de3a1f09bbdc61b01f3; fetched the updated register back and verified the exact revised row. No metadata files or corpus payloads were downloaded, no code/tests changed, and no acquisition was run.
 - No source was approved, no split assignment/tokenisation/training occurred, and no merge is authorised. PR #14 remains open/unmerged.
 - Primary source: TCP FAQ, especially its reuse statement and the separate discussion of raw bulk files and release metadata: https://www.textpartnership.net/pages/faq.html
+
+
+## Post-documentation-commit CI checkpoint — 2027-01-02
+
+- Recorded the current exact-head workflow state for PR #14 head a10bcce0fe3392b19a90c80b0306fde0bb04b611 (after the EEBO register and memory updates):
+  - Push CI run 53299912074: 1/3 jobs completed successfully; Python 3.11 and 3.12 jobs still in progress.
+  - Push Tests run 53299912116: 0/6 completed; all six Linux/Windows Python 3.11–3.13 jobs in progress.
+  - PR CI run 53299917353: 0/3 completed; Python 3.13 in progress and Python 3.11/3.12 queued.
+  - PR Tests run 53299917387: 0/6 completed; five jobs in progress and Python 3.13 Ubuntu queued.
+- No failures had been reported at this poll. These runs are incomplete and must not be described as passed. The earlier exact head 2ccb1e7011771d9a24ddf33b9c0b0f6710c799fe had all 24 jobs across push/PR CI and test workflows pass, but that does not validate the newer commits.
+- This note records an in-progress checkpoint only; poll the latest branch head again before concluding or merging. No merge is authorised.
