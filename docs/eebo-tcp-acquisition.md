@@ -100,3 +100,16 @@ A fresh comparison of the official FAQ and the dedicated EEBO-TCP project page f
 Interpret the public-domain/no-restrictions statement as applying to actual TCP transcription texts released by TCP, not every planned, selected, pipeline or bulk-folder record. Keep per-ID eligibility fail-closed at E = F ∩ R ∩ P. The released-only MARC is the primary release-membership evidence; inspect the real DTD/EEBOdat fields before defining P, and stop if the fields cannot prove completion/release. Do not substitute Phase I/II aggregate totals, the 32,853 Free catalogue count, XML title-list counts or archive membership. ProQuest page images remain excluded. No metadata/corpus files were downloaded, no code/tests changed and no acquisition was run.
 
 Sources: https://www.textpartnership.net/pages/faq.html ; https://www.textpartnership.net/pages/eebo-tcp.html
+
+
+## Metadata-only inspection outcome — 2027-01-02
+
+Project-owner approval covered read-only inspection of official EEBO-TCP metadata only. The current official FAQ links `eebodat.allreceived.sgm`, `mdata4.dtd` and `eebo_MARC.mtxt`, but those exact files returned inaccessible-resource errors through the available web reader. No bytes were retrieved from those current URLs.
+
+A historical official TCP GitHub snapshot (`textcreationpartnership/TCPTools`, commit `6f2cc9ab6d3744fbdbbbeb8e76bcef3bd06524f0`, 2014-11-05) exposes `mdata3.dtd` and `eebodat0.sgm`. The DTD says `D` is a proofing disposition (e.g. 3R/3A/3Y), `DDAT` is delivery to ETS, and `ODAT` is the date a file became available online. The first 20 lines of the historical EEBOdat show records with DDAT but no ODAT, and records with no production fields; this confirms that identifier presence, delivery, or proofing acceptance alone cannot establish online release. This is historical schema/data evidence only, not a validated mapping for the currently linked DTD 4.0 and EEBOdat file.
+
+The official `textcreationpartnership/Texts` GitHub repository contains a broad `TCP.csv` index. Its README describes it as a list of EEBO-TCP texts. The CSV schema is `TCP, EEBO, VID, STC, Status, Author, Date, Title, Terms, Pages`; sampled rows include `Status=Free`, but the schema has no dedicated released/pipeline field. Its latest file commit is 2015-01-04 (`738a553aa6102261bdae52267919da2a1b66fef9`), so it is not a current released-only MARC manifest and cannot replace that official list.
+
+**Gate decision unchanged:** Free catalogue membership alone is insufficient. Keep the designed F ∩ R ∩ P intersection, with the official released-only MARC list as primary release-membership evidence and current EEBOdat/DTD as corroboration. Do not treat D=3A/3Y or DDAT as release proof. The current MARC, DTD 4.0, EEBOdat allreceived file and released-title XML bytes remain unavailable; do not implement a current status mapping or run `--download` until those exact sources are obtained and inspected.
+
+Scope was respected: no full metadata list, corpus XML, transcript text, page image, archive, or sample transcript was downloaded. No acquisition, processing, tokenisation, split assignment, training, code change or test run occurred. Detailed evidence and source identities are recorded in [the reconciliation design](eebo-tcp-release-manifest-reconciliation-design-2027-01-02.md).
