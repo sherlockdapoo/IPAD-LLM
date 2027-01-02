@@ -414,3 +414,6 @@
 
 
 | 439 | Official PyTorch Documentation — tensor computing, autograd, neural networks, optimisation and ML-systems terminology | HIGH-PRIORITY CONDITIONAL; pin stable release and immutable docs-source revision, verify page/file provenance and obtain legal review of commercial LLM-training/model-weight scope | PyTorch docs site repository states documentation is BSD licensed and carries BSD 3-Clause; PyTorch governance retains contributor copyright and permits approved alternative-licence exceptions. Preserve notices/attribution and version; exclude examples, notebooks, tutorials, diagrams, third-party and external content unless separately cleared. |
+
+
+| 440 | Official Hugging Face Datasets Documentation — dataset schemas, loading, transformations, caching, streaming, Arrow and reproducible dataset engineering | HIGH-PRIORITY CONDITIONAL; pin immutable release/source revision, verify page-level provenance and obtain legal review of commercial LLM-training/model-weight scope | Official repository publishes Apache License 2.0 and contains documentation under docs/source. Preserve licence/NOTICE and modification notices; repository licence does not clear third-party embedded content or Hub-hosted datasets. Exclude dataset payloads, user content, code/notebooks/tutorials/media and external material unless separately cleared. |
