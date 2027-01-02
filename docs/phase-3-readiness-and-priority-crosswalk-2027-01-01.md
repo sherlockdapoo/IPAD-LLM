@@ -113,3 +113,42 @@ This document records readiness, not permission. Current work is documentation/r
 - [Tatoeba pilot validation spec](dataset-tatoeba-cc0-pilot-validation-spec-2027-01-01.md)
 - [EEBO-TCP acquisition pipeline](eebo-tcp-acquisition.md)
 
+
+## 7. Dated research and register update — 2027-01-02
+
+This addendum supersedes the historical source-register and rights-triage maximums stated in section 4 above; it does not change the Phase 3 completion decision.
+
+### Current research-register boundary
+
+- The dataset source register's latest numbered source is **462** (Official PostgreSQL Documentation). Recent additions include sources 460–462 (Go documentation, Rust Book, PostgreSQL documentation).
+- The rights-triage register's latest numbered entry is **444**. The latest three entries 442–444 correspond to Go, Rust and PostgreSQL documentation.
+- These are register sequence identifiers, not counts of cleared, acquired, processed or approved datasets. They must not be reported as a count of approved sources. **No source is approved.**
+- The source register and rights-triage register have distinct numbering sequences; do not compare their IDs as if they were the same count.
+
+### Rechecked primary-source facts for the two priority tracks
+
+**Tatoeba CC0-only pilot:** the official Downloads page states that weekly exports update every Saturday at 06:30 UTC. It distinguishes the general sentence export (CC BY 2.0 FR) from a separate CC0 export. The CC0 file schema is sentence ID, Lang, text and last-modified date. Tatoeba's contributor guidance limits CC0 submission to original sentences created by the contributor; translations and audio are outside this CC0 feature. The current page does not pin a stable filename, snapshot checksum or a definitive language-code standard for every raw Lang value. Preserve raw values and retain the existing CONDITIONAL disposition. No export was downloaded or sampled.
+
+**EEBO-TCP long-form candidate:** the official TCP FAQ states that Phase I texts were publicly released in 2015 and Phase II texts in 2020, and says TCP imposes no restrictions on reuse of its released texts. The official project page reports 25,368 Phase I texts and 34,963 Phase II texts, while also describing a residual production pipeline/availability nuance. These public project totals must not be equated with the pipeline's **32,853 unique Free catalogue identifiers**: the latter is a fail-closed expected count for a particular pinned catalogue snapshot and status filter, not a verified count of English works or proof that every public release record is represented. Reconcile the pinned catalogue, official released-file lists and production status before proposing an exact allowlist. The public reuse statement concerns TCP text transcriptions, not ProQuest page images, and does not by itself clear third-party content or privacy concerns. Keep the source CONDITIONAL. No catalogue, XML text or corpus was downloaded in this review.
+
+Primary evidence rechecked:
+- Tatoeba Downloads: https://tatoeba.org/en/downloads
+- Tatoeba CC0 contributor guidance: https://en.wiki.tatoeba.org/articles/show/cc0-contributions
+- TCP FAQ: https://www.textpartnership.net/pages/faq.html
+- TCP EEBO-TCP project page: https://textpartnership.net/pages/eebo-tcp.html
+
+### Updated Phase 3 exit-gate status
+
+| Gate | Status as of 2027-01-02 |
+|---|---|
+| Candidate research and public rights screening | **Substantial; still source-specific and not legal clearance** |
+| Exact source/version/scope selected and owner-approved | **Not approved** |
+| Legal rights and provenance clearance for a specific immutable subset | **Outstanding** |
+| Acquisition | **Not started; no download authorised** |
+| Real-data parsing, normalisation, privacy/safety and quality validation | **Not started** |
+| Local laptop RAM/disk/time profile | **Not measured** |
+| Real token accounting | **No real counts** |
+| Train/train-validation/dev/final-held-out manifests | **No assignments** |
+| Reproducible real-data run and recovery evidence | **Not exercised** |
+
+**Decision remains: Phase 3 is not complete.** The next research task is to reconcile the pinned EEBO catalogue against official release/production evidence and to prepare (not execute) a precise Tatoeba snapshot/language-scope approval proposal. Any acquisition, sampling, processing, tokenisation, split assignment or training requires separate explicit project-owner approval.
