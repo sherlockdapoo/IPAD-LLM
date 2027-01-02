@@ -338,3 +338,23 @@ The links were followed from the live FAQ. The web reader returned an inaccessib
 The separate official human-readable released-title lists index remains a useful discovery route, but the XML bodies have not been retrieved or inspected. It is not substituted for the released-only MARC export. The F ∩ R ∩ P gate remains unchanged; the current source remains HOLD/not approved, and acquisition remains prohibited.
 
 Official evidence: [TCP FAQ, question 20](https://www.textpartnership.net/pages/faq.html#20), especially the production .dat and released-MARC descriptions (lines 159–178 in the page reader).
+
+
+## Released-title XML endpoint follow-up — 2027-01-02
+
+Re-opened the official TCP released-title index:
+https://www.textpartnership.net/docs/filelists/release_lists.html
+
+The index is readable and explicitly says the displayed lists are XML files rendered with CSS, hence machine-readable. It describes identifier fields including TCP ID, Bib ID and VID, alongside catalogue identifiers. It provides separate lists for EEBO Phase 1, Phase 2 and the combined phases, each in four sort orders.
+
+Followed four official XML links from the index. The exact destinations resolved as:
+- Phase 1, STC/Wing/Thomason sort: https://www.textpartnership.net/docs/filelists/eebolist_phase1.stcSort.xml
+- Phase 2, STC/Wing/Thomason sort: https://www.textpartnership.net/docs/filelists/eebolist_phase2.stcSort.xml
+- Combined phases, STC/Wing/Thomason sort: https://www.textpartnership.net/docs/filelists/eebolist_combined.stcSort.xml
+- Combined phases, publication-date sort: https://www.textpartnership.net/docs/filelists/eebolist_combined.dateSort.xml
+
+Each XML target returned an inaccessible-resource error when opened. Therefore this pass confirms exact official XML endpoint names and their relationship to the index, but does not retrieve any XML bytes. Element names, stable TCP-ID representation, list completeness, duplicate behaviour, phase overlap and equality between sort variants remain unverified. The XML lists cannot yet be used as an allowlist or as a substitute for the released-only MARC export.
+
+The current official DTD 4.0, EEBOdat and released-only MARC targets remain inaccessible as recorded above. No corpus text or images were accessed. No parser, release mapping or per-ID eligibility calculation was implemented. EEBO-TCP remains HOLD / not approved; no acquisition is authorised.
+
+Index evidence: [TCP human-readable released-title lists](https://www.textpartnership.net/docs/filelists/release_lists.html).
