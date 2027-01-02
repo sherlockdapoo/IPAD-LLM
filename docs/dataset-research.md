@@ -1659,3 +1659,8 @@ A path-scoped history review found a Claude Fable 5 co-author trailer on commit 
 ## Python glossary pinned-history metadata check — source 449
 
 Queried the 100 most recent `Doc/glossary.rst` history records at each exact pinned CPython 3.11.18, 3.12.16 and 3.13.18 commit. No explicit AI-assistant/co-author markers (Claude, Copilot, OpenAI, ChatGPT, Gemini, GPT or Anthropic) appeared in the 300 returned commit messages. This is only a bounded commit-message check, not proof that AI tools were never used or a complete contributor-rights audit. Source 449 remains HIGH-PRIORITY CONDITIONAL / HOLD; PSF License Version 2 and the separately licensed code-example boundary remain as previously recorded. See [Python glossary audit](dataset-python-documentation-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## JAX glossary pinned-history metadata check — source 455
+
+Queried the `docs/glossary.rst` path history at pinned JAX release commit `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1`. The API returned 15 records and none contained explicit AI-assistant/co-author markers (Claude, Copilot, OpenAI, ChatGPT, Gemini, GPT or Anthropic). This is bounded commit-message evidence only, not proof that AI tools were never used or complete contributor/third-party clearance. Source 455 remains HIGH-PRIORITY CONDITIONAL / HOLD; preserve the Apache 2.0 notices and exclude linked XLA/OpenXLA and other third-party content unless separately cleared. See [JAX glossary audit](dataset-jax-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
