@@ -337,3 +337,6 @@
 
 
 | 412 | IETF RFC Series — networking and Internet-standards prose | HIGH-PRIORITY CONDITIONAL discovery; HOLD full-text training pending per-RFC review of applicable rights and training transformations | TLP 5.0 permits full unmodified reproduction and certain attributed unmodified portions, but no general derivative right outside the standards process except translations/code. Publication date, RFC stream, special legends and pre-5378 material change the rights analysis. TLP 6.0 remains draft on the IPMC site; no explicit TDM/LLM-training/model-weight grant was found. |
+
+
+| 413 | Kubernetes documentation — cloud-native, systems and software-engineering prose | HIGH-PRIORITY CONDITIONAL English documentation candidate under CC BY 4.0; exact-file provenance, attribution and third-party review required | Repository LICENSE and live English footer identify docs as CC BY 4.0. Content guide allows some third-party project material to appear but does not grant those third parties' rights. Separate code/config examples, assets, translations and linked external content; pin commit/release and preserve attribution. |
