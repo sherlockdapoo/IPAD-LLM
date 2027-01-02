@@ -399,3 +399,6 @@
 
 
 | 434 | NIST “The Language of Trustworthy AI” Glossary — trustworthy/responsible AI, risk, assurance and interdisciplinary terminology | HIGH-PRIORITY CONDITIONAL; wait for final release and verify item-level provenance/rights before acquisition | Beta spreadsheet; 2023 methodology report describes 511 terms, 218 multi-definition terms and 379 citations. NIST general web policy permits reuse of unmarked NIST information, but report has mixed authorship and definitions draw from ISO/IEEE/ANSI standards, journals, books, arXiv, journalism and other glossaries. Preserve each definition's source lineage; exclude third-party items without clearance. No spreadsheet access/download. |
+
+
+| 435 | scikit-learn Glossary of Common Terms and API Elements — classical machine learning, estimator APIs, metadata routing and evaluation terminology | HIGH-PRIORITY CONDITIONAL; pin exact release, verify file-level provenance and obtain legal review of training/model-weight scope | Stable 1.10.0 docs footer states © 2007–2026 scikit-learn developers (BSD License); repository identifies BSD 3-Clause. Preserve copyright/conditions/disclaimer; avoid endorsement. Keep version-specific API semantics; exclude external linked content, third-party material, branding and code examples unless separately cleared. |
