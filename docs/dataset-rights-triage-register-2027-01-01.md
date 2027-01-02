@@ -360,3 +360,6 @@
 
 
 | 421 | CDC NERD Academy Glossary — public-health educational vocabulary | CONDITIONAL discovery only; HOLD acquisition/training pending legal review of no-substantive-change, commercial-training and international-rights issues | CDC's public-domain reuse conditions require agency attribution, prominent non-endorsement, no substantive changes and a statement that the material is available free on CDC's website. The dated English/Spanish glossary defines terms in the NERD Academy curriculum context. Contractor/grantee, third-party and foreign rights require review; preserve entry and module context. |
+
+
+| 422 | CDC Everyday Words for Public Health Communication — jargon-to-plain-language pairs | CONDITIONAL discovery only; HOLD acquisition/training pending no-substantive-change and upstream example-provenance legal review | CDC maps public-health terms to everyday alternatives and pairs original CDC.gov sentences with suggested rewrites. CDC requires attribution, prominent non-endorsement, no substantive changes and a free-availability statement. Exact upstream page and rights lineage must be retained; the 2016 PDF and current dynamic tool are separate versions. |
