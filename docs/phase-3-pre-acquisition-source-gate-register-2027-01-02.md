@@ -1,0 +1,59 @@
+# Phase 3 pre-acquisition source-gate register — 2027-01-02
+
+**Overall status: NO DATA SOURCE IS APPROVED FOR ACQUISITION OR TRAINING.** This register consolidates the current high-priority research candidates and their remaining gates. It is a research triage document, not legal clearance, an acquisition authorisation or a training-data manifest.
+
+## Status meanings
+
+- **CONDITIONAL** — positive initial rights/provenance evidence exists, but one or more legal, privacy, technical or project-owner gates remain open. Not approved.
+- **HOLD** — a material unresolved blocker or scope boundary prevents acquisition/training at present.
+- **EXCLUDE** — not suitable under the current project policy unless separately licensed or the policy changes.
+- **NOT APPROVED** — applies to every row until an exact immutable source revision and subset receive explicit project-owner approval after the relevant gates are cleared.
+
+## Candidate register
+
+| Source | Exact source identity currently pinned | Preliminary status | Remaining gates before any approval |
+|---|---|---|---|
+| EEBO-TCP | Free catalogue pin `c8ff5cf9a08a7b003032bf63f6b91cabec4254bb`; expected Free count 32,853. Release-list XML, released-only MARC, EEBOdat and DTD bytes remain unavailable. | **HOLD** | Compute exact E = F ∩ R ∩ P; inspect the real DTD and EEBOdat status semantics; preserve P4/P5 identity; keep page images excluded. Current code only filters Free and is not safe for acquisition. |
+| Tatoeba CC0 | Upstream `Tatoeba/tatoeba2` commit `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74`; export name `sentences_CC0.tar.bz2`; no immutable export snapshot/checksum established. | **CONDITIONAL** | Pin a dated export and checksum; validate CC0-original-only rule; inspect current French Terms of Use; settle the ISO/SIL language-table annex before using any external language registry. No export/registry acquired. |
+| OpenAssistant OASST1 | Hugging Face revision `fdf72ae0827c1cda404aff25b6603abec9e3399b`; source collection cutoff 2023-04-12. | **CONDITIONAL** | Confirm exact notice/consent and withdrawal terms; independently validate deletion and child-propagation semantics; PII/safety review; decide synthetic-message policy; measure English subset; preserve tree-group splits. HF metadata recheck was rate-limited (429); no rows accessed. |
+| Databricks Dolly 15k | Hugging Face revision `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`. | **CONDITIONAL** | Resolve 15,011 vs 15,014 packaging count; legal review of CC BY-SA 3.0 ShareAlike implications for training and model/checkpoint distribution; trace Wikipedia-derived passages; quality/privacy review. |
+| Taskmaster-2 | Google Research Datasets repository commit `d92cb6af3005f1dc09c39e75e7daf4a04905e00b`; archived 2026-04-19. | **HOLD** | Obtain exact participant instructions, consent/debriefing and ethics/IRB evidence; resolve Wizard-of-Oz disclosure; privacy/PII and withdrawal/removal review. CC BY 4.0 alone does not resolve participant rights. |
+| Python documentation | CPython 3.11.18 commit `26badd80b6dc7786cd8fb63c3608a31f04754219`; 3.12.16 `2c2462afc5d978d31f3d073001fc202d269917ff`; 3.13.18 `0d4bd512fc429e3d4eacdd113c975e161f21644d`. | **CONDITIONAL** | Preserve each distinct glossary/licence snapshot; trace contributor and third-party content; separate PSF documentation text from Zero-Clause BSD code examples; legal review of training and weight distribution. |
+| scikit-learn documentation | 1.9.1 commit `866c0f51e7560ef0303cbcc5f159df5382ea9e3f`; 1.10.0 `6bc0bbcca5e0d30fec68ec4be8363e5a1a787516`. | **CONDITIONAL** | Keep version snapshots separate; verify per-page source lineage and contributor/third-party notices; legal review of BSD-3-Clause use for model training/weights. |
+| NumPy documentation | `v2.6.0` commit `58ae584403051dcd2056843dab10787c4647df74`; glossary and licence source blobs pinned. | **CONDITIONAL** | Separate source-tag identity from generated docs build; verify third-party material and page-level notices; legal review of BSD-3-Clause use for training/weights. Tag signature block was not cryptographically verified. |
+| JAX documentation | `jax-v0.9.0` commit `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1`; glossary blob matches current main. | **CONDITIONAL** | Preserve docs build identity; exclude XLA/OpenXLA and nested third-party content unless separately cleared; legal review of Apache-2.0 training/weight scope. |
+| PyTorch documentation | `v2.16.0` source commit `27e20e8715c941909a0fabc8d9efb408936a04b1`. | **CONDITIONAL** | Map every proposed page to source/docstring paths and notices; reconcile contributor/third-party exceptions; legal review of BSD-3-Clause training/weight scope. |
+| Hugging Face Datasets documentation | Stable docs version v5.2.0; Apache-2.0 source/index evidence. | **CONDITIONAL** | Pin exact source commit/build; restrict to English prose definitions and required explanatory notes; exclude logos, code/examples, Hub dataset cards/payloads and third-party linked material. Docs licence does not license datasets. |
+| Google ML Glossary | Live English glossary page; licence evidence conflicts between page footer CC BY 4.0 and FAQ CC BY 3.0. | **HOLD** | Obtain rights-holder clarification; pin a version; define an allowlist; do not resolve the discrepancy by assumption. |
+| NIST Language of Trustworthy AI glossary | Live AIRC spreadsheet still marked beta; separate NIST AI 100-3 report dated 2023-03-29. | **HOLD** | Wait for final release; obtain item-level source/author/licence mapping; distinguish the report from the spreadsheet. No spreadsheet opened. |
+| The Carpentries Glosario | Repository main commit `7211b30b130948974159893cc880130ee37be495`; separate Zenodo v6 record `10.5281/zenodo.19327267` (2026-03-30). | **HOLD** | Resolve Zenodo v6 licence metadata and archive-to-commit identity; per-entry authorship/translation lineage and review; no further glossary-payload access pending scope review after accidental Contents-API retrieval. |
+| Eurostat CODED / Statistics Explained | CODED description page accessible; registry and Statistics Explained affected by announced 23 Dec–4 Jan service interruption. | **HOLD pending restoration** | Recheck after service restoration; pin current CODED release/schema and item-level originating-institution rights. Do not use cached CODED2 search results as current evidence. |
+| ONS glossary ecosystem | Current Service Manual documents a central Wagtail glossary and legacy Florence definitions; ONS terms updated 2026-05-08. | **CONDITIONAL** | Obtain a versioned central-glossary inventory/export; deduplicate central definitions reused across pages; verify entry-level OGL and third-party lineage. |
+| NHS Data Model and Dictionary | Current Terminology Server agreement v2.0 and separate NHS Data Dictionary Terms and Conditions. | **HOLD** | Resolve the OGL listing versus Information Standards exclusion/no-adaptation terms; identify exact item/release classification; no server/TRUD access or terms acceptance. |
+| OpenStax textbooks | Book-level audit only; no single catalogue-wide revision or licence. | **HOLD** | No further OpenStax access pending user review of the recorded terms-access scope deviation. Individual books vary between CC BY 4.0, CC BY-NC-SA 4.0 and explicit LLM-training prohibitions. No book approved. |
+
+## Explicit exclusions and non-candidates
+
+- MIT OpenCourseWare, OpenLearn, Khan Academy and CK-12 remain excluded under the current commercial-training policy absent clear separate permission.
+- arXiv bulk full-text and Common Crawl remain on hold because archive availability does not clear individual article/page rights.
+- Wikipedia, Wikibooks, MDN and other ShareAlike/copyleft sources require separate analysis of obligations and model distribution; do not merge them into permissive-source groups.
+- ProQuest EEBO page images are excluded; only appropriately released TCP transcripts are candidates.
+
+## Scope deviations recorded
+
+1. **Carpentries Glosario:** a GitHub Contents API metadata query unexpectedly returned the glossary payload; the initial 5,000 characters were surfaced in tool output. No local file or durable copy was retained, and no corpus processing occurred. Further payload access stopped.
+2. **OpenStax:** its Terms of Use state that access/use constitutes acceptance. OpenStax terms and book pages were accessed without separate project-owner approval; this may constitute acceptance under the posted terms. No account, separate permission form, full book download or corpus processing occurred. Further access stopped pending user review.
+
+Both incidents are documented in their source audits and root memory. They are not acquisition approvals.
+
+## Acquisition and processing gate
+
+No source is approved. Before any acquisition, the project must have:
+1. exact source, immutable revision, subset and format;
+2. rights/licence and third-party provenance review for that exact subset;
+3. privacy, consent, safety and removal/withdrawal review where human-generated content is involved;
+4. explicit project-owner approval for that exact source/version/subset and action;
+5. a validated acquisition manifest, checksums, source-specific tests and a private data root outside Git;
+6. a documented exclusion, deduplication, language and grouped-split policy.
+
+No source downloads, samples, tokenisation, split assignment, training, evaluation or paid infrastructure are authorised by this register. The EEBO `--download` path must remain unused until the F ∩ R ∩ P release gate is implemented and separately approved.
