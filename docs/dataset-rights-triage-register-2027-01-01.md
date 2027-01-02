@@ -402,3 +402,6 @@
 
 
 | 435 | scikit-learn Glossary of Common Terms and API Elements — classical machine learning, estimator APIs, metadata routing and evaluation terminology | HIGH-PRIORITY CONDITIONAL; pin exact release, verify file-level provenance and obtain legal review of training/model-weight scope | Stable 1.10.0 docs footer states © 2007–2026 scikit-learn developers (BSD License); repository identifies BSD 3-Clause. Preserve copyright/conditions/disclaimer; avoid endorsement. Keep version-specific API semantics; exclude external linked content, third-party material, branding and code examples unless separately cleared. |
+
+
+| 436 | NumPy Glossary — numerical computing, array programming, tensor/data representation and memory-layout terminology | HIGH-PRIORITY CONDITIONAL; pin exact version, verify file-level provenance and obtain legal review of training/model-weight scope | NumPy expressly licenses source code and documentation under BSD 3-Clause, permitting modification/redistribution subject to retaining notices, conditions and disclaimer and avoiding endorsement. Preserve 1.26/2.x version context; exclude third-party linked content, branding and separately licensed material. |
