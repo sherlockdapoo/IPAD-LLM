@@ -3257,3 +3257,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Register update commit: `847c00a909a87141116daaff213759998b1bc694`. No source-specific approval, download, provider contact or processing was performed.
 - For superseded diary head `272e8224c821bb7c8f9f04a78e5dae13337f80a7`: push CI run `53297448134` passed 3/3; push Tests run `53297448092` was cancelled across all six matrix jobs when superseded; PR CI run `53297453480` passed 3/3; PR Tests run `53297453505` had five jobs cancelled and Windows Python 3.13 still in progress at last poll. These checks do not validate the later register expansion.
 - Documentation-only; no local tests run. Poll fresh exact-head push and PR workflows after this diary update. PR #14 remains open/unmerged; no merge authorised.
+
+
+## Four-way dataset split-isolation and manifest design — 2027-01-02
+
+- Created `docs/dataset-split-isolation-and-manifest-design-2027-01-02.md` (commit `767d7012f62c0848178c05a3f9e5aef8d1046a03`) and linked it from `docs/dataset-research.md` (commit `eb59730530db41cde81a9ea7f3b5ce6bf60f5a52`).
+- The design defines separate train, train-validation, dev and final-held-out partitions; group-first splitting for conversations/trees, instruction families, translation families, works/editions, documentation versions and near-duplicate clusters; private metadata-only manifests; and leakage/isolation tests.
+- Split ratios, seed and assignment algorithm remain TBD until exact sources are approved and data distributions are inspected under separate approval. No split assignments, data inspection, tokenisation or processing occurred. Manifests/data must remain in a private data root outside Git; only schema/design and non-sensitive aggregate reports may be committed.
+- For superseded diary head `1d6b8e83d42d171d8307c3e327dce90b2c6586a8`: push CI run `53297549716` passed 3/3; push Tests run `53297549677` passed all three Ubuntu jobs and all three Windows jobs were cancelled; PR CI run `53297555753` passed 3/3; PR Tests run `53297555783` passed all three Ubuntu jobs and all three Windows jobs were cancelled. These results do not validate the later split-design documentation commits.
+- Documentation-only; no local tests run. Poll fresh exact-head push and PR workflows after this diary update. PR #14 remains open/unmerged; no merge authorised.
