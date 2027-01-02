@@ -1615,3 +1615,8 @@ Read-only review of main commit `18507ea19e5125c1e0ca87d403cd44864e35bd89` confi
 ## Phase 3 pre-acquisition gate register
 
 The current researched high-priority candidates and their exact pins, rights/privacy blockers, holds, exclusions and scope deviations are consolidated in [the Phase 3 pre-acquisition source-gate register](phase-3-pre-acquisition-source-gate-register-2027-01-02.md). No source is approved for acquisition or training.
+
+
+## Dataset split isolation and manifest design
+
+The four-way train / train-validation / dev / final-held-out split contract, group-isolation rules, private manifest schema, leakage tests and approval boundary are defined in [Dataset split isolation and manifest design](dataset-split-isolation-and-manifest-design-2027-01-02.md). This is design only: no ratios, seed or split assignments have been created.
