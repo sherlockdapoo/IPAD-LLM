@@ -125,3 +125,8 @@ The official AIRC Technical Reports catalogue independently still lists NIST AI 
 ## Source 454 NumPy licence-boundary recheck — 2027-01-02
 
 Current official NumPy evidence distinguishes the BSD 3-Clause documentation licence (including the glossary) from moving package metadata, vendored components and native libraries bundled in binary wheels, which have separate notices. The stable rendered manual remains labelled 2.5. Use the source-file/documentation licence for the glossary; do not infer its rights from the development tree's package SPDX expression. Keep third-party material out, preserve BSD notices and no-endorsement condition. Source 454 remains HIGH-PRIORITY CONDITIONAL / HOLD; no acquisition or processing.
+
+
+## scikit-learn 1.10.0 FAQ and AI-policy scope clarification — source 453
+
+The current stable documentation is 1.10.0 (development docs: 1.11.dev0). The official FAQ explicitly places repository/documentation-generated images under BSD 3-Clause, while the logo has separate branding terms. The contributing guide's AI-tools notice is framed around automated issues/PRs and contributor review/disclosure; it does not expressly decide model training or weight distribution. PyPI 1.10.0 metadata confirms BSD-3-Clause, Python >=3.12 and provenance metadata for 37 release files, but does not attest the rendered docs build. Keep the glossary text-only, version-pinned and separate from images/logo/third-party links; retain release notices and page/source mapping. Source 453 remains CONDITIONAL / HOLD pending provenance and legal review. No package or corpus payload acquired. See `docs/dataset-scikit-learn-glossary-rights-and-corpus-suitability-audit-2027-01-02.md`.
