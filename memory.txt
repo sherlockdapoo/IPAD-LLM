@@ -3488,3 +3488,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated the source-453 audit, prioritisation table, pre-acquisition gate register, dataset research index and this diary. Source 453 remains HIGH-PRIORITY CONDITIONAL / HOLD; no source approved.
 - No package archive, wheel, glossary payload, image or dataset downloaded/processed. No acquisition, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change, or local tests. Documentation-only.
 - PR #14 remains open/unmerged; no merge authorised. New commits require fresh exact-head CI/Tests verification.
+
+
+## NumPy AI-policy scope clarification — 2027-01-02
+- Reopened the current official NumPy AI Policy page and the current documentation licence statement.
+- The AI Policy governs contributions to NumPy repositories: disclosure of AI assistance in NumPy PRs, submitter responsibility, quality/copyright review, and human checking/submission rather than autonomous agent-authored PRs. It does not grant or prohibit third-party LLM training on NumPy documentation.
+- The AI Policy page is on mutable `devdocs` (2.7.dev0), so it is current contribution-policy context, not evidence pinned to the NumPy v2.6.0 release. BSD 3-Clause remains the direct documentation/glossary licence evidence; training, tokenisation, derived-corpus and model-weight implications remain for legal review.
+- Updated source-454 audit and dataset research index. NumPy remains HIGH-PRIORITY CONDITIONAL / HOLD; no source approved.
+- No glossary/policy payload, package or dataset downloaded or processed. No acquisition, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change, or local tests. Documentation-only.
+- PR #14 remains open/unmerged; no merge authorised. Exact-head checks must be reverified after these commits.
