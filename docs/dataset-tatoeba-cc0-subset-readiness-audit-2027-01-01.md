@@ -160,3 +160,23 @@ This is a more practical bounded candidate than multi-terabyte web crawls: the o
 - Tatoeba, [Terms of Use — reusing website content](https://tatoeba.org/en/terms_of_use).
 
 **No Tatoeba export or sentence was downloaded, copied, sampled or processed. No source was approved or assigned to any split. No contributor access request, licence acceptance, permission request, contract or payment was made.**
+
+## Tatoeba CC0 export artifact naming and snapshot provenance — 2027-01-02
+
+A source-code recheck at the pinned official Tatoeba application revision `0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c` resolves the artifact naming pattern, but **does not identify a particular current weekly snapshot or checksum**.
+
+- The official Downloads page says weekly exports update every Saturday at 06:30 UTC and describes the CC0-only export as a separate archive with fields `Sentence id [tab] Lang [tab] Text [tab] Date last modified`.
+- At the pinned source revision, `docs/cron/export.sh` creates the all-language archive as `sentences_CC0.tar.bz2`, containing `sentences_CC0.csv`. It then splits the same CC0 rows by raw language field into `per_language/{code}/{code}_sentences_CC0.tsv.bz2`; rows with an empty or MySQL `\\N` language field are routed to the `unknown` directory. The `DownloadsHelper` constructs the all-language archive URL from `sentences_CC0.tar.bz2` and discovers the per-language filenames from the export directory.
+- These are source-derived naming conventions at an immutable historical code revision, not confirmation that a particular archive is currently present or unchanged on the live server. The Downloads page does not publish a cryptographic checksum or immutable snapshot ID in the reviewed content. Do not invent a snapshot date, ETag, byte size, SHA-256, or current URL availability.
+- The code uses a weekly export script; the public page's stated Saturday 06:30 UTC schedule is the user-facing update schedule. Pin the actual downloaded bytes, retrieval timestamp, HTTP validators (if any), compressed and decompressed byte sizes and SHA-256 only after separately approved acquisition. A later weekly export is a new snapshot, not an in-place update to the prior manifest.
+- The per-language export uses the raw second TSV field as its directory key. This confirms why the validator must preserve raw `Lang` values and treat SQL NULL (`\\N`), empty strings, literal `unknown` and actual language codes as distinct cases. The `unknown` directory name is an export routing convention, not a valid language code.
+- The pinned source also confirms that the CC0 export is built from the sentence table with `correctness > -1` and `license = 'CC0 1.0'`; prior schema inspection found that the `correctness` column is documented as currently unused. Do not treat this predicate as a substantive human-quality rating.
+
+**Current status:** filename pattern and export-generation logic are now source-backed; exact current weekly snapshot, checksum, row counts and language distribution remain unknown. No export, archive, per-language file or sentence was downloaded, sampled or processed. The source remains CONDITIONAL and acquisition remains unauthorised.
+
+Pinned official source files:
+- [Downloads template](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/templates/Pages/downloads.php) (blob `412a202f64cdf16bf482ed9499b001234cea8515`).
+- [Per-language file template](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/templates/element/per_language_files.php) (blob `a8963cbf2a27214c5ddf2b6f134491000f9ad5f7`).
+- [Downloads helper](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/View/Helper/DownloadsHelper.php) (blob `487b9158af58b972295c7023e3a00167d6cb060a`).
+- [Weekly export pipeline](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/cron/export.sh) (blob `a2dd67b19833f34f95bdaba98ea7e8683c3c48ff`).
+- [Weekly export SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql) (blob `44ca5b9164e8b74d2ac2f1b1ffa628fd06f3919a`).
