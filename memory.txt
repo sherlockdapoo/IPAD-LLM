@@ -2538,3 +2538,8 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - All four Kubernetes audit/index/register/triage files were fetched back from GitHub and checked for expected content. Compare against main `18507ea19e5125c1e0ca87d403cd44864e35bd89` reported 841 commits ahead, zero behind, and 184 changed paths, all under `docs/**`; root `memory.txt` is also part of the PR. No non-documentation paths were present.
 - At exact pre-diary head `be808cad3f5f65f10a98e74aba022c6d056c1525`, PR CI run 53279090122 and PR Tests run 53279090139 were queued; push Tests run 53279087587 was pending and push CI run 53279087592 queued. No conclusions available; no checks are claimed passed. Documentation-only; no local tests run.
 - No model/tokenizer/training/evaluation/app/infrastructure changes, paid services, credentials or licence acceptance. PR #14 remains open and unmerged; no merge authorised.
+
+
+## Actions checkpoint — 2027-01-02, Kubernetes audit head
+- Follow-up poll for exact pre-checkpoint head `5e6f480b7e30385ea9efd9f482dd71011cfcc8b8`: push CI run 53279123082 completed successfully with all three Python 3.11–3.13 quality/package-build jobs passed. Push Tests run 53279123080 remained pending with no jobs exposed. PR CI run 53279126582 was in progress (Python 3.11 quality/build passed; Python 3.12 and 3.13 jobs in progress). PR Tests run 53279126574 was queued, with the Python 3.13 Windows job in progress and the other five matrix jobs queued. No test conclusion was available; do not claim the full test matrix passed.
+- This checkpoint is for head `5e6f480b7e30385ea9efd9f482dd71011cfcc8b8`. The diary append creates a new head; poll the new exact head independently. No local tests run because the changes are documentation-only.
