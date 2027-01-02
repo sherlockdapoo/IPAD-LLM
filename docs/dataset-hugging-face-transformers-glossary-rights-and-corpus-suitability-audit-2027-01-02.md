@@ -84,3 +84,14 @@ Pinned references:
 - [Glossary source at the inspected commit](https://github.com/huggingface/transformers/blob/bca8e2bce57fcb10b418a54c37b8585d35449c16/docs/source/en/glossary.md)
 - [Repository LICENSE at the inspected commit](https://github.com/huggingface/transformers/blob/bca8e2bce57fcb10b418a54c37b8585d35449c16/LICENSE)
 - [Apache License 2.0 text](https://www.apache.org/licenses/LICENSE-2.0)
+
+
+## 2027-01-02 glossary-file history and AI-assisted copy-edit review
+
+A read-only GitHub commit-history query scoped to `docs/source/en/glossary.md` returned 13 commits in the available path history response. One commit in that history, `e01524f54c203594d7a64c460493d53f50ad3da7` (2026-07-31), includes the co-author trailer `Claude Fable 5 <noreply@anthropic.com>`. Its patch to the English glossary was inspected separately from the other 191 files in that repository-wide commit. The glossary-specific changes are limited to (a) the standard doc-builder boilerplate grammar correction “contain” → “contains”, (b) a grammar correction “Shards gets” → “Shards get”, and (c) heading capitalisation “token Type IDs” → “token type IDs”. No technical definition or explanatory paragraph was added or substantively rewritten in this commit's glossary patch.
+
+The pinned audit revision `bca8e2bce57fcb10b418a54c37b8585d35449c16` is a descendant of that commit according to GitHub's compare endpoint (2,010 commits ahead, zero behind), so the copy-edit change is part of the inspected revision's history. This is positive evidence of limited AI-assisted copy editing in the source history, not proof that all glossary material was AI-authored or that no other AI-assisted contributions exist. The scoped history response is not a full contributor-level rights audit; retain the per-file Apache 2.0 notice and repository licence, and keep external citations, embedded media, code examples and linked third-party material outside the text-only candidate unless separately cleared.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. This history check does not resolve legal treatment of LLM training, tokenisation, derived corpus or model-weight distribution and does not approve acquisition. No glossary file was downloaded for corpus processing; the GitHub API returned the file's source in a read-only provenance check only. No local copy, extraction, tokenisation, split assignment or training occurred.
+
+Evidence inspected: commit `e01524f54c203594d7a64c460493d53f50ad3da7` and compare from that commit to pinned revision `bca8e2bce57fcb10b418a54c37b8585d35449c16`.
