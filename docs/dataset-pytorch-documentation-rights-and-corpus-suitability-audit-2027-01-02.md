@@ -77,3 +77,12 @@ Additional official evidence:
 - [Generated documentation repository README](https://github.com/pytorch/docs/blob/site/README.md) and [site BSD 3-Clause licence](https://github.com/pytorch/docs/blob/site/LICENSE.md).
 - [PyTorch governance](https://docs.pytorch.org/docs/stable/community/governance) — contributor copyright retained; BSD 3-Clause generally used for code contributions; alternative licences possible by exception.
 - [PyTorch source `pyproject.toml` at v2.16.0](https://github.com/pytorch/pytorch/blob/v2.16.0/pyproject.toml), plus [LICENSE](https://github.com/pytorch/pytorch/blob/v2.16.0/LICENSE) and [NOTICE](https://github.com/pytorch/pytorch/blob/v2.16.0/NOTICE).
+
+
+## 2027-01-02 PyTorch v2.16.0 source-tag pin
+
+A read-only Git reference lookup now resolves the official PyTorch source tag `v2.16.0` directly to commit **`27e20e8715c941909a0fabc8d9efb408936a04b1`**. The commit is dated 2026-12-11T19:31:21Z and has tree SHA `ce6ce77aab9f54f6975b4449b434bca1fdc40ecf`. This closes the previously open top-level source-tag SHA question for the 2.16.0 release.
+
+This does **not** complete the page-to-source provenance work. Exact Python source/docstring paths and hashes for each candidate documentation page remain unassembled, and contributor/third-party notices still require page-level review. The generated `pytorch/docs` site branch remains output rather than the source of truth; the source release tag must be used as the immutable anchor, with the corresponding generated documentation build identity recorded separately.
+
+No source files or documentation pages were retrieved in this tag-pin step; only Git reference and commit metadata were inspected. No candidate page is approved. Disposition remains HIGH-PRIORITY CONDITIONAL / HOLD pending per-page source mapping, notices and legal review of LLM training/model-weight scope.
