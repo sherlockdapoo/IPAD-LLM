@@ -3334,3 +3334,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
   - PR Tests run 53299917387: 0/6 completed; five jobs in progress and Python 3.13 Ubuntu queued.
 - No failures had been reported at this poll. These runs are incomplete and must not be described as passed. The earlier exact head 2ccb1e7011771d9a24ddf33b9c0b0f6710c799fe had all 24 jobs across push/PR CI and test workflows pass, but that does not validate the newer commits.
 - This note records an in-progress checkpoint only; poll the latest branch head again before concluding or merging. No merge is authorised.
+
+
+## Official Go, Rust and PostgreSQL documentation licence rechecks — 2027-01-02
+
+- Rechecked official rights pages and updated three existing source audits; each update was fetched back from GitHub and verified:
+  - Go: the official go.dev copyright page states that site contents are CC BY 4.0 except where otherwise noted, while code is BSD-licensed. This is more precise than relying only on the Go source repository root licence. The Gopher image and third-party material remain separately excluded unless reviewed. Source: https://go.dev/copyright.
+  - Rust: the official policy says Rust and official projects, including the website, are generally dual-licensed Apache 2.0/MIT, but points to each repository for specific terms and excludes third-party logos from blanket coverage. The Rust Book, Reference, Cargo Book, rustdoc and standard-library documentation must each retain separate repository/build provenance. Source: https://rust-lang.org/policies/licenses/.
+  - PostgreSQL: directly opened the PostgreSQL 19 versioned Legal Notice. It expressly covers software and documentation, permitting use/copy/modify/distribute for any purpose subject to retaining the copyright notice, licence paragraph and disclaimer/warranty paragraphs. Third-party quotations, linked standards, extensions and assets remain outside blanket clearance. Source: https://www.postgresql.org/docs/19/legalnotice.html.
+- Updated source audits: `docs/dataset-go-documentation-rights-and-corpus-suitability-audit-2027-01-02.md`, `docs/dataset-rust-book-rights-and-corpus-suitability-audit-2027-01-02.md`, and `docs/dataset-postgresql-documentation-rights-and-corpus-suitability-audit-2027-01-02.md`. Their dispositions remain HIGH-PRIORITY CONDITIONAL; no source is approved for acquisition/training. No pages, examples, source payloads or assets were downloaded or sampled.
+- Documentation commits: Go `36e138ceaf6dd1f2d970a4bfa6e39892f4325180`; Rust `e2ea2239c1f1452e1b54b127428e07e2982f9d5d`; PostgreSQL `2d11ed3ca9c1d46f8f2b14f6b166773deee33ba3`.
+- No source approval, acquisition, processing, tokenisation, split assignment, training, code change, paid infrastructure or merge occurred. PR #14 remains open/unmerged; latest checks must be polled against the new head.
