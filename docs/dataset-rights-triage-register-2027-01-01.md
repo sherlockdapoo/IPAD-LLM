@@ -390,3 +390,6 @@
 
 
 | 431 | Official Python Documentation Glossary (3.11–3.13) — programming-language, runtime and software-engineering terminology | HIGH-PRIORITY CONDITIONAL; legal review of training/model-weight scope and third-party provenance required | Python documentation is licensed under PSF License Version 2, permitting worldwide reproduction, derivative works and distribution subject to retaining licence/copyright notice and summarising changes to derivatives made available to others. Examples/recipes/code are additionally dual licensed under Zero-Clause BSD. Keep versions separate; exclude external PEP/package content and branding. |
+
+
+| 432 | Hugging Face Transformers Glossary — ML, NLP, tokenization, transformer architecture, inference and distributed-training terminology | HIGH-PRIORITY CONDITIONAL; pin repository revision, review contributor/third-party content and obtain legal review of model-training scope | Source file is in `huggingface/transformers` under Apache License 2.0, which permits derivative works/distribution subject to licence, notice and attribution conditions. Pin exact commit; exclude video, images, branding, external linked content and code examples unless separately cleared. Preserve scope, cross-references and version metadata. |
