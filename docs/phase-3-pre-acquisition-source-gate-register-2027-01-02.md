@@ -57,3 +57,22 @@ No source is approved. Before any acquisition, the project must have:
 6. a documented exclusion, deduplication, language and grouped-split policy.
 
 No source downloads, samples, tokenisation, split assignment, training, evaluation or paid infrastructure are authorised by this register. The EEBO `--download` path must remain unused until the F ∩ R ∩ P release gate is implemented and separately approved.
+
+
+## Additional research queue not yet ready for exact source approval
+
+These sources remain part of the wider Phase 3 discovery backlog. Their current status is recorded to prevent an unpinned lead from being mistaken for an approved source.
+
+| Source family | Current evidence/status | Remaining work |
+|---|---|---|
+| Go documentation | HIGH-PRIORITY CONDITIONAL research lead. | Pin exact Go release and documentation build; trace page-to-source files; inspect file-level and third-party notices/assets; legal review of training and model-weight scope. |
+| Rust documentation | HIGH-PRIORITY CONDITIONAL research lead. | Pin exact Rust release and Rustdoc build; trace page-to-source and dependency-generated material; inspect file-level and third-party notices; legal review of training and model-weight scope. |
+| PostgreSQL documentation | HIGH-PRIORITY CONDITIONAL research lead. | Pin exact server/docs release; trace page-to-source and contributed extensions; inspect licence and third-party notices/assets; legal review of training and model-weight scope. |
+| legislation.gov.uk | CONDITIONAL research lead. | Pin exact Acts/instruments and versions; distinguish statutory text from explanatory notes, editorial content and third-party material; verify Crown copyright/OGL and any excluded content at item level. |
+| EUR-Lex | CONDITIONAL research lead. | Pin exact legal acts and versions; distinguish official legal text from metadata, editorial summaries and third-party content; verify applicable EU reuse/database-rights terms per source. |
+| Wikipedia / Wikibooks / MDN | HOLD pending copyleft/share-alike and model-distribution analysis. | Identify exact licence/version and source subsets; determine attribution, share-alike, database-rights and derivative-work implications for the intended training corpus and model weights. Do not merge into permissive-source groups. |
+| Common Crawl | HOLD. | Bulk archive access does not clear the rights of crawled pages. Require page-level provenance/licence and exclusion controls before any reconsideration. |
+| arXiv full-text bulk | HOLD. | Bulk access does not grant one uniform reuse licence; require article-level licence and rights provenance. |
+| MIT OpenCourseWare / OpenLearn / Khan Academy / CK-12 | EXCLUDE under the current commercial-training policy absent clear separate permission. | Do not acquire or process without a separately documented permission and policy decision. |
+
+These are not exact source approval proposals yet: release identities, file-level notices and/or rights evidence remain incomplete. No downloads, provider contact, permission requests or acquisition actions are authorised by this queue.
