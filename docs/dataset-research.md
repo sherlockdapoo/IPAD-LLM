@@ -1625,3 +1625,8 @@ The four-way train / train-validation / dev / final-held-out split contract, gro
 ## 2027-01-02 Go, Rust and PostgreSQL documentation release pins — sources 458–460
 
 Go 1.27.5 is pinned to `f5502b774a978526436e7e00b1ddcdd37467d183`; Rust 1.101.0 to `4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25`; PostgreSQL 19.0 to `5c839a2a08b9b87a349be97371fac6c5a2873b10`. Go's root LICENSE and selected spec docs, Rust's root COPYRIGHT and rustdoc guide, and PostgreSQL's root COPYRIGHT and SGML documentation tree are pinned by blob metadata. Rust's Reference/Book/Cargo Book remain separate repositories; Go site builds and PostgreSQL generated manuals require separate identity. No source content was retrieved. See [Go, Rust and PostgreSQL documentation audit](dataset-go-rust-postgresql-documentation-rights-audit-2027-01-02.md).
+
+
+## 2027-01-02 UK legislation and EUR-Lex rights recheck — sources 461–462
+
+legislation.gov.uk displays OGL v3.0 by default, but includes EUR-Lex-derived content and Westlaw/British History Online contributions with specific attribution requirements; historical original enactments may not represent current law. EUR-Lex distinguishes legal documents (generally reusable under Commission Decision 2011/833/EU unless specially restricted), editorial content/summaries/consolidated texts (CC BY 4.0), and metadata (CC0); IAS and third-party material have special conditions. Both remain conditional pending exact document/version/language manifests and legal review. No legal records or bulk files retrieved. See [UK legislation and EUR-Lex rights audit](dataset-uk-legislation-eurlex-rights-and-corpus-suitability-audit-2027-01-02.md).
