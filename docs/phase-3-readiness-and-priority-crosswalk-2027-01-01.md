@@ -217,3 +217,12 @@ The TCP FAQ says transcript texts are public domain/unrestricted for reuse, but 
 The official TCP [released-title lists index](https://www.textpartnership.net/docs/filelists/release_lists.html) says its human-readable lists are XML files rendered with CSS and are machine-readable. It provides EEBO Phase 1, Phase 2 and combined-phase lists in several sort orders, with displayed identifiers including TCP ID, Bib ID and VID. This creates another plausible route for verifying released-title membership and cross-checking the released-only MARC list.
 
 The index is readable, but its linked XML files are inaccessible to the current research reader. Their actual XML schema, stable identifier field, coverage, duplicate behaviour and equivalence to the .mtxt export are unverified. Treat this as a research lead only—not as an allowlist, replacement release gate, or basis for parser implementation. Next step is approved read-only retrieval and inspection of the exact XML artefacts, followed by reconciliation against the official released-only MARC and DTD-proven EEBOdat completion evidence. No metadata or corpus was downloaded; EEBO acquisition remains blocked and unauthorised.
+
+
+## Metadata verification blockers — 2027-01-02 follow-up
+
+**EEBO-TCP:** The exact official combined released-title XML URLs were retried using the web reader and an available direct HTTPS retrieval route. The reader returned inaccessible-resource errors; the execution environment could not resolve DNS and received no HTTP response. No XML bytes, headers, size or checksum were obtained. Schema, stable ID field, completeness and equivalence to released-only MARC remain unknown. The XML index is still a research lead only; released-only MARC and DTD-proven production completion remain required gates.
+
+**Tatoeba language validation:** The current Ethnologue Store Terms of Service now confirms that Language Code Download Tables may be subject to a separate annex, and that the annex controls over conflicting general terms. The specific annex and canonical SIL download page remain inaccessible. This does not establish the exact SIL code-table licence or a redistribution right. Keep registry acquisition and embedding blocked until the exact artifact and applicable current terms are verified. The validator remains separate from the training corpus.
+
+No data was acquired or processed, no source was approved or assigned to splits, and no code/model/training/app/infrastructure changes were made.
