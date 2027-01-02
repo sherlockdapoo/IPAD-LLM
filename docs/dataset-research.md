@@ -1375,3 +1375,10 @@ Full audit: [NIST Language of Trustworthy AI Glossary rights and suitability aud
 **HIGH-PRIORITY CONDITIONAL candidate for English classical ML, estimator/API and statistical-learning terminology; HOLD acquisition/training pending file-level provenance and legal review of model-training scope.** The glossary documents scikit-learn conventions and covers estimator types, metadata routing, callbacks, target types, methods, parameters, attributes, fitting, transformations, cross-validation, scoring, feature representation and model evaluation. The stable 1.10.0 docs footer states © 2007–2026 scikit-learn developers (BSD License); the repository identifies BSD 3-Clause. Pin the exact release/source revision, preserve notices and attribution, keep framework-specific semantics/version labels, and exclude external linked content, third-party materials, branding and code examples unless separately cleared.
 
 Full audit: [scikit-learn Glossary rights and corpus-suitability audit](dataset-scikit-learn-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 NumPy Glossary rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for English numerical-computing and array-programming terminology; HOLD acquisition/training pending exact-version pinning, third-party-content review and legal confirmation of model-training scope.** The official glossary defines ndarray/array-like, shape, axes, broadcasting, indexing, strides, contiguous memory, views/copies, dtypes, casting, byte order, ufuncs and vectorization. NumPy states its source code and documentation are licensed under BSD 3-Clause, permitting modification and redistribution subject to notices, conditions, disclaimer and non-endorsement. Pin exact 1.26 and 2.x versions; preserve framework/version context and exclude third-party linked content, branding and separately licensed material.
+
+Full audit: [NumPy Glossary rights and corpus-suitability audit](dataset-numpy-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
