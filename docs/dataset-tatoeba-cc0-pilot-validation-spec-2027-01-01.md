@@ -290,3 +290,15 @@ Primary references:
 - SIL terms surfaced in an archived capture of the download page: [archived page](https://archive.ph/XAALL). This is secondary archival evidence pending fresh official-page verification.
 - Tatoeba, [Language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request) — normal policy for newly supported languages.
 - Tatoeba, [Language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) — historical exceptions and explicit non-exhaustiveness warning.
+
+
+## SIL language-table terms follow-up — 2027-01-02
+
+A current Ethnologue Store terms-of-service page was accessible during this review: [Ethnologue Terms of Service](https://shop.ethnologue.com/policies/terms-of-service). Its general terms state that Ethnologue website content may not be republished, reproduced or reused without an express exception or separate licence, and that use in products/services or commercial/production purposes requires an appropriate licence. The same page expressly says that access to Language Code Download Tables may be subject to an additional annex, and that the annex governs where it conflicts with the general terms.
+
+This is relevant current publisher-level evidence, but it does **not** expose the specific Language Code Download Tables annex and does not by itself establish the exact terms for the SIL ISO 639-3 code-table download. The earlier archived code-table conditions remain secondary evidence only. The official SIL download page and the applicable annex could not be retrieved in this review. Do not treat ISO's free-of-charge statement as permission to copy or redistribute the registry file; do not acquire or embed a registry snapshot until the exact applicable terms, artifact identity and release checksum are verified.
+
+The validator remains validation-only and separate from training data. No registry or Tatoeba export was downloaded, copied, committed or processed. Tatoeba remains CONDITIONAL; acquisition and processing remain unauthorised.
+
+Additional current terms reference:
+- Ethnologue, [Terms of Service](https://shop.ethnologue.com/policies/terms-of-service) — general terms and explicit reference to a separate Language Code Download Tables annex; the annex itself was not inspected.
