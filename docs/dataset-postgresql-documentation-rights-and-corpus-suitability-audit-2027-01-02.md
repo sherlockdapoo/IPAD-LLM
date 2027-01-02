@@ -50,3 +50,14 @@ No documentation pages were enumerated, downloaded, sampled, extracted or retain
 - Open Source Initiative — PostgreSQL License: https://opensource.org/license/postgresql
 
 Preliminary source screening only; not legal advice or final rights clearance.
+
+
+## PostgreSQL 19 legal-notice recheck — 2027-01-02
+
+The versioned PostgreSQL 19 manual's own Legal Notice page was opened directly. It identifies copyright portions held by the PostgreSQL Global Development Group and The Regents of the University of California and expressly grants permission to use, copy, modify and distribute both the software and its documentation for any purpose, provided the copyright notice, licence paragraph and following disclaimer/warranty paragraphs are retained. The page is under the PostgreSQL 19 documentation tree and labels that version as current in the reviewed page.
+
+This confirms that the PostgreSQL License is expressly intended to cover the manual, not merely the database software. It strengthens the official-documentation rights evidence for a carefully allowlisted PostgreSQL 19 manual subset. It does not clear embedded third-party quotations, linked standards, extensions, externally sourced assets or trademarks. The documentation source/build and page-to-SGML mapping still need to be pinned and checked before acquisition.
+
+**Disposition unchanged: HIGH-PRIORITY CONDITIONAL / acquisition and training HOLD pending exact-section provenance and legal review of commercial training/model-weight scope.** No manual pages or assets were downloaded or sampled.
+
+Official versioned reference: https://www.postgresql.org/docs/19/legalnotice.html
