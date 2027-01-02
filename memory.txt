@@ -2444,3 +2444,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Official sources reviewed: https://help.oercommons.org/support/solutions/articles/42000120234-usage-rights ; https://help.oercommons.org/support/solutions/articles/42000120235-what-is-oer- ; https://help.oercommons.org/support/solutions/articles/42000107074-oer-commons-collection-policy ; https://help.oercommons.org/support/solutions/articles/42000118367 .
 - Audit file created at commit `948f537f7d60e4583985eb1e27ae6ceef73e0bda`; index/register/triage updates and this diary checkpoint follow. Exact resulting head and CI must be verified separately.
 - Documentation-only; no local tests run. No merge authorised.
+
+
+## Three-source batch exact-head CI checkpoint — 2027-01-02
+- Sources 422–424 (Saylor University, Washington State Open Course Library and OER Commons) are indexed and documented. All seven affected files were fetched back from the branch and verified; PR comment 8303539115 posted.
+- Before this diary checkpoint, exact branch head was `9effad9e92946d3362e2b970316fa290a5eeacf8`; base/main `18507ea19e5125c1e0ca87d403cd44864e35bd89`; compare reported 803 commits ahead, zero behind and 177 changed paths, all `docs/**` or root `memory.txt`.
+- Exact-head PR Tests run 53277261198, push Tests run 53277257183 and push CI run 53277257176 had status pending with no jobs exposed when queried. No exact-head checks passed or failed were reported; no local tests run because changes are documentation-only.
+- PR #14 remains open/unmerged. No review submissions or inline review threads. No merge authorised.
+- No OER Commons search/download/metadata harvest, no OCL/Saylor course files/backups, no source approved or split-assigned, and no processing/tokenisation/training/model/tokenizer/app/infrastructure changes.
