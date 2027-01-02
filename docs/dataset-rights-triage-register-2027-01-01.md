@@ -384,3 +384,6 @@
 
 
 | 429 | NHS Data Model and Dictionary — structured healthcare information, data standards and NHS operational terminology | HIGH-PRIORITY CONDITIONAL discovery; HOLD acquisition/training pending legal review and explicit permission for transformations of Information Standards | NHS England terms exclude Information Standards from OGL but permit copying/reuse while prohibiting adaptation, amendment or decompilation without prior consent. Terminology Server agreement must be accepted for every access, including public read access. Other terminology resources (SNOMED CT, ICD-10, OPCS-4, HPO, UCUM, FHIR, etc.) have separate licences and are excluded. Preserve typed relationships, release/version, retired status and attribution. |
+
+
+| 430 | OECD Glossary of Statistical Terms (2008) — historical statistical concepts, terminology and acronyms | EXCLUDE from current training-candidate pool; historical reference only pending rights clearance and current replacement | Publication-specific notice permits personal use and excerpts in user's own materials but directs public/commercial use and translation requests to OECD. Most definitions are quoted from underlying international standards and third-party publications, requiring per-entry rights review. The printed edition is a spring-2007 snapshot; no extraction or access occurred. |
