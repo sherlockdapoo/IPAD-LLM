@@ -87,3 +87,24 @@ Official versioned evidence:
 - [Python 3.11.18 glossary](https://docs.python.org/3.11/glossary.html), [copyright](https://docs.python.org/3.11/copyright.html) and [licence](https://docs.python.org/3.11/license.html).
 - [Python 3.12.16 glossary](https://docs.python.org/3.12/glossary.html), [copyright](https://docs.python.org/3.12/copyright.html) and [licence](https://docs.python.org/3.12/license.html).
 - [Python 3.13.18 glossary](https://docs.python.org/3.13/glossary.html), [copyright](https://docs.python.org/3.13/copyright.html) and [licence](https://docs.python.org/3.13/license.html).
+
+
+## 2027-01-02 CPython release-tag and documentation-source pins
+
+Read-only Git reference/tree inspection now resolves the exact CPython tags for the audited documentation builds:
+
+- **3.11.18** tag object `2f9ba98c40ef38e4fdd3875d686f6ba8deaef6ab`, commit `26badd80b6dc7786cd8fb63c3608a31f04754219`, dated 2026-10-25T19:41:29Z.
+- **3.12.16** tag object `0faab99157caf193e238b566bb207aeda2b47afa`, commit `2c2462afc5d978d31f3d073001fc202d269917ff`, dated 2026-10-25T18:24:37Z.
+- **3.13.18** tag object `c4aea32388690378deb747cd4afe01e3253f0696`, commit `0d4bd512fc429e3d4eacdd113c975e161f21644d`, dated 2026-10-25T18:31:23Z.
+
+The exact glossary/licence source blobs are distinct by release:
+
+| Release | `Doc/glossary.rst` blob (bytes) | `Doc/license.rst` blob | `Doc/copyright.rst` blob | Root `LICENSE` blob |
+|---|---|---|---|---|
+| 3.11.18 | `dadfb62a14d812503d2795169e33ff43a39595e8` (59,066) | `da7666b5a48dc2ce2c6eca22514c3ec1447c84b6` | `9b71683155eebe76e249b7a4da820413a5003b9e` | `f26bcf4d2de6eb136e31006ca3ab447d5e488adf` |
+| 3.12.16 | `76a8561034bf7fb177bdfbaf57f54e80fcb45b55` (60,734) | `320c47ec706e64f623bdf48c5a02760bb83f7db8` | `9b71683155eebe76e249b7a4da820413a5003b9e` | `f26bcf4d2de6eb136e31006ca3ab447d5e488adf` |
+| 3.13.18 | `a70ee3c9b31aead0e29a0f8f583d5a8d465bf48` (76,665) | `a5fcef4d58c617e4854375844bfd80b9e9e23356` | `8629ed1fc38009f289978f7d61f1def892075e15` | `14603b95c2e23b5a4cd6ff93f50348d1817f7638` |
+
+The same versioned root licence and documentation source paths are now reproducibly pinned for each release. Glossary files differ, and 3.13 also has different licence/copyright source blobs; preserve each version independently. These hashes are Git metadata only; no glossary or licence file contents were retrieved in this pinning step.
+
+This closes the top-level release/commit identity gap for the 3.11–3.13 glossary candidates, but does not complete file-history/contributor or third-party content review, nor resolve LLM-training/model-weight interpretation of PSF License Version 2 and Zero-Clause BSD examples. Keep code examples separately licensed and out of the prose candidate by default. Source remains HIGH-PRIORITY CONDITIONAL / HOLD.
