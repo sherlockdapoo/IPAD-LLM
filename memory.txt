@@ -3063,3 +3063,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated Tatoeba validation spec, subset-readiness audit, dataset research index and memory. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests.
 - Prior exact head `0f6f4575383e96bec1d0a633c6441fbd1dcee573`: push CI/Tests and PR CI/Tests were queued/in progress. This diary commit supersedes that head; poll exact-head checks.
 - PR #14 remains open/unmerged; no merge authorised.
+
+
+## Dataset prioritisation / version compatibility recheck — 2027-01-02
+- Appended release/source-boundary recheck to docs/dataset-research-prioritization-2027-01-02.md. Python documentation stays version-scoped; NumPy 2.6.0 release vs stable 2.5 docs are distinct; JAX commit/Apache evidence exists but nested notices/external XLA remain open; scikit-learn 1.9.1 supports Python >=3.11 while 1.10.0 requires >=3.12; PyTorch 2.16.0 supports >=3.11 but generated docs require page→source and contributor/notice tracing; Hugging Face Datasets v5.2.0 Apache docs evidence does not license linked Hub datasets; Google ML glossary CC BY 3.0/4.0 discrepancy remains unresolved; SIL table-specific annex remains unavailable and registry is validation-only.
+- No candidate promoted to APPROVED. All remain conditional or held pending component-level rights/provenance and legal review of commercial LLM training, dataset distribution and model-weight release. No data acquired, processed or split; no code/model/tokenizer/training/evaluation/app/infrastructure work.
+- Prior exact head c8966287f19ba2dd77102ebe1dc4f6f12cb9bee0: push CI/Tests pending and PR CI/Tests queued; no job records for push at first poll, PR matrix jobs running/queued. This diary commit supersedes that head; poll fresh exact-head workflows.
+- PR #14 remains open/unmerged; no merge authorised.
