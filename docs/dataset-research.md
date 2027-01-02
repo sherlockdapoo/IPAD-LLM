@@ -1559,3 +1559,8 @@ The official `pytorch/pytorch` tag `v2.16.0` resolves to commit `27e20e8715c9419
 ## 2027-01-02 JAX glossary tag and provenance reconciliation
 
 JAX current `main` at this check is `ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c` (2027-01-02T08:05:55Z), updating the pinned XLA dependency to `39bb7fba399237e5c6ab9b74945a8f5a98399a43`. The versioned tag `jax-v0.9.0` resolves to `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1` (2026-01-20); its `docs/glossary.rst` blob is identical to current main (`0c36792ad1461f4824d0fe358cf12917ea8727a4`, 4,587 bytes), and the root LICENSE blob is also identical. `docs/conf.py` differs, so the build identity remains separate. Current tree metadata shows nested third-party licence files but no NOTICE path. Only metadata was inspected; no glossary content retrieved. See [JAX glossary audit](dataset-jax-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 NumPy 2.6.0 glossary source pin
+
+The annotated `v2.6.0` tag object `45bb8e9c7e0683ac0664b42b226f689145e2086f` resolves to commit `58ae584403051dcd2056843dab10787c4647df74` (2026-12-28T17:32:03Z). At that release, `doc/source/glossary.rst` is blob `5d3fa78e6fcd6da56e16b31a1fbafea46c609630` (18,888 bytes), `doc/source/license.rst` is `087753cc31f6d6bb327a00a9e64a640cca107988`, and root `LICENSE.txt` is `25784aa10df37635b7f6a1f87781b767dabcff4d`. These glossary/licence blobs match current main at the time of review; `pyproject.toml` differs. The release tag carries a PGP signature block, not cryptographically verified. This pins source files but not a rendered 2.6.0 documentation build. See [NumPy glossary audit](dataset-numpy-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
