@@ -302,3 +302,12 @@ The validator remains validation-only and separate from training data. No regist
 
 Additional current terms reference:
 - Ethnologue, [Terms of Service](https://shop.ethnologue.com/policies/terms-of-service) — general terms and explicit reference to a separate Language Code Download Tables annex; the annex itself was not inspected.
+
+
+## Current Ethnologue general terms scope clarification — 2027-01-02
+
+The current Ethnologue Store [Terms of Service](https://shop.ethnologue.com/policies/terms-of-service) was opened and its operative sections inspected. The general terms identify SIL International as the contracting party for the Ethnologue platform (lines 283–288), state that content may not be republished, reproduced or reused without an express exception or separate licence (line 290), and restrict republication/mirroring/scraping/copying and derivative works absent written consent (lines 294–297). The page also says commercial or production use of Ethnologue content requires an appropriate licence (line 297).
+
+Crucially, section 5 (line 302) explicitly identifies “Language Code Download Tables” as a platform area that may have an additional annex, and says that where the annex conflicts with the general terms, the annex governs the covered content. The specific annex was not linked or retrieved in this review. Therefore the general terms alone cannot be treated as the final terms for the ISO 639-3 code-table files. Nor should the historical table-use permission found in old archived captures be assumed to remain current without the annex.
+
+This clarifies the legal research state but does not authorize acquisition. Keep the registry snapshot outside the training corpus and outside public Git until the exact current annex, exact current table artifact/release identity, and checksum are obtained and reviewed. The Tatoeba validator can remain a design-only validation component; do not embed a copied table or package containing it until terms are resolved. No registry or Tatoeba export was downloaded or processed, and no licence was accepted.
