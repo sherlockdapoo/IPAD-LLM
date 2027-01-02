@@ -52,13 +52,15 @@ After schema mapping is independently reviewed, construct three ID sets:
 
 - **F** — unique, syntactically valid TCP IDs whose status is exactly Free in the pinned catalogue.
 - **R** — unique TCP IDs represented by the official released-only MARC list.
-- **P** — unique TCP IDs in EEBOdat whose documented production fields unambiguously establish that the transcription was completed and released/placed online.
+- **P** — unique TCP IDs in EEBOdat whose documented production fields unambiguously establish that the transcription was completed. Record online-placement state separately; do not make online placement a prerequisite for eligibility unless the source's formal release policy explicitly requires it.
 
 The eligible set is:
 
 `E = F ∩ R ∩ P`
 
-This intersection is intentionally conservative. It does not assume that presence in the general EEBOdat list or in a bulk folder proves release. Every candidate must have a positive record in all three sources. The MARC list is the positive released-file evidence; EEBOdat supplies the production-state cross-check; the catalogue retains the existing Free-status restriction.
+This intersection is intentionally conservative. It does not assume that presence in the general EEBOdat list or in a bulk folder proves release. Every candidate must have a positive record in all three sources. The MARC list is the positive released-file evidence; EEBOdat supplies the production-completion cross-check; the catalogue retains the existing Free-status restriction.
+
+**Important distinction: not online does not necessarily mean unreleased.** TCP's current mission/history page says all four major projects' texts are now free of licensing or copyright restrictions, and separately notes that about 4,000 EEBO titles have yet to go online but are available as bulk downloads. Therefore an online-placement field, if present, must be retained as provenance/status information but must not automatically exclude a completed text that is positively present in the official released-only MARC list. The actual DTD and records must establish which field proves completion; the released-only MARC list remains the positive release-membership gate. Do not conflate `completed`, `released`, and `placed online` as interchangeable states. Source: [TCP: Mission and History](https://textpartnership.net/pages/about-the-tcp.html), especially the use/access and project-history sections.
 
 For every ID, retain a reconciliation row containing:
 - TCP ID exactly as represented by each source (do not silently normalise IDs);
@@ -73,7 +75,7 @@ Expected exclusion reasons include `not_free`, `not_in_released_marc`, `not_comp
 
 Do not treat a missing MARC record, a missing EEBOdat record, an unknown production value, a duplicate, or a disagreement as a warning that can be overridden by the Free status. Each must block that ID; malformed source structure, unrecognised status values or unexplained duplicate records should block the entire manifest build.
 
-The 4,080 unedited/partly edited tranche must be excluded. Do not try to identify it solely by the absence of a TEI header: use the official release-list membership and the documented production-state fields. If the actual metadata cannot reliably distinguish the tranche and all unreleased pipeline records, the reconciliation is not complete and no XML downloads may begin.
+The FAQ identifies a 4,080-file EEBO tranche in SGML/XML without bibliographic headers and explains that bulk folders can contain texts never edited or only partly edited. Do not assume that every file lacking an online record is unreleased, or that absence of a TEI header alone identifies an ineligible item. Use official released-list membership and documented production-completion fields. If the actual metadata cannot reliably distinguish completed/released texts from unreleased pipeline records, the reconciliation is not complete and no XML downloads may begin.
 
 ## 5. Manifest identity and acquisition integration
 
@@ -116,8 +118,8 @@ Add regression tests around the current public acquisition entry points so no ca
 
 - [ ] Official EEBOdat and released-only MARC bytes obtained under separate approval.
 - [ ] DTD/schema and field semantics documented from official sources.
-- [ ] Every selected ID reconciled across F, R and P.
-- [ ] The 4,080 unedited/partly edited tranche and all unreleased pipeline IDs demonstrably excluded.
+- [ ] Every selected ID reconciled across F, R and P; completion, release membership and online-placement state are recorded as distinct facts.
+- [ ] Unreleased pipeline IDs are demonstrably excluded; lack of online placement or a TEI header is not used as a stand-alone exclusion rule.
 - [ ] Manifest schema, deterministic digest and exclusion ledger reviewed.
 - [ ] Unit, regression and mocked integration tests pass.
 - [ ] Download entry point requires the verified manifest and cannot fall back to the Free-only list.
