@@ -351,3 +351,6 @@
 
 
 | 418 | EPA Terminology Services / EPA Enterprise Vocabulary — environmental, scientific and regulatory terminology | CONDITIONAL narrow English terminology supplement; HOLD acquisition/training pending record-level restrictions, third-party provenance and international/commercial-training legal review | EPA's specific terminology notice states U.S. public-domain status and says most terms have no copyright restrictions, with restrictions noted; attribution and bracketed source citations must be retained. This is not a blanket worldwide or commercial LLM-training grant. Exclude externally sourced definitions and restricted records; the broader EPA website disclaimer warns commercial use may be protected. |
+
+
+| 419 | NCI Dictionary of Cancer Terms — biomedical terminology and explanatory definitions | HIGH-PRIORITY CONDITIONAL for English text-only entries; item-level rights, provenance and medical-currency checks plus legal review required | NCI says text in NCI products is reusable without permission unless otherwise indicated, with NCI attribution and original-product link. Dictionary reports 9,416 terms. Exclude graphics/audio, logos, PDQ trademark, third-party links and contrary item notices; preserve canonical entry URLs and alternate-name relationships. LLM training/model weights and international database rights are not expressly addressed. |
