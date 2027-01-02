@@ -108,3 +108,8 @@ The repository README/help confirm the YAML structure and that the project accep
 ## NIST source-452 final-release gate recheck — 2027-01-02
 
 The official AIRC landing page still describes the glossary as beta and says a final release will follow. The separate AI 100-3 report is dated 2023-03-29 and has four listed authors, including external contributors. NIST Technical Series instructions updated 2026-11-06 support DOI/version discipline and terminology-currency checks, but do not establish a licence for the separate spreadsheet. The spreadsheet's Google Sheet/PDF/XLSX/CSV links were not opened. Keep source 452 conditional/hold until a final release and per-definition author/source/licence mapping are available. No approval or acquisition.
+
+
+## Eurostat source-445 service restoration gate — 2027-01-02
+
+The official CODED metadata page remains available, but the Euro SDMX Registry concept-scheme endpoint and Statistics Explained are within the announced 23 December–4 January service interruption. A cached CODED2 v1.0 search result is not accepted as current release evidence. Recheck after restoration; do not download, enumerate or infer a schema during this audit. Candidate status remains conditional/hold.
