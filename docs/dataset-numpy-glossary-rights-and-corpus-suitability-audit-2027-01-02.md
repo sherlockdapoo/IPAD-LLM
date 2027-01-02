@@ -118,3 +118,14 @@ The current repository `pyproject.toml` is packaging metadata for the moving dev
 **Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. No LLM-specific permission determination, source approval, acquisition or processing. No glossary content was downloaded or extracted.
 
 Official evidence rechecked: https://numpy.org/doc/stable/license.html ; https://github.com/numpy/numpy/blob/main/doc/source/license.rst ; https://github.com/numpy/numpy/blob/main/pyproject.toml .
+
+
+## 2027-01-02 NumPy AI-policy scope clarification
+
+Rechecked the current official NumPy AI Policy page on the development documentation site (the page identifies its manual as NumPy 2.7.dev0). The policy is expressly framed around contributions to NumPy repositories: submitters remain responsible for code regardless of AI assistance; AI use in a NumPy pull request must be disclosed with tools, usage and generated material; generated code must meet project quality and copyright standards; and an AI agent may not autonomously write code and submit a NumPy pull request without human checking and submission. The policy also says AI should not speak for contributors in project communications except translation/grammar editing.
+
+**Scope distinction:** these are contribution and project-governance rules. They do not state a licence for, permission to, or prohibition on third-party LLM training using NumPy documentation. They should not be misread as an AI-training restriction. Conversely, the BSD 3-Clause documentation licence does not erase these separate contribution rules when someone contributes to NumPy itself. The documentation licence remains the direct rights evidence for the glossary; the AI Policy supplies context only and does not settle training, tokenisation, derived-corpus or model-weight questions.
+
+The AI Policy page is served from the mutable `devdocs` tree, not the pinned v2.6.0 release documentation. Record it as a current policy-page observation, not as a policy file proven to exist at the v2.6.0 source commit. No policy page, glossary payload or dataset was downloaded or processed. Source 454 remains HIGH-PRIORITY CONDITIONAL / HOLD; no acquisition or training approval.
+
+Official evidence: https://numpy.org/devdocs/dev/ai_policy.html ; https://github.com/numpy/numpy/blob/main/doc/source/license.rst ; https://numpy.org/doc/stable/license.html .
