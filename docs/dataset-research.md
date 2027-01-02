@@ -1361,3 +1361,10 @@ Full audit: [Hugging Face Transformers Glossary rights and corpus-suitability au
 **HIGH-PRIORITY CONDITIONAL candidate for English ML/LLM terminology; HOLD acquisition/training pending resolution of an official licence-version discrepancy and item-level third-party exclusions.** The current glossary footer (last updated 2026-12-11) states page content is CC BY 4.0 and code samples Apache 2.0. Google Developers Site Policies describe CC BY 4.0 and its attribution/exclusion rules. However, the Machine Learning Education Help FAQ specifically says the Machine Learning domain is CC BY 3.0. Resolve this discrepancy before acquisition. Exclude third-party images/media, external linked material, branding and code unless separately cleared.
 
 Full audit: [Google Machine Learning Glossary rights and corpus-suitability audit](dataset-google-machine-learning-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 NIST “Language of Trustworthy AI” Glossary rights and suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for English trustworthy-AI and responsible-AI terminology; HOLD acquisition/training pending final release and item-level rights/provenance review.** NIST describes the glossary as a non-sector-specific, use-case-agnostic multi-definition vocabulary; the landing page says the spreadsheet remains beta and a final release will follow. The 2023 methodology report records 511 terms with at least one definition, 218 with multiple definitions and 379 citations. Definitions draw from NIST publications, standards, journals, textbooks, arXiv, journalism and other glossaries. NIST's general policy permits reuse of unmarked NIST web information, but mixed authorship and third-party source rights remain. Do not access/download the beta spreadsheet or train until a final release and item-level rights are verified.
+
+Full audit: [NIST Language of Trustworthy AI Glossary rights and suitability audit](dataset-nist-language-of-trustworthy-ai-glossary-rights-and-suitability-audit-2027-01-02.md).
