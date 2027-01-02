@@ -1549,3 +1549,8 @@ ONS guidance now makes the corpus structure clearer: bulletins generally contain
 ## 2027-01-02 NHS Data Model and Dictionary licence-boundary clarification — source 447
 
 The current Terminology Server agreement (v2.0, published 2023-02-01; last edited 2025-06-03) lists the NHS Data Model and Dictionary under OGL, but requires non-authenticated users to accept the agreement every time they access the server. The current NHS Data Dictionary terms separately exclude Information Standards from OGL while permitting copying/reuse but prohibiting adaptation, amendment or decompilation without prior consent. TRUD's OGL licence page says an open account is required to use covered releases. The exact scope/precedence between these terms remains unresolved; no service or content was accessed. Keep source 447 on HOLD pending legal review and exact release classification. See [NHS Data Model and Dictionary audit](dataset-nhs-data-model-and-dictionary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 PyTorch v2.16.0 source revision pin
+
+The official `pytorch/pytorch` tag `v2.16.0` resolves to commit `27e20e8715c941909a0fabc8d9efb408936a04b1` (2026-12-11T19:31:21Z; tree `ce6ce77aab9f54f6975b4449b434bca1fdc40ecf`). This pins the release source, but page-to-docstring source paths and file hashes remain open; the generated `pytorch/docs` site is not the source of truth. No source file/page was retrieved in this metadata-only step. See [PyTorch documentation audit](dataset-pytorch-documentation-rights-and-corpus-suitability-audit-2027-01-02.md).
