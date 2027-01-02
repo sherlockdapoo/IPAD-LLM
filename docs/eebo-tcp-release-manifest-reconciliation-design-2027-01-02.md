@@ -182,3 +182,15 @@ Required next investigation, still read-only and subject to the existing approva
 This discovery improves the available metadata research path but does not clear the schema blocker. No metadata XML, MARC list, DTD, transcript, image or corpus content was downloaded or parsed; no implementation or acquisition is authorised.
 
 Official source: https://www.textpartnership.net/docs/filelists/release_lists.html (index page; linked XML bodies inaccessible to this reader during this review).
+
+
+## Read-only XML retrieval follow-up — 2027-01-02
+
+A second retrieval attempt was made against both exact official combined-list XML URLs:
+
+- `https://www.textpartnership.net/docs/filelists/eebolist_combined.stcSort.xml`
+- `https://www.textpartnership.net/docs/filelists/eebolist_combined.titleSort.xml`
+
+The web reader returned an inaccessible-resource error for both exact URLs. A direct read-only HTTPS retrieval attempt from the available execution environment also failed before receiving an HTTP response because DNS resolution was unavailable. No response headers, bytes, content length, checksum, XML nodes or identifiers were obtained. This is an environment/access limitation, not evidence that the official files are absent or malformed.
+
+The XML route therefore remains unverified. Do not infer schema, completeness, list equality or identifier semantics; do not replace the released-only MARC membership gate. Revisit only when an approved read-only metadata retrieval route can obtain the exact official artefacts. No corpus payload was accessed and no implementation/acquisition is authorised.
