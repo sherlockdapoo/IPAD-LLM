@@ -2970,3 +2970,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Disposition remains HIGH-PRIORITY CONDITIONAL. LLM training/model-weight interpretation and third-party component review remain unresolved. No glossary page/file was downloaded, extracted or processed; no source approved or split-assigned.
 - This was public-page research and documentation only. No code, model, tokenizer, training, evaluation, application, infrastructure or paid compute changes; no licence acceptance or provider contact. Local tests not run.
 - PR #14 remains open/unmerged. The previous final-head checks are superseded by this new diary commit; poll all four workflows for the resulting exact head before concluding. No merge authorised.
+
+
+## Hugging Face Transformers glossary source-pin recheck — 2027-01-02
+- Read-only GitHub inspection identified candidate commit `bca8e2bce57fcb10b418a54c37b8585d35449c16` (dated 2026-12-31). At that commit, `docs/source/en/glossary.md` blob SHA is `ac893e3fbfb472e2f6f60f7150c6dcf6565337c2` and contains an explicit Apache License 2.0 file header; root `LICENSE` blob SHA is `68b7d66c97d66c58de883ed0c451af2b3183e6f3`. The same glossary blob SHA was returned from `main` during the check, confirming content identity at review time.
+- The glossary source contains doc-builder-specific syntax, a YouTube embed component and code examples. Any future text-only candidate must exclude media, navigation/build syntax, code blocks unless separately reviewed, and linked third-party resources. Root `NOTICE` lookup returned 404; this does not establish absence of nested or alternate attribution notices.
+- The source file was retrieved read-only through GitHub to inspect its licence header and blob identity. It was not cloned, stored locally, transformed into a dataset or tokenised. This is provenance research, not dataset acquisition approval.
+- Updated the Transformers glossary rights audit and dataset research index. Disposition remains HIGH-PRIORITY CONDITIONAL; contributor/third-party review and legal interpretation of LLM training/model-weight distribution remain open. No source approved or split-assigned.
+- Documentation-only. No model, tokenizer, code, training, evaluation, application, infrastructure or paid compute changes; no licence acceptance or provider contact. Local tests not run.
+- PR #14 remains open/unmerged. New exact-head checks must be polled after this memory commit. No merge authorised.
