@@ -1,0 +1,128 @@
+# EEBO-TCP released-manifest reconciliation design — 2027-01-02
+
+**Status: design proposal only. No implementation is authorised or performed by this document.** The current acquisition path must remain blocked until the released-only metadata sources have been inspected, their schemas mapped, the reconciliation implemented and tested, and the exact source/subset separately approved.
+
+## 1. Why this gate exists
+
+The official TCP FAQ distinguishes three things that must not be treated as equivalent:
+
+1. The pinned TCP catalogue's `Status = Free` records.
+2. The extracted `EEBOdat` production list, which includes completed/released texts and also some texts never completed or never placed online but included in bulk downloads.
+3. The separate `MARC for released EEBO-TCP files` list, which the FAQ says excludes unreleased pipeline files.
+
+The FAQ also identifies a tranche of 4,080 unedited or partly edited EEBO-TCP files in the bulk folders, without bibliographic headers. The bulk folders therefore are not a release allowlist.
+
+Primary source: [TCP FAQ](https://www.textpartnership.net/pages/faq.html), particularly questions 5 and 20. The linked metadata resources are:
+- `EEBOdat`: https://textpartnership.net/code/eebodat.allreceived.sgm
+- `MARC for released EEBO-TCP files`: https://textpartnership.net/code/eebo_MARC.mtxt
+
+The linked resources could not be retrieved by the available web reader during this review. Their actual bytes, schemas and per-ID records remain uninspected. No list or corpus was downloaded.
+
+## 2. Current implementation gap (read-only source inspection)
+
+At the current PR head, `src/ipad_llm/eebo_acquisition.py`:
+- pins `textcreationpartnership/Texts` at `c8ff5cf9a08a7b003032bf63f6b91cabec4254bb`;
+- reads `TCP.csv` and accepts rows whose `Status` is exactly `Free` after case-folding;
+- enforces `EXPECTED_FREE_COUNT = 32_853`;
+- constructs one XML URL for every accepted ID; and
+- `acquire_eebo_tcp()` calls `load_free_catalog()` directly before scheduling XML downloads.
+
+The current acquisition state records the catalogue commit/hash and expected Free count, but no released-only MARC or EEBOdat manifest identity. `scripts/acquire_eebo_tcp.py --catalog-only` reports the Free-catalogue subset only. Existing unit tests cover the Free filter, ID syntax, URL construction and XML validation; they do not test released-file membership or production-state reconciliation.
+
+Therefore the 32,853 count is only a pinned-catalogue filter invariant. It is not a verified count of completed, released texts and must not be reused as the expected count of the final release allowlist.
+
+## 3. Required authoritative inputs and schema discovery
+
+Before implementation, obtain and archive the following metadata only after separate project-owner approval to inspect those release manifests:
+
+| Input | Required role | Unknowns that must be resolved from the actual source |
+|---|---|---|
+| Pinned `TCP.csv` | Existing catalogue eligibility and stable TCP identifiers | Exact catalogue schema/version and current Free-count invariant |
+| Official `EEBOdat` | Production-history cross-check | DTD/record grammar, TCP-ID field, field order, controlled values and which field(s) prove completion and online release |
+| Official released-only EEBO-TCP MARC list | Positive release membership | MARCedit record delimiters, identifier fields, repeated/alternate identifiers and duplicate handling |
+| Official documentation/DTD for the `.dat` files | Interpret EEBOdat without guessing | Formal definitions for each production field and status value |
+
+Do not infer field names, record positions, status strings, or release semantics from filenames or examples found in secondary sources. Read the official DTD/documentation and actual approved metadata snapshot first. If the DTD does not fully define a field, mark it unresolved and fail closed until authoritative clarification is available.
+
+The current official links are HTTP resources rather than immutable Git revisions. For any later approved inspection, preserve the exact retrieved bytes privately with URL, UTC retrieval time, HTTP validators if supplied, byte size and SHA-256. A later change to either list creates a new manifest version; do not silently substitute it.
+
+## 4. Proposed fail-closed reconciliation
+
+After schema mapping is independently reviewed, construct three ID sets:
+
+- **F** — unique, syntactically valid TCP IDs whose status is exactly Free in the pinned catalogue.
+- **R** — unique TCP IDs represented by the official released-only MARC list.
+- **P** — unique TCP IDs in EEBOdat whose documented production fields unambiguously establish that the transcription was completed and released/placed online.
+
+The eligible set is:
+
+`E = F ∩ R ∩ P`
+
+This intersection is intentionally conservative. It does not assume that presence in the general EEBOdat list or in a bulk folder proves release. Every candidate must have a positive record in all three sources. The MARC list is the positive released-file evidence; EEBOdat supplies the production-state cross-check; the catalogue retains the existing Free-status restriction.
+
+For every ID, retain a reconciliation row containing:
+- TCP ID exactly as represented by each source (do not silently normalise IDs);
+- catalogue status and catalogue snapshot hash;
+- released-MARC membership and source-record locator;
+- EEBOdat production fields, interpreted state and source-record locator;
+- final decision (`eligible` or `excluded`) and one or more stable reason codes;
+- XML URL only for eligible IDs; and
+- manifest-policy version.
+
+Expected exclusion reasons include `not_free`, `not_in_released_marc`, `not_completed`, `not_released_online`, `unedited_or_partly_edited`, `missing_production_evidence`, `duplicate_identifier`, `malformed_identifier`, `conflicting_source_records` and `unknown_status_value`. The actual status mapping must be based on the official DTD and fields, not these proposed reason-code names.
+
+Do not treat a missing MARC record, a missing EEBOdat record, an unknown production value, a duplicate, or a disagreement as a warning that can be overridden by the Free status. Each must block that ID; malformed source structure, unrecognised status values or unexplained duplicate records should block the entire manifest build.
+
+The 4,080 unedited/partly edited tranche must be excluded. Do not try to identify it solely by the absence of a TEI header: use the official release-list membership and the documented production-state fields. If the actual metadata cannot reliably distinguish the tranche and all unreleased pipeline records, the reconciliation is not complete and no XML downloads may begin.
+
+## 5. Manifest identity and acquisition integration
+
+The output should be a deterministic, machine-readable release manifest with:
+- schema and policy version;
+- all three input URLs, pins/snapshot identifiers, retrieval timestamps, byte sizes and SHA-256 digests;
+- parser versions and the official DTD/schema revision used;
+- counts for raw records, unique IDs, duplicates, malformed records, unknown states, eligible IDs and every exclusion reason;
+- the sorted eligible ID list and its own SHA-256 digest; and
+- the complete per-ID reconciliation ledger, stored outside Git with the corpus.
+
+A future metadata-only command (for example, `--release-manifest-only`) should be separate from the XML download command and must never fetch per-text XML. The download path should consume the already-built manifest, not independently reconstruct an allowlist from `TCP.csv`. It must verify the manifest digest and policy version before scheduling any XML request.
+
+The acquisition state/resume journal must record the release-manifest digest and all input snapshot hashes. Resume must fail closed if any pin, digest, policy version or selected-ID list differs. Existing results from the old Free-only scope must not be silently carried into the new release-manifest scope; require a deliberate, auditable state migration or a clean new acquisition state.
+
+Keep the existing out-of-repository data-root rule, bounded workers, response-size limit, TEI validation, SHA-256 integrity, atomic file publication and explicit owner confirmation. None of these controls replaces release-manifest eligibility.
+
+## 6. Required tests before any implementation can be accepted
+
+Use small synthetic fixtures derived from the documented schemas only after the real source formats are inspected. Tests must not contact TCP or download any corpus text.
+
+Minimum unit and integration cases:
+1. A record present in Free catalogue, released MARC and EEBOdat with documented completed/released state is eligible.
+2. Free but absent from released MARC is excluded.
+3. Free and present in EEBOdat but absent from released MARC is excluded, including unreleased pipeline records.
+4. A released-MARC ID with missing or non-terminal EEBOdat evidence is excluded.
+5. Explicit unedited/partly edited production states are excluded.
+6. Unknown status values, missing required fields, malformed IDs, duplicate IDs and conflicting records fail closed.
+7. IDs with punctuation/dotted suffixes are preserved exactly and joined without lossy normalisation.
+8. A schema/DTD change or input digest mismatch invalidates the prior manifest.
+9. The manifest output is deterministic for identical inputs and policy.
+10. The manifest-only command makes no per-text XML requests.
+11. The download path never requests an ID absent from the verified manifest, even if that ID is Free in the catalogue.
+12. Resume refuses a state file built under the old Free-only policy or a different release-manifest digest.
+13. The old 32,853 invariant remains explicitly named and tested as the Free-catalogue count only; it is not asserted as the new released allowlist size.
+
+Add regression tests around the current public acquisition entry points so no call path can bypass manifest validation. Run the full supported Windows/Ubuntu and Python-version CI matrix after implementation. A passing parser test against invented field names is not sufficient; the real official schema and field semantics must first be evidenced.
+
+## 7. Acceptance gates and current status
+
+- [ ] Official EEBOdat and released-only MARC bytes obtained under separate approval.
+- [ ] DTD/schema and field semantics documented from official sources.
+- [ ] Every selected ID reconciled across F, R and P.
+- [ ] The 4,080 unedited/partly edited tranche and all unreleased pipeline IDs demonstrably excluded.
+- [ ] Manifest schema, deterministic digest and exclusion ledger reviewed.
+- [ ] Unit, regression and mocked integration tests pass.
+- [ ] Download entry point requires the verified manifest and cannot fall back to the Free-only list.
+- [ ] Resume state is bound to the manifest digest and policy version.
+- [ ] Independent review confirms the exact candidate allowlist.
+- [ ] Project owner separately approves the exact source/subset and any acquisition.
+
+**Current result:** none of these implementation/approval gates is being claimed complete. This is a documentation-only design proposal. No official metadata lists or XML files were downloaded; no code or tests were changed or run. EEBO-TCP remains CONDITIONAL, not approved. Do not run `--download`.
