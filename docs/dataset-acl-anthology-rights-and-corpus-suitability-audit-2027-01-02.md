@@ -22,8 +22,10 @@ The source is unusually relevant to English technical prose in computational lin
 3. **ACL Anthology — How do I cite papers?** The site offers bulk BibTeX exports, including a full export with abstracts and another without abstracts, per-paper citation downloads, and an XML paper feed. The documentation describes access and format, not a blanket licence for metadata or abstracts. Treat metadata/abstracts as a separate rights class; do not infer a licence from the availability of a bulk export.  
    https://aclanthology.org/faq/bib/
 
-4. **ACL Anthology homepage.** The homepage describes the collection as a library of computational linguistics, speech and NLP publications and displayed a dynamic count of 138,796 papers at review time. This is a volatile site statistic, not a pinned corpus manifest or acquisition count.  
-   https://aclanthology.org/
+4. **ACL Anthology homepage and current site-build metadata.** The homepage describes the collection as a library of computational linguistics, speech and NLP publications and displayed a dynamic count of 138,796 papers at review time. The official FAQ and credits pages identify the site build as 2027-01-02 00:10 UTC, commit `52b150c`. This is useful provenance for the rendered website reviewed, but it is not an immutable paper-corpus manifest, a PDF-version pin or an acquisition count. The paper inventory and individual document versions still require separate pinning.  
+   https://aclanthology.org/  
+   https://aclanthology.org/faq/  
+   https://aclanthology.org/info/credits/
 
 ## Rights analysis
 
