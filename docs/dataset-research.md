@@ -1236,3 +1236,16 @@ Full audit: [NIST Technical Series rights and corpus-suitability audit](dataset-
 **CONDITIONAL discovery source; HOLD full-text training for item-level rights review.** Public NTRS records include scientific and technical information created or funded by NASA, but the separate registered collection includes NASA and non-NASA material and is restricted to NASA personnel/contractors/grantees. NASA's general STI terms require acknowledgement, prohibit endorsement implications and provide no indemnity; NASA's media guidance warns that third-party material on NASA sites is not cleared for downstream reuse. Consider only clearly NASA-authored public English reports with item-specific rights evidence; exclude registered-only records, branding, media and unclear third-party/publisher content.
 
 Full audit: [NASA STI / NTRS rights and corpus-suitability audit](dataset-nasa-sti-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 USGS Water Science School rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for a narrow set of English, USGS-authored explanatory prose.** USGS states that USGS-authored/produced information is public domain in the United States and requests credit, but warns that some website content, images and illustrations are third-party or otherwise restricted. The Water Science School landing page itself says some content may have restrictions. Only exact English pages with clear USGS authorship and page-level rights evidence should be considered; exclude third-party text/assets, interactive content and linked data. International rights, provenance, freshness and extraction quality remain open.
+
+Full audit: [USGS Water Science School rights and corpus-suitability audit](dataset-usgs-water-science-school-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+## 2027-01-02 NWS Education / JetStream rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL discovery source for stable English NWS-authored educational prose.** The NWS disclaimer states that NWS web information is public domain unless specifically noted, but imposes attribution, non-endorsement and no-misrepresentation conditions and says third-party information/imagery remain subject to provider rights. Restrict any future candidate to static educational explanations; exclude forecasts, warnings, live observations, third-party links/media and content with unclear provenance. International rights and page-level exclusions remain to be reviewed.
+
+Full audit: [NWS Education / JetStream rights and corpus-suitability audit](dataset-nws-education-and-jetstream-rights-and-corpus-suitability-audit-2027-01-02.md).
