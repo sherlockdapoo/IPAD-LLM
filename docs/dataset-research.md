@@ -1401,3 +1401,10 @@ Full audit: [The Carpentries Glosario rights and corpus-suitability audit](datas
 ## 2027-01-02 Glossary-source prioritisation and next rights gates
 
 A consolidated prioritisation of sources 445–456 is available in [Dataset Research Prioritisation — Glossary Sources 445–456](dataset-research-prioritization-2027-01-02.md). Tier A prioritises versioned Python/ML/numerical-computing documentation and the Carpentries Glosario for detailed rights/technical validation; Tier B holds broad statistical/government and AI glossaries pending item-level rights work; Tier C blocks NHS Data Model and Dictionary access/training pending review; Tier D excludes the OECD 2008 glossary from the current training-candidate pool. This is a research-priority ranking only. No source is approved for acquisition or training.
+
+
+## 2027-01-02 PyTorch Documentation rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for a narrowly allowlisted English stable PyTorch conceptual-documentation subset; HOLD acquisition/training pending exact-page provenance and legal review of commercial LLM-training/model-weight scope.** The official documentation is versioned; Python documentation is generated from source in the main PyTorch repository and copied to the docs site repository. The docs repository states that documentation is BSD licensed and carries a BSD 3-Clause licence. Contributor copyright is retained, exceptions for alternative licences are possible, and embedded third-party material needs separate review. Preserve exact release/source revision, page URLs, notices, attribution and retrieval dates. Exclude code blocks, notebooks, tutorials, diagrams, images, external content and unstable/nightly material unless independently cleared.
+
+Full audit: [PyTorch Documentation rights and corpus-suitability audit](dataset-pytorch-documentation-rights-and-corpus-suitability-audit-2027-01-02.md).
