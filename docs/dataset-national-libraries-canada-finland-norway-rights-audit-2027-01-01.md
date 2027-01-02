@@ -67,3 +67,8 @@ This is a preliminary source-rights and terms audit for IPAD LLM's dataset disco
 - CC0 metadata clearance is limited to the expressly identified metadata/database layer; it does not clear the linked underlying works.
 - A narrow collective or institutional training agreement is not presumed transferable to external developers. Its corpus scope, exclusions, permitted model release, output restrictions and licensing obligations must be checked independently.
 - No LAC, Finnish National Library or Norwegian National Library content, metadata export, OCR, scan, digital object, catalogue export or full text was downloaded or processed for this audit. No source was approved or assigned to train, validation, dev or final held-out splits. No permission was requested, licence accepted, contract made or fee paid. This desk review does not change the approved model, tokenizer, application, training configuration, evaluation materials or infrastructure.
+
+
+## Governance and traceability correction — 2027-01-02
+
+**Current disposition: HOLD — NOT APPROVED FOR ACQUISITION OR TRAINING for all source classes in sections 154–156.** The audit names official pages and policies but provides no direct URL to the primary institutional evidence. Those descriptions are retained as historical screening notes only; the former CONDITIONAL / HOLD / EXCLUDE labels are not treated as verified rights conclusions. In particular, Fennica CC0 metadata must not be extended to underlying works, and LAC or Norwegian/Finland collection access must not be treated as a reuse grant. Reinstatement requires direct official URLs, exact licence/policy references, dates and item-level scope. No additional access, copying or provider contact is authorised.

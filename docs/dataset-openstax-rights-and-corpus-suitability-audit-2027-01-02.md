@@ -1,3 +1,9 @@
+
+
+## Governance and traceability correction — 2027-01-02
+
+**Authoritative project disposition (supersedes any earlier CONDITIONAL or EXCLUDE summary in this document): HOLD — NOT APPROVED FOR ACQUISITION OR TRAINING.** The OpenStax access/terms scope deviation recorded in the companion decision record remains unresolved by the project owner. No legal conclusion is made about whether any agreement was formed. No further OpenStax access, acquisition, processing or training is permitted unless and until the owner records a decision and the exact use is separately authorised. The book-level licence observations below are retained as historical evidence only; a CC BY 4.0 label alone does not clear the separate AI-use question or resolve the access incident.
+
 # OpenStax rights and corpus-suitability audit — 2027-01-02
 
 ## Scope and method

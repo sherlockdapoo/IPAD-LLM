@@ -99,3 +99,8 @@
 - No model, tokenizer, application code, training configuration, evaluation material or infrastructure changed. No local tests were run.
 
 **Research limitation:** This is a preliminary desk review of the official pages listed above. No Trove API terms/key application, individual partner record, collection object, or page-level departmental content inventory was inspected. Re-check current live terms and exact record/page notices before any future acquisition decision.
+
+
+## Governance and traceability correction — 2027-01-02
+
+**Current disposition: HOLD — NOT APPROVED FOR ACQUISITION OR TRAINING.** This audit does not contain direct, traceable official URLs for the material National Library of Australia/Trove or Commonwealth-text rights claims. The source descriptions and prior interpretations below are retained as historical research notes, not independently verifiable permissions. No licence wording, date or URL is reconstructed from memory. Before any source-specific candidate status can be restored, each material claim must be tied to a direct official institutional source and its exact scope; third-party, partner, donor, privacy and cultural-rights conditions must be addressed. Until then, Trove, NLA collection text and the Commonwealth-text claims in this audit remain on HOLD. This correction does not authorise further access, extraction or acquisition.

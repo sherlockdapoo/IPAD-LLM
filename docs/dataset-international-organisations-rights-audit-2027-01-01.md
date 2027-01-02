@@ -51,3 +51,8 @@ ADB's publication terms distinguish: (1) works published and copyrighted solely 
 
 **Disposition: CONDITIONAL for exact, solely ADB-owned CC BY 3.0 IGO publication text. EXCLUDE joint CC BY-NC-ND items and all-rights-reserved works under the current commercial-capable policy.** Verify the publication copyright page and component-level ownership; preserve full required attribution, licence and adaptation notices. Do not apply the publication licence to general website content or the Key Indicators Database, which has separate terms.
 
+
+
+## Governance and traceability correction — 2027-01-02
+
+**Current disposition: HOLD — NOT APPROVED FOR ACQUISITION OR TRAINING for every institution/source class assessed in sections 221–228.** The document contains no direct official source URLs or exact traceable policy references for its material WHO, FAO, WIPO, UNESCO, UNdata, UNHCR, UNEP and ADB rights conclusions. The prose below is preserved as unverified historical screening, not as a substantiated licence determination. Do not rely on its former CONDITIONAL or EXCLUDE labels as current permissions or final rights findings. Restore a narrower disposition only after direct official URLs, exact policy/licence references, dates and scope are recorded from existing authorised evidence. No provider contact or additional access is authorised by this correction.
