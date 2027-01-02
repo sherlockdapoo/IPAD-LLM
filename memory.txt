@@ -3497,3 +3497,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated source-454 audit and dataset research index. NumPy remains HIGH-PRIORITY CONDITIONAL / HOLD; no source approved.
 - No glossary/policy payload, package or dataset downloaded or processed. No acquisition, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change, or local tests. Documentation-only.
 - PR #14 remains open/unmerged; no merge authorised. Exact-head checks must be reverified after these commits.
+
+
+## Hugging Face Transformers glossary history check — 2027-01-02
+- Reviewed the path-scoped GitHub commit history for `huggingface/transformers/docs/source/en/glossary.md` and inspected the glossary-specific patch in commit `e01524f54c203594d7a64c460493d53f50ad3da7` (2026-07-31).
+- The commit includes a Claude Fable 5 co-author trailer. Its glossary patch is limited to doc-builder boilerplate grammar, “Shards gets” grammar and “token Type IDs” heading capitalisation. No technical definition was added or substantively rewritten in that patch.
+- GitHub compare confirms the audited pinned revision `bca8e2bce57fcb10b418a54c37b8585d35449c16` descends from the copy-edit commit (2,010 commits ahead, zero behind). This is limited AI-assisted copy-edit provenance only; it does not establish that the glossary as a whole is AI-generated or that no other assisted contributions exist.
+- Updated the source-450 audit and dataset research index. Source 450 remains HIGH-PRIORITY CONDITIONAL / HOLD; no source approved. Apache 2.0/file-level notice remains the rights baseline; LLM training and model-weight implications require legal review.
+- Read-only GitHub provenance inspection only. No corpus download, local retention, extraction, processing, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change, or local tests. No licence accepted and no provider contacted.
+- PR #14 remains open/unmerged; no merge authorised. Exact-head CI/Tests require rechecking after these commits.
