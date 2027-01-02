@@ -3552,3 +3552,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Exact-head PR workflow verification for `27d3c1d65c63d924149523edcc2364c3d14da4b0`: CI run `53309153194` completed successfully (Python 3.11, 3.12 and 3.13 quality/package-build jobs); Tests run `53309153182` completed successfully (Ubuntu and Windows on Python 3.11, 3.12 and 3.13). No local test run is claimed.
 - PR #14 remained OPEN and UNMERGED, on `phase-3/dataset-discovery-2026-12-31`, based on `main` at `18507ea19e5125c1e0ca87d403cd44864e35bd89`. No review submissions or inline review threads were present. No merge was performed or authorised.
 - This entry records verification of the preceding documentation head. Appending this verification entry creates a new diary-only commit and triggers fresh exact-head CI/Tests; those checks must be verified separately before final reporting.
+
+
+## Exact-head CI and Tests verification correction — 2027-01-02
+
+- This chronological entry corrects the earlier statement that exact-head checks for commit `700f5096bc06887a1f0a16e3c09caa603ed3860d` still required verification. Both workflows have now been independently verified as completed successfully for that exact commit.
+- CI run `53309369829`: PASSED. All three quality/package-build jobs passed on Python 3.11, 3.12 and 3.13.
+- Tests run `53309369807`: PASSED. All six test jobs passed across Ubuntu and Windows on Python 3.11, 3.12 and 3.13.
+- No local test run is claimed; these results are from GitHub Actions.
+- At the time of this verification, PR #14 remained OPEN and UNMERGED on `phase-3/dataset-discovery-2026-12-31`. No merge or close action was taken.
+- This entry is append-only: all earlier diary entries are preserved. Appending it creates a new memory-only commit and triggers fresh exact-head CI/Tests, whose status must be reported separately from the checks above.
+- No research files or other files were changed. No dataset acquisition or processing, training, evaluation, paid infrastructure, or model changes occurred.
