@@ -1305,3 +1305,10 @@ Full audit: [BLS Glossaries rights and corpus-suitability audit](dataset-bls-glo
 **HIGH-PRIORITY CONDITIONAL candidate for English national-accounting, macroeconomics, trade and economic-measurement terminology; HOLD acquisition/training pending version/provenance checks and legal review of international and model-training rights.** BEA's glossary contains concise definitions for GDP, national economic accounts, trade, prices, income and related statistical measures. BEA's official reproduction FAQ and linking policy state that, unless otherwise noted, website information is public domain and may be reproduced without specific permission, with BEA attribution. Exclude the BEA logo, external linked content and any item-specific restricted material. Preserve account/programme qualifiers, canonical URLs and revision/retrieval dates. The official policy pages were last modified in 2018 and do not expressly address LLM training, model weights or international database rights.
 
 Full audit: [BEA Glossary rights and corpus-suitability audit](dataset-bea-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 Federal Reserve Board Payment Systems Glossary rights and suitability audit
+
+**EXCLUDE from the current training-candidate pool due to age and narrow scope; retain as a historical terminology reference only.** The Board's payment-systems glossary was last updated August 2, 2013; a related Regulatory Reform glossary was last updated December 13, 2012. The Board's disclaimer says Board website information is public domain unless otherwise indicated, but excludes non-Board photos/graphics and external linked content, and protects Board seals/logos. The page is too narrow and dated to be a current training source. Do not combine it with Federal Reserve Bank or third-party content.
+
+Full audit: [Federal Reserve Board Payment Systems Glossary rights and suitability audit](dataset-federal-reserve-board-payment-systems-glossary-rights-and-suitability-audit-2027-01-02.md).
