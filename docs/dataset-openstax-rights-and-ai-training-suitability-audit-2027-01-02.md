@@ -84,4 +84,4 @@ No model, tokenizer, training, evaluation, application, infrastructure or paid-s
 - https://openstax.org/tos
 - https://openstax.org/books/introduction-computer-science/pages/preface
 - https://help.openstax.org/s/article/Citing-OpenStax-texts
-- https://help.openstax.org/s/article/Why-don-t-you-have-the-book-i-am-looking-for
+- https://help.openstax.org/s/article/Why-don-t-you-have-the-book-i-m-looking-for
