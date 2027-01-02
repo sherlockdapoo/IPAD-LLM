@@ -1167,3 +1167,10 @@ Full audit: [Saylor University / Saylor Academy rights and corpus-suitability au
 **CONDITIONAL — exact Open Course Library (OCL) course-framework and SBCTC/Washington State Colleges-authored material only where the specific notice and provenance establish a compatible CC BY grant.** OCL's homepage states a default CC BY 3.0 Unported licence unless otherwise specified. SBCTC describes 81 redesigned courses and a current policy covering SBCTC-created/funded digital content, but that newer site policy must not be substituted for older course-level notices. The official OCL project guide says development/maintenance ended in March 2013 and its sample resource clearinghouse distinguishes CC-SA items, permission-granted items and link-only/no-distribution resources. Whole-course packages therefore remain HOLD pending component-level rights manifests; third-party NC/ND or unclear components are EXCLUDE/HOLD. Assessments require separate rights and evaluation-leakage safeguards.
 
 Full audit: [Open Course Library rights and corpus-suitability audit](dataset-open-course-library-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 OER Commons rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL discovery index, not a blanket corpus licence.** OER Commons assigns resource-level usage-rights labels and requires exact item terms to be checked. CC0/public-domain and CC BY items are the clearest candidates; hold CC BY-SA/GFDL for compatibility review; exclude NC/ND; hold “Read the Fine Print”, custom educational permissions, untagged items and catalogue metadata without a separate rights basis. Its collection policy includes educational resources with explicit educational reuse permissions, but those permissions do not automatically establish commercial AI-training rights. Its 2026 AI-use guidance expects disclosure and meaningful human review of AI-created resources; that is provenance information, not a training licence. The collection is dynamic and resources may be deaccessioned.
+
+Full audit: [OER Commons rights and corpus-suitability audit](dataset-oer-commons-rights-and-corpus-suitability-audit-2027-01-02.md).
