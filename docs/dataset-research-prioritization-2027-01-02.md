@@ -133,3 +133,8 @@ The official source tag `v2.16.0` is now pinned to commit `27e20e8715c941909a0fa
 ## JAX source-455 tag-level glossary pin — 2027-01-02
 
 The `jax-v0.9.0` tag resolves to `2de5b8b070b3cfb31c0cca5b8107d62574bddbd1`; its `docs/glossary.rst` blob (`0c36792ad1461f4824d0fe358cf12917ea8727a4`) is identical to current main `ab8adabb5f07b25d0aa2f0be1433efe4d2d1581c`. The documentation configuration differs, and current main updates its XLA dependency; keep the glossary file pin distinct from docs build identity and exclude external XLA/OpenXLA material. The tag is a reproducible candidate, not asserted as latest stable. No source content accessed or approval granted.
+
+
+## NumPy source-454 2.6.0 release-source pin — 2027-01-02
+
+NumPy `v2.6.0` resolves to commit `58ae584403051dcd2056843dab10787c4647df74` (2026-12-28T17:32:03Z); the release glossary and documentation-licence source blobs are now pinned and match current main. The generated stable documentation still identifies as 2.5, while 2.6 release notes are served from a 2.7.dev0 manual; keep source and rendered-build identities separate. The tag signature block was not cryptographically verified. Candidate remains conditional/hold; no source content was retrieved or approved.
