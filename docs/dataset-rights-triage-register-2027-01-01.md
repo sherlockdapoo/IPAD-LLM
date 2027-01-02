@@ -375,3 +375,6 @@
 
 
 | 426 | Federal Reserve Board Payment Systems Glossary — specialised financial-services terminology | EXCLUDE from current training-candidate pool; historical reference only | Board website content is public domain unless otherwise indicated, with attribution, but non-Board graphics/external material and Board seals/logos are restricted. Payment-systems glossary last updated 2013-08-02; related Regulatory Reform glossary last updated 2012-12-13. Scope is narrow and dated; do not treat as current or combine with Federal Reserve Bank content. |
+
+
+| 427 | Eurostat CODED and Statistics Explained Glossaries — official-statistics, statistical-methods, economic, social, environmental and sectoral terminology | HIGH-PRIORITY CONDITIONAL English terminology candidate; record-level provenance, item-level exceptions, version/schema and LLM-training legal review required | Eurostat licenses EU-owned editorial content under CC BY 4.0 and authorises commercial/non-commercial reuse of covered statistical data and metadata with attribution. Exceptions include third-party material, non-Eurostat-origin content, co-publications and some country/trade data. Individual notices may add conditions. CODED's contributing institution/licence must be retained; Statistics Explained entry-level review deferred because the service was temporarily unavailable during audit. |
