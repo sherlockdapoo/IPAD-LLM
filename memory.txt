@@ -2214,3 +2214,8 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 ## Latest exact-head workflow poll — 2027-01-02
 - The memory verification commit created new exact head `88e3f3641ff5bd37c99f4f0de1ffd945bf559883`. GitHub Actions now lists push Tests `53274244519` (pending; no jobs exposed at last poll) and push CI `53274244574` (quality/package Python 3.11 in progress; Python 3.12/3.13 queued). Commit check-runs show three CI jobs, with none complete at last poll. The combined commit status is pending. No PR-event workflows were listed yet for this head. Poll before concluding; do not transfer previous-head pass states to this head.
 - PR #14 remains open/unmerged at this head; base SHA `18507ea19e5125c1e0ca87d403cd44864e35bd89`; 721 commits, 163 changed paths, all docs and root `memory.txt`, no source-code changes. No merge authorised.
+
+
+## PR #14 exact-head workflow update — 2027-01-02
+- At exact head `1726d418b179ac3cc56aa6743001eb376fbfae29`, four workflow runs were listed: push Tests `53274276085` pending (jobs not yet exposed), push CI `53274276099` with Python 3.11 and 3.13 quality/package jobs passed and Python 3.12 in progress; PR Tests `53274279392` with all six Ubuntu/Windows × Python 3.11–3.13 matrix jobs in progress; PR CI `53274279394` with Python 3.11 and 3.12 quality/package jobs passed and Python 3.13 queued. No full test suite pass at this head yet.
+- PR #14 is open/unmerged. This workflow note is on the branch and will itself create a new head; poll the resulting exact head and do not claim the preceding runs apply to it.
