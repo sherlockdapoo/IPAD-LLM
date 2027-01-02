@@ -244,3 +244,23 @@ E = F ∩ R ∩ P
 The FAQ's aggregate counts, the 32,853 Free-status count, the 4,080 unedited/partly edited bulk tranche and the roughly 64,000–65,000 overall descriptions are different measures and must not be substituted for one another. Keep the released-only MARC gate and DTD-proven production-completion corroboration. Unknown status values fail closed. Do not implement status mappings until the actual DTD and metadata records are available and their semantics have been observed.
 
 No XML list, EEBOdat, MARC file, DTD, transcript, image or corpus content was downloaded or parsed. No code changed; --download remains prohibited pending implementation, independent verification and separate source/scope approval.
+
+
+## 11. Read-only acquisition-code gate audit — 2027-01-02
+
+The current main branch at `18507ea19e5125c1e0ca87d403cd44864e35bd89` was inspected read-only. Relevant blobs:
+- `src/ipad_llm/eebo_acquisition.py`: `2f7f1d0778d9012666cefe343d328e86b5ec8add`
+- `scripts/acquire_eebo_tcp.py`: `9d257851e5a385f7b64107939d290cef83503ff9`
+- `tests/unit/test_eebo_acquisition.py`: `7b54e56f591f89fccf078e75b15fb67265bde70c`
+
+Observed behaviour:
+
+1. The catalogue loader selects rows whose Status value is exactly Free (case-insensitive after trimming) and enforces EXPECTED_FREE_COUNT = 32,853. It does not intersect the catalogue with the released-only MARC list or verify EEBOdat/DTD production completion.
+2. The acquisition function refuses to proceed unless confirm_approved_source=True. The unit test verifies that the false value raises DatasetError before acquisition. This is a useful accidental-execution guard, but the flag is a caller-supplied boolean; it does not consult a signed/approved source register or independently verify that the specific source/release/subset has been approved.
+3. The CLI has separate --catalog-only and --download paths. The catalog-only path calls load_free_catalog and prints catalogue count plus first/last IDs; its report says no XML records are downloaded. The --download path calls acquire_eebo_tcp and passes the confirmation flag.
+4. If the confirmation flag is set, the current implementation schedules every record returned by the Free-only catalogue loader. It writes data outside the Git working tree and persists resumable state, but there is no R or P release gate before XML download.
+5. The current tests cover the confirmation guard and TEI/XML validation cases, but no test can establish release-only MARC or DTD-proven production filtering because those inputs are not implemented.
+
+**Readiness conclusion:** the current guard prevents a default/accidental download without an explicit flag, but it is not a release-eligibility gate. Running --download after setting the flag would still acquire the Free-status set, which the official TCP FAQ says can include never-edited or partly edited bulk files. Do not run --download. Before any separately approved acquisition, implementation must intersect F, R and P, fail closed on unknown statuses, persist the exact release manifest and source hashes, and add tests proving that unreleased/incomplete records cannot be scheduled. This is a documented blocker, not an authorised code-change request.
+
+No command was run, no catalogue CSV or XML was downloaded, and no code or tests were changed in this review.
