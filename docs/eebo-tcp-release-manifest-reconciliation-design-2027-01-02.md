@@ -207,3 +207,40 @@ The exact combined-list links were followed again:
 Both link targets again returned an inaccessible-resource error in the web reader. This does not establish that the files are missing or invalid. No XML body, HTTP headers, byte count, checksum, element names, stable identifier fields, list completeness or equivalence between sort orders could be inspected. No direct runtime retrieval succeeded either; that earlier attempt failed before HTTP response due to unavailable DNS.
 
 The index-page description makes this route more concrete as a potential released-membership cross-check, but does not change the reconciliation policy: do not replace the released-only MARC gate, do not assume combined equals Phase 1 ∪ Phase 2, and do not infer an XML parser schema from MARC field labels on the HTML index. Keep DTD-proven EEBOdat completion corroboration until its field semantics are actually inspected. No metadata or corpus file was downloaded or parsed.
+
+## 10. Official FAQ release-count and metadata-route recheck — 2027-01-02
+
+The official TCP FAQ was reopened and its relevant sections inspected.
+
+### Public release and bulk-download boundaries
+
+- The FAQ says Phase I produced 25,000 selected works and Phase II nearly 40,000; it gives an approximate combined total of about 65,000 works. Another FAQ section describes the searchable online collection as about 64,000 texts, with all but the last 4,000 searchable online. These are rounded project-level descriptions, not an exact release-ID manifest and not directly comparable with the acquisition tool's 32,853 Free-catalogue invariant.
+- The bulk-download area is explicitly broader than the online released set. TCP says some files in bulk downloads are not present online because they were never edited or were only partly edited; it identifies a tranche of 4,080 unedited/partly edited EEBO-TCP files, in SGML and XML, without bibliographic headers.
+- TCP's FAQ says all Phase I texts were released publicly on 2015-01-01 and all Phase II texts were opened publicly on 2020-08-01. It says the texts themselves are public domain, with no TCP-imposed restrictions or licence terms, and that attribution is suggested as courtesy rather than required. This is source-level rights evidence for TCP texts, not a substitute for proving that a particular bulk-file ID is a completed/released TCP text.
+- TCP distinguishes its transcriptions from the underlying EEBO page images, which belong to ProQuest and are not redistributable by TCP. The candidate must remain transcript-only; never acquire page images.
+- The FAQ distinguishes P4/TCP XML, SGML and P5 XML. P4 is the generally recommended UTF-8 form with TEI bibliographic headers based on MARC. The P5 version of EEBO-2 was not available on GitHub in the FAQ's description. Do not assume P4 and P5 have equivalent availability or identical content; preserve format and version as source metadata.
+
+### Metadata sources and exact access result
+
+The official release-list index is now accessible and identifies separate Phase 1, Phase 2 and combined-phase XML title lists, each in four sort orders. It describes author/title/uniform-title/publication-date fields and identifiers such as TCP ID, Bib ID, VID and catalogue numbers. However, the exact linked XML bodies remain inaccessible to the web reader.
+
+The FAQ itself links to these metadata artefacts:
+- EEBOdat: https://www.textpartnership.net/code/eebodat.allreceived.sgm
+- DTD: https://www.textpartnership.net/code/mdata4.dtd
+- Released-only MARC: https://www.textpartnership.net/code/eebo_MARC.mtxt
+
+The web reader returned an inaccessible-resource error for all three exact linked targets in this recheck. No response bytes, headers, sizes, checksums, records, DTD declarations or field values were obtained. The FAQ explains their distinct roles: EEBOdat records production steps and includes both completed/released and never-completed/unreleased texts that appear in bulk downloads; the linked MARC list is specifically for released EEBO-TCP files and excludes unreleased pipeline files; XML headers are reduced projections of the underlying MARC and may omit information that must be traced back to the .dat file.
+
+### Reconciliation decision
+
+This strengthens the case for the proposed conservative intersection but does not permit its computation:
+
+E = F ∩ R ∩ P
+
+- F: Free-status catalogue IDs.
+- R: IDs in the released-only MARC list.
+- P: IDs whose observed EEBOdat/DTD production fields prove completion and release.
+
+The FAQ's aggregate counts, the 32,853 Free-status count, the 4,080 unedited/partly edited bulk tranche and the roughly 64,000–65,000 overall descriptions are different measures and must not be substituted for one another. Keep the released-only MARC gate and DTD-proven production-completion corroboration. Unknown status values fail closed. Do not implement status mappings until the actual DTD and metadata records are available and their semantics have been observed.
+
+No XML list, EEBOdat, MARC file, DTD, transcript, image or corpus content was downloaded or parsed. No code changed; --download remains prohibited pending implementation, independent verification and separate source/scope approval.
