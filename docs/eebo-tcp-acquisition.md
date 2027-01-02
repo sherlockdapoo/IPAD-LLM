@@ -57,3 +57,18 @@ Optional controls: --workers (1–8, default 4), --timeout (seconds), and --retr
 ## Testing
 
 Automated tests use small in-memory TEI fixtures and mocked networking. They do not contact TCP or download any corpus files. The existing Windows and Ubuntu CI matrix exercises Python 3.11, 3.12 and 3.13.
+
+## Critical pre-acquisition release-manifest gate — 2027-01-02
+
+The official TCP FAQ makes an important distinction that the current catalogue filter alone does not resolve:
+
+- The public bulk-download folder contains EEBO Phase I/II files **and an unedited tranche**. TCP says some bulk files are not present online because they were never edited or were only partly edited.
+- The FAQ identifies a 4,080-file EEBO-TCP unedited/partly edited tranche, supplied without bibliographic headers.
+- The extracted EEBOdat production list includes both texts completed and released online **and** texts never completed/never placed online but included in bulk downloads.
+- TCP separately links a **“MARC for released EEBO-TCP files”** list and explicitly describes it as excluding unreleased pipeline files.
+
+Therefore, the current tool's exact Free catalogue-status filter and 32,853-ID fail-closed count are **not, by themselves, a sufficient released-corpus allowlist**. Before any download can be authorised, the acquisition design must reconcile each selected TCP ID against the official released-only MARC list and the EEBOdat production fields, and demonstrate that the selected record is completed/released. The 4,080 unedited/partly edited tranche and all unreleased/pipeline records must be excluded even if present in a bulk folder or a broad transcribed-text list.
+
+The current pipeline code has not been changed in this documentation-only research batch. Treat this as an outstanding implementation and test gate; do not run the download command until the released-file reconciliation is implemented, independently verified and the exact source/scope is separately approved by the project owner.
+
+Primary evidence: TCP FAQ, especially “Can I download the raw files?”, “Do the TCP files come with bibliographic metadata?”, and the linked released-only MARC description: https://www.textpartnership.net/pages/faq.html
