@@ -408,3 +408,6 @@
 
 
 | 437 | Official JAX Glossary of Terms — numerical-computing, autodiff, functional-programming, JIT and accelerator terminology | HIGH-PRIORITY CONDITIONAL; pin exact revision, verify file-level provenance and obtain legal review of training/model-weight scope | JAX docs source is in `jax-ml/jax` under Apache License 2.0; docs configuration carries an Apache 2.0 header. Preserve licence/NOTICE and modification notices; exclude external XLA/OpenXLA material, third-party packages and branding. Preserve JAX-specific scope and revision. |
+
+
+| 438 | The Carpentries Glosario — multilingual computing, data-science and data-engineering terminology | HIGH-PRIORITY CONDITIONAL; validate record-level source rights, translation quality, contributor attribution and exact release | Repository-specific LICENSE.md states CC BY 4.0, permitting commercial sharing/adaptation with attribution, licence link and change indication. Master YAML schema preserves slug, related terms, language, term, acronym and definition. Exclude third-party definitions without compatible rights, unreviewed translations, assets and external linked content; pin commit/DOI version. |
