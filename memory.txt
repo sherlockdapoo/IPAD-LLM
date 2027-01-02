@@ -3440,3 +3440,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated docs/eebo-tcp-release-manifest-reconciliation-design-2027-01-02.md and docs/phase-3-pre-acquisition-source-gate-register-2027-01-02.md with this refreshed evidence. The update is documentation-only; no application code or tests changed. Exact branch commits and final CI state to be verified after the sequential writes.
 - Current exact-head PR and push CI and Tests runs for d9a3f05259874602c2d65bc04de527ce88b97670 have all completed successfully: PR CI 53303129185, PR Tests 53303129123, push CI 53303123841, push Tests 53303123848. No local test run is claimed.
 - PR #14 remains open and unmerged. No merge is authorised. Next step remains obtaining the exact current official metadata file bytes through an accessible official route or project-owner-supplied files, still excluding corpus payloads and all acquisition/processing.
+
+
+## Verification follow-up — 2027-01-02
+
+- The sequential documentation/memory updates were fetched back from GitHub and verified at branch head `06188f4f83eec3d2b3f724faaca23f8af0904672`. Design-doc blob: `c51ab71f5c5529939f009e76cb0ce1ca30f142be`; source-gate-register blob: `cc90afd61a105117c362a701ad12ae0a5ae46b7d`; memory blob: `d468780562d933966e212f855c8f9da4dd194d63` (726,721 characters). All three new sections were present in the fetched content.
+- The exact-head push workflows have started: CI run `53303460076` and Tests run `53303460036`, both pending at this verification point. The earlier four successful runs belong to predecessor commit `d9a3f05259874602c2d65bc04de527ce88b97670`, not the current head.
+- The current PR compare reports 1,196 commits ahead, zero behind, 224 changed paths; all changed paths remain under docs/ or root memory.txt. PR #14 remains open/unmerged. No merge approval exists.
