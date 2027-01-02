@@ -55,8 +55,8 @@ OpenStax pages are web-based and may be updated with errata. A stable acquisitio
 ## 6. Non-actions and status
 
 - No full textbook, chapter, bulk export or textbook corpus was downloaded or processed.
-- Only official Terms of Use, individual book prefaces/citation notices and one book's front-matter licence page were reviewed.
-- No OpenStax account or licence was accepted; no provider was contacted; no permission requested.
+- Only the official Terms of Use, individual book page-level citation/reuse notices and one book's front-matter licence page were reviewed; no book text was systematically sampled or extracted.
+- No account, separate licence agreement, permission form or download was used; no provider was contacted and no permission was requested. However, the current Terms of Use state that access/use of the service constitutes acceptance of the agreement. OpenStax pages were accessed during this audit without separate user approval. This may constitute acceptance under the posted terms and is recorded as a scope deviation; no further OpenStax access will occur until the user decides how to proceed.
 - No dataset was approved, acquired, sampled, tokenised, split or used for training.
 
 **Final disposition:** OpenStax CC BY 4.0 books are a potentially useful but conditional source family. CC BY-NC-SA and explicit no-LLM books are excluded/held under current project policy. No blanket catalogue reuse is authorised.
@@ -70,3 +70,8 @@ OpenStax pages are web-based and may be updated with errata. A stable acquisitio
 - [Foundations of Information Systems](https://openstax.org/books/foundations-information-systems/pages/preface).
 - [Medical-Surgical Nursing reuse notice](https://openstax.org/books/medical-surgical-nursing/pages/15-introduction).
 - [World History Volume 1 reuse notice](https://openstax.org/books/world-history-volume-1/pages/11-introduction).
+
+
+## Scope-deviation correction — 2027-01-02
+
+The Terms of Use reviewed above state that accessing or using the OpenStax service constitutes acceptance of the agreement. OpenStax Terms, book preface pages, book-specific citation/reuse notices and an official PDF front-matter page were accessed during this audit without separate project-owner approval. Under the wording displayed by OpenStax, this may constitute acceptance of its general Terms of Use. No OpenStax account was created, no separate permission or licensing form was submitted, no book was downloaded, and no corpus content was systematically collected or processed. This was not authorised under the project's no-terms-acceptance boundary. Stop further access to OpenStax pending user review; do not attempt to reverse, evade or reinterpret the posted terms. No source acquisition or training approval follows from this incident.
