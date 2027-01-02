@@ -108,3 +108,12 @@ The exact glossary/licence source blobs are distinct by release:
 The same versioned root licence and documentation source paths are now reproducibly pinned for each release. Glossary files differ, and 3.13 also has different licence/copyright source blobs; preserve each version independently. These hashes are Git metadata only; no glossary or licence file contents were retrieved in this pinning step.
 
 This closes the top-level release/commit identity gap for the 3.11–3.13 glossary candidates, but does not complete file-history/contributor or third-party content review, nor resolve LLM-training/model-weight interpretation of PSF License Version 2 and Zero-Clause BSD examples. Keep code examples separately licensed and out of the prose candidate by default. Source remains HIGH-PRIORITY CONDITIONAL / HOLD.
+
+
+## 2027-01-02 pinned-release glossary history and AI-assistance metadata check
+
+A read-only GitHub path-history query was run against `Doc/glossary.rst` at each exact pinned CPython documentation commit: 3.11.18 (`26badd80b6dc7786cd8fb63c3608a31f04754219`), 3.12.16 (`2c2462afc5d978d31f3d073001fc202d269917ff`) and 3.13.18 (`0d4bd512fc429e3d4eacdd113c975e161f21644d`). The API returned the 100 most recent path-history records for each revision. None of those 300 returned commit messages contained explicit AI-assistant/co-author markers matching Claude, Copilot, OpenAI, ChatGPT, Gemini, GPT or Anthropic.
+
+This is limited metadata evidence only. It does not prove that AI tools were never used, does not establish the provenance of every historical passage, and is not a complete contributor or rights audit. The source remains a community-maintained document with multiple contributors and version-specific glossary revisions. Preserve the exact release pins, copyright/licence notices and cross-reference metadata; keep external PEP text and code examples as separately reviewed components.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. PSF License Version 2 is the documentation rights baseline, with Zero-Clause BSD additionally applying to examples/code from Python 3.8.6 onward. The licence does not expressly resolve LLM training, tokenisation, derived-corpus or model-weight treatment; legal review remains required. No glossary content was acquired or processed, and no source approval is implied.
