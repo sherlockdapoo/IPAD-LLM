@@ -106,3 +106,25 @@ At 1.9.1, `doc/glossary.rst` is blob `718428a94d3af0b1e1946f3f6790888a3de3cb51` 
 At 1.10.0, `doc/glossary.rst` is blob `898ff2df8e1d53b7c3c14f46356a768461f129cf` (97,234 bytes), `COPYING` is the same blob `3d7ee432c15b685eaa654b6abe8f8e3ea8126a8d`, and `pyproject.toml` is `bae7922602206a355f5acef12d569157a268e2f2`. The 1.10.0 glossary blob matches the previously inspected current-main glossary blob; the 1.9.1 glossary is a distinct snapshot. This confirms the need to keep the two releases version-separated rather than merge their definitions.
 
 This pins exact release source files and licence-file identity, but does not complete the contributor-history or page/section-level third-party provenance review. The repository's COPYING file is identical across both releases; no new legal conclusion is made about commercial LLM training or model-weight distribution. Only Git ref/commit/tree metadata was inspected in this step; no glossary or licence file content was retrieved. The candidate remains HIGH-PRIORITY CONDITIONAL / HOLD.
+
+
+## 2027-01-02 stable 1.10.0 documentation-scope and AI-policy recheck
+
+The official documentation selector now identifies **1.10.0** as stable and **1.11.dev0** as the development documentation. The official 1.10.0 FAQ gives a specific rights clarification for imagery: images in the scikit-learn repository and images generated within the documentation may be used under the BSD 3-Clause License, while the scikit-learn logo is governed by separate branding terms. This supports retaining the existing text-only glossary boundary and explicitly excluding the logo/brand assets; it does not independently establish a blanket licence for every linked or third-party asset.
+
+The 1.10.0 contributing guide now displays an AI-tools notice. Its surrounding section concerns contributing to scikit-learn: automated or shallow issue/PR submissions are discouraged, AI-assisted contributions require human review and disclosure, and the guide says project contributions must be licensable under BSD 3-Clause. This is a project contribution-process policy, not an express statement about dataset acquisition, model training or model-weight distribution. Do not convert it into either a training permission or a blanket training prohibition. The same guide confirms the project requires contributors to hold rights to license each contribution; this reinforces that repository-level licensing does not eliminate the need to investigate embedded third-party material.
+
+The official 1.10.0 About page confirms INRIA copyright over work contributed by people employed there at the time, alongside the wider community contributor base. The 2024 authorship-policy post explains why historical per-file author labels can be incomplete and why the project standardised many notices to “The scikit-learn developers” with SPDX BSD-3-Clause. Accordingly, preserve release-level notices and do not treat inline author strings as a complete rights ledger.
+
+PyPI records 1.10.0 as released 2026-12-09, with BSD-3-Clause package metadata, Python >=3.12 and provenance metadata for all 37 release files. This is useful package-release provenance, but it is not by itself a reproducible attestation of the rendered documentation build or the glossary page's exact source mapping. Keep the already pinned 1.10.0 source commit and glossary blob as the source identity; do not substitute the package attestation for documentation-build provenance.
+
+**Updated boundary:** glossary prose and term structure only from an exact versioned documentation/source snapshot; preserve copyright/licence notices and release/API context. Exclude the logo and branding, external linked content, third-party text/code, examples unless separately reviewed, and any asset without an independently verified rights basis. The current 1.9.1 and 1.10.0 glossary snapshots remain distinct. The candidate remains **HIGH-PRIORITY CONDITIONAL / HOLD** pending page-to-source/build provenance, contributor/third-party review and legal review of commercial LLM training, derived corpus and model-weight implications. No source is approved.
+
+No glossary content, package archive, source distribution, wheel, image or other corpus payload was downloaded or processed during this recheck. Only public documentation pages and release metadata were reviewed. No acquisition, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change or local test run occurred.
+
+Additional official sources reviewed:
+- https://scikit-learn.org/stable/faq.html (1.10.0 FAQ, image permissions and separate logo terms)
+- https://scikit-learn.org/stable/developers/contributing.html (1.10.0 contribution and AI-tools policy)
+- https://scikit-learn.org/stable/about.html (copyright and community contributors)
+- https://blog.scikit-learn.org/updates/authorship-info/ (standardised authorship/licence notices)
+- https://pypi.org/project/scikit-learn/1.10.0/ (release date, package licence, Python minimum and artifact provenance)
