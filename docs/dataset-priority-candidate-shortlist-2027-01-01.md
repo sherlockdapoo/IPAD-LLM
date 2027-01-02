@@ -15,6 +15,14 @@ No source is approved. The order below prioritises candidates for the next *righ
 | 4 | UK Parliament OPL-labelled records / contemporary Hansard | HOLD | OPL v3.0 permits commercial adaptation with attribution and could provide UK public-affairs language. | OPL excludes personal data and third-party rights Parliament cannot license; record-level coverage and privacy screening. Historic Hansard archive has a separate reserved-copyright notice. |
 | 5 | Wikipedia / Wikimedia text dumps | HOLD | Broad encyclopaedic subject coverage and monthly public dumps. | CC BY-SA 4.0/GFDL attribution and ShareAlike obligations; model-training/weights/output treatment unresolved; page-level imported licences and January 2027 dump transition. Requires qualified legal review before reconsideration. |
 
+## Priority-track reconciliation
+
+The shortlist's **Priority 1** means the first *bounded engineering pilot*: Tatoeba's separate CC0-only original-sentence export. The provenance matrix's EEBO-TCP **priority 1** means the leading *long-form historical-English corpus candidate*. These are separate tracks, not competing rankings:
+- **Tatoeba CC0:** bounded sentence-level pipeline-validation pilot; exact snapshot, language allowlist and safety/quality checks remain outstanding.
+- **EEBO-TCP Phase I/II:** long-form historical-English candidate; official release-file/production-status reconciliation and document/section-level English verification remain outstanding.
+
+Neither source is approved. Do not download either source or run the EEBO download command without separate explicit project-owner approval. The comparison below ranks readiness work, not permission to train.
+
 ## Recommended next research sequence
 
 ### A. Prepare a Tatoeba-only pilot specification — no download yet
