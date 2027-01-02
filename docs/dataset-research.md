@@ -1429,3 +1429,10 @@ Full audit: [Python Packaging User Guide rights and corpus-suitability audit](da
 **Sources 460–461 — HIGH-PRIORITY CONDITIONAL candidates, both on HOLD pending file-level provenance and legal review of commercial LLM-training/model-weight scope.** The Go project identifies a BSD-style licence for project source files unless otherwise noted; separately licensed artwork and third-party inclusions must be excluded. The Rust Book repository's COPYRIGHT file identifies Apache 2.0 or MIT at the user's option, with contributor-retained copyright and per-file notices. Pin stable revisions, preserve required notices, and exclude code, diagrams, logos, translations, external resources and community content unless independently cleared.
 
 Full audits: [Go documentation](dataset-go-documentation-rights-and-corpus-suitability-audit-2027-01-02.md); [Rust Book](dataset-rust-book-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 PostgreSQL official documentation rights/corpus-suitability audit
+
+**Source 462 — HIGH-PRIORITY CONDITIONAL candidate; HOLD acquisition/training pending exact-section provenance and legal review of commercial LLM-training/model-weight scope.** PostgreSQL's official licence expressly covers use, copying, modification and distribution of its software and documentation for any purpose subject to retaining the copyright notice and licence paragraphs. The manual preface identifies PostgreSQL developers and volunteers as authors. Preserve the exact release, notices and disclaimers; exclude third-party quotations, linked standards, external assets, user/community content and separately licensed material unless independently cleared. This is not blanket clearance for every embedded component.
+
+Full audit: [PostgreSQL Documentation rights and corpus-suitability audit](dataset-postgresql-documentation-rights-and-corpus-suitability-audit-2027-01-02.md).
