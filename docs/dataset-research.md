@@ -1277,3 +1277,10 @@ Full audit: [MeSH rights and corpus-suitability audit](dataset-medical-subject-h
 **CONDITIONAL discovery source for English public-health educational terminology; HOLD acquisition/training pending legal review of CDC's no-substantive-change condition, commercial training and international rights.** CDC says most agency website information is public domain, but requires attribution, a prominent non-endorsement disclaimer, no substantive changes, and a statement that the material is otherwise available free on the agency website. The NERD Academy glossary is dated August 15, 2024 and contains English and Spanish public-health terms whose definitions are specific to the curriculum context. The no-substantive-change condition makes tokenisation/training compatibility unresolved; third-party/contractor content and foreign rights also require review. No corpus extraction or download occurred.
 
 Full audit: [CDC NERD Academy Glossary rights and corpus-suitability audit](dataset-cdc-nerd-academy-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 CDC Everyday Words for Public Health Communication rights audit
+
+**CONDITIONAL discovery source for English public-health jargon-to-plain-language alignment; HOLD acquisition/training pending legal review of CDC's no-substantive-change condition and original-example provenance.** CDC's tool lists public-health terms, everyday alternatives, original example sentences from CDC.gov and suggested plain-language rewrites. CDC warns that terms can be context-dependent and that the tool is not exhaustive. CDC's public-domain reuse conditions require agency attribution, prominent non-endorsement, no substantive changes and a statement that the material is available free on CDC's site. This creates unresolved training/transformation questions. The original example's exact source page and rights lineage must be preserved. The 2016 English PDF edition is a separate version from the current dynamic tool.
+
+Full audit: [CDC Everyday Words rights and corpus-suitability audit](dataset-cdc-everyday-words-public-health-rights-and-corpus-suitability-audit-2027-01-02.md).
