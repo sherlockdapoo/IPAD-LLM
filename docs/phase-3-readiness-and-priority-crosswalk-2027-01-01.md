@@ -187,3 +187,11 @@ The pinned official Tatoeba source revision `0f5ef70a7aa1169e888a6f474d03cf3d2a3
 This is a source-derived naming convention, not proof of a current live archive, current snapshot date or checksum. The public Downloads page says exports update Saturdays at 06:30 UTC but publishes no checksum or immutable snapshot identifier in the reviewed page. A future approved acquisition must record the exact bytes, retrieval time, HTTP validators if available, sizes and SHA-256. Preserve raw `Lang` values and distinguish null, empty, literal placeholders and valid codes. The SQL's `correctness > -1` predicate must not be interpreted as a substantive quality review because the pinned schema documents the field as currently unused.
 
 Updated Tatoeba pilot spec and readiness audit. Source remains CONDITIONAL; no data downloaded, sampled or processed; acquisition and split assignment remain unauthorised.
+
+## Tatoeba language-code validation — 2027-01-02
+
+The pinned Tatoeba API schema allows lowercase alphabetic language codes of length 3–4 and explicitly describes ISO 639-3 codes **or exceptional Tatoeba codes**. The database stores language fields in nullable `varchar(4)` columns. The official policy page lists 22 legacy exceptions and warns the list may not be exhaustive: most are macrolanguages; `ber` and `nah` are ISO 639-2/5 collections; `cycl` is not in ISO 639-3. The export pipeline separately routes empty and MySQL `\\N` fields to an `unknown` folder while retaining raw rows.
+
+The future validator must preserve raw values; pin an ISO 639-3 registry and Tatoeba exception-list snapshot separately; classify SQL NULL, empty, literal placeholders, valid ISO codes, documented exceptions and unresolved codes distinctly; and quarantine unrecognised non-ISO values. Regex shape alone is insufficient. Do not use a strict three-letter ISO-only filter, and do not treat `unknown` as a code. Actual export language frequencies and null/unknown counts remain unmeasured because no export has been acquired.
+
+Detailed requirements and source blobs are in the updated Tatoeba pilot validation spec and subset readiness audit. Source remains CONDITIONAL; no data acquisition, sampling or split assignment authorised.
