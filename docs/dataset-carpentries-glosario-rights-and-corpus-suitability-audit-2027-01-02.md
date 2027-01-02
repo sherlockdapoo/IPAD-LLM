@@ -69,3 +69,22 @@ No repository clone, `glossary.yml` retrieval, API call, DOI/Zenodo download, ex
 ## Research conclusion
 
 The Carpentries Glosario is a **HIGH-PRIORITY CONDITIONAL** candidate for structured English computing/data-science terminology and a possible multilingual extension. The repository-specific licence is CC BY 4.0 and the master data is machine-readable YAML with term, acronym, definition, language and related-term fields. The main remaining gates are third-party definition lineage, translation quality, contributor attribution, version pinning and legal review of LLM training/model-weight use. No source is approved for acquisition or training.
+
+
+## 2027-01-02 repository revision and archival-snapshot recheck
+
+A metadata-only recheck establishes a more precise version boundary:
+
+- GitHub API reports current repository `main` at commit `7211b30b130948974159893cc880130ee37be495`, dated 2026-10-05. Its merge message records a Spanish translation change covering four Glosario terms. This is a reproducible repository revision for a future proposal, not proof that the Zenodo archive is identical to it.
+- At that current repository revision, `LICENSE.md` states CC BY 4.0 and reproduces the attribution/change-indication conditions. The repository README identifies `glossary.yml` as the master structured file and describes unique slugs, optional related-term references, language sections, terms, optional acronyms and definitions that may link to local or external sources. The live help page independently confirms that contributions may be new definitions or translations, and are accepted in any language.
+- Zenodo exposes record `10.5281/zenodo.19327267`, version v6, published 2026-03-30. Its listed file is `glossary_2026-03-20.yml`, 514.1 kB, MD5 `6fe8e30d64a7a2ecdf06833af85d678d`. The archived snapshot therefore predates the current repository commit and must not be treated as the 2026-10-05 repository state. The available rendered record shows a Rights / License heading without a populated licence value; the record API could not be independently retrieved in this review. Treat the archive's own licence metadata and its exact source commit as UNVERIFIED. Do not assume that the repository's current LICENSE.md automatically supplies missing metadata for an older separately deposited archive.
+- The repository contributor listing provides project-level credit, but the YAML schema described by the README does not establish per-definition authorship or translation review. Future provenance would need a record/term-to-commit or contribution-history mapping, language-specific reviewer evidence where available, and explicit separation of original definitions from translations and third-party-derived material.
+- The master glossary is a community-maintained, evolving file. Its external links are references, not permission to copy linked material. Translation availability is not proof of translation accuracy, completeness or human review. Keep each language as a distinct subset and retain language/translation lineage; do not treat ISO-like language keys as a quality certification.
+
+### Scope-deviation correction
+
+During a GitHub Contents API metadata query, the endpoint unexpectedly returned the `glossary.yml` file body rather than metadata alone. The connector response included the file content; only its initial 5,000 characters were surfaced in the tool output. This payload retrieval was not authorised under the metadata-only research boundary. No local file was created, no copy was added to IPAD LLM, and no corpus parsing, transformation, tokenisation, quality sampling, training or split assignment was performed. Further access to the glossary payload has stopped. This is recorded as an accidental scope deviation, not as acquisition approval.
+
+### Updated disposition
+
+Keep Glosario **HIGH-PRIORITY CONDITIONAL / HOLD for acquisition and training**. The repository's current CC BY 4.0 notice is useful evidence, but the Zenodo v6 licence metadata/source-revision link, per-entry provenance, third-party lineage, translation quality and LLM/model-distribution legal analysis remain unresolved. No source is approved.
