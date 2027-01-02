@@ -180,3 +180,37 @@ Pinned official source files:
 - [Downloads helper](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/View/Helper/DownloadsHelper.php) (blob `487b9158af58b972295c7023e3a00167d6cb060a`).
 - [Weekly export pipeline](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/cron/export.sh) (blob `a2dd67b19833f34f95bdaba98ea7e8683c3c48ff`).
 - [Weekly export SQL](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/scripts/weekly_exports.sql) (blob `44ca5b9164e8b74d2ac2f1b1ffa628fd06f3919a`).
+
+## Tatoeba language-code validation: pinned schema and legacy exceptions — 2027-01-02
+
+A further review of Tatoeba's official language-policy page and the pinned application source confirms that the raw `Lang` field must not be validated using a simple three-letter ISO-only regular expression.
+
+### Evidence
+
+- Tatoeba's API schema describes `LanguageCode` as an ISO 639-3 code **or an exceptional Tatoeba code**, with `minLength=3`, `maxLength=4` and lowercase alphabetic syntax `[a-z]+`. This is a shape constraint, not a complete membership allowlist.
+- At the same pinned revision, the database stores `languages.code` and `sentences.lang` in nullable `varchar(4)` columns. SQL NULL is therefore a real schema state, not a language code.
+- Tatoeba's current policy page says it relies on ISO 639-3 and normally accepts individual languages, while preserving legacy exceptions. The page explicitly warns that its exception list may not be exhaustive and says it will not create more exceptions under the current rules.
+- The page lists these 22 legacy codes: `ara`, `aym`, `aze`, `bal`, `ber`, `bua`, `cycl`, `est`, `grn`, `mlg`, `mon`, `nah`, `oji`, `ori`, `pus`, `que`, `rom`, `sqi`, `srd`, `uzb`, `yid`, and `zza`. The page describes most as macrolanguage exceptions; `ber` and `nah` as collection codes present in ISO 639-2/5 rather than ISO 639-3; and `cycl` as not defined in ISO 639-3. Because the page says the list may not be exhaustive, this list must not be treated as proof that every other non-ISO code is invalid or that all historic rows are enumerated.
+- The pinned export script sends both empty and MySQL `\\N` values in the second TSV field to the `unknown` per-language folder while preserving the original row. The folder name `unknown` is not itself a value that should be mapped into a language code.
+
+### Required future validator behaviour
+
+1. Preserve the exact raw field bytes and parsed raw string; do not trim, case-fold, transliterate or infer a language from the sentence text before recording the source value.
+2. Parse SQL NULL marker `\\N`, an empty field, a literal string such as `unknown`, a recognised ISO code, a documented Tatoeba exception and an unrecognised non-empty code as distinct categories.
+3. Validate normal three-letter codes against a pinned, versioned ISO 639-3 registry snapshot. Record the registry revision/date and checksum.
+4. Validate documented legacy exceptions against a separately pinned Tatoeba exception-list snapshot. Preserve the reason/category for each exception. The current wiki page's non-exhaustiveness warning means a non-ISO code not in the pinned list must be quarantined for review, not silently normalised or discarded.
+5. Apply syntax checks only as an additional structural check: lowercase alphabetic, length 3–4, consistent with the API schema. Syntax alone never proves code membership.
+6. Keep `unknown`/null/empty records out of any language-specific allowlist until an explicit policy decision. Report their counts separately if an approved snapshot is later processed.
+7. Do not impose a strict ISO 639-3-only filter that would silently drop Tatoeba's documented legacy exceptions. Do not treat the legacy exception list as a universal language taxonomy or as a quality assessment.
+
+### Outstanding evidence
+
+The actual weekly CC0 export has not been acquired, so no observed raw `Lang` values, per-language frequencies, unknown-row counts or coverage claims can be made. The current wiki exception page does not expose an immutable revision in the reviewed page; its current content and retrieval date must be captured in a future approved provenance manifest. An exact ISO 639-3 registry release/checksum has also not yet been pinned.
+
+**Status:** language-code schema and exception policy are better specified, but snapshot-level language validation remains unperformed. No Tatoeba data downloaded, sampled or processed; source remains CONDITIONAL and acquisition unauthorised.
+
+Pinned official evidence:
+- [Tatoeba API LanguageCode schema](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/src/Controller/VHosts/Api/ApiController.php) (blob `daea918d1a374102edfebb6be040a5b2e66c9228`).
+- [Tatoeba languages table](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/languages.sql) (blob `c2194fabe1b8587e652716712cd9f19feaf322d8`).
+- [Tatoeba sentences table](https://github.com/Tatoeba/tatoeba2/blob/0f5ef70a7aa1169e888a6f474d03cf3d2a36f74c/docs/database/tables/sentences.sql) (blob `c71e87f6c2bcc59da2df4b3cc21471eede940418`).
+- [Tatoeba language exceptions](https://en.wiki.tatoeba.org/articles/show/tatoeba-supported-languages-exceptions) and [language requests](https://en.wiki.tatoeba.org/articles/show/new-language-request).
