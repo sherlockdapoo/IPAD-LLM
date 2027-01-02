@@ -1058,3 +1058,10 @@ Full audit: [UKHSA scientific publications and open health information rights au
 **CONDITIONAL — exact Crown-owned HSE website and research-report content with the HSE OGL notice, plus exact CC BY open-access papers.** HSE's copyright page states Crown-owned website/print information is OGL v3.0 unless otherwise indicated. HSE's research FAQs describe open access for HSE-led peer-reviewed papers where publisher options permit, with CC BY for open-access articles; Research Reports and Insight Research are open access. The report series page provides year-based discovery and an archive for reports older than six years, but does not establish a complete bulk manifest. Contractor/joint-funded/publisher versions need item-level rights-chain checks. Exclude the specified poster suite, Accident Book, HSE logo and third-party images/multimedia.
 
 Full audit: [HSE research publications rights audit](dataset-uk-health-safety-executive-rights-audit-2027-01-02.md).
+
+
+## 2027-01-02 Natural England research publications and evidence rights audit
+
+**CONDITIONAL — exact Natural England-authored Access to Evidence report text carrying the individual OGL notice, with per-report checks for third-party content and exceptions.** The catalogue copyright page says site information is OGL unless otherwise stated, but Natural England photographs are under Non-Commercial Government Licence v2.0 and participant quotations are not covered by OGL. Images, data and maps have report-specific licence statements. A reviewed NEER012 report explicitly carries OGL v3.0 but also says “Natural England and other parties” and identifies external university authors, illustrating the need to retain credits and screen embedded content. Natural England's geospatial guidance separately says OGL applies where possible; third-party data may be Non-Commercial Government Licence or bespoke, so a report's OGL does not clear underlying maps/data. Free publication access is not itself a licence.
+
+Full audit: [Natural England research publications and evidence rights audit](dataset-uk-natural-england-research-publications-rights-audit-2027-01-02.md).
