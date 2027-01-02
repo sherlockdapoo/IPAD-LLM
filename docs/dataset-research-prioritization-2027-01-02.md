@@ -118,3 +118,8 @@ The official CODED metadata page remains available, but the Euro SDMX Registry c
 ## ONS source-446 central glossary and CMS migration recheck — 2027-01-02
 
 ONS now documents a central glossary in Wagtail reused across new supporting-methodology and quality/methods pages, while older Florence content may retain local definitions. Existing methodology publications are due to be transformed and published in Wagtail during 2027. Bulletin glossaries are short (3–6 terms, up to 50 words each). This favours a narrow, structured terminology subset with central-key deduplication, not bulk publication text. No public glossary export/API or record-level rights schedule was verified. Keep source conditional/hold.
+
+
+## NHS source-447 terms-precedence recheck — 2027-01-02
+
+The Terminology Server agreement lists NHS Data Model and Dictionary under OGL but requires agreement acceptance even for public, non-authenticated read access. The current dictionary website terms exclude Information Standards from OGL and prohibit adapting, amending or decompiling them without prior consent; TRUD separately requires an open account for content under its OGL licence. The exact content/release boundary and terms precedence remain unresolved. Do not access either service or acquire content. Keep source 447 HOLD pending legal review.
