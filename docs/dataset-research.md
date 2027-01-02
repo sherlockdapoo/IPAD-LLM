@@ -1340,3 +1340,10 @@ Full audit: [NHS Data Model and Dictionary rights and corpus-suitability audit](
 **EXCLUDE the 2008 publication from the current training-candidate pool; retain as a historical reference pending rights clearance and a current edition.** The OECD glossary describes more than 6,700 definitions, primarily drawn from international statistical guidelines and often quoted word for word from underlying sources. Its 2008 publication-specific copyright notice permits personal use and excerpts in one's own materials but directs public/commercial use and translation requests to OECD. Third-party standards and publications require independent rights review. The printed edition is a snapshot of the online database as of spring 2007. Do not acquire or train on it under current evidence. The separate AGORA portal was not accessed or assessed.
 
 Full audit: [OECD Glossary of Statistical Terms rights and suitability audit](dataset-oecd-glossary-of-statistical-terms-rights-and-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 Python Documentation Glossary rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for English programming-language and software-engineering terminology; HOLD acquisition/training pending legal review of training/model-weight scope and record-level third-party checks.** The official Python 3.11–3.13 glossaries define language and runtime concepts and preserve useful cross-references. Python documentation is licensed under PSF License Version 2, which grants worldwide reproduction, derivative-work and distribution rights subject to retaining the licence/copyright notice and summarising changes to derivatives made available to others. Documentation examples, recipes and code are additionally dual licensed under Zero-Clause BSD. Keep versions separate, omit or separately track code examples, and exclude external PEP/package content and branding. Legal review remains necessary for training/model weights.
+
+Full audit: [Python Documentation Glossary rights and corpus-suitability audit](dataset-python-documentation-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
