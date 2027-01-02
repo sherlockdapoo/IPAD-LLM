@@ -3038,3 +3038,10 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No glossary content downloaded or extracted, no permission requested, no licence accepted, no source approval or split assignment. Updated Google ML glossary audit and research index. No code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests.
 - At prior exact head `461fbb3aafb44234dd228c9b9261ff84f0716145`, push Tests run `53292541015` was queued, push CI run `53292541028` pending, PR Tests run `53292545893` pending; PR CI had not yet been returned. This diary commit supersedes that head; poll fresh exact-head workflows.
 - PR #14 remains open/unmerged; no merge authorised.
+
+
+## PR review/status checkpoint — 2027-01-02
+- Reviewed PR #14 discussion, submitted reviews and inline review threads. No review submissions and no inline review threads were returned; the timeline contains prior progress comments. Added a consolidated Phase 3 continuation comment at https://github.com/sherlockdapoo/IPAD-LLM/pull/14#issuecomment-8306072932 covering the recent JAX, scikit-learn, PyTorch, Hugging Face Datasets and Google ML glossary rechecks.
+- Compared the latest Google-licence-recheck batch against its immediate predecessor: exactly three files changed (Google ML glossary audit +11 lines, dataset research index +5, root memory.txt +9); no deletions. Overall PR changed-file inventory remains 218 docs/** files plus root memory.txt, no non-documentation paths.
+- At exact head `f3fd7ddc8c0fa9676ff824d7c10bccc2812e7516`: push CI run `53292620573` passed 3/3; PR CI run `53292625901` passed 3/3; push Tests run `53292620563` had all six Linux/Windows × Python 3.11–3.13 jobs in progress; PR Tests run `53292625911` had all six matrix jobs in progress. No failures were present at the last poll. The diary commit below supersedes this exact head, so these checks do not validate the new head.
+- Updated root memory.txt with this review checkpoint. After commit, fetch the file back from GitHub and poll fresh exact-head push CI/Tests and PR CI/Tests. Documentation-only; no local tests run. PR #14 remains open/unmerged; no merge authorised.
