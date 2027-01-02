@@ -1181,3 +1181,10 @@ Full audit: [OER Commons rights and corpus-suitability audit](dataset-oer-common
 **HOLD as a general text-corpus source; CONDITIONAL only for individually identified public-domain or explicitly compatible openly licensed works whose rights and access conditions are independently verified.** Internet Archive expressly disclaims guarantees about copyright status and uploader-provided rights metadata; users must ensure lawful, non-infringing use. Many holdings are non-commercial only. Open Library lending is a time-limited reading service, not a corpus-reuse licence. Borrowed/controlled-lending books must not be treated as permission to copy, retain, redistribute or train. Catalogue metadata also needs a separate rights review. The current Internet Archive Terms page was reachable but not readable in this review, so it remains a follow-up verification item.
 
 Full audit: [Internet Archive and Open Library rights and corpus-suitability audit](dataset-internet-archive-open-library-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 ACL Anthology rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for exact ACL-authored / ACL-licensed papers published in or after 2016 under CC BY 4.0; EXCLUDE pre-2016 ACL materials under CC BY-NC-SA 3.0 for the project's commercial-training-compatible policy; HOLD non-ACL venue papers, third-party components, supplementary files and metadata until their exact rights basis is established.** The ACL Anthology FAQ says its ACL-material policy applies CC BY-NC-SA 3.0 before 2016 and CC BY 4.0 from 2016 onward, but explicitly excludes third-party materials. The Anthology hosts non-ACL venues as well, and its submitter guidance says proceedings may be ingested without copyright-transfer forms on file; hosting and publication year therefore do not prove a uniform licence. Bulk BibTeX/XML exports provide access formats, not a blanket metadata/abstract licence.
+
+Full audit: [ACL Anthology rights and corpus-suitability audit](dataset-acl-anthology-rights-and-corpus-suitability-audit-2027-01-02.md).
