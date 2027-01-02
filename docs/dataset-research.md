@@ -1389,3 +1389,10 @@ Full audit: [NumPy Glossary rights and corpus-suitability audit](dataset-numpy-g
 **HIGH-PRIORITY CONDITIONAL candidate for English numerical-computing, automatic-differentiation and ML-systems terminology; HOLD acquisition/training pending exact-revision pinning, file-level provenance and legal review.** The official glossary defines arrays/devices, CPU/GPU/TPU, functional and pure functions, JIT, jaxpr, primitives, pytrees, transformations, tracers, JVP/VJP, SPMD and XLA. Its source file is in the `jax-ml/jax` repository under Apache License 2.0; the docs configuration also carries an Apache 2.0 header. Pin an exact commit, preserve notices and scope, and exclude linked XLA/OpenXLA material, third-party packages and branding.
 
 Full audit: [JAX Glossary rights and corpus-suitability audit](dataset-jax-glossary-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 The Carpentries Glosario rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL candidate for structured English computing/data-science terminology and a multilingual extension; HOLD acquisition/training pending record-level source provenance, translation-quality and contributor-rights validation.** Glosario is a community-maintained multilingual glossary whose master `glossary.yml` stores unique slugs, related-term references, language codes, terms, acronyms and definitions. The repository-specific LICENSE.md states CC BY 4.0, permitting commercial sharing/adaptation with attribution, licence link and change indication. The Carpentries' project announcement confirms machine-readable YAML and Creative Commons Attribution licensing. Exclude third-party definition text without compatible rights, unreviewed translations, assets and external linked content; pin a commit/DOI release and preserve contributor/source lineage.
+
+Full audit: [The Carpentries Glosario rights and corpus-suitability audit](dataset-carpentries-glosario-rights-and-corpus-suitability-audit-2027-01-02.md).
