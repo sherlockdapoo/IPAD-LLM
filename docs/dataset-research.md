@@ -1141,3 +1141,9 @@ Full audit: [arXiv rights and research-corpus suitability audit](dataset-arxiv-r
 **EXCLUDE from model training and large-scale ingestion unless explicit written permission is obtained.** OpenStax textbooks are generally CC BY-NC-SA 4.0; the non-commercial and ShareAlike conditions do not meet the project's current commercial-training-compatible source policy. Crucially, OpenStax's AI-tools guidance explicitly distinguishes ordinary educational AI assistance from model training and says books may not be used to train LLMs or be ingested into generative-AI offerings without OpenStax permission. Per-book licence/AI notices and third-party art rights must also be checked. Educational value is high, but does not override the explicit training restriction.
 
 Full audit: [OpenStax rights and corpus-suitability audit](dataset-openstax-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+## 2027-01-02 Open Textbook Library rights and corpus-suitability audit
+
+**HIGH-PRIORITY CONDITIONAL discovery source.** The University of Minnesota Open Textbook Library is a referatory, not a single corpus licensor. Its inclusion criteria require openly licensed complete textbooks, portable formats, higher-education use/affiliation and original content. Exact book-level CC BY 4.0 titles are the clearest full-text candidates; hold CC BY-SA for compatibility review; exclude NC/ND; review GNU/bespoke/mixed licences individually. OTL catalogue metadata is CC0 and is a separate corpus from the book text. Third-party content and book-specific licences must be checked title by title.
+
+Full audit: [Open Textbook Library rights and corpus-suitability audit](dataset-open-textbook-library-rights-and-corpus-suitability-audit-2027-01-02.md).
