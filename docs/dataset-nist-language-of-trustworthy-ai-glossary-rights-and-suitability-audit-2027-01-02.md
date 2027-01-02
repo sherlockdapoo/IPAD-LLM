@@ -68,3 +68,16 @@ No Google Sheet was opened, no glossary record was retrieved, and no spreadsheet
 ## Research conclusion
 
 The NIST “Language of Trustworthy AI” glossary is a **HIGH-PRIORITY CONDITIONAL** candidate for multi-definition trustworthy-AI and responsible-AI terminology. NIST's general policy supports reuse of unmarked NIST web information, but the development report has mixed NIST/external authorship and the definitions draw extensively on third-party standards and publications. The spreadsheet remains beta and the landing page does not provide a complete item-level licence schedule. Do not acquire or train on it until a final release is available and every definition's source rights are established. No source is approved for acquisition or training.
+
+
+## 2027-01-02 current beta-status and NIST publication-policy recheck
+
+The live NIST AIRC glossary landing page was reopened on 2027-01-02. It still explicitly describes the spreadsheet as **beta** and says a final glossary release will be launched at a later date. It continues to state that the purpose is to expose multiple meanings of commonly used trustworthy/responsible-AI terms rather than impose one authoritative definition. The page lists Google Sheets, PDF, Excel and CSV access routes; none of those spreadsheet/download links was opened during this recheck. The final-release gate therefore remains unresolved.
+
+The NIST publication catalogue identifies the separate development/methodology report as NIST AI 100-3, published 2023-03-29, with authors Daniel Atherton, Reva Schwartz, Peter Fontana and Patrick Hall. Keep this report distinct from the beta spreadsheet. Its NIST publication-series identity does not itself prove that every definition in the separate spreadsheet is covered by the report's rights treatment.
+
+The NIST Technical Series Author Instructions page was also rechecked; it states that an active DOI identifies the official version of record and that revisions/errata use a new DOI. The page was updated 2026-11-06. Its guidance also recommends monitoring deprecated terminology and nomenclature, while cautioning that plain-language substitutions can be inappropriate where agreed technical terminology is necessary. These are useful future QA/versioning principles, not a licence for the beta spreadsheet.
+
+The current NIST rights policy distinguishes NIST employee works from third-party contributions and states that NIST may hold copyright in non-NIST-created material where rights are assigned to NIST; it also warns that some NIST publications may be third-party-authored and protected. For AI 100-3, the listed authors include both NIST-affiliated and external contributors. No assignment instrument or record-level spreadsheet licence was established in this recheck. Continue to require exact author/source/rights mapping for each definition, especially standards-derived and externally sourced text.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. Do not access the beta spreadsheet or any download format under the current no-acquisition boundary. Wait for a final release and a record-level rights/provenance schedule; preserve multiple definitions and their source citations. No glossary records were opened, retrieved, sampled or processed.
