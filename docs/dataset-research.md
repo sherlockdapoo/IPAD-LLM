@@ -1195,3 +1195,10 @@ Full audit: [ACL Anthology rights and corpus-suitability audit](dataset-acl-anth
 **HIGH-PRIORITY CONDITIONAL discovery/metadata infrastructure; HOLD aggregated full text until the underlying work's exact licence, rights-holder authority and provider restrictions are verified.** CORE's 2023 dataset paper describes its data dumps as ODC-BY, but also states that CORE claims no rights in the aggregated content itself and that its rights relate to the sui generis database. The database licence does not grant copyright permission for the individual papers, theses, reports or abstracts. CORE's harvesting guidelines describe technical provider requirements, not a downstream licence. Current dataset documentation and API/service terms could not be inspected; historical descriptions must not be treated as current access entitlements.
 
 Full audit: [CORE rights and corpus-suitability audit](dataset-core-rights-and-corpus-suitability-audit-2027-01-02.md).
+
+
+## 2027-01-02 OpenStax rights and AI-training suitability audit
+
+**EXCLUDE OpenStax textbook content from LLM training absent separate explicit permission from OpenStax.** Current OpenStax guidance identifies its books as CC BY-NC-SA 4.0, but more decisively says that OpenStax books may not be used to train LLMs or otherwise ingested into LLM/generative-AI offerings without OpenStax permission. The guidance distinguishes non-commercial educational AI assistance from model training. The general textbook licence is not sufficient for this project. Book-level licences and third-party components still require item-specific review; service branding and account-gated educator resources are outside the corpus.
+
+Full audit: [OpenStax rights and AI-training suitability audit](dataset-openstax-rights-and-ai-training-suitability-audit-2027-01-02.md).
