@@ -105,3 +105,16 @@ The current `main` head at the time of comparison was `19f26db5eb625885d1eb63bf7
 This closes the source-file identity gap for a reproducible 2.6.0 glossary candidate, but not the documentation-build gap: the public stable site still identifies as 2.5 and the 2.6.0 release notes are served from a 2.7.dev0 development manual. Use the pinned v2.6.0 source blobs for a future release-specific candidate and keep the generated docs build identity separate. The tag's signature block is recorded but not verified; no assertion of cryptographic authenticity is made.
 
 Only Git ref, commit and tree metadata were inspected; no glossary or licence file content was retrieved in this step. No source acquisition, processing, tokenisation, approval or split assignment occurred. The candidate remains HIGH-PRIORITY CONDITIONAL / HOLD pending legal review of LLM training/model-weight scope and any file-level third-party provenance.
+
+
+## 2027-01-02 current official licence-page and packaging-boundary recheck
+
+Reopened the current NumPy 2.5 stable documentation licence page and the repository's current `doc/source/license.rst` and `pyproject.toml`. The stable manual identifies itself as NumPy 2.5; its licence page reproduces the BSD 3-Clause notice and copyright line. The repository documentation-source licence statement expressly applies BSD 3-Clause to NumPy source code and documentation. This supports the glossary documentation rights basis independently of the Python package metadata.
+
+The current repository `pyproject.toml` is packaging metadata for the moving development tree (the retrieved preview identifies version 2.7.0.dev0 and Python >=3.13). Its SPDX expression and enumerated vendored-component licences concern packaging/source-distribution artefacts and bundled components; they must not be substituted for the separate documentation licence or used to infer the licence of an individual glossary passage. Likewise, the NumPy documentation licence page distinguishes the BSD-licensed documentation from libraries bundled into published binary wheels, which have their own notices. Those wheel/runtime dependencies are outside this glossary-only candidate boundary.
+
+**Refined boundary:** retain only the official, version-pinned glossary source file and any NumPy-authored explanatory prose confirmed by the applicable documentation licence. Keep code examples separately attributable; exclude third-party material, external links, images, logos and software/binary-wheel content unless separately cleared. Preserve BSD 3-Clause copyright, conditions and disclaimer; do not imply NumPy or contributor endorsement. The v2.6.0 source-file pin previously recorded remains useful, but the public stable rendered manual is still 2.5 and the release-specific rendered 2.6 manual was not verified in this recheck.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. No LLM-specific permission determination, source approval, acquisition or processing. No glossary content was downloaded or extracted.
+
+Official evidence rechecked: https://numpy.org/doc/stable/license.html ; https://github.com/numpy/numpy/blob/main/doc/source/license.rst ; https://github.com/numpy/numpy/blob/main/pyproject.toml .
