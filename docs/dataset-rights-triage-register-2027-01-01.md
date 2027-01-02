@@ -363,3 +363,6 @@
 
 
 | 422 | CDC Everyday Words for Public Health Communication — jargon-to-plain-language pairs | CONDITIONAL discovery only; HOLD acquisition/training pending no-substantive-change and upstream example-provenance legal review | CDC maps public-health terms to everyday alternatives and pairs original CDC.gov sentences with suggested rewrites. CDC requires attribution, prominent non-endorsement, no substantive changes and a free-availability statement. Exact upstream page and rights lineage must be retained; the 2016 PDF and current dynamic tool are separate versions. |
+
+
+| 423 | U.S. Census Bureau Glossaries — statistical, demographic, economic and geographic terminology | HIGH-PRIORITY CONDITIONAL English terminology candidate; HOLD pending page-level authorship/provenance, international-rights and commercial-training review | Employee-created Census Bureau works are generally not subject to copyright in the U.S.; contractor works may be copyrighted/assigned to the Bureau and works may be protected abroad. The glossary hub aggregates multiple programme glossaries with differing authorship, versions and context. Preserve page/programme/author/version metadata; exclude unknown, contractor, third-party, state/local and stale entries pending clearance. |
