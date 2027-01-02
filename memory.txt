@@ -3029,3 +3029,12 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated Datasets documentation audit and research index. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes, no licence acceptance/provider contact, no local tests.
 - At prior exact head `1e63adaef33875d1eb4aeba7684553fa3d7de5a2`, push CI run `53292431614` was pending, push Tests run `53292431619` was in progress, PR Tests run `53292436380` was pending and PR CI run `53292436424` was queued. This diary commit supersedes that head; poll fresh exact-head workflows.
 - PR #14 remains open/unmerged; no merge authorised.
+
+
+## Google Machine Learning Glossary live licence recheck — 2027-01-02
+- Reopened the live English glossary, Site Policies and Machine Learning Education Help FAQ. The glossary footer still says page content CC BY 4.0, code samples Apache 2.0, last updated 2026-12-11 UTC. Site Policies (last updated 2025-08-06 UTC) describes CC BY 4.0 attribution and excludes trademarks/brand features and, unless otherwise noted, images/audio/video/external linked content.
+- The Machine Learning Education Help FAQ still says all content in `developers.google.com/machine-learning` is CC BY 3.0 except as otherwise noted. The page-specific footer/domain-level FAQ interaction is not explicitly explained. Do not silently reconcile; obtain rights-holder/legal clarification before acquisition. The discrepancy remains unresolved and candidate remains HIGH-PRIORITY CONDITIONAL/HOLD.
+- The live page includes generated summary/navigation, tags, equations, tables, illustrative examples, images/diagrams, interactive controls and links to external courses/papers/datasets. Future allowlist should be limited to English term headings, prose definitions, tags and essential notes; exclude those components unless independently cleared.
+- No glossary content downloaded or extracted, no permission requested, no licence accepted, no source approval or split assignment. Updated Google ML glossary audit and research index. No code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests.
+- At prior exact head `461fbb3aafb44234dd228c9b9261ff84f0716145`, push Tests run `53292541015` was queued, push CI run `53292541028` pending, PR Tests run `53292545893` pending; PR CI had not yet been returned. This diary commit supersedes that head; poll fresh exact-head workflows.
+- PR #14 remains open/unmerged; no merge authorised.
