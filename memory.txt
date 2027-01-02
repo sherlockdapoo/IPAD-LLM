@@ -2406,3 +2406,11 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - No BCcampus search, API/catalogue query, metadata harvest, book/course retrieval, PDF/source download, sample, contact, permission request, licence acceptance, acquisition, processing, tokenisation, source approval or split assignment. No model/tokenizer/training/evaluation/app/infrastructure changes.
 - Official sources: https://open.bccampus.ca/create-open-textbooks/creative-commons-open-licences-for-authors/ ; https://open.bccampus.ca/help/ ; https://collection.bccampus.ca/about/ ; https://open.bccampus.ca/what-is-open-education/what-are-creative-commons-and-open-licences/ .
 - Source 421 added to research index and source register; rights-triage entry 403 added. Documentation-only; no local tests run.
+
+
+## BCcampus audit and latest-head CI checkpoint — 2027-01-02
+- Source 421 (BCcampus B.C. Open Collection) completed; audit, research index, source register entry 421, rights-triage entry 403 and memory record all fetched back and verified. PR comment 8303463365 posted.
+- Audit blob `44f7af529ac2c1de760a65738e2ae0b05b2f46b1`; research index blob `bbad8dc0157435c137551acea132e432be8eb013`; source register blob `a96db2488ca83e360c037e8b5b8942a1d042607c`; rights triage blob `fc64e643feda5c6f3f6866a42473f76f7c5f5be6`; memory before this checkpoint blob `972790c10d20e59d7a6990cb2aa33a7c64391997`.
+- Exact audit head before this checkpoint: `fe13245a872810ff379a6fc14e10de7ca8d379ca`; PR #14 open/unmerged; base/main `18507ea19e5125c1e0ca87d403cd44864e35bd89`; 787 commits ahead, zero behind; 174 changed paths, all `docs/**` or root `memory.txt`.
+- On exact head `fe13245a872810ff379a6fc14e10de7ca8d379ca`: PR CI run 53276770523 had all three Python 3.11–3.13 quality/package jobs in progress. PR Tests run 53276770528 pending with no jobs exposed. Push CI run 53276765654 and push Tests run 53276765624 pending with no jobs exposed. No tests or quality checks claimed passed on this head.
+- Documentation-only; no local tests run. No BCcampus search/API/catalogue query, metadata harvest, book/course retrieval, PDF/source download, sample, contact, permission request, licence acceptance, acquisition, processing, tokenisation, source approval or split assignment. No model/tokenizer/training/evaluation/app/infrastructure changes. No merge authorised.
