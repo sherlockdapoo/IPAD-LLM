@@ -3477,3 +3477,14 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated NumPy rights/suitability audit, research prioritisation, source-gate register and this root memory. Changes are documentation-only. No local tests run.
 - At preflight PR #14 remained open/unmerged, branch `phase-3/dataset-discovery-2026-12-31`, head `c44ae5cf540f20451c03ce6669736d3d04d7678c`, base `main` at `18507ea19e5125c1e0ca87d403cd44864e35bd89`; 224 changed paths, all `docs/` and root `memory.txt`. PR CI run 53304841187 and PR Tests run 53304841163 subsequently both completed successfully for that predecessor head. This new documentation commit will trigger fresh checks; predecessor checks do not validate it.
 - No merge is authorised. Continue rights/provenance research only within existing documentation scope.
+
+
+## scikit-learn 1.10.0 stable documentation rights recheck — 2027-01-02
+- Rechecked official 1.10.0 FAQ, contributing guide, About page, authorship-policy post and PyPI release metadata.
+- The FAQ explicitly says repository images and images generated within scikit-learn documentation may be used under BSD 3-Clause; the logo is governed by separate branding terms. The audit therefore retains a text-only glossary boundary and excludes logo/branding assets.
+- The contributing guide's AI-tools notice concerns project contributions (human review, disclosure and avoiding shallow automated issues/PRs). It is not an express dataset-training grant or prohibition. Do not infer either from it.
+- The About page confirms INRIA employment-based copyright alongside community authorship; the 2024 authorship post explains historical inline author fields can be incomplete and standardises notices to “The scikit-learn developers” / BSD-3-Clause. Preserve release notices and do not use inline author strings as a complete rights ledger.
+- PyPI identifies 1.10.0 as released 2026-12-09, BSD-3-Clause, Python >=3.12, with provenance metadata for 37 release files. This package provenance does not independently attest the rendered docs build. Existing exact source commit/glossary blob pins remain the source identity.
+- Updated the source-453 audit, prioritisation table, pre-acquisition gate register, dataset research index and this diary. Source 453 remains HIGH-PRIORITY CONDITIONAL / HOLD; no source approved.
+- No package archive, wheel, glossary payload, image or dataset downloaded/processed. No acquisition, tokenisation, split assignment, training, model/tokenizer/app/infrastructure change, or local tests. Documentation-only.
+- PR #14 remains open/unmerged; no merge authorised. New commits require fresh exact-head CI/Tests verification.
