@@ -81,3 +81,14 @@ The NIST Technical Series Author Instructions page was also rechecked; it states
 The current NIST rights policy distinguishes NIST employee works from third-party contributions and states that NIST may hold copyright in non-NIST-created material where rights are assigned to NIST; it also warns that some NIST publications may be third-party-authored and protected. For AI 100-3, the listed authors include both NIST-affiliated and external contributors. No assignment instrument or record-level spreadsheet licence was established in this recheck. Continue to require exact author/source/rights mapping for each definition, especially standards-derived and externally sourced text.
 
 **Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. Do not access the beta spreadsheet or any download format under the current no-acquisition boundary. Wait for a final release and a record-level rights/provenance schedule; preserve multiple definitions and their source citations. No glossary records were opened, retrieved, sampled or processed.
+
+
+## 2027-01-02 independent AIRC technical-reports catalogue cross-check
+
+A second official NIST page was checked after the glossary landing-page recheck. The AIRC Technical Reports catalogue still lists NIST AI 100-3 under the NISTIR section and explicitly says that a final glossary release will be published at a later date. The separate glossary landing page continues to identify the spreadsheet as beta and lists Google Sheets, PDF, Excel and CSV formats. This independent catalogue cross-check confirms that no final release is presently announced in the official pages reviewed; it does not establish the rights or contents of any spreadsheet/download file.
+
+The NIST publication record independently confirms AI 100-3's publication date (2023-03-29), report number and four named authors. Keep this methodology/development report separate from the spreadsheet. No spreadsheet, PDF, Excel or CSV link was opened; no rows, definitions or metadata were retrieved. No new rights evidence, item-level author/source mapping or licence schedule was found.
+
+**Disposition unchanged:** HIGH-PRIORITY CONDITIONAL / HOLD. Continue to wait for a final glossary release and record-level source/author/rights mapping. No source approval, acquisition or processing.
+
+Official pages rechecked: https://airc.nist.gov/glossary/ ; https://airc.nist.gov/technical-reports/ ; https://www.nist.gov/publications/language-trustworthy-ai-depth-glossary-terms .
