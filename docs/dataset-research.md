@@ -1086,3 +1086,10 @@ Full audit: [Met Office research publications and data rights audit](dataset-uk-
 **CONDITIONAL — exact OpenGeoscience items whose individual product terms explicitly grant OGL v3.0.** OpenGeoscience includes several licence families, including BGS Open Licence, Non-Commercial Use Licence and Viewer Licence; each product's own terms control. BGS Non-Commercial Use Licence permits only limited non-commercial AI/ML analysis for the licensee's interpretation and prohibits training models accessible to third parties without separate permission. BGS digital data licences and Data Exploration Licence expressly prohibit AI/ML use, including reference training, unless separately authorised in writing. The BGS Reports Collection has no licence specified and requires prior permission. BGS OpenGeoscience API exposes a selection of OGL data but is not intended for bulk download.
 
 Full audit: [BGS publications and AI/data licensing audit](dataset-uk-british-geological-survey-rights-and-ai-licensing-audit-2027-01-02.md).
+
+
+## 2027-01-02 NERC Open Research Archive (NORA) publications and reuse rights audit
+
+**CONDITIONAL — exact full-text items individually carrying CC BY, OGL v3.0 or another verified commercial-capable licence.** NORA metadata is non-commercial reuse by default; commercial metadata reuse requires formal permission from NORA Editors. Repository-default full-text use is limited to personal research/study, education or not-for-profit purposes and is not a general bulk training licence; robot harvesting is prohibited except transient indexing/citation analysis. Item-specific rights vary: a NORA Scottish Government report is OGL v3.0, while a UKCEH postprint is CC BY-NC-ND and another is non-commercial-only. UKRI OA policy applies only to defined funded outputs and does not license embedded third-party material or linked research datasets.
+
+Full audit: [NORA publication reuse rights audit](dataset-nerc-open-research-archive-rights-audit-2027-01-02.md).
