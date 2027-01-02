@@ -67,3 +67,23 @@ No repository clone, source-file retrieval, API call, bulk download, sample rete
 ## Research conclusion
 
 The official NumPy Glossary is a **HIGH-PRIORITY CONDITIONAL** candidate for numerical-computing and array-programming terminology. NumPy expressly licenses its documentation under BSD 3-Clause, permitting modification and redistribution subject to retaining notices and avoiding endorsement. Version-specific API semantics and third-party references/examples must be separated. Legal review remains necessary for LLM training and model-weight distribution. No source is approved for acquisition or training.
+
+
+## NumPy 2.6.0 release and documentation-version follow-up — 2027-01-02
+
+The official NumPy homepage now identifies **NumPy 2.6.0** as the latest release and gives its release date as **2026-12-28**. The official 2.6.0 release notes are published under the development documentation site, whose manual identifies itself as **2.7.dev0**. The 2.6.0 notes document new API/terminology-relevant changes, including `numpy.top_k`, `numpy.minmax`, new abstract DType classes, DLPack support for NumPy scalars, and changes to `StringDType`; they also record deprecations/removals such as `numpy.isfortran` and `numpy.typing.mypy_plugin`.
+
+At the same time, the official `/doc/stable/` manual still identifies itself as **NumPy 2.5** and its glossary/licence pages are served from that 2.5 manual. Direct attempts to open `/doc/2.6/glossary.html` and `/doc/2.6/license.html` returned inaccessible-resource errors. The development manual exposes the 2.6.0 release notes but identifies itself as 2.7.dev0; it must not be silently treated as an immutable 2.6.0 documentation snapshot. These are separate release/documentation states, not evidence that a 2.6 glossary or licence page does not exist.
+
+The accessible 2.5 documentation licence page reproduces the BSD 3-Clause conditions: retain the copyright notice, conditions and disclaimer in source redistributions; reproduce them in accompanying material for binary redistributions; and do not use the NumPy Developers' or contributors' names for endorsement without prior written permission. NumPy's current documentation-source licence page states that NumPy source code and documentation are BSD 3-Clause. The repository's vendored components and wheel-bundled libraries have separate licences, but those software/binary components are outside this glossary-only scope and must not be conflated with the documentation licence.
+
+**Revision policy update:** keep the 1.26 glossary as a distinct historical baseline; retain the accessible 2.5 glossary as a separately labelled snapshot; add 2.6.0 only when its exact released documentation artefact and applicable licence page can be pinned and inspected. Do not use floating `stable` or `devdocs` as an immutable 2.6.0 source. Compare glossary definitions against the 2.6.0 release notes for changed API terms, but do not ingest the release notes under this glossary audit.
+
+The candidate remains **HIGH-PRIORITY CONDITIONAL**. The 2.6.0 discovery strengthens the need for version pinning; it does not alter the BSD 3-Clause rights analysis or establish LLM training/model-weight treatment. No NumPy corpus or glossary file was downloaded, extracted or processed. No source approval or split assignment occurred.
+
+Additional official evidence:
+- [NumPy homepage and latest release notice](https://numpy.org/) — identifies NumPy 2.6.0 and release date 2026-12-28.
+- [NumPy 2.6.0 release notes](https://numpy.org/devdocs/release/2.6.0-notes.html) — released 2026-12-28, served from the 2.7.dev0 development manual.
+- [Current stable documentation index](https://numpy.org/doc/stable/) and [stable glossary](https://numpy.org/doc/stable/glossary.html) — still identify as NumPy 2.5 at review time.
+- [Stable documentation licence page](https://numpy.org/doc/stable/license.html) and [repository documentation licence source](https://github.com/numpy/numpy/blob/main/doc/source/license.rst) — BSD 3-Clause for source and documentation.
+- [Repository packaging metadata](https://github.com/numpy/numpy/blob/main/pyproject.toml) — documents additional licences for vendored components; not a substitute for the glossary's documentation licence.
