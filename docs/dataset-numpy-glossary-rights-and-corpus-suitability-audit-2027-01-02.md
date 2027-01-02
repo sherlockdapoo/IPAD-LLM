@@ -87,3 +87,21 @@ Additional official evidence:
 - [Current stable documentation index](https://numpy.org/doc/stable/) and [stable glossary](https://numpy.org/doc/stable/glossary.html) — still identify as NumPy 2.5 at review time.
 - [Stable documentation licence page](https://numpy.org/doc/stable/license.html) and [repository documentation licence source](https://github.com/numpy/numpy/blob/main/doc/source/license.rst) — BSD 3-Clause for source and documentation.
 - [Repository packaging metadata](https://github.com/numpy/numpy/blob/main/pyproject.toml) — documents additional licences for vendored components; not a substitute for the glossary's documentation licence.
+
+
+## 2027-01-02 NumPy 2.6.0 release-tag source pin
+
+A read-only Git reference lookup now resolves the annotated release tag `v2.6.0` (tag object `45bb8e9c7e0683ac0664b42b226f689145e2086f`) to source commit **`58ae584403051dcd2056843dab10787c4647df74`**, dated 2026-12-28T17:32:03Z. The tag message identifies it as the NumPy 2.6.0 release and contains a PGP signature block; the signature was not cryptographically verified in this review. The commit tree is `1905fe1c618a1d773f59b0e1d12e26f0f75040b2`.
+
+At that release commit, Git tree metadata pins:
+
+- `doc/source/glossary.rst`: blob `5d3fa78e6fcd6da56e16b31a1fbafea46c609630`, 18,888 bytes.
+- `doc/source/license.rst`: blob `087753cc31f6d6bb327a00a9e64a640cca107988`, 2,612 bytes.
+- Root `LICENSE.txt`: blob `25784aa10df37635b7f6a1f87781b767dabcff4d`, 1,543 bytes.
+- `pyproject.toml`: blob `3215eca83b93a958147d0f788133560354be3a99`, 14,142 bytes.
+
+The current `main` head at the time of comparison was `19f26db5eb625885d1eb63bf7de0070423ee2595` (2027-01-02T01:27:20Z). Its glossary, documentation-licence and root LICENSE blobs are identical to the v2.6.0 release tag, while `pyproject.toml` differs. This confirms the glossary/licence source files are unchanged between that release tag and current main at the time of review.
+
+This closes the source-file identity gap for a reproducible 2.6.0 glossary candidate, but not the documentation-build gap: the public stable site still identifies as 2.5 and the 2.6.0 release notes are served from a 2.7.dev0 development manual. Use the pinned v2.6.0 source blobs for a future release-specific candidate and keep the generated docs build identity separate. The tag's signature block is recorded but not verified; no assertion of cryptographic authenticity is made.
+
+Only Git ref, commit and tree metadata were inspected; no glossary or licence file content was retrieved in this step. No source acquisition, processing, tokenisation, approval or split assignment occurred. The candidate remains HIGH-PRIORITY CONDITIONAL / HOLD pending legal review of LLM training/model-weight scope and any file-level third-party provenance.
