@@ -2979,3 +2979,13 @@ PROJECT DIARY IMPLEMENTATION — 2027-01-01
 - Updated the Transformers glossary rights audit and dataset research index. Disposition remains HIGH-PRIORITY CONDITIONAL; contributor/third-party review and legal interpretation of LLM training/model-weight distribution remain open. No source approved or split-assigned.
 - Documentation-only. No model, tokenizer, code, training, evaluation, application, infrastructure or paid compute changes; no licence acceptance or provider contact. Local tests not run.
 - PR #14 remains open/unmerged. New exact-head checks must be polled after this memory commit. No merge authorised.
+
+
+## NumPy glossary / 2.6.0 release recheck — 2027-01-02
+- Rechecked official NumPy pages. The homepage identifies NumPy 2.6.0 as latest, released 2026-12-28. Its release notes are served under a development manual identifying as 2.7.dev0 and record new API concepts including `numpy.top_k`, `numpy.minmax`, abstract DType classes and DLPack support for scalars, plus deprecations/removals.
+- The accessible `/doc/stable/` manual and glossary still identify as NumPy 2.5. Direct `/doc/2.6/glossary.html` and `/doc/2.6/license.html` retrievals returned inaccessible-resource errors. Do not treat 2.7.dev0 documentation as an immutable 2.6.0 snapshot or infer that a 2.6 glossary/licence page is absent.
+- Reconfirmed BSD 3-Clause for NumPy source and documentation. Retain copyright notice, conditions and disclaimer; do not use NumPy Developers'/contributors' names for endorsement. Vendored components/wheel libraries have separate licences but are outside this glossary-only scope.
+- Updated the NumPy glossary audit and dataset research index. Keep 1.26 and accessible 2.5 snapshots distinct; add 2.6 only after its exact released documentation artefact and licence can be pinned. Candidate remains HIGH-PRIORITY CONDITIONAL; no LLM training/model-weight conclusion, source approval or split assignment.
+- No NumPy glossary/corpus file was downloaded, extracted or processed. Documentation-only; no code/model/tokenizer/training/evaluation/app/infrastructure changes; no local tests run.
+- At prior exact head `f682e6d32b7a66d25c9b29fb6404218bb28ce197`, push CI run `53291966078` passed 3/3 quality/build jobs; push Tests run `53291966120` had no job details at poll; PR CI run `53291970871` was pending; PR Tests run `53291970876` was in progress. These validate only the prior head and are superseded by this diary commit. Poll new exact-head push/PR CI and Tests runs.
+- PR #14 remains open/unmerged; no merge authorised.
