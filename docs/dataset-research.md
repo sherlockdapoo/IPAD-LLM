@@ -1079,3 +1079,10 @@ Full audit: [Environment Agency research and data rights audit](dataset-uk-envir
 **CONDITIONAL — exact Met Office-originated website and Library & Archive content within its OGL v3.0 grant, with item-level exclusions and provenance checks.** The website terms grant a worldwide, royalty-free, perpetual OGL v3.0 licence for Licensed Content, but exclude third-party material, separately licensed/registered/paid content and underlying web services. They also prohibit robots, spiders and page-scraping except via APIs the Met Office provides or expressly authorises. Library & Archive Met Office information is OGL; other publications are limited to private study/non-commercial research copying and are not corpus licences. The Open Data Policy separates Open/OGL from Managed and Internal data; Managed data may have research-only, private-use, bespoke or chargeable conditions. Exact record category and licence control.
 
 Full audit: [Met Office research publications and data rights audit](dataset-uk-met-office-research-publications-and-data-rights-audit-2027-01-02.md).
+
+
+## 2027-01-02 British Geological Survey publications, OpenGeoscience and AI/data rights audit
+
+**CONDITIONAL — exact OpenGeoscience items whose individual product terms explicitly grant OGL v3.0.** OpenGeoscience includes several licence families, including BGS Open Licence, Non-Commercial Use Licence and Viewer Licence; each product's own terms control. BGS Non-Commercial Use Licence permits only limited non-commercial AI/ML analysis for the licensee's interpretation and prohibits training models accessible to third parties without separate permission. BGS digital data licences and Data Exploration Licence expressly prohibit AI/ML use, including reference training, unless separately authorised in writing. The BGS Reports Collection has no licence specified and requires prior permission. BGS OpenGeoscience API exposes a selection of OGL data but is not intended for bulk download.
+
+Full audit: [BGS publications and AI/data licensing audit](dataset-uk-british-geological-survey-rights-and-ai-licensing-audit-2027-01-02.md).
